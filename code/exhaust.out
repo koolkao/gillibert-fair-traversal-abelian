@@ -1,0 +1,22 @@
+(2,) done 1
+(3,) done 2
+(4,) done 4
+(5,) done 7
+(6,) done 12
+(7,) done 19
+(8,) done 31
+(9,) done 45
+(10,) done 72
+(11,) done 103
+(12,) done 157
+(13,) done 220
+(14,) done 339
+(2, 2) done 343
+(2, 4) done 363
+(3, 3) done 374
+(2, 6) done 478
+(2, 2, 2) done 570
+(2, 2, 3) done 674
+(2, 8) done 1130
+(3, 6) done 1605
+EXHAUSTIVE OK 1605 connected abelian Cayley graphs (labelled generating sets); max #orderings used 183
