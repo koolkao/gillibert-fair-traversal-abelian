@@ -1,10 +1,105 @@
 Build log: Lean v4.33.1 / Mathlib 0df444a360eaa60ab8c11dca51a86af692955474 (the Left to Solve CI pin), from-scratch build
-of this package's two modules (.lake/build removed first; Mathlib already compiled), 2026-11-27T19:33Z.
-The lake output below is unedited. The 17 warnings are all in FTAbelian.lean and are linter notices (unused simp arguments,
-section variables included but unused); none is a proof warning. There is no `declaration uses 'sorry'` line.
+of this package's four modules (.lake/build removed first; Mathlib already compiled), 2026-11-27T23:22:15Z. Exit code 0.
+The lake output below is unedited. The 33 warnings are linter notices (unused simp arguments, section variables included
+but unused, deprecated lemma names); none is a proof warning. There is no `declaration uses 'sorry'` line.
 
 $ rm -rf .lake/build && lake build
-⚠ [8706/8709] Built FTAbelian (31s)
+⚠ [8706/8713] Built GDProduct (23s)
+warning: GDProduct.lean:544:12: This simp argument is unused:
+  Walk.cons_isPath_iff
+
+Hint: Omit it from the simp argument list.
+  [apply] simp at hpath
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+info: GDProduct.lean:572:0: 'GDProduct.gdPlus_boxProd' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: GDProduct.lean:573:0: 'GDProduct.geodesicDeletion_boxProd' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: GDProduct.lean:574:0: 'GDProduct.gd_boxProd' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: GDProduct.lean:575:0: 'GDProduct.gdPlus_hamming' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: GDProduct.lean:576:0: 'GDProduct.gdPlus_hypercube' depends on axioms: [propext, Classical.choice, Quot.sound]
+⚠ [8708/8713] Built FTProduct (24s)
+warning: FTProduct.lean:369:0: automatically included section variable(s) unused in theorem `FTProduct.IsHamList.ne_nil`:
+  [DecidableEq V]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [DecidableEq V] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: FTProduct.lean:452:17: `List.head?_eq_head` has been deprecated: Use `List.head?_eq_some_head` instead
+warning: FTProduct.lean:490:0: automatically included section variable(s) unused in theorem `FTProduct.card_edges_le`:
+  [DecidableEq V]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [DecidableEq V] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: FTProduct.lean:500:51: Variable name `hn₁` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hn₁
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: FTProduct.lean:527:0: automatically included section variable(s) unused in theorem `FTProduct.mem_ledges_map_swap`:
+  [DecidableEq V₁]
+  [DecidableEq V₂]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [DecidableEq V₁] [DecidableEq V₂] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: FTProduct.lean:542:0: automatically included section variable(s) unused in theorem `FTProduct.mixed_ham`:
+  [Fintype ι₁]
+  [Fintype ι₂]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype ι₁] [Fintype ι₂] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: FTProduct.lean:614:0: automatically included section variable(s) unused in theorem `FTProduct.aut_symm`:
+  [Fintype V]
+  [DecidableEq V]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype V] [DecidableEq V] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: FTProduct.lean:665:0: automatically included section variable(s) unused in theorem `FTProduct.balancedFam_ham`:
+  [Fintype V]
+  [DecidableEq V]
+  [Fintype ι]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype V] [DecidableEq V] [Fintype ι] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: FTProduct.lean:706:41: `List.head?_eq_head` has been deprecated: Use `List.head?_eq_some_head` instead
+warning: FTProduct.lean:720:44: `List.getLast?_eq_getLast` has been deprecated: Use `List.getLast?_eq_some_getLast` instead
+warning: FTProduct.lean:739:8: `SimpleGraph.Walk.support_eq_cons` has been deprecated: Use `SimpleGraph.Walk.cons_tail_support` instead
+
+Note: The updated constant has a different type:
+  ∀ {V : Type u} {G : SimpleGraph V} {u v : V} (p : G.Walk u v), u :: p.support.tail = p.support
+instead of
+  ∀ {V : Type u} {G : SimpleGraph V} {u v : V} (p : G.Walk u v), p.support = u :: p.support.tail
+warning: FTProduct.lean:734:0: automatically included section variable(s) unused in theorem `FTProduct.mem_edges_iff_ledges`:
+  [DecidableEq V]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [DecidableEq V] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: FTProduct.lean:741:0: automatically included section variable(s) unused in theorem `FTProduct.support_ofSupport`:
+  [DecidableEq V]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [DecidableEq V] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: FTProduct.lean:762:0: automatically included section variable(s) unused in theorem `FTProduct.toLists`:
+  [Fintype V]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype V] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: FTProduct.lean:780:0: automatically included section variable(s) unused in theorem `FTProduct.ofLists`:
+  [Fintype V]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype V] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+info: FTProduct.lean:871:0: 'FTProduct.ft_boxProd' depends on axioms: [propext, Classical.choice, Quot.sound]
+⚠ [8710/8713] Built FTAbelian (25s)
 warning: FTAbelian.lean:191:28: This simp argument is unused:
   union_comm
 
@@ -121,32 +216,52 @@ consider restructuring your `variable` declarations so that the variables are no
 Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
 info: FTAbelian.lean:927:0: 'FTAbelian.main_abelian_cayley' depends on axioms: [propext, Classical.choice, Quot.sound]
 info: FTAbelian.lean:928:0: 'FTAbelian.isVertexTransitive_of_labelling' depends on axioms: [propext, Classical.choice, Quot.sound]
-ℹ [8708/8709] Built Check (15s)
-info: Check.lean:118:0: 'FTCheck.main_339_with_abelian_labelling' depends on axioms: [propext, Classical.choice, Quot.sound]
-info: Check.lean:119:0: 'FTCheck.isVertexTransitive_of_hasAbelianLabelling' depends on axioms: [propext, Classical.choice, Quot.sound]
-info: Check.lean:120:0: 'FTCheck.theorem1' depends on axioms: [propext, Classical.choice, Quot.sound]
-info: Check.lean:121:0: 'FTCheck.cycle5_fair' depends on axioms: [propext, Classical.choice, Quot.sound]
-info: Check.lean:122:0: 'FTAbelian.main_abelian_cayley' depends on axioms: [propext, Classical.choice, Quot.sound]
-info: Check.lean:123:0: 'FTAbelian.fair_traversal_cayley' depends on axioms: [propext, Classical.choice, Quot.sound]
-info: Check.lean:124:0: 'FTAbelian.weber' depends on axioms: [propext, Classical.choice, Quot.sound]
-Build completed successfully (8709 jobs).
+ℹ [8712/8713] Built Check (7.4s)
+info: Check.lean:245:0: 'FTCheck.main_339_with_abelian_labelling' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Check.lean:246:0: 'FTCheck.isVertexTransitive_of_hasAbelianLabelling' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Check.lean:247:0: 'FTCheck.theorem1' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Check.lean:248:0: 'FTCheck.cycle5_fair' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Check.lean:249:0: 'FTAbelian.main_abelian_cayley' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Check.lean:250:0: 'FTAbelian.fair_traversal_cayley' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Check.lean:251:0: 'FTAbelian.weber' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Check.lean:252:0: 'FTCheck.theorem2' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Check.lean:253:0: 'FTCheck.main_334_boxProd' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Check.lean:254:0: 'FTCheck.rook33_geodesicDeletion' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Check.lean:255:0: 'FTCheck.theorem3' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Check.lean:256:0: 'FTCheck.main_339_boxProd' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Check.lean:257:0: 'FTCheck.cycle5_box_cycle5_fair' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Check.lean:258:0: 'GDProduct.gdPlus_boxProd' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Check.lean:259:0: 'GDProduct.geodesicDeletion_boxProd' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Check.lean:260:0: 'GDProduct.gd_boxProd' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Check.lean:261:0: 'GDProduct.gdPlus_hamming' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Check.lean:262:0: 'GDProduct.gdPlus_hypercube' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Check.lean:263:0: 'FTProduct.ft_boxProd' depends on axioms: [propext, Classical.choice, Quot.sound]
+Build completed successfully (8713 jobs).
 
 $ grep -nwE "sorry|admit|axiom|native_decide|implemented_by|extern|unsafe|partial|opaque|csimp" FTAbelian.lean
 907:restricted to graphs that admit a regular abelian group of automorphisms** (equivalently, Cayley
+$ grep -nwE "sorry|admit|axiom|native_decide|implemented_by|extern|unsafe|partial|opaque|csimp" GDProduct.lean
+$ grep -nwE "sorry|admit|axiom|native_decide|implemented_by|extern|unsafe|partial|opaque|csimp" FTProduct.lean
+8:for word as `FTConcl`, then so does `G □ H`. (Connectivity is not needed.) No sorry; axioms propext,
 $ grep -nwE "sorry|admit|axiom|native_decide|implemented_by|extern|unsafe|partial|opaque|csimp" Check.lean
-29:  sorry
-(the two matches are inside comments, so there is no active occurrence in either build target: FTAbelian.lean:907
- is the English word 'admit' in a docstring; Check.lean:29 is in the module docstring quoting the upstream Left to
- Solve statement, whose proof is 'sorry' because the conjecture is open)
+36:  sorry
+54:  sorry
+(every match is inside a comment or docstring: FTAbelian.lean:907 is the English word 'admit'; FTProduct.lean:8 is
+ the phrase 'No sorry' in the module docstring; the Check.lean matches are in the module docstring quoting the
+ upstream Left to Solve statements #339 and #334, whose proofs are 'sorry' because the conjectures are open)
 
-$ wc -l FTAbelian.lean Check.lean
+$ wc -l FTAbelian.lean GDProduct.lean FTProduct.lean Check.lean
      928 FTAbelian.lean
-     124 Check.lean
-    1052 total
+     576 GDProduct.lean
+     871 FTProduct.lean
+     263 Check.lean
+    2638 total
 
-$ shasum -a 256 FTAbelian.lean Check.lean
+$ shasum -a 256 FTAbelian.lean GDProduct.lean FTProduct.lean Check.lean
 d4773d490f9a9dc6282b610097ad1a32c4091dcacf69554616f32b19ca883980  FTAbelian.lean
-e52f227974d08369770bdf07cf158c3d68cfa7593f334cf8c89a1fa4308466f4  Check.lean
+98aabaeefb092070ef97760ce85916926106eecb5b0d37e33b0300c4cca2bd67  GDProduct.lean
+d91c7a466f089eb8ef2f511603a82adac0314d5d1112cca6ba9c0e5543462ff4  FTProduct.lean
+4fd7591de8ee4ba94cbcef67169867eb043dfaf16d3610efcb8997c131302e20  Check.lean
 
 $ lake env lean --version
 Lean (version 4.33.1, arm64-apple-darwin24.6.0, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)

@@ -1,10 +1,16 @@
 import FTAbelian
+import GDProduct
+import FTProduct
 
 /-!
-# Independent check: Fair Traversal for Cayley graphs of finite abelian groups
+# Independent check: Fair Traversal for Cayley graphs of finite abelian groups, and the product theorems
 
-This file restates, without using any definition from `FTAbelian.lean`, what the proof establishes,
-and prints the axioms of every main theorem.
+This file restates, without using any definition from `FTAbelian.lean`, `GDProduct.lean` or
+`FTProduct.lean`, what the proofs establish (one exception: the hypercube example in section 4 uses
+`GDProduct.hammingGraph`, whose definition is displayed there), and prints the axioms of every main
+theorem.
+Sections 1–3: Theorem 1 against statement #339. Section 4: Theorem 2 against statement #334.
+Section 5: Theorem 3 against statement #339.
 
 **The conjecture** (Luc Gillibert and GPT 6 Astra, "The Fair Traversal Conjecture", note dated
 17 November 2026, https://github.com/Gillibert/ConjecturesGillibert/blob/main/fair_traversal_conjecture.tex):
@@ -15,7 +21,8 @@ of them.
 
 **The Left to Solve statement** (`statements/gillibert-fair-traversal.lean` in
 GuillaumeBAUD-coder/open-math-agents, merged in PR #339, author @Gillibert; checked against upstream
-`main` at commit 294c8ce671ef8d963d5a1496d30f42998562ac55) is copied below as `IsVertexTransitive` and
+`main` at commit 294c8ce671ef8d963d5a1496d30f42998562ac55, and again for v1.1 at commit
+c5a7aa9364ac9e347d384440dc5a8a1515f48ef0, unchanged) is copied below as `IsVertexTransitive` and
 `FairFamily`, character for character except that the conclusion is given a name. Its `main` is
 
 ```
@@ -32,6 +39,23 @@ theorem main :
 We do **not** prove that statement. We prove it for the graphs that carry an abelian labelling
 (equivalently: the Cayley graphs of finite abelian groups; equivalently: the connected graphs with a
 vertex-transitive abelian group of automorphisms, see NOTE.md §1).
+
+**The Left to Solve statement of Geodesic Deletion** (`statements/gillibert-geodesic-deletion.lean`,
+merged in PR #334, author @Gillibert; checked against upstream `main` at commit
+c5a7aa9364ac9e347d384440dc5a8a1515f48ef0) has the same `IsVertexTransitive` (character for character)
+and the `main`
+
+```
+theorem main :
+    ∀ {V : Type} [Fintype V] (G : SimpleGraph V),
+      G.Connected → IsVertexTransitive G → 3 ≤ Fintype.card V →
+      ∀ (u v : V) (p : G.Walk u v), p.IsPath → p.length = G.dist u v →
+        (G.induce {x | x ∉ p.support}).Connected := by
+  sorry
+```
+
+Its conclusion is copied below as `GeodesicDeletion`. We do not prove that statement either; section 4
+proves that its conclusion passes from a connected graph `H` to `G □ H` for every connected `G`.
 -/
 
 namespace FTCheck
@@ -111,6 +135,109 @@ theorem cycle5_fair :
   have := AddSubgroup.nsmul_mem _ h1 x.val
   rwa [nsmul_eq_mul, mul_one, ZMod.natCast_zmod_val] at this
 
+/-! ## 4. Theorem 2: Geodesic Deletion and Cartesian products (statement #334)
+
+`GeodesicDeletion G` is the conclusion of #334's `main`, verbatim, for one fixed graph `G`. (The binder
+`{V : Type*}` is more general than #334's `{V : Type}`; nothing else differs.) #334's
+`IsVertexTransitive` is character for character the one copied above from #339. -/
+
+/-- The conclusion of the Left to Solve statement (#334), verbatim, for a fixed graph `G`. -/
+def GeodesicDeletion {V : Type*} (G : SimpleGraph V) : Prop :=
+  ∀ (u v : V) (p : G.Walk u v), p.IsPath → p.length = G.dist u v →
+    (G.induce {x | x ∉ p.support}).Connected
+
+/-- `GDProduct.GDPlus` is exactly this predicate (checked by the elaborator). Its definition in
+`GDProduct.lean` reads
+```
+def GDPlus {V : Type*} (H : SimpleGraph V) : Prop :=
+  ∀ (u v : V) (p : H.Walk u v), p.IsPath → p.length = H.dist u v →
+    (H.induce {x | x ∉ p.support}).Connected
+``` -/
+example {V : Type*} (G : SimpleGraph V) : GDProduct.GDPlus G ↔ GeodesicDeletion G := Iff.rfl
+
+/-- **Theorem 2** (the one-sided theorem, faithful to NOTE.md §3): if `G₁` and `G₂` are connected and
+`G₂` satisfies the conclusion of #334, then so does `G₁ □ G₂`. No finiteness, no
+vertex-transitivity and no condition on `G₁` beyond connectedness. -/
+theorem theorem2 {α β : Type*} (G₁ : SimpleGraph α) (G₂ : SimpleGraph β)
+    (h₁ : G₁.Connected) (h₂ : G₂.Connected) (hgd : GeodesicDeletion G₂) :
+    GeodesicDeletion (G₁ □ G₂) :=
+  GDProduct.gdPlus_boxProd h₁ h₂ hgd
+
+/-- A **corollary with extra hypotheses** (both factors finite and vertex-transitive, `H` with at least
+three vertices): then `G □ H` satisfies every hypothesis of #334 as well as its conclusion. This is
+`GDProduct.geodesicDeletion_boxProd`, restated with the verbatim definitions. -/
+theorem main_334_boxProd :
+    ∀ {V W : Type} [Fintype V] [Fintype W] (G : SimpleGraph V) (H : SimpleGraph W),
+      G.Connected → IsVertexTransitive G → H.Connected → IsVertexTransitive H →
+      3 ≤ Fintype.card W → GeodesicDeletion H →
+      (G □ H).Connected ∧ IsVertexTransitive (G □ H) ∧ 3 ≤ Fintype.card (V × W) ∧
+        GeodesicDeletion (G □ H) :=
+  fun G H hG hGt hH hHt hW hgd => GDProduct.geodesicDeletion_boxProd G H hG hGt hH hHt hW hgd
+
+/-- Non-vacuity: the rook graph `K₃ □ K₃` (Mathlib's complete graph `⊤` and box product) satisfies
+the conclusion of #334, from `K₃` (a base case of Gillibert's note). -/
+theorem rook33_geodesicDeletion :
+    GeodesicDeletion ((⊤ : SimpleGraph (Fin 3)) □ (⊤ : SimpleGraph (Fin 3))) :=
+  theorem2 _ _ connected_top connected_top (GDProduct.gdPlus_top (by simp))
+
+/-- Hypercubes `Q_d`, `d ≥ 2`, as `GDProduct.hammingGraph d 2`, whose definition reads
+```
+def hammingGraph (d q : ℕ) : SimpleGraph (Fin d → Fin q) where
+  Adj x y := hammingDist x y = 1
+```
+(adjacent iff the words differ in exactly one coordinate). -/
+example (d : ℕ) : GeodesicDeletion (GDProduct.hammingGraph (d + 2) 2) := GDProduct.gdPlus_hypercube d
+
+/-! ## 5. Theorem 3: Fair Traversal and Cartesian products (statement #339)
+
+`FTProduct.FTConcl` is #339's conclusion. Its definition in `FTProduct.lean`, under the section
+variables `{V : Type} [Fintype V] [DecidableEq V]`, reads
+```
+def FTConcl (G : SimpleGraph V) : Prop :=
+  ∃ (r k : ℕ), 0 < r ∧ 0 < k ∧
+    ∃ (a b : Fin r → V) (P : ∀ i, G.Walk (a i) (b i)),
+      (∀ i, (P i).IsHamiltonian) ∧
+      ∀ e ∈ G.edgeSet, (Finset.univ.filter fun i => e ∈ (P i).edges).card = k
+```
+and the elaborator checks below that it is `FairFamily`, the verbatim copy of #339's conclusion. -/
+
+example {V : Type} [Fintype V] [DecidableEq V] (G : SimpleGraph V) :
+    FTProduct.FTConcl G ↔ FairFamily G := Iff.rfl
+
+/-- **Theorem 3**: if `G` and `H` are finite vertex-transitive graphs with at least two vertices that
+satisfy the conclusion of #339, then so does `G □ H`. (Connectedness is not assumed: the conclusion of
+#339 gives a Hamiltonian path, hence connectedness.) All binders are explicit here. -/
+theorem theorem3 :
+    ∀ {V W : Type} [Fintype V] [DecidableEq V] [Fintype W] [DecidableEq W]
+      (G : SimpleGraph V) (H : SimpleGraph W),
+      IsVertexTransitive G → IsVertexTransitive H → 2 ≤ Fintype.card V → 2 ≤ Fintype.card W →
+      FairFamily G → FairFamily H → FairFamily (G □ H) :=
+  fun G H hGv hHv hV hW hG hH => FTProduct.ft_boxProd G H hGv hHv hV hW hG hH
+
+/-- Theorem 3 in #339's form: when `G` and `H` satisfy all hypotheses and the conclusion of #339,
+so does `G □ H`. -/
+theorem main_339_boxProd :
+    ∀ {V W : Type} [Fintype V] [DecidableEq V] [Fintype W] [DecidableEq W]
+      (G : SimpleGraph V) (H : SimpleGraph W),
+      G.Connected → IsVertexTransitive G → 2 ≤ Fintype.card V → FairFamily G →
+      H.Connected → IsVertexTransitive H → 2 ≤ Fintype.card W → FairFamily H →
+      (G □ H).Connected ∧ IsVertexTransitive (G □ H) ∧ 2 ≤ Fintype.card (V × W) ∧
+        FairFamily (G □ H) := by
+  intro V W _ _ _ _ G H hG hGv hV hGf hH hHv hW hHf
+  refine ⟨hG.boxProd hH, GDProduct.isVertexTransitive_boxProd hGv hHv, ?_,
+    theorem3 G H hGv hHv hV hW hGf hHf⟩
+  rw [Fintype.card_prod]
+  nlinarith
+
+/-- Non-vacuity: `C₅ □ C₅`, with `C₅ = Cay(ℤ/5, {1, 4})` from section 3. -/
+theorem cycle5_box_cycle5_fair :
+    FairFamily (cay (ZMod 5) {1, 4} (by decide) (by decide) □
+      cay (ZMod 5) {1, 4} (by decide) (by decide)) := by
+  have hvt : IsVertexTransitive (cay (ZMod 5) {1, 4} (by decide) (by decide)) :=
+    isVertexTransitive_of_hasAbelianLabelling _
+      ⟨ZMod 5, inferInstance, inferInstance, inferInstance, Equiv.refl _, {1, 4}, fun _ _ => Iff.rfl⟩
+  exact theorem3 _ _ hvt hvt (by simp) (by simp) cycle5_fair cycle5_fair
+
 end FTCheck
 
 /-! ## Axioms -/
@@ -122,3 +249,15 @@ end FTCheck
 #print axioms FTAbelian.main_abelian_cayley
 #print axioms FTAbelian.fair_traversal_cayley
 #print axioms FTAbelian.weber
+#print axioms FTCheck.theorem2
+#print axioms FTCheck.main_334_boxProd
+#print axioms FTCheck.rook33_geodesicDeletion
+#print axioms FTCheck.theorem3
+#print axioms FTCheck.main_339_boxProd
+#print axioms FTCheck.cycle5_box_cycle5_fair
+#print axioms GDProduct.gdPlus_boxProd
+#print axioms GDProduct.geodesicDeletion_boxProd
+#print axioms GDProduct.gd_boxProd
+#print axioms GDProduct.gdPlus_hamming
+#print axioms GDProduct.gdPlus_hypercube
+#print axioms FTProduct.ft_boxProd

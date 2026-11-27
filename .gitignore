@@ -2,3 +2,5 @@
 *.olean
 .DS_Store
 __pycache__/
+code/deg4/geobig
+code/deg4/g5_60.tmp
