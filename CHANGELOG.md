@@ -2,7 +2,16 @@
 
 Zenodo concept DOI (all versions): [10.5281/zenodo.24605477](https://doi.org/10.5281/zenodo.24605477).
 
-## v1.8.3 (28 November 2026)
+## v1.8.4 (28 November 2026)
+
+- **Proposition 9.7 (new; preliminary, paper only):** Fair Traversal for GP(a² + 16, −a/4), a odd ≥ 5 (`NOTE.md` §9.4),
+  a fourth infinite family in the open case k² ≡ −1, m odd (b = 4 in m = a² + b²). Crossing-set construction with
+  explicit ends in four residue classes of a mod 8 (from our searches); proofs by Fable (`reviews/gp-family4-fable-*.md`);
+  `code/gp/gp_family4.py` (+ `.out`) checks all odd a ≤ 401; each case refereed by Astra 6.2
+  (`reviews/gp-family4-astra-6.2-{A,B,C,D}.md`: A, C, D CORRECT; B CORRECT after fixes, errata in NOTE §9.4).
+- **Lean unchanged from v1.8.0; BUILD-LOG.txt is the v1.8.0 build.** isNewVersionOf v1.8.3 (10.5281/zenodo.24623637).
+
+## v1.8.3 (28 November 2026), doi:10.5281/zenodo.24623637
 
 - **Computer-certified table complete for m < 400:** `code/gp/gp_open_certs_lt400.{json,md}` now certifies all 63
   graphs of the open case k² ≡ −1, m odd (the 16 listed as not certified in v1.8.0–v1.8.2 by method `rim2run`: two

@@ -1,7 +1,12 @@
 # Partial results on Gillibert's vertex-transitive graph conjectures: Fair Traversal and Geodesic Deletion for abelian Cayley graphs (partly Lean-checked)
 
-Ming-Chih Kao (Stanford University). Version 1.8.3, 28 November 2026 (v1.0.0 and v1.1.0: 27 November 2026; v1.2.0 to
-v1.8.2: 28 November 2026).
+Ming-Chih Kao (Stanford University). Version 1.8.4, 28 November 2026 (v1.0.0 and v1.1.0: 27 November 2026; v1.2.0 to
+v1.8.3: 28 November 2026).
+
+**New in v1.8.4:** **Proposition 9.7** (preliminary, paper only; proofs by Fable, each case refereed by Astra 6.2):
+Fair Traversal for GP(a² + 16, −a/4), a odd ≥ 5 (m = 41, 65, 97, 137, …), the case b = 4 of m = a² + b², a fourth
+infinite family in the open case; one rim run of a crossing cells for a ≢ 1 (mod 8), two runs (1 and a − 1 cells)
+for a ≡ 1 (mod 8). Lean files unchanged from v1.8.0.
 
 **New in v1.8.3:** the computer-certified table for the open case k² ≡ −1, m odd, is now **complete for m < 400**:
 all 63 graphs have a certificate (the 16 left open in v1.8.0–v1.8.2 by a two-rim-run scheme, §9.4), so Fair Traversal
@@ -1480,8 +1485,8 @@ is elementary and does not use §§7–8.
 - for GP(10, 2) (the dodecahedron).
 
 The remaining vertex-transitive case, k² ≡ −1 (mod m) with m odd (m = 5, 13, 17, 25, 29, …; every prime factor of
-m is then ≡ 1 mod 4), is **open** here in general. Settled: the families GP(k² + 1, k), k even, GP((k² + 1)/2, k), k odd, and GP(a² + 4, −a/2), a odd (Propositions
-9.4–9.6, preliminary, paper only), and, by explicit certificates (§9.4; 47 graphs in v1.8.0, all 63 since v1.8.3), every graph with m < 400,
+m is then ≡ 1 mod 4), is **open** here in general. Settled: the families GP(k² + 1, k), k even, GP((k² + 1)/2, k), k odd, GP(a² + 4, −a/2), a odd, and GP(a² + 16, −a/4), a odd (Propositions
+9.4–9.7, preliminary, paper only), and, by explicit certificates (§9.4; 47 graphs in v1.8.0, all 63 since v1.8.3), every graph with m < 400,
 the 24 with m < 150 Lean-checked.
 
 ### 9.1 Reduction to one number (k² ≡ ±1)
@@ -1654,6 +1659,45 @@ no-tools brainstorm (`reviews/gp-family3-fable-prompt.md`, `reviews/gp-family3-f
 151` checks the construction for every odd a ≤ 151 (`gp_family3.out`); refereed by Astra 6.2 (read only, by hand and by
 re-running the checker, including the endpoints; `reviews/gp-family3-astra-6.2.md`): **CORRECT after fixes** (two
 wording corrections, recorded as errata), no prior result found. One referee so far; preliminary.
+
+**Proposition 9.7 (new in v1.8.4; preliminary, paper only).** Let a ≥ 5 be odd, m = a² + 16 and k ≡ −a/4 (mod m)
+(so 16k² ≡ a² ≡ −16, k² ≡ −1; the case b = 4 of m = a² + b²). Then GP(m, k) has a Hamiltonian path with m − a spokes,
+and m − a ≥ (2m − 1)/3 (3(m − a) − (2m − 1) = a² − 3a + 17 > 0), so by §9.1 **Fair Traversal holds for GP(a² + 16, k),
+a odd ≥ 5** (m = 41, 65, 97, 137, 185, 241, 305, …). Together with Proposition 9.5 ((a, b) = (3, 4) and (5, 4)) this
+settles every m = a² + 16 with a odd.
+
+*Construction* (crossing-set scheme; it extends the one-rim-run scheme of Proposition 9.6). Choose crossing cells R and
+two end cells p, q ∉ R; every cell outside R uses its spoke. On the rim (x → x + 1) each maximal run of R cells is
+traversed together with its two neighbouring spoke cells, and the other spoke cells are paired consecutively within each
+block between runs, skipping p and q; on the inner cycle (x → x + k) each maximal chain of R cells is joined to its two
+neighbouring spoke cells and the other spoke cells are paired consecutively. Then all degrees are 2 except at O_p, O_q.
+The choices (residues mod m) are:
+- a ≡ 3, 5, 7 (mod 8): R = {m − a, …, m − 1} (one rim run) and (p, q) = (1, 2), (1, −2 − k), (−2 + 3k, −1 + k)
+  respectively;
+- a ≡ 1 (mod 8): with s = −a − 2k, R = {m − 1} ∪ {s, …, s + a − 2} (row 0 of the torus with all but its last cell moved
+  two rows down: runs of lengths 1 and a − 1) and (p, q) = (k − 3, s − 2).
+
+In each case the edge set is a single Hamiltonian path from O_p to O_q with m − a spokes.
+
+*Proof (sketch; full texts in `reviews/gp-family4-fable-proof-{A,B,C,D}.md`).* Identify ℤ_m with ℤ²/⟨(a, 4), (−4, a)⟩
+by (i, j) ↦ i + jk (rim horizontal, inner cycle vertical), with the fundamental domain of a − 4 short columns
+(height a) and 4 tall columns (height a + 4) above row 0. The inner matching σ pairs rungs in each column, and the top
+cell of each column through the crossing cell to row 1 of the next. The rim visits the rows in an order determined by
+a mod 4 (it drops four rows at each wrap), so the τ-phase of each row is explicit (a mod 8). Pairs of rows form 2 × a
+strips in which the σ/τ walk is a single zigzag; consecutive strips link into two strands, and the walk from O_p runs
+through a few explicit short-row and row-1/row-(a − 1) steps, the two strands, and ends at O_q after covering all
+m − a spoke cells. Case (D) re-derives σ for the two runs. ∎
+
+*Status.* The constructions were found by our searches (the one-run scheme works for a ≢ 1 (mod 8) with the ends
+above; for a ≡ 1 (mod 8) a two-run search, `code/gp/search/multirun.c`, gave the split-and-shift rule);
+`code/gp/gp_family4.py 401` checks all four cases for every odd 5 ≤ a ≤ 401 (`gp_family4.out`). Proofs by Fable in
+no-tools sessions (case (A) first; (B)–(D) with the (A) proof as template; prompts in `reviews/gp-family4-fable-prompt*.md`);
+each case refereed by Astra 6.2 (read only, by hand and by comparing the written walks with the checker for three values
+of a; `reviews/gp-family4-astra-6.2-{A,B,C,D}.md`): (A), (C), (D) **CORRECT**; (B) **CORRECT after fixes**: its proof
+needs a ≥ 13, so a = 5 (m = 41) is covered only by the checker (and by Proposition 9.5), not by the written proof; and in
+its §4 "everything else" means the turn cells other than p, q (errata to `gp-family4-fable-proof-B.md`). The written
+proofs need a ≥ 11 in (A) (a = 3 is Proposition 9.5), a ≥ 7 in (C) and a ≥ 9 in (D). No prior result found (Astra's
+search: Alspach 1983 gives Hamiltonicity only). One referee per case; preliminary.
 
 **Certificates (new in v1.8.0).** For each GP(m, k) with k² ≡ −1, m odd and m < 400 (63 graphs, one k per graph up
 to k ↔ −k) we searched for a Hamiltonian path with at least (2m − 1)/3 spokes, using Propositions 9.4 and 9.5, the
