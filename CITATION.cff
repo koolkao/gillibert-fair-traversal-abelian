@@ -11,6 +11,7 @@ abstract: >-
   Traversal (at least two vertices): the graph has a nonempty finite multiset of Hamiltonian paths covering every edge
   equally often. Geodesic Deletion (at least three vertices): deleting the vertices of any geodesic leaves a connected
   graph.
+  Version 1.4.1 (corrections, no theorem or Lean file changed): fixes from the Astra 6.2 and Gemini 4 Neon reviews of v1.4.0: the band construction of Theorem 9 states its hypothesis gcd(k, m) = 1, the vertex-transitive exception is m = 10, k = +-2 mod 10, status tables and wording. 
   Version 1.4.0 added: Theorem 9 is now Lean-checked (Lean 4 / Mathlib, FTGP.lean) in the case m even, k^2 = 1 mod m: for every even m >= 3 and every k with k^2 = 1 mod m, the generalized Petersen graph GP(m, k) satisfies the conclusion of the Left to Solve statement of Fair Traversal (PR #339) word for word (FTGP.ft_gp_even; restated in Check.lean section 9 for GP(m, k) written out from scratch, with vertex-transitivity of these graphs and non-vacuity on GP(4, 1) and GP(8, 3)). Still paper only and PRELIMINARY: Theorem 9 for m odd with k^2 = 1 mod m, for k^2 = -1 mod m with m even, and for GP(10, 2); the case k^2 = -1 mod m with m odd remains open here (nine graphs settled by computer). 
   Version 1.3.2 (corrections): docstring and wording fixes from the Gemini 4 Neon review of v1.3.1 (the semidihedral/modular names now say n >= 1 inside FTPower.lean; 'defining relations' for pw_relations), an end-to-end non-vacuity example (the complete graph on the SD16 model, Check.lean), and metadata links to every earlier version. No theorem changed. 
   Version 1.3.1 added: Theorem 8 is now Lean-checked (Lean 4 / Mathlib, FTPower.lean): Fair Traversal for every connected Cayley graph of every group Gamma(A, k, z) = A u A tau (A finite abelian, tau a tau^-1 = ka, tau^2 = z, k^2 = 1 mod the exponent of A, kz = z) under condition (O), k = +-1 modulo the odd part of the exponent, with corollaries for explicit models of the semidihedral and modular 2-groups and, with k = -1, for the generalized dicyclic groups Dic(A, z) for every finite abelian A (Corollary 7'); the Lean theorem is the Left to Solve statement of Fair Traversal (PR #339) with a group labelling in place of vertex-transitivity and the same conclusion word for word. Still paper only and PRELIMINARY: the sharper form of Theorem 8, Corollary 8' for abstract groups, and Theorem 9 (generalized Petersen graphs). 
@@ -26,7 +27,7 @@ abstract: >-
   path with at least (2m - 1)/3 spokes and builds one from 'band' cycles (construction due to Fable); the remaining
   vertex-transitive case (Frucht-Graver-Watkins 1971), k^2 = -1 mod m with m odd, is open here except for nine
   graphs settled by computer (GP(5,2), GP(13,5), GP(17,4), GP(25,7), GP(29,12), GP(37,6), GP(41,9), GP(61,11),
-  GP(85,13)). A computer check builds the band path for all 1,742 pairs (m, k) with m < 400 in the proved cases.
+  GP(85,13)). A computer check builds the band path for all 1,742 pairs (m, k) with m < 400 in the two congruence families (k^2 = 1, and k^2 = -1 with m even; GP(10, 2) is handled by edge-transitivity).
   Version 1.2.0 added: Theorem 5 (Lean-checked): Geodesic Deletion holds for every connected Cayley graph of a
   finite abelian group with at least three vertices, all degrees; the Lean theorem is the Left to Solve statement of
   Geodesic Deletion (PR #334) with one added hypothesis, an abelian labelling, and the same conclusion; the proof
@@ -69,7 +70,7 @@ abstract: >-
   Gillibert's own notes contain the cases of cycles and complete graphs. Written by Claude Code agents directed by the
   author, who is responsible for the work; Gemini 4 Neon and Fable contributed in brainstorms and refereeing, and
   Astra 6.2 and Gemini 4 Neon reviewed the mathematics and releases v1.0.0-v1.2.0 independently; v1.3.1 was reviewed by Astra 6.2 and Gemini 4 Neon.
-version: 1.4.0
+version: 1.4.1
 date-released: 2026-11-28
 license: Apache-2.0
 repository-code: "https://github.com/koolkao/gillibert-fair-traversal-abelian"

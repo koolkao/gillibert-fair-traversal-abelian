@@ -1,7 +1,11 @@
 # Partial results on Gillibert's vertex-transitive graph conjectures: Fair Traversal and Geodesic Deletion for abelian Cayley graphs (partly Lean-checked)
 
-Ming-Chih Kao (Stanford University). Version 1.4.0, 28 November 2026 (v1.0.0 and v1.1.0: 27 November 2026; v1.2.0 to
-v1.3.2: 28 November 2026).
+Ming-Chih Kao (Stanford University). Version 1.4.1, 28 November 2026 (v1.0.0 and v1.1.0: 27 November 2026; v1.2.0 to
+v1.4.0: 28 November 2026).
+
+**New in v1.4.1:** corrections from the Astra 6.2 and Gemini 4 Neon reviews of v1.4.0 (`REVIEW-RESPONSES.md` round
+11); no theorem and no Lean file changed. §9.2 now states the hypothesis gcd(k, m) = 1 that the band construction
+uses (it fails for GP(6, 2)); the vertex-transitive exception is (m, k) = (10, ±2); §9.7 wording; stale status lines.
 
 **New in v1.4.0:** Theorem 9 is now **Lean-checked in the case m even, k² ≡ 1 (mod m)** (`FTGP.lean`,
 `FTGP.ft_gp_even`; restated in `Check.lean` §9 against #339's conclusion; §9.7). Still paper only and
@@ -1045,9 +1049,9 @@ automorphism ι; they do not state it in this form). The edge-set computation ab
 ### 7.7 Credits and remarks
 
 - **Hamiltonian paths are known.** Witte (1982), Theorem 5.1: if Γ has an index-2 subgroup all of whose subgroups are
-  normal in Γ, every connected Cayley graph of Γ has a Hamiltonian path. This covers Dih(A), Dic(A, z) and the groups
-  of Theorem 8, so Lovász's conjecture for these groups is known. Witte's Theorem 5.1 is stated for Cayley diagrams
-  (directed), which is stronger; we checked the statement in the paper itself for v1.4.0 (until v1.3.2 we
+  normal in Γ, every Cayley diagram (directed) of Γ has a Hamiltonian path; for a symmetric generating set this is a
+  Hamiltonian path of the Cayley graph. This covers Dih(A), Dic(A, z) and the groups
+  of Theorem 8, so Lovász's conjecture for these groups is known. We checked the statement in the paper itself for v1.4.0 (until v1.3.2 we
   had cited it from Miraftab and Stavropoulos 2022). Its hypothesis holds here with N = A: every subgroup of A is
   closed under a ↦ ka, hence normal. The new content of Theorem 7 is the edge-class counts and
   the equal-weight combination.
@@ -1105,7 +1109,7 @@ graphs of D_3 and Q_8. All report only `propext`, `Classical.choice` and `Quot.s
 **Not covered in Lean (v1.3.0):** the generalized dicyclic groups Dic(A, z) for A not cyclic, and Theorem 9. In
 v1.3.1 the explicit model Γ(A, −1, z) = Dic(A, z) (z + z = 0) is covered for every finite abelian A by the Lean proof
 of Theorem 8 (`Check.lean`: `main_339_with_dic_labelling`, §8.8); the vertex-bijection argument of §7.5 is not needed
-there. Theorem 9 is not formalised. The Lean proof was written by a Claude Code agent; it was first compiled
+there. Theorem 9 was not formalised in v1.3 (the case m even, k² ≡ 1 is formalised since v1.4.0, §9.7). The Lean proof was written by a Claude Code agent; it was first compiled
 as a single 3,584-line file containing a verbatim copy of `FTAbelian.lean`, which is replaced here by an import.
 
 ## 8. Theorem 8: Fair Traversal for index-2 extensions by a power map (new in v1.2; Lean-checked in v1.3.1)
@@ -1393,14 +1397,16 @@ by an import.
 **Status, stated plainly.** Paper proof (Claude Code agents) with computer checks. **One** independent referee so
 far: Fable (Anthropic), in a fresh context and by hand, found Theorem 9 as stated **correct**, with seven minor or
 cosmetic issues, all fixed below (`reviews/ftgp-r1-fable.md`; its §1–§4 are §9.1–§9.4 here). It had not been
-refereed by Astra 6.2 or Gemini 4 Neon before this release. We publish it now, labelled preliminary, to give it a
-dated public record. **Lean (v1.4.0):** the case m even, k² ≡ 1 (mod m) is formalised (§9.7); the other cases
+refereed by Astra 6.2 or Gemini 4 Neon before this release. It was published in v1.3, labelled preliminary, to give
+it a dated public record; Astra 6.2 and Gemini 4 Neon reviewed §9 in the v1.4.0 release reviews (`REVIEW-RESPONSES.md`
+round 11). **Lean (v1.4.0):** the case m even, k² ≡ 1 (mod m) is formalised (§9.7); the other cases
 (m odd with k² ≡ 1, k² ≡ −1 with m even, GP(10, 2)) are not, and remain preliminary.
 
 GP(m, k) (m ≥ 3, 1 ≤ k < m, k ≠ m/2) has outer vertices O_x and inner vertices I_x (x ∈ ℤ_m), outer rim edges
 O_xO_{x+1}, inner rim edges I_xI_{x+k} and spokes O_xI_x. GP(m, k) = GP(m, m − k) (the same edge set). To keep k for
 the parameter, the multiplicity of Fair Traversal is called μ in this section. Frucht, Graver and Watkins (1971)
-proved that GP(m, k) is vertex-transitive iff k² ≡ ±1 (mod m) or (m, k) = (10, 2), and Nedela and Škoviera (1995)
+proved that GP(m, k) is vertex-transitive iff k² ≡ ±1 (mod m) or m = 10, k ≡ ±2 (mod 10) (GP(10, 2) = GP(10, 8), the
+dodecahedron), and Nedela and Škoviera (1995)
 that it is a Cayley graph iff k² ≡ 1 (mod m). If k² ≡ ±1 then gcd(k, m) = 1, which §§9.1–9.2 use.
 
 For k² ≡ 1, GP(m, k) is the Cayley graph Cay(Γ(ℤ_m, k, 0), {τ, ρ, ρ⁻¹}) of §8 (O_a = (a, 0), I_a = (a, 1),
@@ -1437,9 +1443,10 @@ and so a fair multiset exists as soon as some rational mixture has s̄ = (2m −
 μ ≥ 1) holds for GP(m, k), k² ≡ ±1, as soon as some Hamiltonian path has at least (2m − 1)/3 spokes**: mix it with
 P_low with rational weights, symmetrise over H and clear denominators.
 
-### 9.2 Band paths (gcd(k + 1, m) ≥ 2)
+### 9.2 Band paths (gcd(k, m) = 1 and gcd(k + 1, m) ≥ 2)
 
-Let d = gcd(k + 1, m) ≥ 2 and p = m/d. The row of O_x and of I_x is x mod d. An outer rim step +1 raises the row by 1
+Assume gcd(k, m) = 1 (true when k² ≡ ±1; without it the construction can fail: for GP(6, 2), d = 3 and the
+hexagon band below closes after 6 of the 12 vertices). Let d = gcd(k + 1, m) ≥ 2 and p = m/d. The row of O_x and of I_x is x mod d. An outer rim step +1 raises the row by 1
 and an inner rim step +k lowers it by 1 (k ≡ −1 mod d). The subgroup ⟨1 + k⟩ = dℤ_m has p elements. If d is odd
 then m is odd (if m is even, k is odd since gcd(k, m) = 1, so d is even), so 2 is a unit and ⟨2(1 + k)⟩ = dℤ_m too.
 
@@ -1486,7 +1493,7 @@ one Hamiltonian path over the automorphism group gives a fair multiset (§10, "E
 each of the 30 edges is covered 120·19/30 = 76 times). ∎
 
 (If k² ≡ −1 and m is odd, gcd(k ± 1, m) divides k² − 1 and k² + 1, hence 2, hence is 1: there are no bands. The band
-path exists for every GP(m, k) with gcd(k + 1, m) ≥ 2 or gcd(k − 1, m) ≥ 2, but Fair Traversal follows from it only
+path exists for every GP(m, k) with gcd(k, m) = 1 and gcd(k + 1, m) ≥ 2 or gcd(k − 1, m) ≥ 2, but Fair Traversal follows from it only
 with the group H of §9.1, that is, for k² ≡ ±1.)
 
 ### 9.4 The case k² ≡ −1, m odd (open; partial results)
@@ -1518,7 +1525,7 @@ the graphs GP(53, 23), GP(65, 8), GP(65, 18), GP(73, 27), GP(85, 38), GP(89, 34)
 ### 9.6 Credits and remarks
 
 - The band construction for odd m with k² ≡ 1 was given by **Fable** (Anthropic) in a brainstorm; we generalised it to
-  every m and every k with gcd(k + 1, m) ≥ 2, proved §9.1 and §9.3, and checked it by computer. Fable then refereed
+  every m and every k with gcd(k, m) = 1 and gcd(k + 1, m) ≥ 2, proved §9.1 and §9.3, and checked it by computer. Fable then refereed
   the result in a fresh context (above).
 - Hamiltonicity of generalized Petersen graphs is classical (Alspach 1983† classified the Hamiltonian ones); Fair
   Traversal asks for more, an equal-coverage family, and the reduction of §9.1 turns it into a bound on the number
@@ -1542,9 +1549,10 @@ The conclusion is #339's, word for word (with k' for the multiplicity). Route:
 - `adj_iff`: under the identity labelling, `gp m k` is the Cayley graph of Γ(ℤ_m, k, 0) = `FTDih.Pw (ZMod m) k 0`
   with S = {ρ, ρ⁻¹, τ} (this is where k² ≡ 1 is used);
 - `ft_gp_of_word` (§9.1): one Hamiltonian word with 3·#τ ≥ 2m − 1, mixed with the one-spoke word `lowWord`, gives a
-  point of the realisable hull whose orbit totals are uniform; `FTDih.assemble` (§7–§8 machinery) turns it into a
+  point of the realisable hull with the same per-edge coverage on rim edges and spokes (the paired value
+  x(s) + x(s⁻¹) is constant on S); `FTDih.assemble` (§7–§8 machinery) turns it into a
   fair multiset;
-- the all-spoke word: for m even, Lemma 8.A (`FTDih.lemmaA`, an alternating sequence c_0, …, c_{m−1} of ℤ_m with
+- the all-spoke word: for m even, the second branch of Lemma 8.A (`FTDih.lemmaA`, an alternating sequence c_0, …, c_{m−1} of ℤ_m with
   steps ±k and ±1) gives the Hamiltonian path O_{c_0} I_{c_0} I_{c_1} O_{c_1} O_{c_2} … with m spokes (as in §9.4).
   The band paths of §9.2 are not used in Lean.
 
@@ -1554,8 +1562,8 @@ graphs are vertex-transitive in #339's sense (`gpGraph_isVertexTransitive`, via 
 non-vacuity on GP(4, 1) (the cube) and GP(8, 3) (the Möbius–Kantor graph). All report only `propext`,
 `Classical.choice` and `Quot.sound` (`BUILD-LOG.txt`).
 
-**Not formalised:** m odd with k² ≡ 1 (§9.2, band paths; Lemma 8.A needs m even here), k² ≡ −1 with m even (not a
-Cayley graph; needs the group generated by the translations and σ of §9.1), and GP(10, 2).
+**Not formalised:** m odd with k² ≡ 1 (§9.2, band paths; Lemma 8.A covers m odd only when k ≡ ±1), k² ≡ −1 with
+m even (not a Cayley graph; needs the group H generated by the translations and φ of §9.1), and GP(10, 2).
 
 ## 10. Remarks
 
@@ -1706,7 +1714,7 @@ Theorem 4 we read the relevant parts of the Bermond–Comellas–Hsu survey (§3
 | Theorem 7 | **new as far as we searched**. Hamiltonian paths in these Cayley graphs are known (Witte 1982, Theorem 5.1; read in full for v1.4.0). The even-valency case on Dih(ℤ_p), of order 2p, follows from the Hamilton decompositions of Zhou, Xu, Cui, Feng and Ding (2020). Lemma 7.1 is the classical coset construction (Witte–Gallian 1984†). The two families, the λ-blend and Lemmas 7.3–7.4 were found nowhere. |
 | Corollary 7′ | as an FT statement **new as far as we searched**; the reduction to Dih(A) is **known in substance** (implicit in Godsil 1981† and Morris–Spiga–Verret 2015, Lemma 3.2). |
 | Theorem 8 (Lean-checked in v1.3.1; sharper form preliminary) | recency check only (no prior Fair Traversal result for these groups on Left to Solve, Zenodo, GitHub, ProofAtlas or arXiv as of 27 November 2026); Hamiltonian paths are again covered by Witte (1982). The sharper form (§8.7, v1.3) is a reading of the same proof. |
-| Theorem 9 (preliminary, v1.3) | recency check only (Left to Solve PRs, GitHub, Zenodo, 28 November 2026: no Fair Traversal result for generalized Petersen graphs). The vertex-transitive and Cayley classifications are Frucht–Graver–Watkins (1971) and Nedela–Škoviera (1995); Hamiltonicity is Alspach (1983)†. The reduction to a spoke count (§9.1) and the band paths with their spoke counts (§9.2) were found nowhere. |
+| Theorem 9 (v1.3; m even with k² ≡ 1 Lean-checked in v1.4.0, the rest preliminary) | recency check only (Left to Solve PRs, GitHub, Zenodo, 28 November 2026: no Fair Traversal result for generalized Petersen graphs). The vertex-transitive and Cayley classifications are Frucht–Graver–Watkins (1971) and Nedela–Škoviera (1995); Hamiltonicity is Alspach (1983)†. The reduction to a spoke count (§9.1) and the band paths with their spoke counts (§9.2) were found nowhere. |
 
 **Concurrent work on Left to Solve (27 November 2026).** Two pull requests to the Left to Solve repository
 (GuillaumeBAUD-coder/open-math-agents) address Geodesic Deletion as reduction steps of #334:
@@ -1789,7 +1797,7 @@ For v1.3.1: the Lean proof of Theorem 8 (`FTPower.lean`) was written by a Claude
 - R. J. Weber, Probabilistic values for games, in A. E. Roth (ed.), The Shapley Value, Cambridge Univ. Press 1988,
   101–120, doi:10.1017/CBO9780511528446.008 (Cowles Foundation Discussion Paper 471R, 1978).
 - D. Witte, On Hamiltonian circuits in Cayley diagrams, Discrete Math. 38 (1982) 99–108,
-  doi:10.1016/0012-365X(82)90174-1 (read in full for v1.4.0; Theorem 5.1 and Corollary 5.2 used).
+  doi:10.1016/0012-365X(82)90174-1 (read for v1.4.0; Theorem 5.1 is the result used, §7.7).
 - D. Witte, J. A. Gallian, A survey: Hamiltonian cycles in Cayley graphs, Discrete Math. 51 (1984) 293–304,
   doi:10.1016/0012-365X(84)90010-4.
 - C. K. Wong, D. Coppersmith, A combinatorial problem related to multimodule memory organizations, J. ACM 21

@@ -2,7 +2,19 @@
 
 Zenodo concept DOI (all versions): [10.5281/zenodo.24605477](https://doi.org/10.5281/zenodo.24605477).
 
-## v1.4.0 (28 November 2026)
+## v1.4.1 (28 November 2026)
+
+Corrections from the Astra 6.2 and Gemini 4 Neon reviews of v1.4.0 (`reviews/prepub-v1.4.0-astra-6.2.md`,
+`reviews/prepub-v1.4.0-gemini-4-neon.md`; `REVIEW-RESPONSES.md` round 11). No theorem and no Lean file changed.
+- `NOTE.md` §9.2: the band construction now states its hypothesis gcd(k, m) = 1 (it fails for GP(6, 2)); the same
+  correction in §9.3 and §9.6. §9: the vertex-transitive exception is m = 10, k ≡ ±2 (mod 10).
+- `NOTE.md` §9.7: "same per-edge coverage" instead of "orbit totals are uniform"; which branch of Lemma 8.A needs m
+  even; σ renamed φ as in §9.1. Stale lines in §7.8 and the §12 table; §9 status paragraph.
+- Witte 1982: the reference no longer mentions Corollary 5.2; §7.7 states Theorem 5.1 for Cayley diagrams.
+- README: the Theorem 9 row of the results table (Lean cell), the Check.lean summary; CITATION.cff and .zenodo.json:
+  the 1,742-pair check is described as the two congruence families; isNewVersionOf v1.4.0 (10.5281/zenodo.24618842).
+
+## v1.4.0 (28 November 2026), doi:10.5281/zenodo.24618842
 
 - **Theorem 9 is Lean-checked in the case m even, k² ≡ 1 (mod m)** (`FTGP.lean`, new, imports `FTPower.lean`):
   `FTGP.ft_gp_even` — for m ≥ 3 even and m ∣ k² − 1, GP(m, k) (`FTGP.gp m k` on `ZMod m × Bool`) satisfies #339's
@@ -16,7 +28,7 @@ Zenodo concept DOI (all versions): [10.5281/zenodo.24605477](https://doi.org/10.
   Miraftab–Stavropoulos 2022, is now checked against the paper itself (NOTE.md §7.7, §12, references; README;
   CITATION.cff; .zenodo.json). The statement as cited was correct.
 - `NOTE.md` §9.7 (new), status table, §9 status paragraph and §11; README, CITATION.cff, .zenodo.json
-  (isNewVersionOf v1.3.2, doi:10.5281/zenodo.24618651); BUILD-LOG.txt.
+  (isNewVersionOf v1.3.2, doi:10.5281/zenodo.24618651); lakefile.toml; BUILD-LOG.txt.
 - **Unchanged and still preliminary, paper only:** Theorem 9 for m odd with k² ≡ 1, for k² ≡ −1 with m even, and for
   GP(10, 2); the case k² ≡ −1 with m odd is open here (nine computer-settled graphs). Also unchanged: the sharper form
   of Theorem 8 (§8.7) and Corollary 8′ for abstract groups.

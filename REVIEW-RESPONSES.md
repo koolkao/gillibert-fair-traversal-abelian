@@ -293,3 +293,22 @@ failed in its session: `reviews/prepub-v1.3.1-gemini-prompt.md`, report `reviews
 | 10.6 | v1.2.0 DOI missing from `related_identifiers`. | **Fixed:** v1.2.0 and v1.3.0 added as references; `isNewVersionOf` is v1.3.1 (10.5281/zenodo.24616286). |
 | 10.7 | README "Theorems 1–3, 5 and 6 are restated"; Corollary 8′ label; past tense of the v1.3.0 Dic(A, z) sentence; no end-to-end example in §8; review attribution. | **Fixed:** "Theorems 1–3 and 5–8"; "paper only, preliminary"; "remained paper only (Lean-checked in v1.3.1)"; new `sd16_complete_fair`; attribution updated. |
 
+
+## Round 11: Astra 6.2 and Gemini 4 Neon reviews of v1.4.0 (after its publication) → v1.4.1
+
+Reviewers, separately and read only: Astra 6.2 (`codex exec`, read-only sandbox, on a clone;
+`reviews/prepub-v1.4.0-astra-6.2.md`) and Gemini 4 Neon (plan mode, no tools, the delta and FTGP.lean attached
+inline; `reviews/prepub-v1.4.0-gemini-4-neon.md`). Prompt: `reviews/prepub-v1.4.0-review-prompt.md`.
+**Verdicts: both "OK after fixes (v1.4.1)".** No proof blocker; faithfulness of `gp`/`gpGraph` for every integer k,
+the #339 conclusion, the `Fact` instances, non-vacuity, hygiene and the build were all found ok.
+
+| # | Finding | Response |
+|---|---|---|
+| A7 | §9.2 / §9.6 / §9.3 claim the band path for every k with gcd(k ± 1, m) ≥ 2; it needs gcd(k, m) = 1 (GP(6, 2): the hexagon closes after 6 of 12 vertices). The 1,742-pair check is described as "the proved cases" in CITATION.cff / .zenodo.json. | **Fixed:** gcd(k, m) = 1 added to §9.2 (with the GP(6, 2) example), §9.3 and §9.6; metadata now say "the two congruence families". Theorem 9 itself is unaffected (k² ≡ ±1 gives gcd(k, m) = 1). |
+| A8 | The VT classification lists only (10, 2) although k ranges over 1 ≤ k < m; (10, 8) is the same graph. | **Fixed:** "m = 10, k ≡ ±2 (mod 10)". |
+| A9 | §9.7: "orbit totals are uniform" (it is the per-edge coverage); only one branch of Lemma 8.A needs m even; σ vs φ. | **Fixed.** |
+| A10, G10, G11 | README results table: Theorem 9's Lean entry was in the first cell, "—" in the Lean cell; the Check.lean summary omitted Theorem 9; NOTE §7.8 "Theorem 9 is not formalised", the §12 row and the §9 status paragraph were stale. | **Fixed.** The v1.4.0 DOI (10.5281/zenodo.24618842) is now listed; `isNewVersionOf` is v1.4.0. |
+| A11, G12 | Witte reference says "Theorem 5.1 and Corollary 5.2 used" but only 5.1 is applied; §7.7 wording (graph vs directed diagram). | **Fixed:** the reference names Theorem 5.1 only; §7.7 states 5.1 for Cayley diagrams and the consequence for Cayley graphs. (Astra could not open the publisher's full text; we read the PDF of the paper, pp. 102–103.) |
+| G3 | Connectedness of `gpGraph` is not restated in Check.lean. | **Answered:** it follows from `theorem9_even` (a Hamiltonian path exists); not added in a docs-only release. |
+| G4 | `FTGP.fact_kz` is a global instance. | **Answered:** it is a `Prop`-valued `Fact` proved by `smul_zero`; harmless. Will be scoped in the next Lean release. |
+| G13 | Unused `hm` in `aw_count`; qualified/unqualified names in the displayed signature; CHANGELOG omitted lakefile.toml. | **Answered / fixed:** the unused argument stays (no Lean change in v1.4.1); the display is as in the file (inside `namespace FTGP`); lakefile.toml added to the v1.4.0 changelog entry. |
