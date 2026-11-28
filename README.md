@@ -554,7 +554,7 @@ PRs, GitHub, Zenodo; repeated for v1.3.1 on 28 November 2026); the vertex-transi
 
 ## 7. Authorship, AI disclosure, license
 
-- **Author:** Ming-Chih Kao (Stanford University, GitHub @koolkao).
+- **Author:** Ming-Chih Kao (GitHub @koolkao).
 - **AI disclosure.** The proofs, the Lean code, the scripts and this text were written by Claude Code agents
   (Anthropic) directed by the author. Brainstorms with Gemini 4 Neon (Google) gave the idea of Theorem 2 and the sketch
   of Theorem 3; Fable (Anthropic) wrote out Theorem 3, suggested the Z_9 ⋊ Z_3 example and refereed the draft. For

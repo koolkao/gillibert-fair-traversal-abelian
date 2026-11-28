@@ -4,7 +4,7 @@ title: "Partial results on Gillibert's vertex-transitive graph conjectures: Fair
 authors:
   - family-names: Kao
     given-names: Ming-Chih
-    affiliation: Stanford University
+    orcid: "https://orcid.org/0000-0001-7274-9430"
 type: software
 abstract: >-
   Partial results on two open conjectures of Luc Gillibert about finite connected vertex-transitive graphs. Fair

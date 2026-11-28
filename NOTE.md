@@ -1,6 +1,6 @@
 # Partial results on Gillibert's vertex-transitive graph conjectures: Fair Traversal and Geodesic Deletion for abelian Cayley graphs (partly Lean-checked)
 
-Ming-Chih Kao (Stanford University). Version 1.9.0, 28 November 2026 (v1.0.0 and v1.1.0: 27 November 2026; v1.2.0 to
+Ming-Chih Kao. Version 1.9.0, 28 November 2026 (v1.0.0 and v1.1.0: 27 November 2026; v1.2.0 to
 v1.8.5: 28 November 2026).
 
 **New in v1.9.0:** **Theorem 9.9** (preliminary, paper only): in the open case k² ≡ −1, m odd, Fair Traversal holds
