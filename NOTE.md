@@ -1,7 +1,15 @@
 # Partial results on Gillibert's vertex-transitive graph conjectures: Fair Traversal and Geodesic Deletion for abelian Cayley graphs (partly Lean-checked)
 
-Ming-Chih Kao. Version 1.13.0, 28 November 2026 (v1.0.0 and v1.1.0: 27 November 2026; v1.2.0 to
-v1.12.1: 28 November 2026).
+Ming-Chih Kao. Version 1.14.0, 28 November 2026 (v1.0.0 and v1.1.0: 27 November 2026; v1.2.0 to
+v1.13.0: 28 November 2026).
+
+**New in v1.14.0:** **Theorem 9.12 (paper proof; was Remark 9.12, a computer check):** for every even b ≥ 4 and
+every odd a ≥ 3 with a ≡ ±1 (mod b) (the classes a ≡ 1, b − 1, b + 1, 2b − 1 (mod 2b)), the uniform row-plus-dominoes
+rule of v1.13.0 gives a Hamiltonian path of GP(a² + b², k) (bk ≡ ±a) with at least (2m − 1)/3 spokes, so Fair
+Traversal holds: infinitely many new open-case graphs for every even b ≥ 18. Proof by Fable (no tools), refereed by
+Astra 6.2 (correct after fixes, applied: a block length, a column-parity sentence, the rim-parity derivation and a boundary case; the rules and paths are unchanged); the explicit block lists of the proof are machine-checked
+against the rule's path for every even b ≤ 60 and s ≤ 8 (`code/gp/gen3/unif/fableAB.py`, `fableCD.py`); not
+Lean-checked for general b (§9.4). No Lean file changed.
 
 **New in v1.13.0:** **Theorem 9.11 now covers b = 16, Lean-checked for every odd a** (open case k² ≡ −1, m odd,
 m = a² + 256, every k with 16k ≡ ±a (mod m); no excluded value): `Check.lean` `family_b16`, 16 new generated modules
@@ -186,7 +194,7 @@ Status of each result:
 | **Theorem 5′.** GD+ for Cay(Γ, S), Γ any group, S conjugation-closed with \|S\| ≥ 8 | paper only (§6.5) |
 | **Theorem 7** and **Corollary 7′.** Fair Traversal for every connected Cayley graph of a generalized dihedral or generalized dicyclic group | proved here (§7; proof due to Gemini 4 Neon); **Lean-checked in v1.3** for every Dih(A) and for Mathlib's dicyclic groups `QuaternionGroup n` (`FTDih.main_dih_cayley`, `main_dihedralGroup_cayley`, `main_quaternionGroup_cayley`; `Check.lean` §7); Dic(A, z) for every finite abelian A: **Lean-checked in v1.3.1** for the explicit model Γ(A, −1, z) of Theorem 8 (`Check.lean`: `main_339_with_dic_labelling`; §8.8) |
 | **Theorem 8** and **Corollary 8′.** Fair Traversal for index-2 extensions A ∪ Aτ with τaτ⁻¹ = ka (condition (O)); every group of order 2^a·p^b with a cyclic subgroup of index 2 | Theorem 8: **Lean-checked in v1.3.1** (`FTDih.main_pow_cayley`, `ft_pow`; `Check.lean` §8; §8.8) and proved here (§8; refereed by Fable, then by Astra 6.2 and Gemini 4 Neon in the v1.2 release review). Corollary 8′: Lean-checked for the explicit models Γ(ℤ_{2^n}, k, 0) of the semidihedral and modular groups; for abstract groups, paper only. The sharper form of §8.7 (new in v1.3): **preliminary**, paper only |
-| **Theorem 9.** Fair Traversal for the generalized Petersen graphs GP(m, k) with k² ≡ 1 (mod m) (all Cayley ones), with k² ≡ −1 (mod m) and m even, and for GP(10, 2) | case k² ≡ 1 (all Cayley GP graphs): **Lean-checked** (m even in v1.4.0, m odd in v1.5.0; `FTGP.ft_gp_cayley`); case k² ≡ −1 with m even: **Lean-checked in v1.6.0** (`FTGPN.ft_gp_neg_even`); `Check.lean` §9; §9.7. GP(10, 2): **Lean-checked in v1.7.0** (`FTGP102.ft_gp_10_2`); all of Theorem 9: `FTGP102.ft_gp_all`, `Check.lean`: `theorem9`. Propositions 9.4 and 9.5 (GP(k² + 1, k), k even, and GP((k² + 1)/2, k), k odd, in the open case; new in v1.5.1 and v1.5.2): 9.4 **Lean-checked in v1.10.0** (`FTGPF.ft_b1`), 9.5 **preliminary**, paper only, with computer checks; Proposition 9.6 (b = 2) **Lean-checked in v1.10.0** (`FTGPF.ft_b2_A`/`_B`); Propositions 9.7–9.10 and Theorem 9.9 for b ≤ 10: **Lean-checked in v1.11.0** (`family_b4` … `family_b10`, `prop9_6'`); Theorem 9.11 (b = 12, 14, 16): **Lean-checked** (b = 12, 14 in v1.12.0, b = 16 in v1.13.0; `family_b12`, `family_b14`, `family_b16`) except (a, b) = (15, 14), computer-checked; Remark 9.12 (a⁻¹ ≡ ±1 mod b; even 4 ≤ b ≤ 100, a ≤ 401 resp. 801): computer check only; Theorem 9.9 for a = b ± 1, b ≥ 12 (via Proposition 9.5): paper only, except (11, 12), (13, 12), (13, 14), (15, 16), (17, 16) (Lean, Theorem 9.11) and (15, 14) (computer) (§9.4) |
+| **Theorem 9.** Fair Traversal for the generalized Petersen graphs GP(m, k) with k² ≡ 1 (mod m) (all Cayley ones), with k² ≡ −1 (mod m) and m even, and for GP(10, 2) | case k² ≡ 1 (all Cayley GP graphs): **Lean-checked** (m even in v1.4.0, m odd in v1.5.0; `FTGP.ft_gp_cayley`); case k² ≡ −1 with m even: **Lean-checked in v1.6.0** (`FTGPN.ft_gp_neg_even`); `Check.lean` §9; §9.7. GP(10, 2): **Lean-checked in v1.7.0** (`FTGP102.ft_gp_10_2`); all of Theorem 9: `FTGP102.ft_gp_all`, `Check.lean`: `theorem9`. Propositions 9.4 and 9.5 (GP(k² + 1, k), k even, and GP((k² + 1)/2, k), k odd, in the open case; new in v1.5.1 and v1.5.2): 9.4 **Lean-checked in v1.10.0** (`FTGPF.ft_b1`), 9.5 **preliminary**, paper only, with computer checks; Proposition 9.6 (b = 2) **Lean-checked in v1.10.0** (`FTGPF.ft_b2_A`/`_B`); Propositions 9.7–9.10 and Theorem 9.9 for b ≤ 10: **Lean-checked in v1.11.0** (`family_b4` … `family_b10`, `prop9_6'`); Theorem 9.11 (b = 12, 14, 16): **Lean-checked** (b = 12, 14 in v1.12.0, b = 16 in v1.13.0; `family_b12`, `family_b14`, `family_b16`) except (a, b) = (15, 14), computer-checked; Theorem 9.12 (a ≡ ±1 mod b, every even b ≥ 4; new in v1.14.0, Remark 9.12 in v1.13.0): **paper proof** (refereed; block lists machine-checked for b ≤ 60; not Lean-checked); Theorem 9.9 for a = b ± 1, b ≥ 12 (via Proposition 9.5): paper only, except (11, 12), (13, 12), (13, 14), (15, 16), (17, 16) (Lean, Theorem 9.11) and (15, 14) (computer) (§9.4) |
 
 None of these settles either conjecture. Both remain open.
 
@@ -1836,8 +1844,8 @@ b = 4, 6: Propositions 9.7 and 9.8 (with Proposition 9.5 for (3, 4), (5, 4), (5,
 
 So, as far as the preliminary propositions go, the open case reduces to the graphs whose even member b is ≥ 12 (and
 a ≠ 1, b ± 1). The constructions suggest a uniform rule — the patch for a ≡ ±1 (mod 2b) grows by about one domino as b
-grows by 2, with a common core v(−1, 3) — but we have no proof for general b. (Remark 9.12, v1.13.0, gives such uniform rules for
-a⁻¹ ≡ ±1 (mod b), checked by computer only.)
+grows by 2, with a common core v(−1, 3) — but we have no proof for general b from these rules. (Theorem 9.12, v1.14.0, gives
+other rules, uniform in b, for a⁻¹ ≡ ±1 (mod b), with a paper proof for every even b ≥ 4.)
 
 **Theorem 9.11 (new in v1.12.0, b = 16 added in v1.13.0; Lean-checked except (a, b) = (15, 14), which is computer-checked: `Check.lean` `family_b12`, `family_b14`, `family_b16`).** Let k² ≡ −1 (mod m), m odd,
 with attached representation m = a² + b², b ∈ {12, 14, 16}. Then Fair Traversal holds for GP(m, k).
@@ -1864,27 +1872,104 @@ a0, a0 + 2b, a0 + 4b (same torus coordinates); moves add, remove or shift a domi
 found this way was stable on all tested a, including a < b. The annealing cost also adds 0.05 per domino, and local
 shifts may move a domino slightly outside the initial window.
 
-**Remark 9.12 (new in v1.13.0; computer check, not a proof).** For even b ≥ 4 and the four classes with a⁻¹ ≡ ±1
-(mod b), a ≥ 3 (a = 1 is Proposition 9.4), there are rules of the same row-plus-dominoes form that are uniform in b. With v(i, j) = {x(i, j), x(i, j + 1)} as above and
-ends E = (p, q) given by torus coordinates:
+**Theorem 9.12 (new in v1.14.0; in v1.13.0 Remark 9.12, a computer check). Paper proof, refereed (Astra 6.2: correct
+after fixes, all applied); the block lists of the proof are machine-checked for even b ≤ 60; not Lean-checked for
+general b.** Let b ≥ 4 be even and a ≥ 3 odd with a ≡ ±1 (mod b), i.e. a ≡ 1, b − 1, b + 1 or 2b − 1 (mod 2b)
+(equivalently a⁻¹ ≡ ±1 (mod b)). Let m = a² + b² and let k satisfy bk ≡ ±a (mod m) (so k² ≡ −1 and m is odd).
+Then GP(m, k) has a Hamiltonian path with m − a − 4n ≥ (2m − 1)/3 spokes, where n = 0 for a ≡ b ± 1, n = ⌊b/4⌋ for
+a ≡ 1 and n = ⌊(b − 2)/4⌋ for a ≡ 2b − 1 (mod 2b); so by §9.1 **Fair Traversal holds for GP(m, k)**.
+(a = 1 is Proposition 9.4.)
 
-- a ≡ b + 1 (mod 2b): no dominoes, E = (1, b + 1), (−2, b);
-- a ≡ b − 1 (mod 2b): no dominoes, E = (−2, b − 2), (−1, 2);
-- a ≡ 1 (mod 2b): the units v(0, t), v(−1, t + 1) for every t ≡ 2 (mod 4) with 2 ≤ t ≤ b − 2; E = (−2, 1), (1, 0)
-  if 4 | b, else E = (−2, −1), (1, −1);
-- a ≡ 2b − 1 (mod 2b): the units v(−1, t), v(0, t + 1) for every t ≡ 3 (mod 4) with 3 ≤ t ≤ b − 3; E = (−2, b − 1),
-  (−1, 1) if 4 | b, else E = (−2, b + 1), (1, 0).
+The path is the row-plus-dominoes rule below, uniform in b. With x(i, j) = i + jk, R₀ = row 0 = {m − a, …, m − 1},
+v(i, j) = {x(i, j), x(i, j + 1)} and ends E = (p, q) in torus coordinates, R = R₀ ∪ (the dominoes) and
 
-The units come from a parity ("staggering") calculus proposed by Fable (each unit flips the zigzag parity of two
-bands of the rim); the end positions were found by exhaustive search over a small window and then read off as
-formulas. `code/gp/gen3/unif/c1rules.py` generates these rules. Two checks: (i) `checkc1.py`, independent of the search,
-rebuilds each path with the builder `gen2/ftpath.py` and verifies that it is a Hamiltonian path of GP(m, k), that R
-is disjoint, and that its spoke count is m − |R| ≥ (2m − 1)/3, for every even b with 4 ≤ b ≤ 40 and every a ≥ 3 in
-the class with a ≤ 401 (1029 instances, `checkc1_4_40_401.txt`); (ii) `sweep.sh` evaluates the rules with the
-evaluator of `anneal.c` (cost 0, i.e. one Hamiltonian path) for every even b with 4 ≤ b ≤ 60 and a ≤ 401 and every
-even b with 62 ≤ b ≤ 100 and a ≤ 801. No failure in either check. A proof for all b (a single path for
-every b and every a in the class) is open; so are uniform rules for the other classes, where the calculus does not
-predict the number of dominoes the search needs.
+- (A) a ≡ b + 1 (mod 2b): no dominoes, E = (1, b + 1), (−2, b);
+- (B) a ≡ b − 1 (mod 2b): no dominoes, E = (−2, b − 2), (−1, 2);
+- (C) a ≡ 1 (mod 2b): the units v(0, t), v(−1, t + 1) for every t ≡ 2 (mod 4) with 2 ≤ t ≤ b − 2; E = (−2, 1),
+  (1, 0) if 4 | b (case C0), else E = (−2, −1), (1, −1) (case C2);
+- (D) a ≡ 2b − 1 (mod 2b): the units v(−1, t), v(0, t + 1) for every t ≡ 3 (mod 4) with 3 ≤ t ≤ b − 3; E = (−2, b − 1),
+  (−1, 1) if 4 | b (case D0), else E = (−2, b + 1), (1, 0) (case D2).
+
+So |R| = a + 4n, and 3(m − a − 4n) − (2m − 1) ≥ a² − 3a + b² − 3b + 1 > 0 since 4n ≤ b. Only the sign bk ≡ −a needs
+a proof: k ↦ −k is an isomorphism GP(m, k) ≅ GP(m, −k).
+
+*Reduction (the scheme of Propositions 9.6–9.10).* Call the cells outside R spoke cells. On the inner cycle (step k)
+each maximal run of R-cells, together with the two spoke cells flanking it, is traversed by the path (the two
+flanking cells become σ-partners through the run), and the remaining spoke cells of each gap between two runs are
+paired consecutively; this inner pairing σ exists (and is forced) iff every gap has even length (≥ 2). On the rim
+(step 1) the same is done with the two ends p, q deleted: p, q are distinct spoke cells that do not flank a rim
+R-run, and deleting them must leave sub-intervals of even length in their gaps (so that consecutive pairing stays
+along rim edges); this gives the outer pairing τ, with p and q unpaired. Every spoke cell then has one σ-partner, one τ-partner
+(p, q: none) and its spoke. The resulting edge set is a Hamiltonian path of GP(m, k) with m − |R| spokes as soon as the
+walk that starts at p and alternates σ and τ visits every spoke cell before it stops (necessarily at q): the vertices
+of R lie on the runs, which the walk passes through, and since σ ∪ τ has maximum degree 2 and the walk from the
+degree-one cell p cannot repeat, covering all m − |R| spoke cells leaves no cycle. So the theorem amounts to the
+statement that, in each case, *the σ/τ walk from one end covers every spoke cell*.
+
+*Proof (outline; the full texts with the referee's errata applied are `reviews/gp-uniform-fable-proof-AB.md` and
+`reviews/gp-uniform-fable-proof-CD.md`).* Write a = (c − 1)b ± 1 with c = 2s + 2 in (A), (B) and a = cb ± 1 with
+c = 2s (C), c = 2s + 2 (D). Use the fundamental domain 𝔇 = [−a, 0) × [0, a) ∪ [−b, 0) × [a, N) of the torus
+ℤ²/⟨(a, b), (−b, a)⟩, N = a + b (for a > b; the case a = b − 1 of (B) uses the same data, re-identified, and is traced
+separately). Rows j < a have a cells, rows j ≥ a have b cells. The rim leaves row j at its right end into row ρ(j),
+ρ(j) = j − b (j ≥ b), j + a (j < b), so the rows form *chains*, one per residue r of j mod b, of length
+Λ = b + (c − 1)a in (A), (B) and Λ = b + ca in (C), (D), except two chains of length Λ − a in (B) and (D). On the
+inner cycle the gaps between consecutive cells of R₀ have even length a − 1 or N − 1, so away from the dominoes σ is
+the vertical domino tiling of each column from row 2 up plus the *jump pairs* {(i, 1), top(i)} across row 0,
+top(i) = (i, −1) reduced into 𝔇. A
+*band* is a pair of rows (j, j + 1) σ-paired column by column. Writing ε(x) for the parity of the rim position x of a
+spoke cell (x counted after deleting R₀ only; each unit of two dominoes deletes the first and the last cell of each of two
+consecutive chains, which flips the parity of the rank on those two chains only), the band tables give, in every band, one right-pointing cell per
+column, alternately top and bottom (*zigzag lemma*): the walk then sweeps the band column by column, and an odd-width
+band is left on the side opposite to its entry. Explicitly ε(i, j) ≡ i + j + v in (A), i + j + v + 1 in (B)
+(v = ⌊(j − 1)/b⌋ in (A), ⌊j/b⌋ in (B); whether odd or even cells point right depends on the side of p and q), and in (C), (D), except for a few listed cells next to the ends, (i; v, r) points right iff i + v + η(r) is odd, with
+η(r) = 1 for r ≡ 3, 0 (mod 4) and 0 otherwise (rank formula: a surviving cell has zero-based rank
+x − d(x) − h(x) among the surviving cells, h(x) the number of ends before x, d(x) = 1 if its chain lost its first and
+last cells to dominoes; odd rank points right). The walk is then a concatenation of explicit blocks:
+
+- (A): band 0 (columns 1 − a … −1); for r = 2, 4, …, b − 2 the bands of chain pair (r, r + 1), short band first, then
+  2s + 1 long bands; the 4-cell link (−b, N − 1), (−a, 1), (−1, b + 1), (−1, b), then the bridge across R₀; the bands
+  (wb, wb + 1), w = c − 1, …, 1, stopping at q. Count 2(a − 1) + (b − 2)Λ + 4 + (2Λ − 2a − 2) = bΛ = m − a.
+- (B): the bands E_v = (vb + b − 2, vb + b − 1) leftwards from p, the bridge across R₀, the bands F_v = (vb, vb + 1),
+  band 0 leftwards, a 2-cell link, then the bands of chain pairs r = b − 4, …, 2, ending at q.
+  Count 2Λ′ + 2Λ′ + 2a + (b − 4)Λ = m − a (Λ′ = b + (c − 2)a).
+- (C), (D): one *regular group* of 4Λ − 4 cells per interior unit (n groups in C2, D0; n − 1 in C0, D2, where the last unit
+  is absorbed into the end blocks), sweeping the bands of rows (vb + t, vb + t + 1) and
+  (vb + t + 2, vb + t + 3) for all v (in (D) with u = t − 1 for t), spliced in columns −b and −1 by the two dominoes,
+  each of which replaces two vertical σ-pairs by a bridge j ~ j + 3 (two forms in (D): descending if b ≡ 2 (mod 4),
+  ascending if 4 | b); plus end blocks: the remaining bands, band 0, short links near (−b, a) and (−1, 1), and,
+  where the last domino meets row 0 (C0 at t = b − 2, D2 at u = b − 4), a link through the inner R-run of length 3
+  (−b, N − 2), (−b, N − 1), (−a, 0), whose outer neighbours (−b, N − 3), (−a, 1) form a σ-pair. Counts: m − a − 4n in
+  each of C0, C2, D0, D2.
+
+Each transition between blocks is checked by the parity rule, and the count shows that the walk covers all spoke
+cells. ∎
+
+*What is proved by hand, what is computer-checked, what is Lean-checked.*
+- **By hand (paper proof):** the whole theorem, for every even b ≥ 4 and every a in the four classes. Proofs by Fable
+  (Anthropic) in two no-tools sessions (prompts `reviews/gp-uniform-fable-prompt-{AB,CD}.md`; the (C), (D) session had
+  the (A), (B) proof as template), refereed by Astra 6.2 (read only, by hand and by re-running the checkers;
+  `reviews/gp-uniform-astra-6.2-{AB,CD}.md`): both **CORRECT AFTER FIXES** (a block length in a table, the end-cell direction
+  convention, the rim-parity derivation, the length-3 R-run, a column-parity sentence, the notation of the totals;
+  the rules and the paths are unchanged), applied as marked errata in the two proof files, together with two
+  clarifications from the Gemini 4 Neon review of v1.14.0. One referee; preliminary.
+- **Computer-checked:** (i) `code/gp/gen3/unif/fableAB.py`, `fableCD.py` build the cell sequence of each block list
+  of the proof and check that it *equals*, cell for cell, the σ/τ walk of the rule, rebuilt from scratch by
+  `code/gp/gen2/ftpath.py`, for every even 4 ≤ b ≤ 60 and s ≤ 8 (A, B: 522 instances; C0, C2, D0, D2: 120, 112,
+  135, 126 instances; 0 failures; `fableAB_60_8.txt`, `fableCD_60_8.txt`; `fableCD.py` was also shown to reject
+  perturbed lists). (ii)
+  `checkc1.py` (independent of the search) rebuilds each rule's path with `ftpath.py` and checks that it is a
+  Hamiltonian path with m − |R| ≥ (2m − 1)/3 spokes, for every even 4 ≤ b ≤ 40 and every a ≥ 3 of the class up to 401
+  (1029 instances, `checkc1_4_40_401.txt`); (iii) `sweep.sh` evaluates the rules with the evaluator of `anneal.c`
+  (one Hamiltonian path) for every even b ≤ 60, a ≤ 401 and every even 62 ≤ b ≤ 100, a ≤ 801. No failure.
+- **Lean-checked:** nothing specific to Theorem 9.12 for general b; a Lean proof needs a generator that is symbolic in
+  both b and s (the present one, `famdrv.py`, is symbolic in s for a fixed b). For b ≤ 16 the *conclusion* (Fair
+  Traversal) is Lean-checked by other routes (Theorem 9.9 for b ≤ 10, Theorem 9.11 for b = 12, 14, 16, with different
+  rules), except (a, b) = (15, 14), which is case (A) with s = 0 of Theorem 9.12 (paper proof) and computer-checked.
+
+The rules were found by computer (the units by a parity ("staggering") calculus proposed by Fable, the ends by
+exhaustive search over a small window, `unif/ends.c`, then read off as formulas; `c1rules.py` generates them).
+Uniform rules for the other classes are open: there the parity calculus does not predict the number of dominoes that
+the search needs.
 
 **Certificates (new in v1.8.0).** For each GP(m, k) with k² ≡ −1, m odd and m < 400 (63 graphs, one k per graph up
 to k ↔ −k) we searched for a Hamiltonian path with at least (2m − 1)/3 spokes, using Propositions 9.4 and 9.5, the

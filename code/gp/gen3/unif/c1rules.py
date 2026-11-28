@@ -1,5 +1,5 @@
 """Uniform (b-independent) row+domino rules for the four classes a = 1, b-1, b+1, 2b-1 (mod 2b), i.e. a^{-1} = +-1 mod b,
-even b (checked for 4 <= b <= 100; from a staggering calculus proposed by Fable in a brainstorm (NOTE Remark 9.12); ends found by unif/ends.c, then fixed by formula).
+even b (checked for 4 <= b <= 100; from a staggering calculus proposed by Fable in a brainstorm (NOTE Theorem 9.12, Remark 9.12 before v1.14.0); ends found by unif/ends.c, then fixed by formula).
 Units U(t) = {v(0,t), v(-1,t+1)} (t = 2 mod 4) and U'(t) = {v(-1,t), v(0,t+1)} (t = 3 mod 4).
 usage: c1rules.py b   -> lines in rules_b<b>.txt format for the classes it covers."""
 import sys

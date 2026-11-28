@@ -3,10 +3,19 @@
 Partial results on two open conjectures of Luc Gillibert about vertex-transitive graphs, **Fair Traversal** and
 **Geodesic Deletion**. Both conjectures remain open. The mathematics is in [`NOTE.md`](NOTE.md).
 
+**Version 1.14.0** added:
+- **Theorem 9.12 (paper proof; Remark 9.12 of v1.13.0 was a computer check)**: for every even b ≥ 4 and every odd
+  a ≥ 3 with a ≡ ±1 (mod b) (classes a ≡ 1, b ± 1, 2b − 1 (mod 2b)), the uniform row-plus-dominoes rule gives a
+  Hamiltonian path of GP(a² + b², k), bk ≡ ±a, with at least (2m − 1)/3 spokes, so Fair Traversal holds. Proof by
+  Fable (`reviews/gp-uniform-fable-proof-{AB,CD}.md`), refereed by Astra 6.2 (correct after fixes, applied; the rules and paths are unchanged;
+  `reviews/gp-uniform-astra-6.2-{AB,CD}.md`); the proof's block lists are machine-checked against the
+  rule's path for every even b ≤ 60, s ≤ 8 (`code/gp/gen3/unif/fableAB.py`, `fableCD.py` and outputs). Not
+  Lean-checked for general b. No Lean file changed.
+
 **Version 1.13.0** added:
 - **Theorem 9.11 for b = 16, Lean-checked for every odd a** (open case k² ≡ −1, m odd, m = a² + 256): `Check.lean`
   `family_b16` (both signs 16k ≡ ±a), 16 new generated modules `FTGPB16c*.lean` (peak 5.7–8.2 GB each, built one at a time; BUILD-LOG part 7).
-- **Remark 9.12 (computer check, not a proof)**: rules uniform in b for the classes a ≡ 1, b ± 1, 2b − 1 (mod 2b),
+- **Remark 9.12 (computer check; a theorem with paper proof since v1.14.0)**: rules uniform in b for the classes a ≡ 1, b ± 1, 2b − 1 (mod 2b),
   checked for every even b with 4 ≤ b ≤ 100 and every a ≥ 3 in these classes up to a ≤ 401 (b ≤ 60) resp. 801
   (62 ≤ b ≤ 100) (`code/gp/gen3/unif/`).
 

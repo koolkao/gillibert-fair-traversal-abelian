@@ -2,7 +2,24 @@
 
 Zenodo concept DOI (all versions): [10.5281/zenodo.24605477](https://doi.org/10.5281/zenodo.24605477).
 
-## v1.13.0 (28 November 2026)
+## v1.14.0 (28 November 2026)
+
+- **Theorem 9.12 (paper proof)**, replacing the computer-check status of Remark 9.12 of v1.13.0: Fair Traversal for
+  GP(a² + b², k), bk ≡ ±a, for every even b ≥ 4 and every odd a ≥ 3 with a ≡ ±1 (mod b), via the uniform rules of
+  v1.13.0 (cases A, B, C0, C2, D0, D2). NOTE §9.4: statement, the σ/τ reduction, proof outline, and what is proved
+  by hand / computer-checked / Lean-checked (nothing new in Lean).
+- Full proofs by Fable (no tools) with errata applied: `reviews/gp-uniform-fable-proof-{AB,CD}.md`, prompts
+  `reviews/gp-uniform-fable-prompt-{AB,CD}.md`; referee reports (Astra 6.2, read only, CORRECT AFTER FIXES):
+  `reviews/gp-uniform-astra-6.2-{AB,CD}.md`.
+- Machine check of the proof's block lists against the rule's path (`code/gp/gen2/ftpath.py`):
+  `code/gp/gen3/unif/fableAB.py` (`fableAB_60_8.txt`: 522 instances), `fableCD.py` (`fableCD_30_4.txt`,
+  `fableCD_60_8.txt`: 493 instances), every even b ≤ 60, s ≤ 8, 0 failures.
+- Review round 20 (`REVIEW-RESPONSES.md`): Astra 6.2 referee of the proofs (CORRECT AFTER FIXES, errata applied);
+  Gemini 4 Neon review of the delta (`reviews/v1.14.0-gemini-4-neon.md`, "OK after fixes", all applied: v in the
+  parity formula of (A), the (D) end-shift wording, the conditions of the σ/τ reduction, group counts, docstrings).
+- isNewVersionOf v1.13.0 (10.5281/zenodo.24637091).
+
+## v1.13.0 (28 November 2026), doi:10.5281/zenodo.24637091
 
 - **Theorem 9.11 extended to b = 16 (Lean)**: 16 generated modules `FTGPB16c{1,3,5,…,31}.lean` (`FTGPF.ft_b16c{c}`)
   from `rules_b16.txt` by `famrun.sh`/`mkmods.py`; `Check.lean`: `family_b16_core`, `family_b16` (both signs, every odd

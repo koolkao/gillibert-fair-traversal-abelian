@@ -433,3 +433,21 @@ the right hypotheses, the split covers every odd a (a = 1 via `prop9_4`, class 1
 | G4 | Remark 9.12 blurs what the two checks verify. | **Fixed:** (i) `checkc1.py` (independent builder: Hamiltonian path, disjoint R, spokes) for 4 ≤ b ≤ 40; (ii) `sweep.sh` (anneal.c's evaluator) for 4 ≤ b ≤ 100. |
 | A3, G5 | `c1rules.py` docstring said b ≥ 12. | **Fixed** (checked for 4 ≤ b ≤ 100). |
 | A5 | `checkc1.py` with an odd B1 would test odd b. | **Fixed:** starts at the first even b ≥ B1. |
+
+## Round 20: Astra 6.2 referee of the proofs of Theorem 9.12, Gemini 4 Neon review of the v1.14.0 delta (before release)
+
+Astra 6.2 refereed Fable's two proofs (read only, by hand and by re-running the checkers;
+`reviews/gp-uniform-astra-6.2-{AB,CD}.md`): **both CORRECT AFTER FIXES**; the fixes are applied as marked errata in
+`reviews/gp-uniform-fable-proof-{AB,CD}.md`. Gemini 4 Neon reviewed the v1.14.0 delta (no tools, delta and the new
+files inline; `reviews/v1.14.0-gemini-4-neon.md`): **OK after fixes**; it re-derived the statement, the block counts
+(including s = 0, b = 4, 6), the checkers and the metadata, and found:
+
+| # | Finding | Response |
+|---|---|---|
+| G1 | NOTE proof outline: in (A), v = ⌊(j − 1)/b⌋ (rows j = vb + r, 1 ≤ r ≤ b), not ⌊j/b⌋. | **Fixed.** |
+| G2 | (D): "before end corrections" is wrong; the rule already contains the shift h(x) between the two ends. | **Fixed:** erratum 5 in the CD proof file, its §4 wording, and the NOTE outline ("except for a few listed cells next to the ends"). The tables (machine-checked) are unchanged. |
+| G3 | CD proof file, erratum 4 text clobbered by a find-and-replace. | **Fixed.** |
+| G4 | Reduction paragraph: state the conditions for σ (non-flanking cells of each gap) and τ (p, q not flanking a rim run, even sub-intervals). | **Fixed.** |
+| G5 | x is the rim position after deleting R₀ only; regular groups are per interior unit (n in C2, D0; n − 1 in C0, D2). | **Fixed.** |
+| G6 | "Exposition only" understates Astra's fixes. | **Fixed:** NOTE, README and the proof files list the fixes and say that the rules and paths are unchanged. |
+| G7 | Stale docstrings (`c1rules.py`, `fableAB.py`, `fableCD.py`). | **Fixed.** |

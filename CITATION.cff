@@ -11,6 +11,7 @@ abstract: >-
   Traversal (at least two vertices): the graph has a nonempty finite multiset of Hamiltonian paths covering every edge
   equally often. Geodesic Deletion (at least three vertices): deleting the vertices of any geodesic leaves a connected
   graph.
+  Version 1.14.0 added: Theorem 9.12 (paper proof; Remark 9.12 of v1.13.0 was a computer check): Fair Traversal for GP(a^2 + b^2, k), b k = +-a mod m, for every even b >= 4 and every odd a >= 3 with a = +-1 mod b, via the uniform row-and-domino rules (proof by Fable, refereed by Astra 6.2: correct after fixes, applied; the proof's block lists machine-checked against the rule's path for every even b <= 60; not Lean-checked for general b). No Lean file changed.
   Version 1.13.0 added: Theorem 9.11 for b = 16, Lean-checked for every odd a (open case k^2 = -1, m odd, m = a^2 + 256, every k with 16 k = +-a mod m): 16 new generated modules FTGPB16c* and Check.lean family_b16; Remark 9.12 (computer check, not a proof): row-and-domino rules uniform in b for the classes a = 1, b - 1, b + 1, 2b - 1 mod 2b, checked for every even b with 4 <= b <= 100 and every a >= 3 in these classes up to a <= 401 (b <= 60) resp. a <= 801 (62 <= b <= 100).
   Version 1.12.1 (review round 18, Gemini 4 Neon): status lines, Theorem 9.11 proof wording (what Lean and what the computer checks), family_b14 docstring, hardened checker; no theorem changed.
   Version 1.12.0 added: Theorem 9.11, Fair Traversal for even member b = 12 and b = 14, Lean-checked except (a, b) = (15, 14), which is computer-checked (open case k^2 = -1, m odd, m = a^2 + b^2): 20 new generated modules FTGPB12c*/FTGPB14c* (one per class of a mod 2b), Check.lean family_b12, family_b14 (both signs b k = +-a), from row-and-domino rules found by a simulated-annealing search (code/gp/gen3/anneal.c); and computer-verified rules for b = 16 for every coprime odd a with 3 <= a <= 401 (paper status: computer check only, not a proof for all a).
@@ -91,7 +92,7 @@ abstract: >-
   Gillibert's own notes contain the cases of cycles and complete graphs. Written by Claude Code agents directed by the
   author, who is responsible for the work; Gemini 4 Neon and Fable contributed in brainstorms and refereeing, and
   Astra 6.2 and Gemini 4 Neon reviewed the mathematics and releases v1.0.0-v1.2.0 independently; v1.3.1, v1.4.0 and v1.5.0 were reviewed by Astra 6.2 and Gemini 4 Neon.
-version: 1.13.0
+version: 1.14.0
 date-released: 2026-11-28
 license: Apache-2.0
 repository-code: "https://github.com/koolkao/gillibert-fair-traversal-abelian"
