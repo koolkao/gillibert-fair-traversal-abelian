@@ -98,8 +98,9 @@ lemma gp_neg (m : ℕ) (k k' : ℤ) (h : ((k' : ℤ) : ZMod m) = -((k : ℤ) : Z
     · exact ⟨h1, Or.inr (by rw [h2]; ring)⟩
     · exact ⟨h1, Or.inl (by rw [h2]; ring)⟩
 
-/-- **Theorem 9, all cases** (Frucht–Graver–Watkins: these are all vertex-transitive GP(m, k)): k² ≡ 1 (mod m);
-k² ≡ −1 (mod m) with m even; m = 10 with k ≡ ±2 (mod 10). -/
+/-- **Theorem 9, all cases**: k² ≡ 1 (mod m); k² ≡ −1 (mod m) with m even; m = 10 with k ≡ ±2 (mod 10). By
+Frucht–Graver–Watkins these are all vertex-transitive GP(m, k) except the open case k² ≡ −1 (mod m) with m odd
+(e.g. the Petersen graph GP(5, 2)). -/
 theorem ft_gp_all (m : ℕ) [NeZero m] (k : ℤ) (hm : 3 ≤ m)
     (H : (m : ℤ) ∣ k * k - 1 ∨ (Even m ∧ (m : ℤ) ∣ k * k + 1) ∨
       (m = 10 ∧ (((k : ℤ) : ZMod m) = 2 ∨ ((k : ℤ) : ZMod m) = -2))) :

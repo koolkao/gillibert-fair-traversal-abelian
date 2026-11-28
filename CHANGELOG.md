@@ -2,7 +2,20 @@
 
 Zenodo concept DOI (all versions): [10.5281/zenodo.24605477](https://doi.org/10.5281/zenodo.24605477).
 
-## v1.7.1 (28 November 2026)
+## v1.8.0 (28 November 2026)
+
+- **Open case k² ≡ −1, m odd: Lean-checked certificates for all 24 graphs with m < 150** (`FTGPCert.lean`, new, imports
+  `FTGPNeg.lean`): `FTGPC.ft_of_path` (any m ≥ 3 with k² ≡ −1: one Hamiltonian path with ≥ (2m − 1)/3 spokes + the
+  generic low path `low_path` → fair family by `assemble2`), `stepB`/`step_adj`, `sc`/`count_sc`, and certificates
+  `FTGPC.ft_gp_m_k` by `decide`. Axioms: `propext`, `Classical.choice`, `Quot.sound`.
+- `Check.lean` §9: `gp_17_4_fair`, `gp_5_2_fair`; corrected §9 title. `FTGP102.lean`: corrected `ft_gp_all` docstring
+  (deferred from v1.7.1).
+- `code/gp/`: `gp_open_certs_lt400.{json,md}` (47 of 63 certified for m < 400; 16 listed as not certified),
+  `verify_certs.py`, `search/` (the search scripts); `reviews/gp-general-fable-brainstorm.md`.
+- `NOTE.md` §9.4 (certificates), §11; README, CITATION.cff, .zenodo.json (isNewVersionOf v1.7.1, 10.5281/zenodo.24622409); lakefile.toml;
+  BUILD-LOG.txt.
+
+## v1.7.1 (28 November 2026), doi:10.5281/zenodo.24622409
 
 Documentation corrections from the Astra 6.2 and Gemini 4 Neon reviews of v1.7.0 (`reviews/prepub-v1.7.0-astra-6.2.md`,
 `reviews/prepub-v1.7.0-gemini-4-neon.md`; `REVIEW-RESPONSES.md` round 14). No theorem changed. **Lean unchanged from

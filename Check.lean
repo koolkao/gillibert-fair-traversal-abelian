@@ -7,13 +7,14 @@ import FTPower
 import FTGP
 import FTGPNeg
 import FTGP102
+import FTGPCert
 
 /-!
 # Independent check: Fair Traversal and Geodesic Deletion for Cayley graphs of finite abelian groups, and the
   product theorems
 
 This file restates, without using any definition from `FTAbelian.lean`, `GDProduct.lean`,
-`FTProduct.lean`, `GDAbelian.lean`, `FTDihedral.lean`, `FTPower.lean`, `FTGP.lean`, `FTGPNeg.lean` or `FTGP102.lean`, what the proofs establish (three
+`FTProduct.lean`, `GDAbelian.lean`, `FTDihedral.lean`, `FTPower.lean`, `FTGP.lean`, `FTGPNeg.lean`, `FTGP102.lean` or `FTGPCert.lean`, what the proofs establish (three
 exceptions: the hypercube example in section 4 uses `GDProduct.hammingGraph`, `main_339_with_dih_labelling` in
 section 7 uses the group `FTDih.Dih A`, and section 8 uses the group `FTDih.Pw A k z`; these definitions are
 displayed there), and prints the axioms of every main theorem.
@@ -531,7 +532,7 @@ example : (⟨1, false⟩ : FTDih.Pw (ZMod 16) 7 0) ^ 16 = 1 ∧
   · rw [show (⟨1, false⟩ : FTDih.Pw (ZMod 16) 7 0) = FTDih.prot 1 from rfl, hp 8]; decide
   · rw [show (⟨1, false⟩ : FTDih.Pw (ZMod 16) 7 0) = FTDih.prot 1 from rfl, hp 7]; decide
 
-/-! ## 9. Theorem 9, the Lean-checked case: GP(m, k) with k² ≡ 1 (mod m) (statement #339; m even new in v1.4.0, m odd new in v1.5.0)
+/-! ## 9. Theorem 9 in full, and certificates in the open case: generalized Petersen graphs (statement #339; v1.4.0–v1.8.0)
 
 `gpGraph m k` is the generalized Petersen graph GP(m, k), written out here from scratch on `ZMod m × Bool`
 (`(x, false)` = outer vertex O_x, `(x, true)` = inner vertex I_x): outer rim O_x O_{x+1}, inner rim I_x I_{x+k},
@@ -539,7 +540,9 @@ spokes O_x I_x. `gpGraph_eq` identifies it with `FTGP.gp` (FTGP.lean). Lean-chec
 m ∣ k² − 1 (`theorem9_even`, `theorem9_odd`, `theorem9_cayley`), i.e. every Cayley generalized Petersen graph.
 k² ≡ −1 with m even (m ≡ 2 mod 4) is Lean-checked since v1.6.0 (`theorem9_neg_even`; not a Cayley graph).
 GP(10, 2) is Lean-checked since v1.7.0 (`theorem9_gp_10_2`), so Theorem 9 is Lean-checked in full.
-NOT Lean-checked (paper only, NOTE.md §9): Propositions 9.4 and 9.5. The case k² ≡ −1 with m odd is open in general. -/
+NOT Lean-checked (paper only, NOTE.md §9): Propositions 9.4 and 9.5 as families; their instances and all other graphs
+with k² ≡ −1, m odd and m < 150 are Lean-checked by explicit certificates (`FTGPCert.lean`, v1.8.0). The case
+k² ≡ −1 with m odd is open in general. -/
 
 /-- GP(m, k) from scratch. -/
 def gpGraph (m : ℕ) (k : ℤ) : SimpleGraph (ZMod m × Bool) where
@@ -690,6 +693,15 @@ example : ∀ (m : ℕ) [NeZero m] (k : ℤ), 3 ≤ m →
         ∀ e ∈ (FTGP.gp m k).edgeSet, (Finset.univ.filter fun i => e ∈ (P i).edges).card = k' :=
   @FTGP102.ft_gp_all
 
+/-- **Open case k² ≡ −1, m odd: Lean-checked certificates** (new in v1.8.0). Example: GP(17, 4), which has no
+all-spoke Hamiltonian path; `FTGPC.ft_of_path` and 24 certificates `FTGPC.ft_gp_m_k` (all such graphs with m < 150)
+are in `FTGPCert.lean`. -/
+theorem gp_17_4_fair : FairFamily (gpGraph 17 4) := by
+  rw [gpGraph_eq]; exact FTGPC.ft_gp_17_4
+
+theorem gp_5_2_fair : FairFamily (gpGraph 5 2) := by
+  rw [gpGraph_eq, FTGP102.gp_neg 5 3 2 (by decide)]; exact FTGPC.ft_gp_5_3
+
 end FTCheck
 
 /-! ## Axioms -/
@@ -767,3 +779,6 @@ end FTCheck
 #print axioms FTCheck.theorem9
 #print axioms FTGP102.ft_gp_10_2
 #print axioms FTGP102.ft_gp_all
+#print axioms FTCheck.gp_17_4_fair
+#print axioms FTCheck.gp_5_2_fair
+#print axioms FTGPC.ft_of_path

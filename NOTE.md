@@ -1,7 +1,14 @@
 # Partial results on Gillibert's vertex-transitive graph conjectures: Fair Traversal and Geodesic Deletion for abelian Cayley graphs (partly Lean-checked)
 
-Ming-Chih Kao (Stanford University). Version 1.7.1, 28 November 2026 (v1.0.0 and v1.1.0: 27 November 2026; v1.2.0 to
-v1.7.0: 28 November 2026).
+Ming-Chih Kao (Stanford University). Version 1.8.0, 28 November 2026 (v1.0.0 and v1.1.0: 27 November 2026; v1.2.0 to
+v1.7.1: 28 November 2026).
+
+**New in v1.8.0:** **Lean-checked Fair Traversal in the open case** k² ≡ −1, m odd, for every such GP(m, k) with
+m < 150 (24 graphs; `FTGPCert.lean`): a generic theorem `FTGPC.ft_of_path` (for any m ≥ 3 with k² ≡ −1, one Hamiltonian
+path with at least (2m − 1)/3 spokes gives Fair Traversal, via the symmetrisation of `FTGPNeg.lean`) and explicit
+certificates checked by `decide`. Computer-certified (exact paths, independently re-checked) for 47 of the 63 graphs
+with m < 400 (`code/gp/gp_open_certs_lt400.md`); the other 16 are listed and not claimed. The `ft_gp_all` docstring and
+the `Check.lean` §9 title are corrected (deferred from v1.7.1).
 
 **New in v1.7.1:** documentation corrections from the Astra 6.2 and Gemini 4 Neon reviews of v1.7.0 (`REVIEW-RESPONSES.md`
 round 14). No theorem changed; Lean files unchanged from v1.7.0. Note: the docstring of `FTGP102.ft_gp_all` says the
@@ -1606,6 +1613,20 @@ satisfy 0 ≤ p ≤ k, 0 ≤ q ≤ k − 1. Two points with equal c differ by Δ
 norm k² + 1; the bounds give |Δ|² < 2(k² + 1), so Δ ∈ {0, ±(1, k), ±(k, −1)}; ±(1, k) violates |Δq| ≤ k − 1, and
 ±(k, −1) would join the only point with p = 0, the origin, to (k, −1), which has q < 0. So Δ = 0. ∎
 
+**Certificates (new in v1.8.0).** For each GP(m, k) with k² ≡ −1, m odd and m < 400 (63 graphs, one k per graph up
+to k ↔ −k) we searched for a Hamiltonian path with at least (2m − 1)/3 spokes, using Propositions 9.4 and 9.5, the
+"one rim run" scheme of a Fable brainstorm (`reviews/gp-general-fable-brainstorm.md`, §2: one outer run of crossing
+cells, all other cells spoke cells, forced inner matching; it works for many but not all (a, b), e.g. not for
+m = 97 = 9² + 4² or 157 = 11² + 6²), and randomised depth-first search. **47 of the 63 graphs are certified**
+(`code/gp/gp_open_certs_lt400.md`, paths in `gp_open_certs_lt400.json`, re-checked by `verify_certs.py`), including
+every graph with m < 157; **the 16 others are not certified by our searches** and nothing is claimed for them. By §9.1
+each certificate gives Fair Traversal. **For m < 150 all 24 certificates are Lean-checked** (`FTGPCert.lean`,
+506 lines): `FTGPC.ft_of_path` turns one such path (adjacency by a Boolean test `stepB`, spokes counted as side changes
+`sc`, `count_sc`) into the #339 conclusion by `FTGPN.assemble2`, mixing it with the one-spoke low path with
+multiplicities 2(m − 2) and 3s + 1 − 2m; each `FTGPC.ft_gp_m_k` checks its path by `decide`. In lattice terms every
+such graph is a primitive representation m = a² + b² (the torus ℤ²/⟨(a, b), (−b, a)⟩); Propositions 9.4 and 9.5 are
+b = 1 and a = b + 1; a construction for all (a, b) is open.
+
 *Status.* The sign rule was read off depth-first-search solutions (`code/gp/gp_family2_dfs.py`) by a Claude Code agent;
 the proof is by Fable (Anthropic) in a no-tools brainstorm (`reviews/gp-family2-fable-prompt.md`,
 `reviews/gp-family2-fable-proof.md`); `code/gp/gp_family2.py 401` checks the sequence for every odd k ≤ 401
@@ -1714,7 +1735,8 @@ are checked by `decide` (adjacency via a Boolean test `stepB` and `step_adj`; ev
 (mod 10), then `FairFamily (gpGraph m k)`. By Frucht–Graver–Watkins these are all vertex-transitive GP(m, k) except
 the open case k² ≡ −1 with m odd.
 
-**Not formalised:** Propositions 9.4 and 9.5.
+**Not formalised:** Propositions 9.4 and 9.5 as families (their instances with m < 150 are Lean-checked as
+certificates, `FTGPCert.lean`, v1.8.0).
 
 ## 10. Remarks
 
@@ -1828,6 +1850,9 @@ restatements are in §9.7.
 `FTGPNeg.lean` (879 lines, new in v1.6.0) proves Theorem 9 for k² ≡ −1 with m even; see §9.7.
 
 `FTGP102.lean` (122 lines, new in v1.7.0) proves Theorem 9 for GP(10, 2) and states Theorem 9 in full; see §9.7.
+
+`FTGPCert.lean` (506 lines, new in v1.8.0) proves Fair Traversal for all 24 GP(m, k) with k² ≡ −1, m odd, m < 150
+(certificates); see §9.4.
 
 Theorems 1′ and 5′, Propositions 9.4 and 9.5, the sharper form of Theorem 8 (§8.7), Corollary 8′ for abstract groups, the infinite degree-5 statements of Theorem 6,
 Corollary 2.2 and the lattice proof of Theorem 4 are not formalised.

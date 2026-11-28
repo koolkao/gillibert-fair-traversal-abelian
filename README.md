@@ -3,6 +3,16 @@
 Partial results on two open conjectures of Luc Gillibert about vertex-transitive graphs, **Fair Traversal** and
 **Geodesic Deletion**. Both conjectures remain open. The mathematics is in [`NOTE.md`](NOTE.md).
 
+**Version 1.8.0** added:
+- **Lean-checked Fair Traversal in the open case** k² ≡ −1, m odd, for every such GP(m, k) with m < 150 (24 graphs;
+  `FTGPCert.lean`, new): `FTGPC.ft_of_path` (for any m ≥ 3 with k² ≡ −1, one Hamiltonian path with ≥ (2m − 1)/3 spokes
+  gives #339's conclusion) and certificates `FTGPC.ft_gp_m_k` checked by `decide`; `Check.lean`: `gp_17_4_fair`,
+  `gp_5_2_fair` (the Petersen graph).
+- **Computer-certified table** for m < 400: 47 of the 63 graphs certified by explicit paths (`code/gp/gp_open_certs_lt400.md`,
+  re-checked by `code/gp/verify_certs.py`); the 16 others are listed and not claimed. The open case remains open in
+  general.
+- The `FTGP102.ft_gp_all` docstring and the `Check.lean` §9 title (deferred from v1.7.1). See `CHANGELOG.md`.
+
 **Version 1.7.1** (documentation corrections, no theorem changed): fixes from the Astra 6.2 and Gemini 4 Neon reviews
 of v1.7.0 (`REVIEW-RESPONSES.md` round 14). The `FTGP102.ft_gp_all` docstring overstates the classification (its three
 cases are all vertex-transitive GP(m, k) *except* the open case k² ≡ −1 with m odd); the statement is correct and the
@@ -127,7 +137,8 @@ doi:[10.5281/zenodo.24619860](https://doi.org/10.5281/zenodo.24619860), v1.5.2
 doi:[10.5281/zenodo.24620057](https://doi.org/10.5281/zenodo.24620057), v1.6.0
 doi:[10.5281/zenodo.24620987](https://doi.org/10.5281/zenodo.24620987), v1.6.1
 doi:[10.5281/zenodo.24621135](https://doi.org/10.5281/zenodo.24621135), v1.7.0
-doi:[10.5281/zenodo.24622208](https://doi.org/10.5281/zenodo.24622208); all versions (concept DOI)
+doi:[10.5281/zenodo.24622208](https://doi.org/10.5281/zenodo.24622208), v1.7.1
+doi:[10.5281/zenodo.24622409](https://doi.org/10.5281/zenodo.24622409); all versions (concept DOI)
 doi:[10.5281/zenodo.24605477](https://doi.org/10.5281/zenodo.24605477).
 
 ## 1. The conjectures
@@ -261,11 +272,11 @@ Requirements: [elan](https://github.com/leanprover/elan). The toolchain (Lean v4
 ```
 lake exe cache get   # downloads the compiled Mathlib (several GB)
 lake build           # builds FTAbelian.lean, GDProduct.lean, FTProduct.lean, GDAbelian.lean, FTDihedral.lean,
-                     # FTPower.lean, FTGP.lean, FTGPNeg.lean, FTGP102.lean and Check.lean
+                     # FTPower.lean, FTGP.lean, FTGPNeg.lean, FTGP102.lean, FTGPCert.lean and Check.lean
 ```
 
 The build prints `#print axioms` for each main theorem; each must report only
-`[propext, Classical.choice, Quot.sound]`. `BUILD-LOG.txt` records a from-scratch build of the nine proof modules and `Check.lean`, and a
+`[propext, Classical.choice, Quot.sound]`. `BUILD-LOG.txt` records a from-scratch build of the ten proof modules and `Check.lean`, and a
 scan for `sorry`, `admit`, `axiom`, `native_decide` and similar escape hatches (no active occurrence in any build
 target; the textual matches are inside comments).
 
@@ -411,6 +422,8 @@ both take seconds and need only the Python standard library (`NOTE.md` §9.5).
 - **`FTGP102.lean`** (122 lines, new in v1.7.0) proves Theorem 9 for GP(10, 2) (`FTGP102.ft_gp_10_2`: 60 Hamiltonian
   paths from a perfect 1-factorization, each edge on 38, checked by `decide`) and Theorem 9 in full
   (`FTGP102.ft_gp_all`). It imports `FTGPNeg.lean`.
+- **`FTGPCert.lean`** (506 lines, new in v1.8.0): `FTGPC.ft_of_path` and 24 certificates (open case, m < 150), each a
+  Hamiltonian path checked by `decide` (`NOTE.md` §9.4). It imports `FTGPNeg.lean`.
 - **`Check.lean`** restates the results without using the definitions of the proof files (three displayed
   exceptions: `GDProduct.hammingGraph`, `FTDih.Dih` and `FTDih.Pw`, whose multiplications are displayed). It copies #339's
   `IsVertexTransitive` and conclusion (`FairFamily`) and #334's conclusion (`GeodesicDeletion`) verbatim, checks by
@@ -481,6 +494,7 @@ PRs, GitHub, Zenodo; repeated for v1.3.1 on 28 November 2026); the vertex-transi
 | `FTPower.lean` | the Lean proof of Theorem 8 (power-map extensions Γ(A, k, z); semidihedral and modular models) |
 | `FTGP.lean` | the Lean proof of Theorem 9 for k² ≡ 1 (mod m) (all Cayley generalized Petersen graphs) |
 | `FTGP102.lean` | the Lean proof of Theorem 9 for GP(10, 2), and Theorem 9 in full |
+| `FTGPCert.lean` | Lean-checked Fair Traversal for the 24 open-case graphs (k² ≡ −1, m odd) with m < 150 |
 | `FTGPNeg.lean` | the Lean proof of Theorem 9 for k² ≡ −1 (mod m), m even (non-Cayley; symmetrisation over 4m automorphisms) |
 | `CHANGELOG.md` | what changed in each version |
 | `Check.lean` | the independent restatement and the axiom report |
@@ -510,14 +524,15 @@ PRs, GitHub, Zenodo; repeated for v1.3.1 on 28 November 2026); the vertex-transi
   in a brainstorm, and Astra 6.2 refereed it; the checker script is ours. For v1.5.2, the sign rule of Proposition 9.5
   was read off our searches, Fable gave the proof in a brainstorm, and Astra 6.2 refereed it. For v1.6.0, the Lean proof of Theorem 9 for k² ≡ −1 with m even was
   written by a Claude Code agent. For v1.7.0, the Lean proof for GP(10, 2) (and the perfect 1-factorization behind
-  it, found by computer search) was by a Claude Code agent. For v1.3.1, the Lean proof of Theorem 8 was written by a Claude Code agent. For v1.4.0, the Lean proof of
+  it, found by computer search) was by a Claude Code agent. For v1.8.0, the certificates, their searches and the Lean
+  certificate module were by a Claude Code agent; the rim-run scheme is from a Fable brainstorm. For v1.3.1, the Lean proof of Theorem 8 was written by a Claude Code agent. For v1.4.0, the Lean proof of
   Theorem 9 for m even and k² ≡ 1 was written by a Claude Code agent, and for v1.5.0 the odd case (band paths,
   Fable's construction) also. The author directed
   the work and is responsible for it.
 - **Credit:** the conjectures and their Lean statements are Luc Gillibert's.
 - **License:** Apache License 2.0 (`LICENSE`) for the code and text in this repository. The conjecture statements
   quoted in `NOTE.md`, and the definitions and statement text copied from the Left to Solve statements into
-  `FTAbelian.lean`, `GDProduct.lean`, `FTProduct.lean`, `GDAbelian.lean`, `FTDihedral.lean`, `FTPower.lean`, `FTGP.lean`, `FTGPNeg.lean`, `FTGP102.lean` and `Check.lean`, are Gillibert's and are reproduced for
+  `FTAbelian.lean`, `GDProduct.lean`, `FTProduct.lean`, `GDAbelian.lean`, `FTDihedral.lean`, `FTPower.lean`, `FTGP.lean`, `FTGPNeg.lean`, `FTGP102.lean`, `FTGPCert.lean` and `Check.lean`, are Gillibert's and are reproduced for
   reference only; they are not covered by this license.
 
 To cite, see `CITATION.cff`.
