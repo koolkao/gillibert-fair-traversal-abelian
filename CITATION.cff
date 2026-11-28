@@ -46,7 +46,7 @@ abstract: >-
   proof of the finite abelian case by a different method, independent of and concurrent with our Theorem 5, whose Lean
   proof compiled at about 23:15 UTC but was not public until v1.2.0; #14143 is the earliest public claim of that
   case we located, its CI pending when we checked). Credits for v1.2: Witte 1982 (Hamiltonian paths in Cayley graphs
-  of these groups; not read, cited from Miraftab-Stavropoulos 2022), Zhou, Xu, Cui, Feng and Ding 2020 (even valency
+  of these groups; Theorem 5.1, read in full for v1.4.0), Zhou, Xu, Cui, Feng and Ding 2020 (even valency
   on Dih(Z_p) of order 2p follows from their Hamilton decompositions), Morris-Spiga-Verret 2015 (the dicyclic-to-dihedral
   reduction is implicit there). Earlier results: Lean-checked (Lean 4 / Mathlib, Lean v4.33.1): Theorem 1,
   Fair Traversal holds for every connected Cayley graph of a finite abelian group with at least two vertices

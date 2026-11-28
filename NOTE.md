@@ -1046,8 +1046,10 @@ automorphism ι; they do not state it in this form). The edge-set computation ab
 
 - **Hamiltonian paths are known.** Witte (1982), Theorem 5.1: if Γ has an index-2 subgroup all of whose subgroups are
   normal in Γ, every connected Cayley graph of Γ has a Hamiltonian path. This covers Dih(A), Dic(A, z) and the groups
-  of Theorem 8, so Lovász's conjecture for these groups is known. We have **not read** Witte's paper; we rely on the
-  statement as quoted by Miraftab and Stavropoulos (2022). The new content of Theorem 7 is the edge-class counts and
+  of Theorem 8, so Lovász's conjecture for these groups is known. Witte's Theorem 5.1 is stated for Cayley diagrams
+  (directed), which is stronger; we checked the statement in the paper itself for v1.4.0 (until v1.3.2 we
+  had cited it from Miraftab and Stavropoulos 2022). Its hypothesis holds here with N = A: every subgroup of A is
+  closed under a ↦ ka, hence normal. The new content of Theorem 7 is the edge-class counts and
   the equal-weight combination.
 - **Even valency on Dih(ℤ_p), of order 2p.** Zhou, Xu, Cui, Feng and Ding (2020) proved that every connected Cayley
   graph on the dihedral group of order 2p (their D_{2p}), p prime, has a Hamilton decomposition (in odd valency, Hamilton cycles plus a perfect matching). In even valency this
@@ -1701,7 +1703,7 @@ Theorem 4 we read the relevant parts of the Bermond–Comellas–Hsu survey (§3
 | Peeling method (Lemmas 5.1–5.4) and the second proof of Theorem 4 | **new as far as we searched**; #14143 uses a different method. Deleting a ball of radius 1 (Hamidoune–Lladó–López 2011†) and structure connectivity κ(G; P_k) for bounded k and specific networks are different questions. |
 | Theorem 6 (infinite abelian groups, degree ≥ 6) and the ℤ × ℤ_2 example | **new as far as we searched** (#14143 is for finite groups) |
 | Theorem 5′ (conjugation-closed S, \|S\| ≥ 8) | **new as far as we searched** |
-| Theorem 7 | **new as far as we searched**. Hamiltonian paths in these Cayley graphs are known (Witte 1982†, Theorem 5.1, quoted from Miraftab–Stavropoulos 2022; **we have not read Witte's paper**). The even-valency case on Dih(ℤ_p), of order 2p, follows from the Hamilton decompositions of Zhou, Xu, Cui, Feng and Ding (2020). Lemma 7.1 is the classical coset construction (Witte–Gallian 1984†). The two families, the λ-blend and Lemmas 7.3–7.4 were found nowhere. |
+| Theorem 7 | **new as far as we searched**. Hamiltonian paths in these Cayley graphs are known (Witte 1982, Theorem 5.1; read in full for v1.4.0). The even-valency case on Dih(ℤ_p), of order 2p, follows from the Hamilton decompositions of Zhou, Xu, Cui, Feng and Ding (2020). Lemma 7.1 is the classical coset construction (Witte–Gallian 1984†). The two families, the λ-blend and Lemmas 7.3–7.4 were found nowhere. |
 | Corollary 7′ | as an FT statement **new as far as we searched**; the reduction to Dih(A) is **known in substance** (implicit in Godsil 1981† and Morris–Spiga–Verret 2015, Lemma 3.2). |
 | Theorem 8 (Lean-checked in v1.3.1; sharper form preliminary) | recency check only (no prior Fair Traversal result for these groups on Left to Solve, Zenodo, GitHub, ProofAtlas or arXiv as of 27 November 2026); Hamiltonian paths are again covered by Witte (1982). The sharper form (§8.7, v1.3) is a reading of the same proof. |
 | Theorem 9 (preliminary, v1.3) | recency check only (Left to Solve PRs, GitHub, Zenodo, 28 November 2026: no Fair Traversal result for generalized Petersen graphs). The vertex-transitive and Cayley classifications are Frucht–Graver–Watkins (1971) and Nedela–Škoviera (1995); Hamiltonicity is Alspach (1983)†. The reduction to a spoke count (§9.1) and the band paths with their spoke counts (§9.2) were found nowhere. |
@@ -1787,7 +1789,7 @@ For v1.3.1: the Lean proof of Theorem 8 (`FTPower.lean`) was written by a Claude
 - R. J. Weber, Probabilistic values for games, in A. E. Roth (ed.), The Shapley Value, Cambridge Univ. Press 1988,
   101–120, doi:10.1017/CBO9780511528446.008 (Cowles Foundation Discussion Paper 471R, 1978).
 - D. Witte, On Hamiltonian circuits in Cayley diagrams, Discrete Math. 38 (1982) 99–108,
-  doi:10.1016/0012-365X(82)90174-1 (not read; cited from Miraftab–Stavropoulos 2022).
+  doi:10.1016/0012-365X(82)90174-1 (read in full for v1.4.0; Theorem 5.1 and Corollary 5.2 used).
 - D. Witte, J. A. Gallian, A survey: Hamiltonian cycles in Cayley graphs, Discrete Math. 51 (1984) 293–304,
   doi:10.1016/0012-365X(84)90010-4.
 - C. K. Wong, D. Coppersmith, A combinatorial problem related to multimodule memory organizations, J. ACM 21

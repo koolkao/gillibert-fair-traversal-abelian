@@ -173,7 +173,7 @@ For Theorem 4: the lattice (L-shaped tile) model of 4-regular circulants (Wong�
 its distance formula (Žerovnik–Pisanski 1993), the border-connectedness theorem of digital topology (Rosenfeld 1974;
 Kong–Rosenfeld 1989), of which our collar lemma is a special case, and the connectivity bounds of Watkins (1970) and
 Boesch–Tindell (1984). For Theorem 7: Hamiltonian paths in these Cayley graphs are known (Witte 1982, Theorem 5.1,
-which we cite from Miraftab–Stavropoulos 2022 and have **not read**), the even-valency case on Dih(ℤ_p) (order 2p) follows from the
+checked in the paper itself for v1.4.0), the even-valency case on Dih(ℤ_p) (order 2p) follows from the
 Hamilton decompositions of Zhou et al. (2020), and the reduction of dicyclic to dihedral Cayley graphs is implicit in
 Morris–Spiga–Verret (2015).
 

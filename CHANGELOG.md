@@ -12,6 +12,9 @@ Zenodo concept DOI (all versions): [10.5281/zenodo.24605477](https://doi.org/10.
 - `Check.lean` §9: GP(m, k) written out from scratch (`gpGraph`, `gpGraph_eq`), `theorem9_even` with #339's verbatim
   conclusion, an elaborator check of `FTGP.ft_gp_even`'s type, `gpGraph_isVertexTransitive`, and non-vacuity on
   GP(4, 1) and GP(8, 3).
+- Witte (1982), Theorem 5.1 (Hamiltonian paths for the groups of Theorems 7 and 8), until now cited from
+  Miraftab–Stavropoulos 2022, is now checked against the paper itself (NOTE.md §7.7, §12, references; README;
+  CITATION.cff; .zenodo.json). The statement as cited was correct.
 - `NOTE.md` §9.7 (new), status table, §9 status paragraph and §11; README, CITATION.cff, .zenodo.json
   (isNewVersionOf v1.3.2, doi:10.5281/zenodo.24618651); BUILD-LOG.txt.
 - **Unchanged and still preliminary, paper only:** Theorem 9 for m odd with k² ≡ 1, for k² ≡ −1 with m even, and for
