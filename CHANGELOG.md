@@ -2,7 +2,25 @@
 
 Zenodo concept DOI (all versions): [10.5281/zenodo.24605477](https://doi.org/10.5281/zenodo.24605477).
 
-## v1.5.0 (28 November 2026)
+## v1.5.1 (28 November 2026)
+
+- **Proposition 9.4 (new; preliminary, paper only):** Fair Traversal for GP(k² + 1, k), k even ≥ 4 (`NOTE.md` §9.4),
+  an infinite family in the open case k² ≡ −1, m odd. Construction and proof by Fable (brainstorm,
+  `reviews/gp-family-fable-*.md`); `code/gp/gp_fable_family.py` (+ `.out`) checks all even k ≤ 200; refereed by Astra 6.2
+  (`reviews/gp-family-astra-6.2.md`, CORRECT). GP(65, 8) leaves the list of unsettled graphs.
+- **Lean unchanged from v1.5.0; BUILD-LOG.txt is the v1.5.0 build** (byte-identical Lean files).
+
+Corrections from the Astra 6.2 and Gemini 4 Neon reviews of v1.5.0 (`reviews/prepub-v1.5.0-astra-6.2.md`,
+`reviews/prepub-v1.5.0-gemini-4-neon.md`; `REVIEW-RESPONSES.md` round 12):
+- Deferred to the next Lean release (to keep the Lean files byte-identical): the `ft_gp_band` docstring will state the
+  standing hypothesis k² ≡ 1 (mod m) (a section `Fact`), the section overview will name `key_core`, `neO`, `neI` and
+  `fullW m k p B`, and `Check.lean` will write Dih(ℤ_5) for D_5. `NOTE.md` uses Dih(ℤ_5) now.
+- `NOTE.md` §9.4: the "no alternating sequence" results for (17, 4), (29, 12), (37, 6), (53, 23) are described as
+  development searches outside the package, not as checked results. §9 status paragraph and §7.8 dated; §9.5.
+- README, NOTE, CITATION.cff, .zenodo.json: older version paragraphs dated ("at v1.4.0 …"); review attributions;
+  isNewVersionOf v1.5.0 (10.5281/zenodo.24619136).
+
+## v1.5.0 (28 November 2026), doi:10.5281/zenodo.24619136
 
 - **Theorem 9 is Lean-checked for every Cayley generalized Petersen graph** (k² ≡ 1 (mod m), m ≥ 3):
   `FTGP.ft_gp_cayley`. New in `FTGP.lean` (now 1,086 lines): the odd case `FTGP.ft_gp_odd` — if gcd(1 + k, m) = 1

@@ -1,7 +1,13 @@
 # Partial results on Gillibert's vertex-transitive graph conjectures: Fair Traversal and Geodesic Deletion for abelian Cayley graphs (partly Lean-checked)
 
-Ming-Chih Kao (Stanford University). Version 1.5.0, 28 November 2026 (v1.0.0 and v1.1.0: 27 November 2026; v1.2.0 to
-v1.4.1: 28 November 2026).
+Ming-Chih Kao (Stanford University). Version 1.5.1, 28 November 2026 (v1.0.0 and v1.1.0: 27 November 2026; v1.2.0 to
+v1.5.0: 28 November 2026).
+
+**New in v1.5.1:** **Proposition 9.4** (preliminary, paper only; construction due to Fable, refereed by Astra 6.2):
+Fair Traversal for the infinite family GP(k² + 1, k), k even ≥ 4, in the open case k² ≡ −1 with m odd. Also
+corrections from the Astra 6.2 and Gemini 4 Neon reviews of v1.5.0 (`REVIEW-RESPONSES.md` round 12): historical status
+lines dated, the §9 status paragraph, and the account of the searches in §9.4. The Lean files are unchanged from
+v1.5.0 (two docstring corrections in `FTGP.lean` and `Check.lean` are deferred to the next Lean release; see round 12).
 
 **New in v1.5.0:** Theorem 9 is now **Lean-checked for every Cayley generalized Petersen graph**, i.e. for all
 m ≥ 3 and k² ≡ 1 (mod m) (`FTGP.ft_gp_cayley`; m odd: `FTGP.ft_gp_odd`, by the band paths of §9.2 or Lemma 8.A (a);
@@ -13,8 +19,8 @@ k² ≡ −1 with m even, and for GP(10, 2). The case k² ≡ −1 with m odd re
 uses (it fails for GP(6, 2)); the vertex-transitive exception is (m, k) = (10, ±2); §9.7 wording; stale status lines.
 
 **New in v1.4.0:** Theorem 9 is now **Lean-checked in the case m even, k² ≡ 1 (mod m)** (`FTGP.lean`,
-`FTGP.ft_gp_even`; restated in `Check.lean` §9 against #339's conclusion; §9.7). Still paper only and
-**preliminary**: Theorem 9 for m odd with k² ≡ 1, for k² ≡ −1 with m even, and for GP(10, 2). The case k² ≡ −1 with
+`FTGP.ft_gp_even`; restated in `Check.lean` §9 against #339's conclusion; §9.7). At v1.4.0 still paper only and
+**preliminary** (m odd Lean-checked since v1.5.0): Theorem 9 for m odd with k² ≡ 1, for k² ≡ −1 with m even, and for GP(10, 2). The case k² ≡ −1 with
 m odd remains open here.
 
 **New in v1.3.2:** corrections only (wording inside `FTPower.lean`, the non-vacuity example `sd16_complete_fair` in
@@ -63,7 +69,7 @@ Status of each result:
 | **Theorem 5′.** GD+ for Cay(Γ, S), Γ any group, S conjugation-closed with \|S\| ≥ 8 | paper only (§6.5) |
 | **Theorem 7** and **Corollary 7′.** Fair Traversal for every connected Cayley graph of a generalized dihedral or generalized dicyclic group | proved here (§7; proof due to Gemini 4 Neon); **Lean-checked in v1.3** for every Dih(A) and for Mathlib's dicyclic groups `QuaternionGroup n` (`FTDih.main_dih_cayley`, `main_dihedralGroup_cayley`, `main_quaternionGroup_cayley`; `Check.lean` §7); Dic(A, z) for every finite abelian A: **Lean-checked in v1.3.1** for the explicit model Γ(A, −1, z) of Theorem 8 (`Check.lean`: `main_339_with_dic_labelling`; §8.8) |
 | **Theorem 8** and **Corollary 8′.** Fair Traversal for index-2 extensions A ∪ Aτ with τaτ⁻¹ = ka (condition (O)); every group of order 2^a·p^b with a cyclic subgroup of index 2 | Theorem 8: **Lean-checked in v1.3.1** (`FTDih.main_pow_cayley`, `ft_pow`; `Check.lean` §8; §8.8) and proved here (§8; refereed by Fable, then by Astra 6.2 and Gemini 4 Neon in the v1.2 release review). Corollary 8′: Lean-checked for the explicit models Γ(ℤ_{2^n}, k, 0) of the semidihedral and modular groups; for abstract groups, paper only. The sharper form of §8.7 (new in v1.3): **preliminary**, paper only |
-| **Theorem 9.** Fair Traversal for the generalized Petersen graphs GP(m, k) with k² ≡ 1 (mod m) (all Cayley ones), with k² ≡ −1 (mod m) and m even, and for GP(10, 2) | case k² ≡ 1 (all Cayley GP graphs): **Lean-checked** (m even in v1.4.0, m odd in v1.5.0; `FTGP.ft_gp_cayley`; `Check.lean` §9; §9.7). Other cases (k² ≡ −1 with m even; GP(10, 2)): **preliminary** (new in v1.3), paper only, with computer checks; one independent referee (Fable) before the release review (§9) |
+| **Theorem 9.** Fair Traversal for the generalized Petersen graphs GP(m, k) with k² ≡ 1 (mod m) (all Cayley ones), with k² ≡ −1 (mod m) and m even, and for GP(10, 2) | case k² ≡ 1 (all Cayley GP graphs): **Lean-checked** (m even in v1.4.0, m odd in v1.5.0; `FTGP.ft_gp_cayley`; `Check.lean` §9; §9.7). Other cases (k² ≡ −1 with m even; GP(10, 2); and Proposition 9.4, GP(k² + 1, k) with k even, new in v1.5.1): **preliminary** (new in v1.3), paper only, with computer checks; one independent referee (Fable) before the release review (§9) |
 
 None of these settles either conjecture. Both remain open.
 
@@ -1114,7 +1120,8 @@ graphs of D_3 and Q_8. All report only `propext`, `Classical.choice` and `Quot.s
 **Not covered in Lean (v1.3.0):** the generalized dicyclic groups Dic(A, z) for A not cyclic, and Theorem 9. In
 v1.3.1 the explicit model Γ(A, −1, z) = Dic(A, z) (z + z = 0) is covered for every finite abelian A by the Lean proof
 of Theorem 8 (`Check.lean`: `main_339_with_dic_labelling`, §8.8); the vertex-bijection argument of §7.5 is not needed
-there. Theorem 9 was not formalised in v1.3 (the case m even, k² ≡ 1 is formalised since v1.4.0, §9.7). The Lean proof was written by a Claude Code agent; it was first compiled
+there. Theorem 9 was not formalised in v1.3 (the case k² ≡ 1 is formalised since v1.4.0 for m even and since v1.5.0
+for m odd, §9.7). The Lean proof was written by a Claude Code agent; it was first compiled
 as a single 3,584-line file containing a verbatim copy of `FTAbelian.lean`, which is replaced here by an import.
 
 ## 8. Theorem 8: Fair Traversal for index-2 extensions by a power map (new in v1.2; Lean-checked in v1.3.1)
@@ -1399,12 +1406,11 @@ by an import.
 
 ## 9. Theorem 9 (partly preliminary): Fair Traversal for generalized Petersen graphs (new in v1.3; k² ≡ 1 Lean-checked: m even in v1.4.0, m odd in v1.5.0)
 
-**Status, stated plainly.** Paper proof (Claude Code agents) with computer checks. **One** independent referee so
-far: Fable (Anthropic), in a fresh context and by hand, found Theorem 9 as stated **correct**, with seven minor or
-cosmetic issues, all fixed below (`reviews/ftgp-r1-fable.md`; its §1–§4 are §9.1–§9.4 here). It had not been
-refereed by Astra 6.2 or Gemini 4 Neon before this release. It was published in v1.3, labelled preliminary, to give
-it a dated public record; Astra 6.2 and Gemini 4 Neon reviewed §9 in the v1.4.0 release reviews (`REVIEW-RESPONSES.md`
-round 11). **Lean:** the case k² ≡ 1 (mod m) is formalised (§9.7; m even in v1.4.0, m odd in v1.5.0);
+**Status, stated plainly.** Paper proof (Claude Code agents) with computer checks. Before its first release (v1.3)
+one independent referee, Fable (Anthropic), in a fresh context and by hand, found Theorem 9 as stated **correct**, with
+seven minor or cosmetic issues, all fixed below (`reviews/ftgp-r1-fable.md`; its §1–§4 are §9.1–§9.4 here). It was
+published in v1.3, labelled preliminary, to give it a dated public record; Astra 6.2 and Gemini 4 Neon then reviewed §9
+in the v1.4.0 and v1.5.0 release reviews (`REVIEW-RESPONSES.md` rounds 11 and 12). **Lean:** the case k² ≡ 1 (mod m) is formalised (§9.7; m even in v1.4.0, m odd in v1.5.0);
 the other cases (k² ≡ −1 with m even, GP(10, 2)) are not, and remain preliminary.
 
 GP(m, k) (m ≥ 3, 1 ≤ k < m, k ≠ m/2) has outer vertices O_x and inner vertices I_x (x ∈ ℤ_m), outer rim edges
@@ -1416,7 +1422,7 @@ that it is a Cayley graph iff k² ≡ 1 (mod m). If k² ≡ ±1 then gcd(k, m) =
 
 For k² ≡ 1, GP(m, k) is the Cayley graph Cay(Γ(ℤ_m, k, 0), {τ, ρ, ρ⁻¹}) of §8 (O_a = (a, 0), I_a = (a, 1),
 R = {±1}, F = {0}). Theorem 8 covers it only under (O), and §8.7 does not help (F = {0}); for example GP(15, 4), with
-Γ ≅ ℤ_3 × D_5, is the graph of §8.5, whose reflections-first greedy vector is not realisable. The construction below
+Γ ≅ ℤ_3 × Dih(ℤ_5), is the graph of §8.5, whose reflections-first greedy vector is not realisable. The construction below
 is elementary and does not use §§7–8.
 
 **Theorem 9.** Fair Traversal holds for GP(m, k)
@@ -1425,7 +1431,8 @@ is elementary and does not use §§7–8.
 - for GP(10, 2) (the dodecahedron).
 
 The remaining vertex-transitive case, k² ≡ −1 (mod m) with m odd (m = 5, 13, 17, 25, 29, …; every prime factor of
-m is then ≡ 1 mod 4), is **open** here, except for the nine graphs settled by computer in §9.4.
+m is then ≡ 1 mod 4), is **open** here, except for the nine graphs settled by computer in §9.4 and, since v1.5.1,
+the family GP(k² + 1, k), k even (Proposition 9.4, preliminary).
 
 ### 9.1 Reduction to one number (k² ≡ ±1)
 
@@ -1506,13 +1513,49 @@ with the group H of §9.1, that is, for k² ≡ ±1.)
 Here every prime factor of m is ≡ 1 (mod 4). If ℤ_m has an *alternating sequence* (c_0 = 0, c_1, …, c_{m−1}, all
 distinct mod m, so all of ℤ_m, with c_{t+1} − c_t = ±k for even t and ±1 for odd t; compare Lemma 8.A), then
 O_{c_0} I_{c_0} I_{c_1} O_{c_1} O_{c_2} I_{c_2} … is a Hamiltonian path with all m spokes. Our depth-first searches
-found one for (m, k) = (5, 2), (13, 5), (25, 7), (41, 9), (61, 11), (85, 13), and exhaustive searches (ours) found none for
-(17, 4), (29, 12), (37, 6), (53, 23). For (17, 4), (29, 12) and (37, 6) a pruned depth-first search finds Hamiltonian
+found one for (m, k) = (5, 2), (13, 5), (25, 7), (41, 9), (61, 11), (85, 13). Separate searches during development,
+whose code and output are not part of this package, reported none for (17, 4), (29, 12), (37, 6), (53, 23); we do not
+claim this as a checked result (the released `code/gp/gp_odd.py` does not distinguish exhaustion from its time limit,
+and does not run (53, 23)). Nothing in Theorem 9 or in the nine certificates below depends on it. For (17, 4), (29, 12) and (37, 6) a pruned depth-first search finds Hamiltonian
 paths with 15 ≥ 11, 24 ≥ 19 and 31 ≥ 73/3 spokes. So, by §9.1, **Fair Traversal holds (computer-assisted) for
 GP(5, 2) (the Petersen graph), GP(13, 5), GP(17, 4), GP(25, 7), GP(29, 12), GP(37, 6), GP(41, 9), GP(61, 11) and
 GP(85, 13)**, each certified by an explicit path in `code/gp/gp_odd.out`. It is open here in general; below m = 100
-the graphs GP(53, 23), GP(65, 8), GP(65, 18), GP(73, 27), GP(85, 38), GP(89, 34) and GP(97, 22) are not settled by us.
+the graphs GP(53, 23), GP(65, 18), GP(73, 27), GP(85, 38), GP(89, 34) and GP(97, 22) are not settled by us
+(GP(65, 8) is covered by Proposition 9.4 below).
 (Our census, §7.6, covers every vertex-transitive graph on at most 47 vertices, so GP(m, k) for m ≤ 23.)
+
+**Proposition 9.4 (new in v1.5.1; preliminary, paper only).** Let k ≥ 4 be even and m = k² + 1 (so m is odd and
+k² ≡ −1 mod m). Then GP(m, k) has a Hamiltonian path with k² − k − 1 ≥ (2m − 1)/3 spokes, so by §9.1 **Fair
+Traversal holds for GP(k² + 1, k), k even, k ≥ 4** (m = 17, 37, 65, 101, …; k = 2 is the Petersen graph, settled
+above). This is the first infinite family in the open case settled here.
+
+*Construction* (due to Fable; indices mod m). Put q = k + 1 and L = (k − 1)(k − 2)/2. Blocks, each in path order:
+R_t = I_x, O_x, O_{x+1}, I_{x+1} with x = k − 3 + tq (2 spokes); T_j = O_{jq−1}, O_{jq}, I_{jq}, I_{jq+k}, I_{jq+2k},
+O_{jq+2k} (2 spokes); T′_{k−2} = the first four vertices of T_{k−2}. The path is
+
+  I_{−2}, I_{k−2}, R_1, …, R_{L−1}, I_{−1}, I_{k−1}, O_{k−1}, T_1, T_3, …, T_{k−3}, O_{−3}, O_{−2}, T_0, T_2, …, T_{k−4},
+  T′_{k−2}, I_{k−3}, O_{k−3}, O_{k−2}.
+
+*Edges.* Inside blocks this is immediate. Junctions: R_t → R_{t+1} since (x + 1) + k = x + q; T_j → T_{j+2} since
+jq + 2k + 1 = (j + 2)q − 1; I_{−2} → I_{k−2} → I_{2k−2} = first vertex of R_1; R_{L−1} → I_{−1} since
+Lq = (k² − 1)(k − 2)/2 ≡ 2 − k; I_{−1} → I_{k−1} → O_{k−1} → O_k = O_{q−1} (start of T_1); T_{k−3} ends at
+O_{(k−3)q+2k} and (k−3)q + 2k + 1 = k² − 2 ≡ −3; O_{−3} → O_{−2} → O_{−1} (start of T_0); T′_{k−2} ends at
+I_{(k−2)q+k} = I_{−3}, and −3 + k = k − 3.
+
+*Every vertex once.* q is a unit (q(1 − k) ≡ 2, m odd); write each column x as x = qy. With h = (k² + k + 2)/2 one
+has qh ≡ k, q² ≡ 2k, qk ≡ k − 1, q(2k − 1) ≡ k − 3 and q(h − k) ≡ 1, and the columns used fall into the y-intervals
+[0, 2k − 2] (columns jq, k − 1, jq + 2k), [2k − 1, h − 2] (k − 3 + tq), [h − 1, h + k − 2] (−1, jq + k) and
+[h + k − 1, k²] (k − 2 + tq), which partition {0, …, m − 1}; at each column both O and I occur exactly once.
+
+*Spokes.* R_1, …, R_{L−1} give 2 each; the split R_0 (I_{k−2} near the start with the last three vertices) gives 1;
+T_0, …, T_{k−3} give 2 each; T′_{k−2} gives 1; column k − 1 gives 1: in all 2(L − 1) + 1 + 2(k − 2) + 1 + 1 =
+k² − k − 1, and 3(k² − k − 1) − (2m − 1) = (k − 4)(k + 1) ≥ 0. ∎
+
+*Status.* Construction and proof by Fable (Anthropic) in a Lane D brainstorm (no tools; prompt and answer in
+`reviews/gp-family-fable-prompt.md`, `reviews/gp-family-fable-brainstorm.md`); checked by `code/gp/gp_fable_family.py`
+for every even k ≤ 200 (`gp_fable_family.out`); refereed by Astra 6.2 (read only, by hand and by re-running the
+checker; `reviews/gp-family-astra-6.2.md`): **CORRECT**, no prior result found for this family (Bannai 1978 and Alspach
+1983 give Hamiltonicity only). One referee so far; preliminary.
 
 ### 9.5 Computer checks (sanity checks, not part of the proof of Theorem 9; `code/gp/`)
 
@@ -1524,8 +1567,10 @@ the graphs GP(53, 23), GP(65, 8), GP(65, 18), GP(73, 27), GP(85, 38), GP(89, 34)
   (m odd) are the open case.
 - `python3 gp_odd.py` produces and independently checks the paths of §9.4 for the nine settled graphs
   (`gp_odd.out`, a few seconds; standard library only).
+- `python3 gp_fable_family.py 200` builds and checks the path of Proposition 9.4 for every even 4 ≤ k ≤ 200
+  (`gp_fable_family.out`).
 - `gp_band.py` was written for the project by a Claude Code agent from Fable's construction; `gp_odd.py` was written
-  for this release.
+  for v1.3; `gp_fable_family.py` for v1.5.1.
 
 ### 9.6 Credits and remarks
 
@@ -1576,7 +1621,7 @@ The conclusion is #339's, word for word (with k' for the multiplicity). Route:
 conclusion, proves that these
 graphs are vertex-transitive in #339's sense (`gpGraph_isVertexTransitive`, via the Cayley labelling), and checks
 non-vacuity on GP(4, 1) (the cube), GP(8, 3) (the Möbius–Kantor graph), GP(5, 1) and GP(15, 4) (k ≢ ±1, one square
-and one hexagon band; Γ(ℤ_15, 4, 0) ≅ ℤ_3 × D_5 is outside Theorem 8). All report only `propext`,
+and one hexagon band; Γ(ℤ_15, 4, 0) ≅ ℤ_3 × Dih(ℤ_5) is outside Theorem 8). All report only `propext`,
 `Classical.choice` and `Quot.sound` (`BUILD-LOG.txt`).
 
 **Not formalised:** k² ≡ −1 with m even (not a Cayley graph; needs the group H generated by the translations and φ of §9.1), and GP(10, 2).

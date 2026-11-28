@@ -312,3 +312,19 @@ the #339 conclusion, the `Fact` instances, non-vacuity, hygiene and the build we
 | G3 | Connectedness of `gpGraph` is not restated in Check.lean. | **Answered:** it follows from `theorem9_even` (a Hamiltonian path exists); not added in a docs-only release. |
 | G4 | `FTGP.fact_kz` is a global instance. | **Answered:** it is a `Prop`-valued `Fact` proved by `smul_zero`; harmless. Will be scoped in the next Lean release. |
 | G13 | Unused `hm` in `aw_count`; qualified/unqualified names in the displayed signature; CHANGELOG omitted lakefile.toml. | **Answered / fixed:** the unused argument stays (no Lean change in v1.4.1); the display is as in the file (inside `namespace FTGP`); lakefile.toml added to the v1.4.0 changelog entry. |
+
+## Round 12: Astra 6.2 and Gemini 4 Neon reviews of v1.5.0 (after its publication) → v1.5.1
+
+Reviewers, separately and read only: Astra 6.2 (on a clone; `reviews/prepub-v1.5.0-astra-6.2.md`) and Gemini 4 Neon
+(no tools, delta, FTGP.lean and NOTE §9 inline; `reviews/prepub-v1.5.0-gemini-4-neon.md`). Prompt:
+`reviews/prepub-v1.5.0-review-prompt.md`. **Verdicts: Astra "OK after fixes (v1.5.1)", Gemini "OK as published".**
+Both found the statements faithful, the derivation of the band hypotheses in `ft_gp_odd` complete, the Lean band word
+equal to §9.2's construction, `key_core` correct, and hygiene and build ok. No proof blocker.
+
+| # | Finding | Response |
+|---|---|---|
+| A4, G5 | The `ft_gp_band` docstring omits the section hypothesis k² ≡ 1 (a `Fact`; e.g. m = 9, k = 2 meets the displayed arithmetic); the overview cites nonexistent `keyO`/`keyI` and writes `fullW B`. | **Deferred** to the next Lean release (v1.5.1 keeps the Lean files byte-identical to v1.5.0 so that it could be released without a rebuild); recorded in CHANGELOG. The public theorems build the `Fact` from `hk`, so nothing is unsound. |
+| A6, G8, G9 | Older version paragraphs (v1.4.0, v1.3.1) read as current in CITATION.cff, .zenodo.json, README and NOTE; NOTE §7.8 mentioned only the even case; the §9 status paragraph said "one referee so far"; metadata review attributions stopped at v1.3.1. | **Fixed:** dated ("at v1.4.0 …; m odd Lean-checked since v1.5.0"), §9 status rewritten, attributions updated. The CHANGELOG entries are historical by design and stay as written. |
+| A8 | §9.4 claimed exhaustive non-existence of alternating sequences for four pairs, but the released `gp_odd.py` does not distinguish exhaustion from timeout and omits (53, 23). | **Fixed:** described as development searches outside the package, not claimed as checked; nothing depends on them. |
+| G10 | `ft_gp_even` duplicates `ft_gp_of_alt`; a mid-file `#print axioms` block; D_5 vs D_8 notation. | **Answered / fixed:** the duplication stays (v1.4.0 code unchanged for stability); D_5 → Dih(ℤ_5) in NOTE.md now, in `Check.lean` with the next Lean release. |
+| A7 | No version-specific v1.5.0 DOI in the tag. | **Answered:** minted after tagging (10.5281/zenodo.24619136), now listed. |
