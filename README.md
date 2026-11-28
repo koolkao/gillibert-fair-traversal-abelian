@@ -3,6 +3,14 @@
 Partial results on two open conjectures of Luc Gillibert about vertex-transitive graphs, **Fair Traversal** and
 **Geodesic Deletion**. Both conjectures remain open. The mathematics is in [`NOTE.md`](NOTE.md).
 
+**Version 1.10.0** added:
+- **Propositions 9.4 and 9.6 Lean-checked as infinite families (new module `FTGPFam.lean`):** Fair Traversal for
+  GP(k² + 1, k), every even k ≥ 4, and for GP(a² + 4, a(a − 1)/2 + 2) (k ≡ −a/2 mod m), every odd a ≥ 5
+  (`Check.lean`: `prop9_4`, `prop9_6`; axioms propext, Classical.choice, Quot.sound). The paper's explicit paths are
+  written as lists of parametrised blocks; generic theorems `FTGPF.ft_of_ylist`/`ft_of_zlist` reduce Fair Traversal to
+  length 2m + covering + adjacency + spoke count, each proved for all parameters. Generator and checkers:
+  `code/gp/lean-gen/`. From-scratch build in BUILD-LOG.txt (12 modules).
+
 **Version 1.9.0** added:
 - **Theorem 9.9 (preliminary, paper only; new):** in the open case k² ≡ −1, m odd, Fair Traversal holds whenever
   the even member b of the attached representation m = a² + b² is at most 10 (also for a = 1 and a = b ± 1). New:

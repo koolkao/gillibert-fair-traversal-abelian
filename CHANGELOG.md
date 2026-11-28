@@ -2,7 +2,19 @@
 
 Zenodo concept DOI (all versions): [10.5281/zenodo.24605477](https://doi.org/10.5281/zenodo.24605477).
 
-## v1.9.0 (28 November 2026)
+## v1.10.0 (28 November 2026)
+
+- **Lean: Propositions 9.4 and 9.6 for all parameters** (new module `FTGPFam.lean`, 817 lines): `FTGPF.ft_b1`
+  (GP(4n² + 16n + 17, 2n + 4)), `FTGPF.ft_b2_A`, `FTGPF.ft_b2_B` (GP(a² + 4, a(a − 1)/2 + 2), a = 4s + 7, 4s + 5);
+  generic `ft_of_ylist`, `ft_of_zlist` (a covering list of length 2m with ≥ (2m − 1)/3 spokes gives #339's conclusion
+  via `FTGPC.ft_of_path`), block lists `blk` with chain, membership and spoke lemmas. `Check.lean` §9: `prop9_4`,
+  `prop9_6` (stated for `gpGraph`), the identity 2k + a = m, non-vacuity on GP(17, 4) and GP(29, 12).
+- `code/gp/lean-gen/`: `genb2.py` (generates the b = 2 Lean section), `b1y.py`, `b2x.py` (path checkers),
+  `b1ids.py`, `b2ids.py` (the modular identities and their coefficients, sympy).
+- NOTE.md §9, §9.4, status table; README. BUILD-LOG.txt: from-scratch build of all 12 modules, exit 0.
+  isNewVersionOf v1.9.0 (10.5281/zenodo.24624936).
+
+## v1.9.0 (28 November 2026), doi:10.5281/zenodo.24624936
 
 - **Theorem 9.9 (new; preliminary, paper only):** open case k² ≡ −1, m odd: Fair Traversal whenever the even member b of
   the attached m = a² + b² is ≤ 10 (also a = 1, a = b ± 1). **Propositions 9.9 (b = 8) and 9.10 (b = 10)** (new):

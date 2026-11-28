@@ -1,7 +1,14 @@
 # Partial results on Gillibert's vertex-transitive graph conjectures: Fair Traversal and Geodesic Deletion for abelian Cayley graphs (partly Lean-checked)
 
-Ming-Chih Kao. Version 1.9.0, 28 November 2026 (v1.0.0 and v1.1.0: 27 November 2026; v1.2.0 to
-v1.8.5: 28 November 2026).
+Ming-Chih Kao. Version 1.10.0, 28 November 2026 (v1.0.0 and v1.1.0: 27 November 2026; v1.2.0 to
+v1.9.0: 28 November 2026).
+
+**New in v1.10.0:** **Propositions 9.4 and 9.6 are Lean-checked as infinite families** (`FTGPFam.lean`; restated in
+`Check.lean` §9 as `prop9_4` and `prop9_6`): Fair Traversal (statement #339, conclusion word for word) for GP(k² + 1, k),
+every even k ≥ 4, and for GP(a² + 4, a·(a − 1)/2 + 2) (k ≡ −a/2), every odd a ≥ 5. The explicit Hamiltonian paths
+of the paper proofs are written as lists of parametrised blocks; Lean checks for all parameters that the list has
+length 2m, visits every vertex, follows edges and has at least (2m − 1)/3 spokes (generic theorems `ft_of_ylist`,
+`ft_of_zlist` on top of `FTGPC.ft_of_path`). Propositions 9.5 and 9.7–9.10 and Theorem 9.9 stay paper only.
 
 **New in v1.9.0:** **Theorem 9.9** (preliminary, paper only): in the open case k² ≡ −1, m odd, Fair Traversal holds
 whenever the even member b of the attached representation m = a² + b² is at most 10 (or a = 1, or a = b ± 1). New
@@ -133,7 +140,7 @@ Status of each result:
 | **Theorem 5′.** GD+ for Cay(Γ, S), Γ any group, S conjugation-closed with \|S\| ≥ 8 | paper only (§6.5) |
 | **Theorem 7** and **Corollary 7′.** Fair Traversal for every connected Cayley graph of a generalized dihedral or generalized dicyclic group | proved here (§7; proof due to Gemini 4 Neon); **Lean-checked in v1.3** for every Dih(A) and for Mathlib's dicyclic groups `QuaternionGroup n` (`FTDih.main_dih_cayley`, `main_dihedralGroup_cayley`, `main_quaternionGroup_cayley`; `Check.lean` §7); Dic(A, z) for every finite abelian A: **Lean-checked in v1.3.1** for the explicit model Γ(A, −1, z) of Theorem 8 (`Check.lean`: `main_339_with_dic_labelling`; §8.8) |
 | **Theorem 8** and **Corollary 8′.** Fair Traversal for index-2 extensions A ∪ Aτ with τaτ⁻¹ = ka (condition (O)); every group of order 2^a·p^b with a cyclic subgroup of index 2 | Theorem 8: **Lean-checked in v1.3.1** (`FTDih.main_pow_cayley`, `ft_pow`; `Check.lean` §8; §8.8) and proved here (§8; refereed by Fable, then by Astra 6.2 and Gemini 4 Neon in the v1.2 release review). Corollary 8′: Lean-checked for the explicit models Γ(ℤ_{2^n}, k, 0) of the semidihedral and modular groups; for abstract groups, paper only. The sharper form of §8.7 (new in v1.3): **preliminary**, paper only |
-| **Theorem 9.** Fair Traversal for the generalized Petersen graphs GP(m, k) with k² ≡ 1 (mod m) (all Cayley ones), with k² ≡ −1 (mod m) and m even, and for GP(10, 2) | case k² ≡ 1 (all Cayley GP graphs): **Lean-checked** (m even in v1.4.0, m odd in v1.5.0; `FTGP.ft_gp_cayley`); case k² ≡ −1 with m even: **Lean-checked in v1.6.0** (`FTGPN.ft_gp_neg_even`); `Check.lean` §9; §9.7. GP(10, 2): **Lean-checked in v1.7.0** (`FTGP102.ft_gp_10_2`); all of Theorem 9: `FTGP102.ft_gp_all`, `Check.lean`: `theorem9`. Propositions 9.4 and 9.5 (GP(k² + 1, k), k even, and GP((k² + 1)/2, k), k odd, in the open case; new in v1.5.1 and v1.5.2): **preliminary**, paper only, with computer checks; one referee each (Astra 6.2) (§9.4) |
+| **Theorem 9.** Fair Traversal for the generalized Petersen graphs GP(m, k) with k² ≡ 1 (mod m) (all Cayley ones), with k² ≡ −1 (mod m) and m even, and for GP(10, 2) | case k² ≡ 1 (all Cayley GP graphs): **Lean-checked** (m even in v1.4.0, m odd in v1.5.0; `FTGP.ft_gp_cayley`); case k² ≡ −1 with m even: **Lean-checked in v1.6.0** (`FTGPN.ft_gp_neg_even`); `Check.lean` §9; §9.7. GP(10, 2): **Lean-checked in v1.7.0** (`FTGP102.ft_gp_10_2`); all of Theorem 9: `FTGP102.ft_gp_all`, `Check.lean`: `theorem9`. Propositions 9.4 and 9.5 (GP(k² + 1, k), k even, and GP((k² + 1)/2, k), k odd, in the open case; new in v1.5.1 and v1.5.2): 9.4 **Lean-checked in v1.10.0** (`FTGPF.ft_b1`), 9.5 **preliminary**, paper only, with computer checks; Proposition 9.6 (b = 2) **Lean-checked in v1.10.0** (`FTGPF.ft_b2_A`/`_B`); Propositions 9.7–9.10, Theorem 9.9: **preliminary**, paper only (§9.4) |
 
 None of these settles either conjecture. Both remain open.
 
@@ -1497,7 +1504,7 @@ is elementary and does not use §§7–8.
 
 The remaining vertex-transitive case, k² ≡ −1 (mod m) with m odd (m = 5, 13, 17, 25, 29, …; every prime factor of
 m is then ≡ 1 mod 4), is **open** here in general. Settled: the families GP(k² + 1, k), k even, GP((k² + 1)/2, k), k odd, GP(a² + b², −a/b) for b = 2, 4, 6, 8, 10 (Propositions
-9.4–9.10 and Theorem 9.9, preliminary, paper only), and, by explicit certificates (§9.4; 47 graphs in v1.8.0, all 63 since v1.8.3), every graph with m < 400,
+9.4–9.10 and Theorem 9.9; Propositions 9.4 and 9.6 Lean-checked since v1.10.0, the others preliminary, paper only), and, by explicit certificates (§9.4; 47 graphs in v1.8.0, all 63 since v1.8.3), every graph with m < 400,
 the 24 with m < 150 Lean-checked.
 
 ### 9.1 Reduction to one number (k² ≡ ±1)
@@ -1590,7 +1597,7 @@ GP(53, 23), GP(65, 18), GP(73, 27), GP(85, 38), GP(89, 34) and GP(97, 22) below 
 of them are, by the certificates below, Lean-checked in `FTGPCert.lean`.)
 (Our census, §7.6, covers every vertex-transitive graph on at most 47 vertices, so GP(m, k) for m ≤ 23.)
 
-**Proposition 9.4 (new in v1.5.1; preliminary, paper only).** Let k ≥ 4 be even and m = k² + 1 (so m is odd and
+**Proposition 9.4 (new in v1.5.1; Lean-checked for every k in v1.10.0, `FTGPF.ft_b1`, `Check.lean` `prop9_4`).** Let k ≥ 4 be even and m = k² + 1 (so m is odd and
 k² ≡ −1 mod m). Then GP(m, k) has a Hamiltonian path with k² − k − 1 ≥ (2m − 1)/3 spokes, so by §9.1 **Fair
 Traversal holds for GP(k² + 1, k), k even, k ≥ 4** (m = 17, 37, 65, 101, …; k = 2 is the Petersen graph, settled
 above). This is the first infinite family in the open case settled here.
@@ -1644,7 +1651,7 @@ satisfy 0 ≤ p ≤ k, 0 ≤ q ≤ k − 1. Two points with equal c differ by Δ
 norm k² + 1; the bounds give |Δ|² < 2(k² + 1), so Δ ∈ {0, ±(1, k), ±(k, −1)}; ±(1, k) violates |Δq| ≤ k − 1, and
 ±(k, −1) would join the only point with p = 0, the origin, to (k, −1), which has q < 0. So Δ = 0. ∎
 
-**Proposition 9.6 (new in v1.8.2; preliminary, paper only).** Let a ≥ 5 be odd, m = a² + 4 and k ≡ −a/2 (mod m)
+**Proposition 9.6 (new in v1.8.2; Lean-checked for every a in v1.10.0, `FTGPF.ft_b2_A`, `FTGPF.ft_b2_B`, `Check.lean` `prop9_6`).** Let a ≥ 5 be odd, m = a² + 4 and k ≡ −a/2 (mod m)
 (so 4k² ≡ a² ≡ −4, k² ≡ −1; in lattice terms the case b = 2 of m = a² + b²). Then GP(m, k) has a Hamiltonian path with
 m − a spokes, and m − a ≥ (2m − 1)/3 (3(m − a) − (2m − 1) = a² − 3a + 5 > 0), so by §9.1 **Fair Traversal holds for
 GP(a² + 4, k), a odd ≥ 5** (m = 29, 53, 85, 125, 173, …).
@@ -1910,8 +1917,18 @@ are checked by `decide` (adjacency via a Boolean test `stepB` and `step_adj`; ev
 (mod 10), then `FairFamily (gpGraph m k)`. By Frucht–Graver–Watkins these are all vertex-transitive GP(m, k) except
 the open case k² ≡ −1 with m odd.
 
-**Not formalised:** Propositions 9.4 and 9.5 as families (their instances with m < 150 are Lean-checked as
-certificates, `FTGPCert.lean`, v1.8.0).
+**Lean-checked families (v1.10.0, `FTGPFam.lean`):** Proposition 9.4 (`FTGPF.ft_b1`: GP(4n² + 16n + 17, 2n + 4),
+i.e. GP(k² + 1, k), k = 2n + 4) and Proposition 9.6 (`FTGPF.ft_b2_A`, `FTGPF.ft_b2_B`: GP(a² + 4, a(a − 1)/2 + 2) for
+a = 4s + 7 and a = 4s + 5), restated in `Check.lean` as `prop9_4` and `prop9_6` (with non-vacuity on GP(17, 4) and
+GP(29, 12)). Method: the path is a list of pairs (y, side) for the vertex (q·y, side), with q = k + 1 for 9.4 (the
+column map of its proof) and q = 1 for 9.6; it is built from blocks whose entries are polynomials in the parameter
+and the block index. `ft_of_ylist`/`ft_of_zlist` need only that the list has length 2m and contains every pair
+(y < m, side) (so it is duplicate-free), that consecutive entries are adjacent (each adjacency is a polynomial
+identity modulo m, proved by `linear_combination`), and that it has at least (2m − 1)/3 side changes. The Lean
+text of the b = 2 section was generated by `code/gp/lean-gen/genb2.py` from the block description checked by
+`code/gp/lean-gen/b2x.py` (and b = 1 by hand; `b1y.py`).
+**Not formalised:** Proposition 9.5 as a family, Propositions 9.7–9.10 and Theorem 9.9 (instances with m < 150 are
+Lean-checked as certificates, `FTGPCert.lean`, v1.8.0).
 
 ## 10. Remarks
 

@@ -8,13 +8,14 @@ import FTGP
 import FTGPNeg
 import FTGP102
 import FTGPCert
+import FTGPFam
 
 /-!
 # Independent check: Fair Traversal and Geodesic Deletion for Cayley graphs of finite abelian groups, and the
   product theorems
 
 This file restates, without using any definition from `FTAbelian.lean`, `GDProduct.lean`,
-`FTProduct.lean`, `GDAbelian.lean`, `FTDihedral.lean`, `FTPower.lean`, `FTGP.lean`, `FTGPNeg.lean`, `FTGP102.lean` or `FTGPCert.lean`, what the proofs establish (three
+`FTProduct.lean`, `GDAbelian.lean`, `FTDihedral.lean`, `FTPower.lean`, `FTGP.lean`, `FTGPNeg.lean`, `FTGP102.lean`, `FTGPCert.lean` or `FTGPFam.lean`, what the proofs establish (three
 exceptions: the hypercube example in section 4 uses `GDProduct.hammingGraph`, `main_339_with_dih_labelling` in
 section 7 uses the group `FTDih.Dih A`, and section 8 uses the group `FTDih.Pw A k z`; these definitions are
 displayed there), and prints the axioms of every main theorem.
@@ -702,6 +703,43 @@ theorem gp_17_4_fair : FairFamily (gpGraph 17 4) := by
 theorem gp_5_2_fair : FairFamily (gpGraph 5 2) := by
   rw [gpGraph_eq, FTGP102.gp_neg 5 3 2 (by decide)]; exact FTGPC.ft_gp_5_3
 
+
+/-- **Proposition 9.4, Lean-checked for every k** (new in v1.10.0): GP(k² + 1, k), k even ≥ 4 (open case k² ≡ −1,
+m odd; `FTGPF.ft_b1`). -/
+theorem prop9_4 (m : ℕ) [NeZero m] (k : ℕ) (hk : 4 ≤ k) (he : Even k) (hm : m = k ^ 2 + 1) :
+    FairFamily (gpGraph m k) := by
+  obtain ⟨r, hr⟩ := he
+  obtain ⟨n, rfl⟩ : ∃ n, k = 2 * n + 4 := ⟨r - 2, by omega⟩
+  rw [gpGraph_eq, show (((2 * n + 4 : ℕ)) : ℤ) = 2 * (n : ℤ) + 4 by push_cast; ring]
+  exact FTGPF.ft_b1 n (by rw [hm]; ring)
+
+/-- **Proposition 9.6, Lean-checked for every a** (new in v1.10.0): GP(a² + 4, a·((a − 1)/2) + 2), a odd ≥ 5; here
+k = a(a − 1)/2 + 2 ≡ −a/2 (mod m) (`FTGPF.ft_b2_A`, `FTGPF.ft_b2_B`). -/
+theorem prop9_6 (m : ℕ) [NeZero m] (a : ℕ) (ha : 5 ≤ a) (hodd : Odd a) (hm : m = a ^ 2 + 4) :
+    FairFamily (gpGraph m ((a * ((a - 1) / 2) + 2 : ℕ) : ℤ)) := by
+  obtain ⟨r, hr⟩ := hodd
+  rw [gpGraph_eq]
+  rcases Nat.even_or_odd r with ⟨u, hu⟩ | ⟨u, hu⟩
+  · -- a = 4u + 1, u ≥ 1: a = 4s + 5
+    obtain ⟨s, rfl⟩ : ∃ s, a = 4 * s + 5 := ⟨u - 1, by omega⟩
+    rw [show ((((4 * s + 5) * ((4 * s + 5 - 1) / 2) + 2 : ℕ)) : ℤ) = (4 * (s : ℤ) + 5) * (2 * (s : ℤ) + 2) + 2 by
+      rw [show (4 * s + 5 - 1) / 2 = 2 * s + 2 by omega]; push_cast; ring]
+    exact FTGPF.ft_b2_B s hm
+  · -- a = 4u + 3, u ≥ 1: a = 4s + 7
+    obtain ⟨s, rfl⟩ : ∃ s, a = 4 * s + 7 := ⟨u - 1, by omega⟩
+    rw [show ((((4 * s + 7) * ((4 * s + 7 - 1) / 2) + 2 : ℕ)) : ℤ) = (4 * (s : ℤ) + 7) * (2 * (s : ℤ) + 3) + 2 by
+      rw [show (4 * s + 7 - 1) / 2 = 2 * s + 3 by omega]; push_cast; ring]
+    exact FTGPF.ft_b2_A s hm
+
+/-- k = a(a − 1)/2 + 2 is −a/2 modulo m = a² + 4 (a odd): 2k + a = m. -/
+example (a : ℕ) (hodd : Odd a) : 2 * (a * ((a - 1) / 2) + 2) + a = a ^ 2 + 4 := by
+  obtain ⟨r, rfl⟩ := hodd
+  rw [show (2 * r + 1 - 1) / 2 = r by omega]; ring
+
+/-- non-vacuity: the smallest members, GP(17, 4) (Prop. 9.4) and GP(29, 12) (Prop. 9.6, a = 5). -/
+example : FairFamily (gpGraph 17 4) := by simpa using prop9_4 17 4 le_rfl ⟨2, rfl⟩ rfl
+example : FairFamily (gpGraph 29 12) := by simpa using prop9_6 29 5 le_rfl ⟨2, rfl⟩ rfl
+
 end FTCheck
 
 /-! ## Axioms -/
@@ -782,3 +820,8 @@ end FTCheck
 #print axioms FTCheck.gp_17_4_fair
 #print axioms FTCheck.gp_5_2_fair
 #print axioms FTGPC.ft_of_path
+#print axioms FTCheck.prop9_4
+#print axioms FTCheck.prop9_6
+#print axioms FTGPF.ft_b1
+#print axioms FTGPF.ft_b2_A
+#print axioms FTGPF.ft_b2_B
