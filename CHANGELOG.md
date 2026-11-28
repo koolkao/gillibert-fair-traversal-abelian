@@ -1,0 +1,37 @@
+# Changelog
+
+Zenodo concept DOI (all versions): [10.5281/zenodo.24605477](https://doi.org/10.5281/zenodo.24605477).
+
+## v1.3.1 (28 November 2026)
+
+- **Theorem 8 is Lean-checked** (`FTPower.lean`, 1,524 lines, imports `FTDihedral.lean`): Fair Traversal for every
+  connected Cayley graph of every Γ(A, k, z) (A finite abelian, k² ≡ 1 on A, kz = z) under condition (O)
+  (`FTDih.main_pow_cayley`, `FTDih.ft_pow`), and for explicit models of the semidihedral and modular groups of
+  order 2^(n+3), n ≥ 1 (`main_semidihedral_cayley`, `main_modular_cayley`; n = 0 gives ℤ_4 × ℤ_2 and D_8). With
+  k = −1: the generalized dicyclic groups Dic(A, z) for every finite abelian A (Corollary 7′; `main_339_with_dic_labelling`). Conclusion: #339's, word for word. Axioms:
+  `propext`, `Classical.choice`, `Quot.sound`.
+- `Check.lean` §8: #339-form restatements, an elaborator check of the main type, the multiplication and inverse of
+  `Pw A k z` checked by `rfl`, and the defining relations of the SD₃₂ model checked by `decide`.
+- `NOTE.md` §8.8 (the formalisation), status tables, §11 and credits updated; README, CITATION.cff and .zenodo.json
+  updated; this changelog added. Pre-publication review: Astra 6.2 (`reviews/prepub-v1.3.1-astra-6.2.md`, responses
+  in `REVIEW-RESPONSES.md` round 9).
+- **Unchanged and still preliminary, paper only:** the sharper form of Theorem 8 (§8.7), Corollary 8′ for abstract
+  groups, and Theorem 9 (generalized Petersen graphs, §9; not formalised; k² ≡ −1 with m odd open in general, with nine computer-settled exceptions).
+
+## v1.3.0 (28 November 2026), doi:10.5281/zenodo.24614389
+
+Theorem 7 Lean-checked (`FTDihedral.lean`: generalized dihedral groups, Mathlib's dihedral and dicyclic groups);
+sharper form of Theorem 8 (preliminary); Theorem 9, generalized Petersen graphs (preliminary).
+
+## v1.2.0 (28 November 2026), doi:10.5281/zenodo.24613935
+
+Theorem 5 (Geodesic Deletion for all finite abelian Cayley graphs) and Theorem 6, Lean-checked; Theorem 5′;
+Theorem 7 (paper); Theorem 8 (preliminary, paper).
+
+## v1.1.0 (27 November 2026), doi:10.5281/zenodo.24612979
+
+Lean proofs of Theorems 2 and 3; Theorem 4 (Geodesic Deletion in degree 4, paper).
+
+## v1.0.0 (27 November 2026), doi:10.5281/zenodo.24605478
+
+Theorem 1 (Fair Traversal for abelian Cayley graphs, Lean-checked); Theorems 2 and 3 (paper).

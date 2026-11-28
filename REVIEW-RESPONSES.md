@@ -258,4 +258,24 @@ as stated, with seven minor or cosmetic issues and a list of computational claim
 | 8.7 | Notation (k used twice) and scope of the credit line. | Multiplicity renamed μ; the end of §9.3 says that Fair Traversal follows from the band path only with the group of §9.1, i.e. for k² ≡ ±1; "used by neither" dropped. |
 | 8.8 | Computational claims unverified by the referee. | `code/gp/gp_band.py 400` rerun for v1.3 (1,742 pairs, all pass); `code/gp/gp_odd.py` written for v1.3 and run (nine certificates, each re-checked independently in the script). The non-existence of alternating sequences for (17, 4), (29, 12), (37, 6), (53, 23) rests on our exhaustive searches and is not used. |
 
-The Astra 6.2 and Gemini 4 Neon reviews of Theorem 9 and of the sharper form of Theorem 8 (§8.7) follow in round 9.
+Independent Astra 6.2 and Gemini 4 Neon reviews of Theorem 9 and of the sharper form of Theorem 8 (§8.7) had not been
+obtained when v1.3.0 was published (publish-early rule, one referee); both remain labelled preliminary. Round 9 is the
+review of v1.3.1, which does not change them.
+
+## Round 9: pre-publication review of v1.3.1 (Theorem 8 in Lean)
+
+Reviewer: Astra 6.2 (gpt-6.2-astra, read-only, reasoning effort high), on the v1.3.0 → v1.3.1 delta in a local clone
+(`reviews/prepub-v1.3.1-astra-6.2.md`). **Verdict: OK after fixes**; no soundness blocker. Items 1–3, 5, 7, 8 and 10
+were "ok" (statement faithful, (O) equivalent to the paper's congruence, `Pw` is Γ(A, k, z), hypotheses satisfiable,
+no escape hatch, fresh build verified against the hashes). A Gemini 4 Neon review of v1.3.1 was not run.
+
+| # | Finding | Response |
+|---|---|---|
+| 9.4 | The semidihedral/modular names need n ≥ 1 (n = 0 gives ℤ_4 × ℤ_2 and D_8). | **Fixed** in `FTPower.lean` and `Check.lean` docstrings, NOTE.md §8.8, README, CHANGELOG; the Lean statements (all n) are unchanged. |
+| 9.6 | The SD₃₂ check verifies relations only; no end-to-end graph example; "presentation" overstated. | **Fixed (wording):** "defining relations" throughout; §8.8 says there is no end-to-end Lean graph example. Not added in Lean. |
+| 9.9 | Dic(A, z) for non-cyclic A is covered by `Pw A (-1) z`; "paper only" is now misleading. | **Fixed:** new `Check.lean` theorem `main_339_with_dic_labelling` (z + z = 0, ε = −1); status tables, §7.8, §8.8, §11, README, CHANGELOG and metadata updated. |
+| 9.10 | Stale "Theorem 8 (preliminary)" in §7; CHANGELOG wording for odd m. | **Fixed.** The v1.3.0 paragraphs are kept as history. |
+| 9.11 | `.zenodo.json` `isNewVersionOf` pointed at v1.2.0. | **Fixed** (10.5281/zenodo.24614389, v1.3.0). |
+| 9.12 | "Reviewed each release" exceeds the archived reviews; "not public until this release" should name v1.2.0. | **Fixed** in README, NOTE.md, CITATION.cff and `.zenodo.json`: reviews dated to v1.0.0–v1.2.0, v1.3.0 (Fable only) and v1.3.1 (Astra). The v1.3.1 recency check is author-reported (Left to Solve PRs, GitHub, Zenodo, 28 Nov 2026). |
+| 9.13 | Precision: header "each conclusion" includes `pw_relations`; Lean Lemma A assumes q ∣ k² − 1; "Lemma 0"; "two displayed exceptions"; degree-5 blanket; band summary; 1,742-pair scope. | **Fixed** (all seven). |
+

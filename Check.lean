@@ -3,18 +3,21 @@ import GDProduct
 import FTProduct
 import GDAbelian
 import FTDihedral
+import FTPower
 
 /-!
 # Independent check: Fair Traversal and Geodesic Deletion for Cayley graphs of finite abelian groups, and the
   product theorems
 
 This file restates, without using any definition from `FTAbelian.lean`, `GDProduct.lean`,
-`FTProduct.lean`, `GDAbelian.lean` or `FTDihedral.lean`, what the proofs establish (two exceptions: the hypercube
-example in section 4 uses `GDProduct.hammingGraph`, and `main_339_with_dih_labelling` in section 7 uses the group
-`FTDih.Dih A`; both definitions are displayed there), and prints the axioms of every main theorem.
+`FTProduct.lean`, `GDAbelian.lean`, `FTDihedral.lean` or `FTPower.lean`, what the proofs establish (three
+exceptions: the hypercube example in section 4 uses `GDProduct.hammingGraph`, `main_339_with_dih_labelling` in
+section 7 uses the group `FTDih.Dih A`, and section 8 uses the group `FTDih.Pw A k z`; these definitions are
+displayed there), and prints the axioms of every main theorem.
 Sections 1–3: Theorem 1 against statement #339. Section 4: Theorem 2 against statement #334.
 Section 5: Theorem 3 against statement #339. Section 6 (new in v1.2): Theorems 5 and 6 against statement #334.
-Section 7 (new in v1.3): Theorem 7 against statement #339.
+Section 7 (new in v1.3): Theorem 7 against statement #339. Section 8 (new in v1.3.1): Theorem 8 against
+statement #339.
 
 **The conjecture** (Luc Gillibert and GPT 6 Astra, "The Fair Traversal Conjecture", note dated
 17 November 2026, https://github.com/Gillibert/ConjecturesGillibert/blob/main/fair_traversal_conjecture.tex):
@@ -410,6 +413,107 @@ theorem isVertexTransitive_of_group_labelling {V : Type} (G : SimpleGraph V) (Γ
     IsVertexTransitive G :=
   FTDih.isVertexTransitive_of_group_labelling G Γ e S hG
 
+/-! ## 8. Theorem 8: index-2 extensions by a power map (statement #339, new in v1.3.1)
+
+`FTDih.Pw A k z` is the group `Γ(A, k, z) = A ∪ Aτ` (`τ a τ⁻¹ = k a`, `τ² = z`) of `FTPower.lean`; its
+multiplication and inverse are displayed (and checked by `rfl`) below. They are defined for all `k, z`; the
+group axioms hold under `k • k • a = a` and `k • z = z`, which `main_339_with_pow_labelling` assumes. With
+`k = −1` it is the generalized dicyclic group Dic(A, z) (`main_339_with_dic_labelling`, Corollary 7′ for every
+finite abelian `A`). Not covered in Lean: the sharper form (NOTE.md §8.7) and Corollary 8′ for abstract groups
+(the identification of an abstract group with some `Pw C k z`). -/
+
+/-- The multiplication of `FTDih.Pw A k z`: `⟨a, i⟩ ⟨b, j⟩ = ⟨a + (k^i) b + (z if i ∧ j), i xor j⟩`. -/
+example (A : Type) [AddCommGroup A] (k : ℤ) (z : A) (a b : A) (i j : Bool) :
+    (⟨a, i⟩ : FTDih.Pw A k z) * ⟨b, j⟩ =
+      ⟨a + (if i then k • b else b) + (if i && j then z else 0), xor i j⟩ := by
+  cases i <;> cases j <;> rfl
+
+/-- The inverse of `FTDih.Pw A k z`: `⟨a, 0⟩⁻¹ = ⟨-a, 0⟩`, `⟨b, 1⟩⁻¹ = ⟨-(k b) - z, 1⟩`. -/
+example (A : Type) [AddCommGroup A] (k : ℤ) (z : A) (a : A) :
+    (⟨a, false⟩ : FTDih.Pw A k z)⁻¹ = ⟨-a, false⟩ ∧
+      (⟨a, true⟩ : FTDih.Pw A k z)⁻¹ = ⟨-(k • a) - z, true⟩ := ⟨rfl, rfl⟩
+
+/-- **Theorem 8** in the form of #339: all of #339's hypotheses kept, a labelling by some `Γ(A, k, z)`
+satisfying `k • k • a = a`, `k • z = z` and condition (O) added. -/
+theorem main_339_with_pow_labelling :
+    ∀ {V : Type} [Fintype V] [DecidableEq V] (G : SimpleGraph V),
+      G.Connected → IsVertexTransitive G → 2 ≤ Fintype.card V →
+      (∃ (A : Type) (_ : AddCommGroup A) (_ : Fintype A) (_ : DecidableEq A) (k : ℤ) (z : A),
+        (∀ a : A, k • k • a = a) ∧ k • z = z ∧
+        (∃ ε : ℤ, (ε = 1 ∨ ε = -1) ∧ ∀ a : A, Odd (addOrderOf a) → k • a = ε • a) ∧
+        ∃ (e : V ≃ FTDih.Pw A k z) (S : Finset (FTDih.Pw A k z)),
+          ∀ u v, G.Adj u v ↔ (e u)⁻¹ * e v ∈ S) → FairFamily G :=
+  fun G hc _ hn hlab => FTDih.main_pow_cayley G hc hlab hn
+
+/-- `FTDih.main_pow_cayley` has exactly this type (checked by the elaborator). -/
+example :
+    ∀ {V : Type} [Fintype V] [DecidableEq V] (G : SimpleGraph V),
+      G.Connected →
+      (∃ (A : Type) (_ : AddCommGroup A) (_ : Fintype A) (_ : DecidableEq A) (k : ℤ) (z : A),
+        (∀ a : A, k • k • a = a) ∧ k • z = z ∧
+        (∃ ε : ℤ, (ε = 1 ∨ ε = -1) ∧ ∀ a : A, Odd (addOrderOf a) → k • a = ε • a) ∧
+        ∃ (e : V ≃ FTDih.Pw A k z) (S : Finset (FTDih.Pw A k z)),
+          ∀ u v, G.Adj u v ↔ (e u)⁻¹ * e v ∈ S) →
+      2 ≤ Fintype.card V → FairFamily G :=
+  @FTDih.main_pow_cayley
+
+/-- **Theorem 8 for the semidihedral groups** `Γ(ℤ/2^(n+2), 2^(n+1) − 1, 0)` of order `2^(n+3)`, #339 form
+(the semidihedral group for `n ≥ 1`, e.g. SD₁₆ for `n = 1`; `C₄ × C₂` for `n = 0`). -/
+theorem main_339_with_semidihedral_labelling (n : ℕ) :
+    ∀ {V : Type} [Fintype V] [DecidableEq V] (G : SimpleGraph V),
+      G.Connected → IsVertexTransitive G → 2 ≤ Fintype.card V →
+      (∃ (e : V ≃ FTDih.Pw (ZMod (2 ^ (n + 2))) (2 ^ (n + 1) - 1) 0)
+        (S : Finset (FTDih.Pw (ZMod (2 ^ (n + 2))) (2 ^ (n + 1) - 1) 0)),
+        ∀ u v, G.Adj u v ↔ (e u)⁻¹ * e v ∈ S) → FairFamily G :=
+  fun G hc _ hn hlab => FTDih.main_semidihedral_cayley n G hc hlab hn
+
+/-- **Theorem 8 for the modular groups** `Γ(ℤ/2^(n+2), 2^(n+1) + 1, 0)` of order `2^(n+3)`, #339 form
+(the modular group for `n ≥ 1`, e.g. M₁₆ for `n = 1`; the dihedral group of order 8 for `n = 0`). -/
+theorem main_339_with_modular_labelling (n : ℕ) :
+    ∀ {V : Type} [Fintype V] [DecidableEq V] (G : SimpleGraph V),
+      G.Connected → IsVertexTransitive G → 2 ≤ Fintype.card V →
+      (∃ (e : V ≃ FTDih.Pw (ZMod (2 ^ (n + 2))) (2 ^ (n + 1) + 1) 0)
+        (S : Finset (FTDih.Pw (ZMod (2 ^ (n + 2))) (2 ^ (n + 1) + 1) 0)),
+        ∀ u v, G.Adj u v ↔ (e u)⁻¹ * e v ∈ S) → FairFamily G :=
+  fun G hc _ hn hlab => FTDih.main_modular_cayley n G hc hlab hn
+
+/-- **Corollary 7′ (generalized dicyclic groups), via Theorem 8 with k = −1**, #339 form: `Pw A (-1) z` with
+`z + z = 0` is `Dic(A, z) = ⟨A, τ⟩`, `τ² = z`, `τ a τ⁻¹ = −a` (for `z = 0` the generalized dihedral group);
+(O) holds with ε = −1. -/
+theorem main_339_with_dic_labelling :
+    ∀ {V : Type} [Fintype V] [DecidableEq V] (G : SimpleGraph V),
+      G.Connected → IsVertexTransitive G → 2 ≤ Fintype.card V →
+      (∃ (A : Type) (_ : AddCommGroup A) (_ : Fintype A) (_ : DecidableEq A) (z : A), z + z = 0 ∧
+        ∃ (e : V ≃ FTDih.Pw A (-1) z) (S : Finset (FTDih.Pw A (-1) z)),
+          ∀ u v, G.Adj u v ↔ (e u)⁻¹ * e v ∈ S) → FairFamily G := by
+  intro V _ _ G hc _ hn hlab
+  obtain ⟨A, i1, i2, i3, z, hz, e, S, hG⟩ := hlab
+  exact FTDih.main_pow_cayley G hc ⟨A, i1, i2, i3, -1, z, fun a => by simp [neg_one_zsmul],
+    by rw [neg_one_zsmul]; exact neg_eq_of_add_eq_zero_left hz,
+    ⟨-1, Or.inr rfl, fun _ _ => rfl⟩, e, S, hG⟩ hn
+
+/-- Group axioms for the SD₃₂ model below (`7 · 7 = 49 ≡ 1 mod 16`). -/
+instance fact_sd32_k : Fact (∀ a : ZMod 16, (7 : ℤ) • (7 : ℤ) • a = a) :=
+  ⟨fun a => by
+    rw [smul_smul, zsmul_eq_mul]
+    have h : (((7 : ℤ) * 7 : ℤ) : ZMod 16) = 1 := by decide
+    rw [h, one_mul]⟩
+
+instance fact_sd32_z : Fact ((7 : ℤ) • (0 : ZMod 16) = 0) := ⟨smul_zero _⟩
+
+/-- The models satisfy the presentations: in `Γ(ℤ/16, 7, 0)` (SD₃₂), `ρ = ⟨1, 0⟩` has `ρ^16 = 1` and
+`ρ^8 ≠ 1` (order 16), `τ = ⟨0, 1⟩` has `τ² = 1`, and `τ ρ τ⁻¹ = ρ^7`. -/
+example : (⟨1, false⟩ : FTDih.Pw (ZMod 16) 7 0) ^ 16 = 1 ∧
+    (⟨1, false⟩ : FTDih.Pw (ZMod 16) 7 0) ^ 8 ≠ 1 ∧
+    (⟨0, true⟩ : FTDih.Pw (ZMod 16) 7 0) * ⟨0, true⟩ = 1 ∧
+    (⟨0, true⟩ : FTDih.Pw (ZMod 16) 7 0) * ⟨1, false⟩ * (⟨0, true⟩ : FTDih.Pw (ZMod 16) 7 0)⁻¹ =
+      (⟨1, false⟩ : FTDih.Pw (ZMod 16) 7 0) ^ 7 := by
+  have hp := FTDih.prot_pow (A := ZMod 16) (k := 7) (z := 0) 1
+  refine ⟨?_, ?_, rfl, ?_⟩
+  · exact (hp 16).trans (by decide)
+  · rw [show (⟨1, false⟩ : FTDih.Pw (ZMod 16) 7 0) = FTDih.prot 1 from rfl, hp 8]; decide
+  · rw [show (⟨1, false⟩ : FTDih.Pw (ZMod 16) 7 0) = FTDih.prot 1 from rfl, hp 7]; decide
+
 end FTCheck
 
 /-! ## Axioms -/
@@ -452,3 +556,13 @@ end FTCheck
 #print axioms FTDih.main_dihedralGroup_cayley
 #print axioms FTDih.main_quaternionGroup_cayley
 #print axioms FTDih.ft_dih
+#print axioms FTCheck.main_339_with_pow_labelling
+#print axioms FTCheck.main_339_with_semidihedral_labelling
+#print axioms FTCheck.main_339_with_modular_labelling
+#print axioms FTCheck.main_339_with_dic_labelling
+#print axioms FTDih.main_pow_cayley
+#print axioms FTDih.ft_pow
+#print axioms FTDih.main_semidihedral_cayley
+#print axioms FTDih.main_modular_cayley
+#print axioms FTDih.pw_relations
+#print axioms FTDih.isVertexTransitive_of_pow_labelling

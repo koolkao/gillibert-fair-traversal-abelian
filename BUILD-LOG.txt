@@ -1,12 +1,12 @@
 Build log: Lean v4.33.1 / Mathlib 0df444a360eaa60ab8c11dca51a86af692955474 (the Left to Solve CI pin), from-scratch build
-of this package's six modules (.lake/build removed first; Mathlib already compiled), started 2026-11-28T00:29:19Z, in a fresh copy of
-the package whose .lake/packages are symlinks to an existing checkout of the same pinned Mathlib (no downloads).
-Exit code 0. The lake output below is unedited. The 159 warnings are linter notices (unused simp arguments, section
+of this package's seven modules (fresh git clone, so no .lake/build; Mathlib already compiled), started 2026-11-28T02:07:56Z,
+in a fresh clone whose .lake/packages are symlinks to an existing checkout of the same pinned Mathlib (no downloads).
+Exit code 0. The lake output below is unedited. The 199 warnings are linter notices (unused simp arguments, section
 variables included but unused, deprecated lemma or tactic names, style); none is a proof warning. There is no
 `declaration uses 'sorry'` line.
 
-$ rm -rf .lake/build && lake build
-⚠ [8706/8717] Built GDProduct (22s)
+$ lake build
+⚠ [8706/8719] Built GDProduct (30s)
 warning: GDProduct.lean:544:12: This simp argument is unused:
   Walk.cons_isPath_iff
 
@@ -19,7 +19,7 @@ info: GDProduct.lean:573:0: 'GDProduct.geodesicDeletion_boxProd' depends on axio
 info: GDProduct.lean:574:0: 'GDProduct.gd_boxProd' depends on axioms: [propext, Classical.choice, Quot.sound]
 info: GDProduct.lean:575:0: 'GDProduct.gdPlus_hamming' depends on axioms: [propext, Classical.choice, Quot.sound]
 info: GDProduct.lean:576:0: 'GDProduct.gdPlus_hypercube' depends on axioms: [propext, Classical.choice, Quot.sound]
-⚠ [8708/8717] Built FTProduct (23s)
+⚠ [8708/8719] Built FTProduct (35s)
 warning: FTProduct.lean:369:0: automatically included section variable(s) unused in theorem `FTProduct.IsHamList.ne_nil`:
   [DecidableEq V]
 consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
@@ -101,7 +101,7 @@ consider restructuring your `variable` declarations so that the variables are no
 
 Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
 info: FTProduct.lean:871:0: 'FTProduct.ft_boxProd' depends on axioms: [propext, Classical.choice, Quot.sound]
-⚠ [8710/8717] Built FTAbelian (24s)
+⚠ [8710/8719] Built FTAbelian (39s)
 warning: FTAbelian.lean:191:28: This simp argument is unused:
   union_comm
 
@@ -218,7 +218,7 @@ consider restructuring your `variable` declarations so that the variables are no
 Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
 info: FTAbelian.lean:927:0: 'FTAbelian.main_abelian_cayley' depends on axioms: [propext, Classical.choice, Quot.sound]
 info: FTAbelian.lean:928:0: 'FTAbelian.isVertexTransitive_of_labelling' depends on axioms: [propext, Classical.choice, Quot.sound]
-⚠ [8712/8717] Built GDAbelian (38s)
+⚠ [8712/8719] Built GDAbelian (76s)
 warning: GDAbelian.lean:297:0: automatically included section variable(s) unused in theorem `GDAbelian.neg_mem_of`:
   [DecidableEq A]
 consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
@@ -405,7 +405,7 @@ info: GDAbelian.lean:2999:0: 'GDAbelian.main_abelian_cayley_ge_six' depends on a
 info: GDAbelian.lean:3000:0: 'GDAbelian.main_abelian_cayley_ge_five' depends on axioms: [propext, Classical.choice, Quot.sound]
 info: GDAbelian.lean:3001:0: 'GDAbelian.main_abelian_cayley_ge_four' depends on axioms: [propext, Classical.choice, Quot.sound]
 info: GDAbelian.lean:3002:0: 'GDAbelian.main_abelian_cayley' depends on axioms: [propext, Classical.choice, Quot.sound]
-⚠ [8714/8717] Built FTDihedral (26s)
+⚠ [8714/8719] Built FTDihedral (77s)
 warning: FTDihedral.lean:92:8: automatically included section variable(s) unused in theorem `FTDih.rot_r`:
   [AddCommGroup A]
 consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
@@ -944,79 +944,353 @@ Hint: Omit it from the simp argument list.
 Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
 info: FTDihedral.lean:2676:0: 'FTDih.main_dihedralGroup_cayley' depends on axioms: [propext, Classical.choice, Quot.sound]
 info: FTDihedral.lean:2677:0: 'FTDih.main_quaternionGroup_cayley' depends on axioms: [propext, Classical.choice, Quot.sound]
-ℹ [8716/8717] Built Check (6.5s)
-info: Check.lean:417:0: 'FTCheck.main_339_with_abelian_labelling' depends on axioms: [propext, Classical.choice, Quot.sound]
-info: Check.lean:418:0: 'FTCheck.isVertexTransitive_of_hasAbelianLabelling' depends on axioms: [propext, Classical.choice, Quot.sound]
-info: Check.lean:419:0: 'FTCheck.theorem1' depends on axioms: [propext, Classical.choice, Quot.sound]
-info: Check.lean:420:0: 'FTCheck.cycle5_fair' depends on axioms: [propext, Classical.choice, Quot.sound]
-info: Check.lean:421:0: 'FTAbelian.main_abelian_cayley' depends on axioms: [propext, Classical.choice, Quot.sound]
-info: Check.lean:422:0: 'FTAbelian.fair_traversal_cayley' depends on axioms: [propext, Classical.choice, Quot.sound]
-info: Check.lean:423:0: 'FTAbelian.weber' depends on axioms: [propext, Classical.choice, Quot.sound]
-info: Check.lean:424:0: 'FTCheck.theorem2' depends on axioms: [propext, Classical.choice, Quot.sound]
-info: Check.lean:425:0: 'FTCheck.main_334_boxProd' depends on axioms: [propext, Classical.choice, Quot.sound]
-info: Check.lean:426:0: 'FTCheck.rook33_geodesicDeletion' depends on axioms: [propext, Classical.choice, Quot.sound]
-info: Check.lean:427:0: 'FTCheck.theorem3' depends on axioms: [propext, Classical.choice, Quot.sound]
-info: Check.lean:428:0: 'FTCheck.main_339_boxProd' depends on axioms: [propext, Classical.choice, Quot.sound]
-info: Check.lean:429:0: 'FTCheck.cycle5_box_cycle5_fair' depends on axioms: [propext, Classical.choice, Quot.sound]
-info: Check.lean:430:0: 'GDProduct.gdPlus_boxProd' depends on axioms: [propext, Classical.choice, Quot.sound]
-info: Check.lean:431:0: 'GDProduct.geodesicDeletion_boxProd' depends on axioms: [propext, Classical.choice, Quot.sound]
-info: Check.lean:432:0: 'GDProduct.gd_boxProd' depends on axioms: [propext, Classical.choice, Quot.sound]
-info: Check.lean:433:0: 'GDProduct.gdPlus_hamming' depends on axioms: [propext, Classical.choice, Quot.sound]
-info: Check.lean:434:0: 'GDProduct.gdPlus_hypercube' depends on axioms: [propext, Classical.choice, Quot.sound]
-info: Check.lean:435:0: 'FTProduct.ft_boxProd' depends on axioms: [propext, Classical.choice, Quot.sound]
-info: Check.lean:436:0: 'FTCheck.main_334_with_abelian_labelling' depends on axioms: [propext, Classical.choice, Quot.sound]
-info: Check.lean:437:0: 'FTCheck.theorem5' depends on axioms: [propext, Classical.choice, Quot.sound]
-info: Check.lean:438:0: 'FTCheck.theorem6' depends on axioms: [propext, Classical.choice, Quot.sound]
-info: Check.lean:439:0: 'FTCheck.cycle5_geodesicDeletion' depends on axioms: [propext, Classical.choice, Quot.sound]
-info: Check.lean:440:0: 'FTCheck.int123_geodesicDeletion' depends on axioms: [propext, Classical.choice, Quot.sound]
-info: Check.lean:441:0: 'GDAbelian.main_abelian_cayley' depends on axioms: [propext, Classical.choice, Quot.sound]
-info: Check.lean:442:0: 'GDAbelian.gd_abelian' depends on axioms: [propext, Classical.choice, Quot.sound]
-info: Check.lean:443:0: 'GDAbelian.gd_abelian_card_ge_six' depends on axioms: [propext, Classical.choice, Quot.sound]
-info: Check.lean:444:0: 'GDAbelian.gd_abelian_card_four' depends on axioms: [propext, Classical.choice, Quot.sound]
-info: Check.lean:445:0: 'FTCheck.main_339_with_dihedralGroup_labelling' depends on axioms: [propext, Classical.choice, Quot.sound]
-info: Check.lean:446:0: 'FTCheck.main_339_with_quaternionGroup_labelling' depends on axioms: [propext, Classical.choice, Quot.sound]
-info: Check.lean:447:0: 'FTCheck.dihedral3_complete_fair' depends on axioms: [propext, Classical.choice, Quot.sound]
-info: Check.lean:448:0: 'FTCheck.quaternion8_complete_fair' depends on axioms: [propext, Classical.choice, Quot.sound]
-info: Check.lean:449:0: 'FTCheck.main_339_with_dih_labelling' depends on axioms: [propext, Classical.choice, Quot.sound]
-info: Check.lean:450:0: 'FTCheck.isVertexTransitive_of_group_labelling' depends on axioms: [propext, Quot.sound]
-info: Check.lean:451:0: 'FTDih.main_dih_cayley' depends on axioms: [propext, Classical.choice, Quot.sound]
-info: Check.lean:452:0: 'FTDih.main_dihedralGroup_cayley' depends on axioms: [propext, Classical.choice, Quot.sound]
-info: Check.lean:453:0: 'FTDih.main_quaternionGroup_cayley' depends on axioms: [propext, Classical.choice, Quot.sound]
-info: Check.lean:454:0: 'FTDih.ft_dih' depends on axioms: [propext, Classical.choice, Quot.sound]
-Build completed successfully (8717 jobs).
+⚠ [8716/8719] Built FTPower (69s)
+warning: FTPower.lean:89:0: automatically included section variable(s) unused in theorem `FTDih.kz`:
+  hk
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit hk in theorem ...
 
-$ grep -nwE "sorry|admit|axiom|native_decide|implemented_by|extern|unsafe|partial|opaque|csimp" FTAbelian.lean
-907:restricted to graphs that admit a regular abelian group of automorphisms** (equivalently, Cayley
-$ grep -nwE "sorry|admit|axiom|native_decide|implemented_by|extern|unsafe|partial|opaque|csimp" GDProduct.lean
-$ grep -nwE "sorry|admit|axiom|native_decide|implemented_by|extern|unsafe|partial|opaque|csimp" FTProduct.lean
-8:for word as `FTConcl`, then so does `G □ H`. (Connectivity is not needed.) No sorry; axioms propext,
-$ grep -nwE "sorry|admit|axiom|native_decide|implemented_by|extern|unsafe|partial|opaque|csimp" GDAbelian.lean
-$ grep -nwE "sorry|admit|axiom|native_decide|implemented_by|extern|unsafe|partial|opaque|csimp" FTDihedral.lean
-2210:graphs that admit such a labelling (conclusion word for word), and
-$ grep -nwE "sorry|admit|axiom|native_decide|implemented_by|extern|unsafe|partial|opaque|csimp" Check.lean
-40:  sorry
-58:  sorry
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: FTPower.lean:129:8: automatically included section variable(s) unused in theorem `FTDih.prot_r`:
+  [AddCommGroup A]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [AddCommGroup A] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: FTPower.lean:131:8: automatically included section variable(s) unused in theorem `FTDih.prot_s`:
+  [AddCommGroup A]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [AddCommGroup A] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: FTPower.lean:133:8: automatically included section variable(s) unused in theorem `FTDih.pref_r`:
+  [AddCommGroup A]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [AddCommGroup A] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: FTPower.lean:135:8: automatically included section variable(s) unused in theorem `FTDih.pref_s`:
+  [AddCommGroup A]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [AddCommGroup A] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: FTPower.lean:137:0: automatically included section variable(s) unused in theorem `FTDih.prot_mul_prot`:
+  hk
+  hz
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit hk hz in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: FTPower.lean:139:0: automatically included section variable(s) unused in theorem `FTDih.prot_mul_pref`:
+  hk
+  hz
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit hk hz in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: FTPower.lean:141:0: automatically included section variable(s) unused in theorem `FTDih.pref_mul_prot`:
+  hk
+  hz
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit hk hz in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: FTPower.lean:143:0: automatically included section variable(s) unused in theorem `FTDih.pref_mul_pref`:
+  hk
+  hz
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit hk hz in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: FTPower.lean:145:0: automatically included section variable(s) unused in theorem `FTDih.prot_inv`:
+  hk
+  hz
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit hk hz in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: FTPower.lean:146:0: automatically included section variable(s) unused in theorem `FTDih.pref_inv`:
+  hk
+  hz
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit hk hz in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: FTPower.lean:148:0: automatically included section variable(s) unused in theorem `FTDih.prot_injective`:
+  [AddCommGroup A]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [AddCommGroup A] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: FTPower.lean:151:0: automatically included section variable(s) unused in theorem `FTDih.peq_rot_or_ref`:
+  [AddCommGroup A]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [AddCommGroup A] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: FTPower.lean:186:8: automatically included section variable(s) unused in theorem `FTDih.toD_r`:
+  [AddCommGroup A]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [AddCommGroup A] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: FTPower.lean:188:8: automatically included section variable(s) unused in theorem `FTDih.toD_s`:
+  [AddCommGroup A]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [AddCommGroup A] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: FTPower.lean:190:8: automatically included section variable(s) unused in theorem `FTDih.toD_prot`:
+  [AddCommGroup A]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [AddCommGroup A] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: FTPower.lean:192:8: automatically included section variable(s) unused in theorem `FTDih.toD_pref`:
+  [AddCommGroup A]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [AddCommGroup A] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: FTPower.lean:194:8: automatically included section variable(s) unused in theorem `FTDih.toD_symm_rot`:
+  [AddCommGroup A]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [AddCommGroup A] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: FTPower.lean:196:8: automatically included section variable(s) unused in theorem `FTDih.toD_symm_ref`:
+  [AddCommGroup A]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [AddCommGroup A] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: FTPower.lean:208:0: automatically included section variable(s) unused in theorem `FTDih.card_pw`:
+  [AddCommGroup A]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [AddCommGroup A] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: FTPower.lean:251:4: Unused tactic linter: `beta_reduce` does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: FTPower.lean:476:20: `push_neg` has been deprecated. Prefer using `push Not` instead.
+If you'd rather continue using `push_neg` in your project, you can implement it as follows:
+```
+open Lean.Parser.Tactic in
+macro "push_neg" cfg:optConfig loc:(location)? : tactic =>
+  `(tactic| push $cfg:optConfig Not $[$loc]?)
+```
+warning: FTPower.lean:481:20: `push_neg` has been deprecated. Prefer using `push Not` instead.
+If you'd rather continue using `push_neg` in your project, you can implement it as follows:
+```
+open Lean.Parser.Tactic in
+macro "push_neg" cfg:optConfig loc:(location)? : tactic =>
+  `(tactic| push $cfg:optConfig Not $[$loc]?)
+```
+warning: FTPower.lean:513:79: Unused tactic linter: `push_cast` does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: FTPower.lean:604:4: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+warning: FTPower.lean:679:8: automatically included section variable(s) unused in theorem `FTDih.toD_mk`:
+  [AddCommGroup A]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [AddCommGroup A] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: FTPower.lean:724:0: automatically included section variable(s) unused in theorem `FTDih.single_toD`:
+  [AddCommGroup A]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [AddCommGroup A] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: FTPower.lean:772:0: automatically included section variable(s) unused in theorem `FTDih.peq_rot`:
+  [Fact (∀ (a : A), k • k • a = a)]
+  [Fact (k • z = z)]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fact (∀ (a : A), k • k • a = a)] [Fact (k • z = z)] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: FTPower.lean:778:0: automatically included section variable(s) unused in theorem `FTDih.peq_ref`:
+  [Fact (∀ (a : A), k • k • a = a)]
+  [Fact (k • z = z)]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fact (∀ (a : A), k • k • a = a)] [Fact (k • z = z)] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: FTPower.lean:1027:0: automatically included section variable(s) unused in theorem `FTDih.mem_SD`:
+  [AddCommGroup A]
+  [DecidableEq A]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [AddCommGroup A] [DecidableEq A] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: FTPower.lean:1126:0: automatically included section variable(s) unused in theorem `FTDih.lR_specP`:
+  [Fact (∀ (a : A), k • k • a = a)]
+  [Fact (k • z = z)]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fact (∀ (a : A), k • k • a = a)] [Fact (k • z = z)] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: FTPower.lean:1128:0: automatically included section variable(s) unused in theorem `FTDih.lF_specP`:
+  [Fact (∀ (a : A), k • k • a = a)]
+  [Fact (k • z = z)]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fact (∀ (a : A), k • k • a = a)] [Fact (k • z = z)] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: FTPower.lean:1148:6: This simp argument is unused:
+  Finset.notMem_empty
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [Finset.mem_union, Finset.mem_insert, Finset.empty_union, List.mem_toFinset, false_or]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: FTPower.lean:1148:27: This simp argument is unused:
+  false_or
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [Finset.mem_union, Finset.mem_insert, Finset.empty_union, List.mem_toFinset, Finset.notMem_empty]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: FTPower.lean:1301:4: `push_neg` has been deprecated. Prefer using `push Not` instead.
+If you'd rather continue using `push_neg` in your project, you can implement it as follows:
+```
+open Lean.Parser.Tactic in
+macro "push_neg" cfg:optConfig loc:(location)? : tactic =>
+  `(tactic| push $cfg:optConfig Not $[$loc]?)
+```
+warning: FTPower.lean:1423:2: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+warning: FTPower.lean:1424:2: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+warning: FTPower.lean:1432:2: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+warning: FTPower.lean:1433:2: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+info: FTPower.lean:1438:0: 'FTDih.main_pow_cayley' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: FTPower.lean:1439:0: 'FTDih.isVertexTransitive_of_pow_labelling' depends on axioms: [propext, Quot.sound]
+info: FTPower.lean:1522:0: 'FTDih.main_semidihedral_cayley' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: FTPower.lean:1523:0: 'FTDih.main_modular_cayley' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: FTPower.lean:1524:0: 'FTDih.pw_relations' depends on axioms: [propext, Quot.sound]
+⚠ [8718/8719] Built Check (17s)
+warning: Check.lean:491:76: This simp argument is unused:
+  neg_one_zsmul
+
+Hint: Omit it from the simp argument list.
+  [apply] simp
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+info: Check.lean:521:0: 'FTCheck.main_339_with_abelian_labelling' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Check.lean:522:0: 'FTCheck.isVertexTransitive_of_hasAbelianLabelling' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Check.lean:523:0: 'FTCheck.theorem1' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Check.lean:524:0: 'FTCheck.cycle5_fair' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Check.lean:525:0: 'FTAbelian.main_abelian_cayley' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Check.lean:526:0: 'FTAbelian.fair_traversal_cayley' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Check.lean:527:0: 'FTAbelian.weber' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Check.lean:528:0: 'FTCheck.theorem2' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Check.lean:529:0: 'FTCheck.main_334_boxProd' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Check.lean:530:0: 'FTCheck.rook33_geodesicDeletion' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Check.lean:531:0: 'FTCheck.theorem3' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Check.lean:532:0: 'FTCheck.main_339_boxProd' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Check.lean:533:0: 'FTCheck.cycle5_box_cycle5_fair' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Check.lean:534:0: 'GDProduct.gdPlus_boxProd' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Check.lean:535:0: 'GDProduct.geodesicDeletion_boxProd' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Check.lean:536:0: 'GDProduct.gd_boxProd' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Check.lean:537:0: 'GDProduct.gdPlus_hamming' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Check.lean:538:0: 'GDProduct.gdPlus_hypercube' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Check.lean:539:0: 'FTProduct.ft_boxProd' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Check.lean:540:0: 'FTCheck.main_334_with_abelian_labelling' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Check.lean:541:0: 'FTCheck.theorem5' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Check.lean:542:0: 'FTCheck.theorem6' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Check.lean:543:0: 'FTCheck.cycle5_geodesicDeletion' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Check.lean:544:0: 'FTCheck.int123_geodesicDeletion' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Check.lean:545:0: 'GDAbelian.main_abelian_cayley' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Check.lean:546:0: 'GDAbelian.gd_abelian' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Check.lean:547:0: 'GDAbelian.gd_abelian_card_ge_six' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Check.lean:548:0: 'GDAbelian.gd_abelian_card_four' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Check.lean:549:0: 'FTCheck.main_339_with_dihedralGroup_labelling' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Check.lean:550:0: 'FTCheck.main_339_with_quaternionGroup_labelling' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Check.lean:551:0: 'FTCheck.dihedral3_complete_fair' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Check.lean:552:0: 'FTCheck.quaternion8_complete_fair' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Check.lean:553:0: 'FTCheck.main_339_with_dih_labelling' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Check.lean:554:0: 'FTCheck.isVertexTransitive_of_group_labelling' depends on axioms: [propext, Quot.sound]
+info: Check.lean:555:0: 'FTDih.main_dih_cayley' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Check.lean:556:0: 'FTDih.main_dihedralGroup_cayley' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Check.lean:557:0: 'FTDih.main_quaternionGroup_cayley' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Check.lean:558:0: 'FTDih.ft_dih' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Check.lean:559:0: 'FTCheck.main_339_with_pow_labelling' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Check.lean:560:0: 'FTCheck.main_339_with_semidihedral_labelling' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Check.lean:561:0: 'FTCheck.main_339_with_modular_labelling' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Check.lean:562:0: 'FTCheck.main_339_with_dic_labelling' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Check.lean:563:0: 'FTDih.main_pow_cayley' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Check.lean:564:0: 'FTDih.ft_pow' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Check.lean:565:0: 'FTDih.main_semidihedral_cayley' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Check.lean:566:0: 'FTDih.main_modular_cayley' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Check.lean:567:0: 'FTDih.pw_relations' depends on axioms: [propext, Quot.sound]
+info: Check.lean:568:0: 'FTDih.isVertexTransitive_of_pow_labelling' depends on axioms: [propext, Quot.sound]
+Build completed successfully (8719 jobs).
+
+$ grep -nwE "sorry|admit|axiom|native_decide|implemented_by|extern|unsafe|partial|opaque|csimp" *.lean
+Check.lean:43:  sorry
+Check.lean:61:  sorry
+FTAbelian.lean:907:restricted to graphs that admit a regular abelian group of automorphisms** (equivalently, Cayley
+FTDihedral.lean:2210:graphs that admit such a labelling (conclusion word for word), and
+FTProduct.lean:8:for word as `FTConcl`, then so does `G □ H`. (Connectivity is not needed.) No sorry; axioms propext,
 (every match is inside a comment or docstring: FTAbelian.lean:907 and FTDihedral.lean:2210 are the English word
  'admit'; FTProduct.lean:8 is the phrase 'No sorry' in the module docstring; the Check.lean matches are in the module
  docstring quoting the upstream Left to Solve statements #339 and #334, whose proofs are 'sorry' because the
- conjectures are open; GDAbelian.lean has no match)
+ conjectures are open; GDAbelian.lean and FTPower.lean have no match)
 
-$ wc -l FTAbelian.lean GDProduct.lean FTProduct.lean GDAbelian.lean FTDihedral.lean Check.lean
+$ wc -l FTAbelian.lean GDProduct.lean FTProduct.lean GDAbelian.lean FTDihedral.lean FTPower.lean Check.lean
      928 FTAbelian.lean
      576 GDProduct.lean
      871 FTProduct.lean
     3002 GDAbelian.lean
     2677 FTDihedral.lean
-     454 Check.lean
-    8508 total
+    1524 FTPower.lean
+     568 Check.lean
+   10146 total
 
-$ shasum -a 256 FTAbelian.lean GDProduct.lean FTProduct.lean GDAbelian.lean FTDihedral.lean Check.lean
+$ shasum -a 256 FTAbelian.lean GDProduct.lean FTProduct.lean GDAbelian.lean FTDihedral.lean FTPower.lean Check.lean
 d4773d490f9a9dc6282b610097ad1a32c4091dcacf69554616f32b19ca883980  FTAbelian.lean
 98aabaeefb092070ef97760ce85916926106eecb5b0d37e33b0300c4cca2bd67  GDProduct.lean
 d91c7a466f089eb8ef2f511603a82adac0314d5d1112cca6ba9c0e5543462ff4  FTProduct.lean
 baabf2550bfbeee94ac2fb2dc033f523ed8cd5db1790de13c713b2caec71e72f  GDAbelian.lean
 d57a87a156da221d56d39b13bc00f9c8e5cc0a1444b072f104d9267e81b95129  FTDihedral.lean
-f8e9bffdb8048c10d4966bc60964080d00f7d646e1360dfb9111df65f2aa949e  Check.lean
+7a88e7c3a7014acb3692de82c9fd1414f67765e6ae9685e687cf81a55955f2d7  FTPower.lean
+908f3c95453f8cd35e801fec6ddb15a3cb1595640e3049a4d957bd05a46b7f1a  Check.lean
 
 $ lake env lean --version
 Lean (version 4.33.1, arm64-apple-darwin24.6.0, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)

@@ -11,7 +11,8 @@ abstract: >-
   Traversal (at least two vertices): the graph has a nonempty finite multiset of Hamiltonian paths covering every edge
   equally often. Geodesic Deletion (at least three vertices): deleting the vertices of any geodesic leaves a connected
   graph.
-  Version 1.3.0 adds: Theorem 7 is now Lean-checked (Lean 4 / Mathlib, FTDihedral.lean) for every generalized
+  Version 1.3.1 adds: Theorem 8 is now Lean-checked (Lean 4 / Mathlib, FTPower.lean): Fair Traversal for every connected Cayley graph of every group Gamma(A, k, z) = A u A tau (A finite abelian, tau a tau^-1 = ka, tau^2 = z, k^2 = 1 mod the exponent of A, kz = z) under condition (O), k = +-1 modulo the odd part of the exponent, with corollaries for explicit models of the semidihedral and modular 2-groups and, with k = -1, for the generalized dicyclic groups Dic(A, z) for every finite abelian A (Corollary 7'); the Lean theorem is the Left to Solve statement of Fair Traversal (PR #339) with a group labelling in place of vertex-transitivity and the same conclusion word for word. Still paper only and PRELIMINARY: the sharper form of Theorem 8, Corollary 8' for abstract groups, and Theorem 9 (generalized Petersen graphs). 
+  Version 1.3.0 added: Theorem 7 is now Lean-checked (Lean 4 / Mathlib, FTDihedral.lean) for every generalized
   dihedral group Dih(A), A finite abelian, and for Mathlib's dicyclic groups (QuaternionGroup n, including the
   generalized quaternion groups); the Lean theorems are the Left to Solve statement of Fair Traversal (PR #339) with
   a group labelling in place of vertex-transitivity and the same conclusion word for word; the generalized dicyclic
@@ -41,7 +42,7 @@ abstract: >-
   complete graphs, elementary abelian 2- and 3-groups and a product rule; the product rule is our Theorem 2, public
   earlier that day in v1.0.0, and #13005 appears to be independent work) and PR #14143 (amcolex, 23:16 UTC: a Lean
   proof of the finite abelian case by a different method, independent of and concurrent with our Theorem 5, whose Lean
-  proof compiled at about 23:15 UTC but was not public until this release; #14143 is the earliest public claim of that
+  proof compiled at about 23:15 UTC but was not public until v1.2.0; #14143 is the earliest public claim of that
   case we located, its CI pending when we checked). Credits for v1.2: Witte 1982 (Hamiltonian paths in Cayley graphs
   of these groups; not read, cited from Miraftab-Stavropoulos 2022), Zhou, Xu, Cui, Feng and Ding 2020 (even valency
   on Dih(Z_p) of order 2p follows from their Hamilton decompositions), Morris-Spiga-Verret 2015 (the dicyclic-to-dihedral
@@ -65,12 +66,12 @@ abstract: >-
   al. 1987, Zerovnik-Pisanski 1993, Rosenfeld 1974, Kong-Rosenfeld 1989, Watkins 1970, Boesch-Tindell 1984).
   Gillibert's own notes contain the cases of cycles and complete graphs. Written by Claude Code agents directed by the
   author, who is responsible for the work; Gemini 4 Neon and Fable contributed in brainstorms and refereeing, and
-  Astra 6.2 and Gemini 4 Neon reviewed the mathematics and each release independently.
-version: 1.3.0
+  Astra 6.2 and Gemini 4 Neon reviewed the mathematics and releases v1.0.0-v1.2.0 independently; v1.3.1 was reviewed by Astra 6.2.
+version: 1.3.1
 date-released: 2026-11-28
 license: Apache-2.0
 repository-code: "https://github.com/koolkao/gillibert-fair-traversal-abelian"
-keywords: [vertex-transitive graphs, generalized Petersen graphs, generalized dihedral groups, dicyclic groups, Cayley graphs, circulant graphs, Hamiltonian paths, Lovász conjecture, geodesics, Cartesian product, Weber set, Lean 4]
+keywords: [vertex-transitive graphs, generalized Petersen graphs, semidihedral groups, generalized dihedral groups, dicyclic groups, Cayley graphs, circulant graphs, Hamiltonian paths, Lovász conjecture, geodesics, Cartesian product, Weber set, Lean 4]
 references:
   - type: generic
     title: "The Fair Traversal Conjecture; The Geodesic Deletion Conjecture"
