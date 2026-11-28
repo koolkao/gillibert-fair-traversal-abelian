@@ -1,7 +1,7 @@
 import FTPower
 
 /-!
-# Theorem 9 in Lean (case m even, k² ≡ 1 mod m): generalized Petersen graphs (new in v1.4.0)
+# Theorem 9 in Lean: generalized Petersen graphs GP(m, k) with k² ≡ 1 (mod m) (new in v1.4.0; all m in v1.5.0)
 
 `gp m k` is GP(m, k) on `ZMod m × Bool` (`false`: outer O_x, `true`: inner I_x): rims O_x O_{x+1},
 I_x I_{x+k}, spokes O_x I_x. For k² ≡ 1 it is the Cayley graph of `Γ(ℤ_m, k, 0) = FTDih.Pw (ZMod m) k 0`
@@ -10,11 +10,14 @@ with `S = {ρ, ρ⁻¹, τ}` (ρ = ⟨1, 0⟩, τ = ⟨0, 1⟩), under the ident
 * The reduction of NOTE.md §9.1 (`ft_gp_of_word`): if some Hamiltonian word (a Hamiltonian path from 1
   given by its steps in S) has `3 · #τ ≥ 2m − 1` spokes, then GP(m, k) satisfies the #339 conclusion. The
   low path O_0 … O_{m−1} I_{m−1} … (one spoke) is `lowWord`; the two are mixed with `FTDih.assemble`.
-* For m even, the all-spoke Hamiltonian word comes from the alternating sequence of `FTDih.lemmaA`
-  (FTPower.lean, Lemma 8.A), not from the band paths of NOTE.md §9.2.
-* `ft_gp_even`: m ≥ 3 even and m ∣ k² − 1 ⇒ GP(m, k) satisfies the #339 conclusion.
+* m even (v1.4.0): the all-spoke Hamiltonian word comes from the alternating sequence of `FTDih.lemmaA`
+  (FTPower.lean, Lemma 8.A); `ft_gp_even`.
+* m odd (v1.5.0): if k ≡ 1 (mod m), Lemma 8.A (a) again (`ft_gp_of_alt`); otherwise d = gcd(1 + k, m) is odd
+  and ≥ 3, and the band word of NOTE.md §9.2 (B = (d − 3)/2 square bands and one hexagon band) has
+  (d − 1)m/d spokes (`ft_gp_band`); `ft_gp_odd`.
+* `ft_gp_cayley`: m ≥ 3 and m ∣ k² − 1 ⇒ GP(m, k) satisfies the #339 conclusion.
 
-Not covered here (paper only, NOTE.md §9): m odd with k² ≡ 1, k² ≡ −1 with m even, and GP(10, 2).
+Not covered here (paper only, NOTE.md §9): k² ≡ −1 with m even, and GP(10, 2).
 -/
 
 open Finset
@@ -549,3 +552,535 @@ end FTGP
 #print axioms FTGP.adj_iff
 #print axioms FTGP.lowWord_ham
 #print axioms FTGP.ft_gp_even
+
+/-!
+## m odd, k² ≡ 1 (mod m): the band path of NOTE.md §9.2 (new in v1.5.0)
+
+With `a = 1 + k`, `d = 2B + 3` (odd, ≥ 3), `m = d p`, `a = d e`, `gcd(e, p) = 1`, `p` odd, write
+`EO r n = O_{r − n a}` and `EI r n = I_{r − n a}`. Rows `r ∈ [0, d)` and `n mod p` determine a vertex
+(`keyO`, `keyI`). The word `fullW B` (B square bands on rows {2b, 2b+1}, then one hexagon band on the
+last three rows) is a Hamiltonian word from `1 = O_0` with `2p(B + 1)` spokes, and
+`3 · 2p(B + 1) ≥ 2m − 1`. With `ft_gp_of_word` this gives the #339 conclusion.
+-/
+
+
+namespace FTGP
+open FTDih
+
+section Band
+variable (m : ℕ) [NeZero m] (k : ℤ) [Fact (∀ a : ZMod m, k • k • a = a)]
+
+/-- `O_{r − n(1+k)}` -/
+def EO (r n : ℤ) : Γ m k := prot (((r - n * (1 + k) : ℤ)) : ZMod m)
+/-- `I_{r − n(1+k)}` -/
+def EI (r n : ℤ) : Γ m k := pref (((r - n * (1 + k) : ℤ)) : ZMod m)
+
+variable {m k}
+
+lemma EO_eq {r r' n n' : ℤ} (h1 : r = r') (h2 : n = n') : EO m k r n = EO m k r' n' := by
+  subst h1 h2; rfl
+lemma EI_eq {r r' n n' : ℤ} (h1 : r = r') (h2 : n = n') : EI m k r n = EI m k r' n' := by
+  subst h1 h2; rfl
+
+lemma EO_ne_EI (r n r' n' : ℤ) : EO m k r n ≠ EI m k r' n' := by
+  intro h; have := congrArg Pw.s h; simp [EO, EI] at this
+
+lemma EO_τ (r n : ℤ) : EO m k r n * τ m k = EI m k r n := by
+  unfold EO EI τ; rw [prot_mul_pref, add_zero]
+lemma EI_τ (r n : ℤ) : EI m k r n * τ m k = EO m k r n := by
+  unfold EO EI τ; rw [pref_mul_pref]; simp
+lemma EI_ρi (r n : ℤ) : EI m k r n * (ρ m k)⁻¹ = EI m k (r + 1) (n + 1) := by
+  rw [ρ_inv]; unfold EI; rw [pref_mul_prot]; congr 1; rw [ksmul]; push_cast; ring
+lemma EO_ρi (r n : ℤ) : EO m k r n * (ρ m k)⁻¹ = EO m k (r - 1) n := by
+  rw [ρ_inv]; unfold EO; rw [prot_mul_prot]; congr 1; push_cast; ring
+lemma EO_ρ (r n : ℤ) : EO m k r n * ρ m k = EO m k (r + 1) n := by
+  unfold EO ρ; rw [prot_mul_prot]; congr 1; push_cast; ring
+
+lemma EO_zero : EO m k 0 0 = 1 := by
+  rw [pw_ext_iff]; simp [EO]
+
+/-- the coordinate of `EO`/`EI` determines `r` (in `[0, d)`) and `n mod p` -/
+lemma key_core {d p : ℕ} {e : ℤ} (hm : (m : ℤ) = d * p) (he : 1 + k = d * e) (hcop : IsCoprime e (p : ℤ))
+    (hd : 0 < d) {r n r' n' : ℤ} (hr : 0 ≤ r ∧ r < d) (hr' : 0 ≤ r' ∧ r' < d)
+    (h : (((r - n * (1 + k) : ℤ)) : ZMod m) = (((r' - n' * (1 + k) : ℤ)) : ZMod m)) :
+    r = r' ∧ (p : ℤ) ∣ n - n' := by
+  have h0 : (((r - n * (1 + k)) - (r' - n' * (1 + k)) : ℤ) : ZMod m) = 0 := by
+    push_cast; push_cast at h; rw [h, sub_self]
+  have hdv := (ZMod.intCast_zmod_eq_zero_iff_dvd _ m).1 h0
+  rw [hm, he] at hdv
+  have hdr : (d : ℤ) ∣ r - r' := by
+    have h1 : (d : ℤ) ∣ (r - n * (d * e)) - (r' - n' * (d * e)) := dvd_trans (dvd_mul_right _ _) hdv
+    have e1 : (r - n * (d * e)) - (r' - n' * (d * e)) = (r - r') + (d : ℤ) * ((n' - n) * e) := by ring
+    rw [e1] at h1
+    have := dvd_sub h1 (dvd_mul_right (d : ℤ) ((n' - n) * e))
+    rwa [add_sub_cancel_right] at this
+  have hrr : r = r' := by
+    have := Int.eq_zero_of_abs_lt_dvd hdr (by rw [abs_lt]; constructor <;> omega)
+    omega
+  refine ⟨hrr, ?_⟩
+  subst hrr
+  have e2 : (r - n * (d * e)) - (r - n' * (d * e)) = (d : ℤ) * ((n' - n) * e) := by ring
+  rw [e2] at hdv
+  have hd0 : (d : ℤ) ≠ 0 := by exact_mod_cast hd.ne'
+  have h3 := Int.dvd_of_mul_dvd_mul_left hd0 hdv
+  have h4 : (p : ℤ) ∣ n' - n := hcop.symm.dvd_of_dvd_mul_right h3
+  rw [← dvd_neg, neg_sub]; exact h4
+
+lemma two_dvd_odd {p : ℕ} (hp : Odd p) {x : ℤ} (h : (p : ℤ) ∣ 2 * x) : (p : ℤ) ∣ x := by
+  obtain ⟨t, ht⟩ := hp
+  have hc : IsCoprime (p : ℤ) 2 := ⟨1, -(t : ℤ), by rw [ht]; push_cast; ring⟩
+  exact hc.dvd_of_dvd_mul_left h
+
+/-- distinctness of two outer (or two inner) vertices -/
+lemma ne_core {d p : ℕ} {e : ℤ} (hm : (m : ℤ) = d * p) (he : 1 + k = d * e) (hcop : IsCoprime e (p : ℤ))
+    (hd : 0 < d) (hpo : Odd p) {r n r' n' : ℤ} (c t : ℤ)
+    (H : 0 ≤ r ∧ r < d ∧ 0 ≤ r' ∧ r' < d ∧ (r ≠ r' ∨ ((c = 1 ∨ c = 2) ∧ n - n' = c * t ∧ t ≠ 0 ∧
+      -(p : ℤ) < t ∧ t < p)))
+    (h : (((r - n * (1 + k) : ℤ)) : ZMod m) = (((r' - n' * (1 + k) : ℤ)) : ZMod m)) : False := by
+  obtain ⟨h1, h2, h3, h4, h5⟩ := H
+  obtain ⟨hrr, hp⟩ := key_core hm he hcop hd ⟨h1, h2⟩ ⟨h3, h4⟩ h
+  rcases h5 with h5 | ⟨hc, hn, ht0, ht1, ht2⟩
+  · exact h5 hrr
+  · rw [hn] at hp
+    have hpt : (p : ℤ) ∣ t := by
+      rcases hc with rfl | rfl
+      · simpa using hp
+      · exact two_dvd_odd hpo hp
+    have := Int.eq_zero_of_abs_lt_dvd hpt (by rw [abs_lt]; constructor <;> omega)
+    exact ht0 this
+
+lemma neO {d p : ℕ} {e : ℤ} (hm : (m : ℤ) = d * p) (he : 1 + k = d * e) (hcop : IsCoprime e (p : ℤ))
+    (hd : 0 < d) (hpo : Odd p) {r n r' n' : ℤ} (c t : ℤ)
+    (H : 0 ≤ r ∧ r < d ∧ 0 ≤ r' ∧ r' < d ∧ (r ≠ r' ∨ ((c = 1 ∨ c = 2) ∧ n - n' = c * t ∧ t ≠ 0 ∧
+      -(p : ℤ) < t ∧ t < p)))
+    (h : EO m k r n = EO m k r' n') : False :=
+  ne_core hm he hcop hd hpo c t H (by have := congrArg Pw.r h; simpa [EO] using this)
+
+lemma neI {d p : ℕ} {e : ℤ} (hm : (m : ℤ) = d * p) (he : 1 + k = d * e) (hcop : IsCoprime e (p : ℤ))
+    (hd : 0 < d) (hpo : Odd p) {r n r' n' : ℤ} (c t : ℤ)
+    (H : 0 ≤ r ∧ r < d ∧ 0 ≤ r' ∧ r' < d ∧ (r ≠ r' ∨ ((c = 1 ∨ c = 2) ∧ n - n' = c * t ∧ t ≠ 0 ∧
+      -(p : ℤ) < t ∧ t < p)))
+    (h : EI m k r n = EI m k r' n') : False :=
+  ne_core hm he hcop hd hpo c t H (by have := congrArg Pw.r h; simpa [EI] using this)
+
+lemma EO_period {d p : ℕ} {e : ℤ} (hm : (m : ℤ) = d * p) (he : 1 + k = d * e) (r n : ℤ) :
+    EO m k r (n + p) = EO m k r n := by
+  unfold EO; congr 1
+  have h0 : ((((p : ℤ) * (1 + k)) : ℤ) : ZMod m) = 0 := by
+    rw [ZMod.intCast_zmod_eq_zero_iff_dvd, he, hm]
+    exact ⟨e, by ring⟩
+  have : ((r - (n + p) * (1 + k) : ℤ) : ZMod m) = ((r - n * (1 + k) : ℤ) : ZMod m) -
+      ((((p : ℤ) * (1 + k)) : ℤ) : ZMod m) := by push_cast; ring
+  rw [this, h0, sub_zero]
+
+variable (m k)
+
+/-- square band word, `i` periods; the last period ends with the connector ρ -/
+def sqW : ℕ → List (Γ m k)
+  | 0 => []
+  | 1 => [τ m k, (ρ m k)⁻¹, τ m k, ρ m k]
+  | i + 2 => [τ m k, (ρ m k)⁻¹, τ m k, (ρ m k)⁻¹] ++ sqW (i + 1)
+
+/-- hexagon band word, `i` periods; the last letter is dropped -/
+def hexW : ℕ → List (Γ m k)
+  | 0 => []
+  | 1 => [τ m k, (ρ m k)⁻¹, (ρ m k)⁻¹, τ m k, (ρ m k)⁻¹]
+  | i + 2 => [τ m k, (ρ m k)⁻¹, (ρ m k)⁻¹, τ m k, (ρ m k)⁻¹, (ρ m k)⁻¹] ++ hexW (i + 1)
+
+/-- square band vertices -/
+def sqL (r : ℤ) : ℤ → ℕ → List (Γ m k)
+  | _, 0 => []
+  | n, i + 1 => [EO m k r n, EI m k r n, EI m k (r + 1) (n + 1), EO m k (r + 1) (n + 1)] ++ sqL r (n + 1) i
+
+/-- hexagon band vertices -/
+def hexL (r : ℤ) : ℤ → ℕ → List (Γ m k)
+  | _, 0 => []
+  | n, i + 1 => [EO m k r n, EI m k r n, EI m k (r + 1) (n + 1), EI m k (r + 2) (n + 2), EO m k (r + 2) (n + 2),
+      EO m k (r + 1) (n + 2)] ++ hexL r (n + 2) i
+
+variable {m k}
+
+lemma sq_verts (r : ℤ) : ∀ (i : ℕ) (n : ℤ) (rest : List (Γ m k)),
+    verts (EO m k r n) (sqW m k (i + 1) ++ rest) = sqL m k r n (i + 1) ++ verts (EO m k (r + 2) (n + (i + 1))) rest
+  | 0, n, rest => by
+    simp only [sqW, sqL, List.cons_append, List.nil_append, List.append_nil, verts_cons, EO_τ, EI_ρi, EI_τ,
+      EO_ρ]
+    simp only [List.cons.injEq, true_and]
+    congr 1; apply EO_eq <;> push_cast <;> ring
+  | i + 1, n, rest => by
+    have ih := sq_verts r i (n + 1) rest
+    simp only [sqW, sqL, List.cons_append, List.nil_append, List.append_assoc, verts_cons, EO_τ, EI_ρi, EI_τ,
+      EO_ρi] at ih ⊢
+    rw [show EO m k (r + 1 - 1) (n + 1) = EO m k r (n + 1) from EO_eq (by ring) rfl, ih,
+      show n + 1 + ((i : ℤ) + 1) = n + (((i + 1 : ℕ) : ℤ) + 1) by push_cast; ring]
+
+lemma hex_verts (r : ℤ) : ∀ (i : ℕ) (n : ℤ), verts (EO m k r n) (hexW m k (i + 1)) = hexL m k r n (i + 1)
+  | 0, n => by
+    simp only [hexW, hexL, List.cons_append, List.nil_append, List.append_nil, verts_cons, verts_nil, EO_τ,
+      EI_ρi, EI_τ, EO_ρi, List.cons.injEq, true_and, and_true]
+    refine ⟨EI_eq (by ring) (by ring), EO_eq (by ring) (by ring), EO_eq (by ring) (by ring)⟩
+  | i + 1, n => by
+    have ih := hex_verts r i (n + 2)
+    simp only [hexW, hexL, List.cons_append, List.nil_append, verts_cons, EO_τ, EI_ρi, EI_τ, EO_ρi] at ih ⊢
+    rw [show EO m k (r + 1 + 1 - 1 - 1) (n + 1 + 1) = EO m k r (n + 2) from EO_eq (by ring) (by ring), ih]
+    simp only [List.cons.injEq, true_and]
+    refine ⟨EI_eq (by ring) (by ring), EO_eq (by ring) (by ring), EO_eq (by ring) (by ring), trivial⟩
+
+variable (m k)
+
+/-- the whole word: `B` square bands, then the hexagon band -/
+def fullW (p : ℕ) : ℕ → List (Γ m k)
+  | 0 => hexW m k p
+  | b + 1 => sqW m k p ++ fullW p b
+
+/-- the whole vertex list, from row `r` -/
+def fullL (p : ℕ) : ℤ → ℕ → List (Γ m k)
+  | r, 0 => hexL m k r 0 p
+  | r, b + 1 => sqL m k r 0 p ++ fullL p (r + 2) b
+
+variable {m k}
+
+lemma full_verts {d p : ℕ} {e : ℤ} (hm : (m : ℤ) = d * p) (he : 1 + k = d * e) (hp : 0 < p) :
+    ∀ (B : ℕ) (r : ℤ), verts (EO m k r 0) (fullW m k p B) = fullL m k p r B
+  | 0, r => by
+    obtain ⟨i, rfl⟩ : ∃ i, p = i + 1 := ⟨p - 1, by omega⟩
+    exact hex_verts r i 0
+  | b + 1, r => by
+    obtain ⟨i, hi⟩ : ∃ i, p = i + 1 := ⟨p - 1, by omega⟩
+    simp only [fullW, fullL]
+    rw [hi, sq_verts r i 0, ← hi]
+    have : EO m k (r + 2) (0 + ((i : ℤ) + 1)) = EO m k (r + 2) 0 := by
+      have h := EO_period hm he (r + 2) 0
+      rw [hi] at h; push_cast at h; simpa using h
+    rw [this, full_verts hm he hp b (r + 2)]
+
+/-! ### membership -/
+
+lemma mem_sqL (r : ℤ) : ∀ (i : ℕ) (n : ℤ) (x : Γ m k), x ∈ sqL m k r n i →
+    ∃ j : ℕ, j < i ∧ (x = EO m k r (n + j) ∨ x = EI m k r (n + j) ∨ x = EI m k (r + 1) (n + j + 1) ∨
+      x = EO m k (r + 1) (n + j + 1))
+  | 0, n, x, h => by simp [sqL] at h
+  | i + 1, n, x, h => by
+    simp only [sqL, List.cons_append, List.nil_append, List.mem_cons] at h
+    rcases h with h | h | h | h | h
+    · exact ⟨0, by omega, Or.inl (by rw [h]; simp)⟩
+    · exact ⟨0, by omega, Or.inr (Or.inl (by rw [h]; simp))⟩
+    · exact ⟨0, by omega, Or.inr (Or.inr (Or.inl (by rw [h]; simp)))⟩
+    · exact ⟨0, by omega, Or.inr (Or.inr (Or.inr (by rw [h]; simp)))⟩
+    · obtain ⟨j, hj, hx⟩ := mem_sqL r i (n + 1) x h
+      refine ⟨j + 1, by omega, ?_⟩
+      rcases hx with h | h | h | h
+      · exact Or.inl (h.trans (EO_eq rfl (by push_cast; ring)))
+      · exact Or.inr (Or.inl (h.trans (EI_eq rfl (by push_cast; ring))))
+      · exact Or.inr (Or.inr (Or.inl (h.trans (EI_eq rfl (by push_cast; ring)))))
+      · exact Or.inr (Or.inr (Or.inr (h.trans (EO_eq rfl (by push_cast; ring)))))
+
+lemma mem_hexL (r : ℤ) : ∀ (i : ℕ) (n : ℤ) (x : Γ m k), x ∈ hexL m k r n i →
+    ∃ j : ℕ, j < i ∧ (x = EO m k r (n + 2 * j) ∨ x = EI m k r (n + 2 * j) ∨
+      x = EI m k (r + 1) (n + 2 * j + 1) ∨ x = EI m k (r + 2) (n + 2 * j + 2) ∨
+      x = EO m k (r + 2) (n + 2 * j + 2) ∨ x = EO m k (r + 1) (n + 2 * j + 2))
+  | 0, n, x, h => by simp [hexL] at h
+  | i + 1, n, x, h => by
+    simp only [hexL, List.cons_append, List.nil_append, List.mem_cons] at h
+    rcases h with h | h | h | h | h | h | h
+    · exact ⟨0, by omega, Or.inl (by rw [h]; simp)⟩
+    · exact ⟨0, by omega, Or.inr (Or.inl (by rw [h]; simp))⟩
+    · exact ⟨0, by omega, Or.inr (Or.inr (Or.inl (by rw [h]; simp)))⟩
+    · exact ⟨0, by omega, Or.inr (Or.inr (Or.inr (Or.inl (by rw [h]; simp))))⟩
+    · exact ⟨0, by omega, Or.inr (Or.inr (Or.inr (Or.inr (Or.inl (by rw [h]; simp)))))⟩
+    · exact ⟨0, by omega, Or.inr (Or.inr (Or.inr (Or.inr (Or.inr (by rw [h]; simp)))))⟩
+    · obtain ⟨j, hj, hx⟩ := mem_hexL r i (n + 2) x h
+      refine ⟨j + 1, by omega, ?_⟩
+      rcases hx with h | h | h | h | h | h
+      · exact Or.inl (h.trans (EO_eq rfl (by push_cast; ring)))
+      · exact Or.inr (Or.inl (h.trans (EI_eq rfl (by push_cast; ring))))
+      · exact Or.inr (Or.inr (Or.inl (h.trans (EI_eq rfl (by push_cast; ring)))))
+      · exact Or.inr (Or.inr (Or.inr (Or.inl (h.trans (EI_eq rfl (by push_cast; ring))))))
+      · exact Or.inr (Or.inr (Or.inr (Or.inr (Or.inl (h.trans (EO_eq rfl (by push_cast; ring)))))))
+      · exact Or.inr (Or.inr (Or.inr (Or.inr (Or.inr (h.trans (EO_eq rfl (by push_cast; ring)))))))
+
+/-- rows of `fullL` -/
+lemma mem_fullL (p : ℕ) : ∀ (B : ℕ) (r : ℤ) (x : Γ m k), x ∈ fullL m k p r B →
+    ∃ r' n : ℤ, r ≤ r' ∧ r' ≤ r + 2 * B + 2 ∧ (x = EO m k r' n ∨ x = EI m k r' n)
+  | 0, r, x, h => by
+    simp only [fullL] at h
+    obtain ⟨j, -, hx⟩ := mem_hexL r p 0 x h
+    rcases hx with hx | hx | hx | hx | hx | hx
+    · exact ⟨_, _, le_rfl, by omega, Or.inl hx⟩
+    · exact ⟨_, _, le_rfl, by omega, Or.inr hx⟩
+    · exact ⟨_, _, by omega, by omega, Or.inr hx⟩
+    · exact ⟨_, _, by omega, by omega, Or.inr hx⟩
+    · exact ⟨_, _, by omega, by omega, Or.inl hx⟩
+    · exact ⟨_, _, by omega, by omega, Or.inl hx⟩
+  | b + 1, r, x, h => by
+    simp only [fullL, List.mem_append] at h
+    rcases h with h | h
+    · obtain ⟨j, -, hx⟩ := mem_sqL r p 0 x h
+      rcases hx with hx | hx | hx | hx
+      · exact ⟨_, _, le_rfl, by omega, Or.inl hx⟩
+      · exact ⟨_, _, le_rfl, by omega, Or.inr hx⟩
+      · exact ⟨_, _, by omega, by push_cast; omega, Or.inr hx⟩
+      · exact ⟨_, _, by omega, by push_cast; omega, Or.inl hx⟩
+    · obtain ⟨r', n, h1, h2, hx⟩ := mem_fullL p b (r + 2) x h
+      exact ⟨r', n, by omega, by push_cast; omega, hx⟩
+
+/-! ### distinctness -/
+
+section Distinct
+variable {d p : ℕ} {e : ℤ} (hm : (m : ℤ) = d * p) (he : 1 + k = d * e) (hcop : IsCoprime e (p : ℤ))
+  (hd : 0 < d) (hpo : Odd p)
+include hm he hcop hd hpo
+
+lemma sqL_nodup (r : ℤ) (hr0 : 0 ≤ r) (hr1 : r + 1 < d) :
+    ∀ (i : ℕ) (n : ℤ), i ≤ p → (sqL m k r n i).Nodup
+  | 0, n, _ => by simp [sqL]
+  | i + 1, n, hi => by
+    have ih := sqL_nodup r hr0 hr1 i (n + 1) (by omega)
+    simp only [sqL, List.cons_append, List.nil_append, List.nodup_cons, List.mem_cons, not_or]
+    refine ⟨⟨?_, ?_, ?_, ?_⟩, ⟨?_, ?_, ?_⟩, ⟨?_, ?_⟩, ⟨?_, ih⟩⟩
+    · intro h; exact EO_ne_EI _ _ _ _ h
+    · intro h; exact EO_ne_EI _ _ _ _ h
+    · intro h; exact neO hm he hcop hd hpo 1 0 (by omega) h
+    · intro hx
+      obtain ⟨j, hj, hx⟩ := mem_sqL r i (n + 1) _ hx
+      rcases hx with h | h | h | h
+      · exact neO hm he hcop hd hpo 1 (-((j : ℤ) + 1)) (by omega) h
+      · exact EO_ne_EI _ _ _ _ h
+      · exact EO_ne_EI _ _ _ _ h
+      · exact neO hm he hcop hd hpo 1 0 (by omega) h
+    · intro h; exact neI hm he hcop hd hpo 1 0 (by omega) h
+    · intro h; exact EO_ne_EI _ _ _ _ h.symm
+    · intro hx
+      obtain ⟨j, hj, hx⟩ := mem_sqL r i (n + 1) _ hx
+      rcases hx with h | h | h | h
+      · exact EO_ne_EI _ _ _ _ h.symm
+      · exact neI hm he hcop hd hpo 1 (-((j : ℤ) + 1)) (by omega) h
+      · exact neI hm he hcop hd hpo 1 0 (by omega) h
+      · exact EO_ne_EI _ _ _ _ h.symm
+    · intro h; exact EO_ne_EI _ _ _ _ h.symm
+    · intro hx
+      obtain ⟨j, hj, hx⟩ := mem_sqL r i (n + 1) _ hx
+      rcases hx with h | h | h | h
+      · exact EO_ne_EI _ _ _ _ h.symm
+      · exact neI hm he hcop hd hpo 1 0 (by omega) h
+      · exact neI hm he hcop hd hpo 1 (-((j : ℤ) + 1)) (by omega) h
+      · exact EO_ne_EI _ _ _ _ h.symm
+    · intro hx
+      obtain ⟨j, hj, hx⟩ := mem_sqL r i (n + 1) _ hx
+      rcases hx with h | h | h | h
+      · exact neO hm he hcop hd hpo 1 0 (by omega) h
+      · exact EO_ne_EI _ _ _ _ h
+      · exact EO_ne_EI _ _ _ _ h
+      · exact neO hm he hcop hd hpo 1 (-((j : ℤ) + 1)) (by omega) h
+
+lemma hexL_nodup (r : ℤ) (hr0 : 0 ≤ r) (hr1 : r + 2 < d) :
+    ∀ (i : ℕ) (n : ℤ), i ≤ p → (hexL m k r n i).Nodup
+  | 0, n, _ => by simp [hexL]
+  | i + 1, n, hi => by
+    have ih := hexL_nodup r hr0 hr1 i (n + 2) (by omega)
+    simp only [hexL, List.cons_append, List.nil_append, List.nodup_cons, List.mem_cons, not_or]
+    refine ⟨⟨?_, ?_, ?_, ?_, ?_, ?_⟩, ⟨?_, ?_, ?_, ?_, ?_⟩, ⟨?_, ?_, ?_, ?_⟩, ⟨?_, ?_, ?_⟩, ⟨?_, ?_⟩,
+      ⟨?_, ih⟩⟩
+    all_goals first
+      | (intro h; first
+          | exact EO_ne_EI _ _ _ _ h
+          | exact EO_ne_EI _ _ _ _ h.symm
+          | exact neO hm he hcop hd hpo 1 0 (by omega) h
+          | exact neI hm he hcop hd hpo 1 0 (by omega) h)
+      | (intro hx
+         obtain ⟨j, hj, hx⟩ := mem_hexL r i (n + 2) _ hx
+         rcases hx with h | h | h | h | h | h <;> first
+          | exact EO_ne_EI _ _ _ _ h
+          | exact EO_ne_EI _ _ _ _ h.symm
+          | exact neO hm he hcop hd hpo 2 (-((j : ℤ) + 1)) (by omega) h
+          | exact neI hm he hcop hd hpo 2 (-((j : ℤ) + 1)) (by omega) h)
+
+lemma fullL_nodup : ∀ (B : ℕ) (r : ℤ), 0 ≤ r → r + 2 * B + 2 < d → (fullL m k p r B).Nodup
+  | 0, r, h0, h1 => by
+    simp only [fullL]; exact hexL_nodup hm he hcop hd hpo r h0 (by omega) p 0 le_rfl
+  | b + 1, r, h0, h1 => by
+    simp only [fullL]
+    rw [List.nodup_append]
+    refine ⟨sqL_nodup hm he hcop hd hpo r h0 (by push_cast at h1; omega) p 0 le_rfl,
+      fullL_nodup b (r + 2) (by omega) (by push_cast at h1 ⊢; omega), ?_⟩
+    intro x hx y hy hxy
+    subst hxy
+    obtain ⟨j, -, hx⟩ := mem_sqL r p 0 x hx
+    obtain ⟨r', n', h1', h2', hy⟩ := mem_fullL p b (r + 2) x hy
+    push_cast at h1
+    rcases hx with hx | hx | hx | hx <;> rcases hy with hy | hy <;> rw [hx] at hy <;> first
+      | exact EO_ne_EI _ _ _ _ hy
+      | exact EO_ne_EI _ _ _ _ hy.symm
+      | exact neO hm he hcop hd hpo 1 0 (by omega) hy
+      | exact neI hm he hcop hd hpo 1 0 (by omega) hy
+
+end Distinct
+
+/-! ### counts -/
+
+lemma sqL_length (r : ℤ) : ∀ (i : ℕ) (n : ℤ), (sqL m k r n i).length = 4 * i
+  | 0, _ => rfl
+  | i + 1, n => by simp only [sqL, List.length_append, sqL_length r i (n + 1)]; simp; ring
+
+lemma hexL_length (r : ℤ) : ∀ (i : ℕ) (n : ℤ), (hexL m k r n i).length = 6 * i
+  | 0, _ => rfl
+  | i + 1, n => by simp only [hexL, List.length_append, hexL_length r i (n + 2)]; simp; ring
+
+lemma fullL_length (p : ℕ) : ∀ (B : ℕ) (r : ℤ), (fullL m k p r B).length = 4 * p * B + 6 * p
+  | 0, r => by simp only [fullL, hexL_length]; ring
+  | b + 1, r => by simp only [fullL, List.length_append, sqL_length, fullL_length p b]; ring
+
+lemma sqW_count : ∀ i : ℕ, (sqW m k i).count (τ m k) = 2 * i
+  | 0 => rfl
+  | 1 => by simp [sqW, List.count_cons, ρ_ne_τ, ρinv_ne_τ]
+  | i + 2 => by
+    simp only [sqW, List.count_append, sqW_count (i + 1)]
+    simp [List.count_cons, ρ_ne_τ, ρinv_ne_τ]; ring
+
+lemma hexW_count : ∀ i : ℕ, (hexW m k i).count (τ m k) = 2 * i
+  | 0 => rfl
+  | 1 => by simp [hexW, List.count_cons, ρ_ne_τ, ρinv_ne_τ]
+  | i + 2 => by
+    simp only [hexW, List.count_append, hexW_count (i + 1)]
+    simp [List.count_cons, ρ_ne_τ, ρinv_ne_τ]; ring
+
+lemma fullW_count (p : ℕ) : ∀ B : ℕ, (fullW m k p B).count (τ m k) = 2 * p * B + 2 * p
+  | 0 => by simp only [fullW, hexW_count]; ring
+  | b + 1 => by simp only [fullW, List.count_append, sqW_count, fullW_count p b]; ring
+
+lemma sqW_S : ∀ i, ∀ x ∈ sqW m k i, x ∈ Sg m k
+  | 0 => by simp [sqW]
+  | 1 => by intro x hx; simp only [sqW, List.mem_cons, List.mem_singleton, List.not_mem_nil, or_false] at hx
+            rw [mem_Sg']; tauto
+  | i + 2 => by
+    intro x hx
+    simp only [sqW, List.mem_append, List.mem_cons, List.not_mem_nil, or_false] at hx
+    rcases hx with hx | hx
+    · rw [mem_Sg']; tauto
+    · exact sqW_S (i + 1) x hx
+
+lemma hexW_S : ∀ i, ∀ x ∈ hexW m k i, x ∈ Sg m k
+  | 0 => by simp [hexW]
+  | 1 => by intro x hx; simp only [hexW, List.mem_cons, List.mem_singleton, List.not_mem_nil, or_false] at hx
+            rw [mem_Sg']; tauto
+  | i + 2 => by
+    intro x hx
+    simp only [hexW, List.mem_append, List.mem_cons, List.not_mem_nil, or_false] at hx
+    rcases hx with hx | hx
+    · rw [mem_Sg']; tauto
+    · exact hexW_S (i + 1) x hx
+
+lemma fullW_S (p : ℕ) : ∀ B, ∀ x ∈ fullW m k p B, x ∈ Sg m k
+  | 0 => hexW_S p
+  | b + 1 => by
+    intro x hx
+    simp only [fullW, List.mem_append] at hx
+    rcases hx with hx | hx
+    · exact sqW_S p x hx
+    · exact fullW_S p b x hx
+
+variable (m k)
+
+/-- **Band case.** `m = (2B + 3) p`, `1 + k = (2B + 3) e`, `gcd(e, p) = 1`, `p` odd: GP(m, k) satisfies the
+#339 conclusion. -/
+theorem ft_gp_band (hm3 : 3 ≤ m) (B p : ℕ) (e : ℤ) (hm : (m : ℤ) = (2 * B + 3 : ℕ) * p)
+    (he : 1 + k = (2 * B + 3 : ℕ) * e) (hcop : IsCoprime e (p : ℤ)) (hpo : Odd p) :
+    ∃ (r k' : ℕ), 0 < r ∧ 0 < k' ∧
+      ∃ (a b : Fin r → ZMod m × Bool) (P : ∀ i, (gp m k).Walk (a i) (b i)),
+        (∀ i, (P i).IsHamiltonian) ∧
+        ∀ e ∈ (gp m k).edgeSet, (Finset.univ.filter fun i => e ∈ (P i).edges).card = k' := by
+  have hp : 0 < p := by obtain ⟨t, ht⟩ := hpo; omega
+  have hd : 0 < 2 * B + 3 := by omega
+  have hv := full_verts (m := m) (k := k) hm he hp B 0
+  rw [EO_zero] at hv
+  have hnd : (verts 1 (fullW m k p B)).Nodup := by
+    rw [hv]; exact fullL_nodup hm he hcop hd hpo B 0 le_rfl (by push_cast; omega)
+  have hmN : m = (2 * B + 3) * p := by exact_mod_cast hm
+  have hall : ∀ g, g ∈ verts 1 (fullW m k p B) := by
+    refine all_of_nodup _ hnd ?_
+    rw [hv, fullL_length, card_Γ, hmN]; ring
+  refine ft_gp_of_word m k hm3 (fullW m k p B) (fullW_S p B) hnd hall ?_
+  rw [fullW_count, hmN]
+  have : 2 * ((2 * B + 3) * p) ≤ 3 * (2 * p * B + 2 * p) + 1 := by nlinarith
+  omega
+
+end Band
+
+/-- An alternating sequence for `(m, k)` gives the #339 conclusion (the end of `ft_gp_even`). -/
+theorem ft_gp_of_alt (m : ℕ) [NeZero m] (k : ℤ) [Fact (∀ a : ZMod m, k • k • a = a)] (hm : 3 ≤ m)
+    (c : ℕ → ℤ) (hc : IsAlt k m c) :
+    ∃ (r k' : ℕ), 0 < r ∧ 0 < k' ∧
+      ∃ (a b : Fin r → ZMod m × Bool) (P : ∀ i, (gp m k).Walk (a i) (b i)),
+        (∀ i, (P i).IsHamiltonian) ∧
+        ∀ e ∈ (gp m k).edgeSet, (Finset.univ.filter fun i => e ∈ (P i).edges).card = k' := by
+  have h0 : gv m k c 0 = 1 := by
+    have he0 : Even 0 := ⟨0, rfl⟩
+    unfold gv; rw [if_pos he0, hc.1, Int.cast_zero]; rfl
+  have hv := verts_aw hc (m - 1) 0
+  rw [h0] at hv
+  have hnd : (verts 1 (aw m k c 0 (m - 1))).Nodup := by
+    rw [hv]; exact bl_nodup hc (m - 1) 0 (by omega)
+  have hall : ∀ g, g ∈ verts 1 (aw m k c 0 (m - 1)) := by
+    refine all_of_nodup _ hnd ?_
+    rw [length_verts, length_aw, card_Γ]; omega
+  refine ft_gp_of_word m k hm (aw m k c 0 (m - 1)) (aw_S m k c (m - 1) 0) hnd hall ?_
+  rw [aw_count m k c hm]; omega
+
+/-- **Theorem 9, case m odd, k² ≡ 1 (mod m).** -/
+theorem ft_gp_odd (m : ℕ) [NeZero m] (k : ℤ) (hm : 3 ≤ m) (ho : Odd m) (hk : (m : ℤ) ∣ k * k - 1) :
+    ∃ (r k' : ℕ), 0 < r ∧ 0 < k' ∧
+      ∃ (a b : Fin r → ZMod m × Bool) (P : ∀ i, (gp m k).Walk (a i) (b i)),
+        (∀ i, (P i).IsHamiltonian) ∧
+        ∀ e ∈ (gp m k).edgeSet, (Finset.univ.filter fun i => e ∈ (P i).edges).card = k' := by
+  haveI : Fact (∀ a : ZMod m, k • k • a = a) := ⟨fun a => by
+    rw [smul_smul, zsmul_eq_mul]
+    have : ((k * k : ℤ) : ZMod m) = 1 := by
+      have h := (ZMod.intCast_zmod_eq_zero_iff_dvd (k * k - 1) m).2 hk
+      push_cast at h ⊢; linear_combination h
+    rw [this, one_mul]⟩
+  set d := Int.gcd (1 + k) m with hddef
+  have hdk : (d : ℤ) ∣ 1 + k := Int.gcd_dvd_left _ _
+  have hdm : (d : ℤ) ∣ (m : ℤ) := Int.gcd_dvd_right _ _
+  have hd0 : 0 < d := Int.gcd_pos_of_ne_zero_right _ (by exact_mod_cast (NeZero.ne m))
+  obtain ⟨p, hp⟩ : d ∣ m := by exact_mod_cast hdm
+  obtain ⟨e, he⟩ := hdk
+  have hcop : Int.gcd e p = 1 := by
+    have h1 : Int.gcd (1 + k) m = Int.gcd ((d : ℤ) * e) ((d : ℤ) * p) := by
+      rw [← he, hp]; push_cast; rfl
+    rw [Int.gcd_mul_left, Int.natAbs_natCast, ← hddef] at h1
+    have : d * 1 = d * Int.gcd e p := by rw [mul_one]; exact h1
+    exact (Nat.eq_of_mul_eq_mul_left hd0 this).symm
+  have hdo : Odd d := Odd.of_dvd_nat ho ⟨p, hp⟩
+  have hpo : Odd p := Odd.of_dvd_nat ho ⟨d, by rw [hp, mul_comm]⟩
+  by_cases hd1 : d = 1
+  · -- k ≡ 1 (mod m): an alternating sequence (Lemma 8.A (a))
+    have hc1 : IsCoprime (m : ℤ) (1 + k) := by
+      rw [Int.isCoprime_iff_gcd_eq_one, Int.gcd_comm, ← hddef, hd1]
+    have hk' : (m : ℤ) ∣ (k - 1) * (1 + k) := by
+      have : (k - 1) * (1 + k) = k * k - 1 := by ring
+      rw [this]; exact hk
+    have hk1 : (m : ℤ) ∣ k - 1 := hc1.dvd_of_dvd_mul_right hk'
+    obtain ⟨c, hc⟩ := lemmaA k m (by omega) (Or.inl ⟨1, Or.inl rfl, hk1⟩)
+    exact ft_gp_of_alt m k hm c hc
+  · obtain ⟨B, hB⟩ : ∃ B, d = 2 * B + 3 := by
+      obtain ⟨t, ht⟩ := hdo
+      exact ⟨t - 1, by omega⟩
+    refine ft_gp_band m k hm B p e ?_ ?_ (Int.isCoprime_iff_gcd_eq_one.2 hcop) hpo
+    · rw [← hB]; exact_mod_cast hp
+    · rw [← hB]; exact he
+
+/-- **Theorem 9 for every Cayley generalized Petersen graph**: m ≥ 3 and k² ≡ 1 (mod m). -/
+theorem ft_gp_cayley (m : ℕ) [NeZero m] (k : ℤ) (hm : 3 ≤ m) (hk : (m : ℤ) ∣ k * k - 1) :
+    ∃ (r k' : ℕ), 0 < r ∧ 0 < k' ∧
+      ∃ (a b : Fin r → ZMod m × Bool) (P : ∀ i, (gp m k).Walk (a i) (b i)),
+        (∀ i, (P i).IsHamiltonian) ∧
+        ∀ e ∈ (gp m k).edgeSet, (Finset.univ.filter fun i => e ∈ (P i).edges).card = k' := by
+  rcases Nat.even_or_odd m with he | ho
+  · exact ft_gp_even m k hm he hk
+  · exact ft_gp_odd m k hm ho hk
+
+end FTGP
+
+#print axioms FTGP.ft_gp_band
+#print axioms FTGP.ft_gp_odd
+#print axioms FTGP.ft_gp_cayley

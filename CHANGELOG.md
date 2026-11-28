@@ -2,7 +2,21 @@
 
 Zenodo concept DOI (all versions): [10.5281/zenodo.24605477](https://doi.org/10.5281/zenodo.24605477).
 
-## v1.4.1 (28 November 2026)
+## v1.5.0 (28 November 2026)
+
+- **Theorem 9 is Lean-checked for every Cayley generalized Petersen graph** (k² ≡ 1 (mod m), m ≥ 3):
+  `FTGP.ft_gp_cayley`. New in `FTGP.lean` (now 1,086 lines): the odd case `FTGP.ft_gp_odd` — if gcd(1 + k, m) = 1
+  then k ≡ 1 and Lemma 8.A (a) applies (`ft_gp_of_alt`); otherwise the band word of `NOTE.md` §9.2 (`ft_gp_band`:
+  B square bands and one hexagon band, d = 2B + 3, with (d − 1)m/d spokes). Axioms: `propext`, `Classical.choice`,
+  `Quot.sound`.
+- `Check.lean` §9: `theorem9_odd`, `theorem9_cayley`, an elaborator check of `FTGP.ft_gp_cayley`'s type, non-vacuity
+  on GP(5, 1) and GP(15, 4) (and vertex-transitivity of GP(15, 4)).
+- `NOTE.md` §9.7 (the odd case), status table, §9, §11, §12; README, CITATION.cff, .zenodo.json (isNewVersionOf
+  v1.4.1, doi:10.5281/zenodo.24618992); BUILD-LOG.txt.
+- **Unchanged and still preliminary, paper only:** Theorem 9 for k² ≡ −1 with m even, and for GP(10, 2); k² ≡ −1 with
+  m odd is open here (nine computer-settled graphs).
+
+## v1.4.1 (28 November 2026), doi:10.5281/zenodo.24618992
 
 Corrections from the Astra 6.2 and Gemini 4 Neon reviews of v1.4.0 (`reviews/prepub-v1.4.0-astra-6.2.md`,
 `reviews/prepub-v1.4.0-gemini-4-neon.md`; `REVIEW-RESPONSES.md` round 11). No theorem and no Lean file changed.
