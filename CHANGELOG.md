@@ -2,7 +2,15 @@
 
 Zenodo concept DOI (all versions): [10.5281/zenodo.24605477](https://doi.org/10.5281/zenodo.24605477).
 
-## v1.8.1 (28 November 2026)
+## v1.8.2 (28 November 2026)
+
+- **Proposition 9.6 (new; preliminary, paper only):** Fair Traversal for GP(a² + 4, −a/2), a odd ≥ 5 (`NOTE.md` §9.4),
+  a third infinite family in the open case k² ≡ −1, m odd. One-rim-run construction with explicit ends (from our
+  searches); proof by Fable (`reviews/gp-family3-fable-*.md`, with errata); `code/gp/gp_family3.py` (+ `.out`) checks
+  all odd a ≤ 151; refereed by Astra 6.2 (`reviews/gp-family3-astra-6.2.md`, CORRECT after two wording fixes).
+- **Lean unchanged from v1.8.0; BUILD-LOG.txt is the v1.8.0 build.** isNewVersionOf v1.8.1 (10.5281/zenodo.24622814).
+
+## v1.8.1 (28 November 2026), doi:10.5281/zenodo.24622814
 
 Corrections from the Astra 6.2 and Gemini 4 Neon reviews of v1.8.0 (`reviews/prepub-v1.8.0-*.md`; `REVIEW-RESPONSES.md`
 round 15). No theorem changed. **Lean unchanged from v1.8.0; BUILD-LOG.txt is the v1.8.0 build.**

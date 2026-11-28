@@ -1,7 +1,11 @@
 # Partial results on Gillibert's vertex-transitive graph conjectures: Fair Traversal and Geodesic Deletion for abelian Cayley graphs (partly Lean-checked)
 
-Ming-Chih Kao (Stanford University). Version 1.8.1, 28 November 2026 (v1.0.0 and v1.1.0: 27 November 2026; v1.2.0 to
-v1.8.0: 28 November 2026).
+Ming-Chih Kao (Stanford University). Version 1.8.2, 28 November 2026 (v1.0.0 and v1.1.0: 27 November 2026; v1.2.0 to
+v1.8.1: 28 November 2026).
+
+**New in v1.8.2:** **Proposition 9.6** (preliminary, paper only; proof by Fable, refereed by Astra 6.2): Fair Traversal
+for GP(a² + 4, −a/2), a odd ≥ 5 (m = 29, 53, 85, 125, …), a third infinite family in the open case k² ≡ −1, m odd
+(the case b = 2 of m = a² + b²), by the one-rim-run construction with explicit ends. Lean files unchanged from v1.8.0.
 
 **New in v1.8.1:** corrections from the Astra 6.2 and Gemini 4 Neon reviews of v1.8.0 (`REVIEW-RESPONSES.md` round 15):
 `code/gp/verify_certs.py` now checks the exact vertex set (the v1.8.0 script accepted malformed paths; all 47 published
@@ -1471,8 +1475,8 @@ is elementary and does not use §§7–8.
 - for GP(10, 2) (the dodecahedron).
 
 The remaining vertex-transitive case, k² ≡ −1 (mod m) with m odd (m = 5, 13, 17, 25, 29, …; every prime factor of
-m is then ≡ 1 mod 4), is **open** here in general. Settled: the families GP(k² + 1, k), k even, and GP((k² + 1)/2, k), k odd (Propositions 9.4
-and 9.5, preliminary, paper only), and, by explicit certificates (§9.4, v1.8.0), 47 of the 63 graphs with m < 400,
+m is then ≡ 1 mod 4), is **open** here in general. Settled: the families GP(k² + 1, k), k even, GP((k² + 1)/2, k), k odd, and GP(a² + 4, −a/2), a odd (Propositions
+9.4–9.6, preliminary, paper only), and, by explicit certificates (§9.4, v1.8.0), 47 of the 63 graphs with m < 400,
 including all 24 with m < 150 (those Lean-checked).
 
 ### 9.1 Reduction to one number (k² ≡ ±1)
@@ -1618,6 +1622,33 @@ satisfy 0 ≤ p ≤ k, 0 ≤ q ≤ k − 1. Two points with equal c differ by Δ
 Λ = {Δp ≡ Δq (mod 2), (s + 1)Δp + sΔq ≡ 0 (mod m)}, which has index 2m and the orthogonal basis (k, −1), (1, k) of
 norm k² + 1; the bounds give |Δ|² < 2(k² + 1), so Δ ∈ {0, ±(1, k), ±(k, −1)}; ±(1, k) violates |Δq| ≤ k − 1, and
 ±(k, −1) would join the only point with p = 0, the origin, to (k, −1), which has q < 0. So Δ = 0. ∎
+
+**Proposition 9.6 (new in v1.8.2; preliminary, paper only).** Let a ≥ 5 be odd, m = a² + 4 and k ≡ −a/2 (mod m)
+(so 4k² ≡ a² ≡ −4, k² ≡ −1; in lattice terms the case b = 2 of m = a² + b²). Then GP(m, k) has a Hamiltonian path with
+m − a spokes, and m − a ≥ (2m − 1)/3 (3(m − a) − (2m − 1) = a² − 3a + 5 > 0), so by §9.1 **Fair Traversal holds for
+GP(a² + 4, k), a odd ≥ 5** (m = 29, 53, 85, 125, 173, …).
+
+*Construction* (the "one rim run" scheme of `reviews/gp-general-fable-brainstorm.md`, §2, with r = a). The cells
+R = {m − a, …, m − 1} are crossing cells (spokes not used); every other cell is a spoke cell. Outer edges: the run
+O_{m−a−1}, O_{m−a}, …, O_{m−1}, O_0, and the consecutive pairs (x, x + 1) of the cells 1, …, m − a − 2 except two
+unpaired cells p (odd) < q (even): (1, 2), …, (p − 2, p − 1), (p + 1, p + 2), …, (q − 2, q − 1), (q + 1, q + 2), …,
+(m − a − 3, m − a − 2). Inner edges: on the inner cycle 0, k, 2k, … each crossing cell uses both of its edges and each
+spoke cell one (between consecutive crossing cells R₁, R₂ with spoke cells t₁, …, t_n: R₁t₁, t_nR₂, t₂t₃, t₄t₅, …). With
+(p, q) = (1, (a² − 3a + 4)/2) for a ≡ 3 (mod 4) and ((a² − 3a)/2, (a² − 3a)/2 + 3) for a ≡ 1 (mod 4) this edge set is a
+single Hamiltonian path from O_p to O_q.
+
+*Proof (sketch; full text and errata in `reviews/gp-family3-fable-proof.md`).* Since 2k ≡ −a, the inner cycle moves
+between "rows" of a consecutive residues; the gaps between consecutive crossing cells on it are a − 1 (a − 2 times) and
+a + 1 (twice), all even, so the inner matching exists and is forced. Contracting, the path is the walk alternating the
+inner matching σ and the outer pairing τ; in closed form it is a two-phase zigzag through the rows that visits every
+spoke cell before stopping at q, in both residue classes of a mod 4. The outer crossing vertices lie on the rim run and
+each inner crossing vertex on a through-pair of σ, so no cycle is left over. ∎
+
+*Status.* The endpoint formulas were found by our search over (p, q) (`code/gp/search/`); the proof is by Fable in a
+no-tools brainstorm (`reviews/gp-family3-fable-prompt.md`, `reviews/gp-family3-fable-proof.md`); `code/gp/gp_family3.py
+151` checks the construction for every odd a ≤ 151 (`gp_family3.out`); refereed by Astra 6.2 (read only, by hand and by
+re-running the checker, including the endpoints; `reviews/gp-family3-astra-6.2.md`): **CORRECT after fixes** (two
+wording corrections, recorded as errata), no prior result found. One referee so far; preliminary.
 
 **Certificates (new in v1.8.0).** For each GP(m, k) with k² ≡ −1, m odd and m < 400 (63 graphs, one k per graph up
 to k ↔ −k) we searched for a Hamiltonian path with at least (2m − 1)/3 spokes, using Propositions 9.4 and 9.5, the

@@ -11,6 +11,7 @@ abstract: >-
   Traversal (at least two vertices): the graph has a nonempty finite multiset of Hamiltonian paths covering every edge
   equally often. Geodesic Deletion (at least three vertices): deleting the vertices of any geodesic leaves a connected
   graph.
+  Version 1.8.2 added: Proposition 9.6 (PRELIMINARY, paper only; proof by Fable, refereed by Astra 6.2): Fair Traversal for GP(a^2 + 4, -a/2), a odd >= 5 (m = 29, 53, 85, 125, ...), a third infinite family in the open case k^2 = -1 mod m with m odd, by an explicit Hamiltonian path with m - a spokes (checked by computer for all odd a <= 151). Lean files unchanged from v1.8.0. 
   Version 1.8.1 (corrections, no theorem changed): fixes from the Astra 6.2 and Gemini 4 Neon reviews of v1.8.0: the certificate verifier now checks the exact vertex set and the census (all 47 certificates pass); stale statements dated. Lean files unchanged from v1.8.0. 
   Version 1.8.0 added: Lean-checked Fair Traversal in the open case k^2 = -1 mod m, m odd, for every such GP(m, k) with m < 150 (24 graphs; FTGPCert.lean: a generic theorem, one Hamiltonian path with at least (2m - 1)/3 spokes gives Fair Traversal, and certificates checked by decide); a computer-certified table for m < 400 (47 of 63 graphs certified by explicit paths; the 16 others listed, nothing claimed). 
   Version 1.7.1 (documentation corrections, no theorem changed): fixes from the Astra 6.2 and Gemini 4 Neon reviews of v1.7.0; the docstring of FTGP102.ft_gp_all overstates the classification (its three cases are all vertex-transitive GP(m, k) except the open case k^2 = -1 mod m with m odd); the Lean statement is correct. Lean files unchanged from v1.7.0. 
@@ -79,7 +80,7 @@ abstract: >-
   Gillibert's own notes contain the cases of cycles and complete graphs. Written by Claude Code agents directed by the
   author, who is responsible for the work; Gemini 4 Neon and Fable contributed in brainstorms and refereeing, and
   Astra 6.2 and Gemini 4 Neon reviewed the mathematics and releases v1.0.0-v1.2.0 independently; v1.3.1, v1.4.0 and v1.5.0 were reviewed by Astra 6.2 and Gemini 4 Neon.
-version: 1.8.1
+version: 1.8.2
 date-released: 2026-11-28
 license: Apache-2.0
 repository-code: "https://github.com/koolkao/gillibert-fair-traversal-abelian"
