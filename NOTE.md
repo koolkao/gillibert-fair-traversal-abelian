@@ -1,6 +1,15 @@
 # Partial results on Gillibert's vertex-transitive graph conjectures: Fair Traversal and Geodesic Deletion for abelian Cayley graphs (partly Lean-checked)
 
-Ming-Chih Kao (Stanford University). Version 1.2.0, 28 November 2026 (v1.0.0 and v1.1.0: 27 November 2026).
+Ming-Chih Kao (Stanford University). Version 1.3.0, 28 November 2026 (v1.0.0 and v1.1.0: 27 November 2026; v1.2.0:
+28 November 2026).
+
+**New in v1.3.0:** Theorem 7 is now **Lean-checked** for every generalized dihedral group Dih(A) and for Mathlib's
+dicyclic groups (`FTDihedral.lean`, restated in `Check.lean` against #339; the generalized dicyclic groups Dic(A, z)
+with A not cyclic remain paper only, §7.8); a sharper form of Theorem 8 that needs (O) only modulo the odd part of the
+exponent of A/⟨F − F⟩ (§8.7, preliminary, paper); and **Theorem 9** (preliminary, paper): Fair Traversal for the
+generalized Petersen graphs GP(m, k) with k² ≡ 1 (mod m), which are all the Cayley generalized Petersen graphs, with
+k² ≡ −1 (mod m) and m even, and for GP(10, 2) (§9). The remaining vertex-transitive case, k² ≡ −1 with m odd, is open
+here except for nine computer-settled graphs. Sections 9–11 of v1.2 are now §§10–12.
 
 **New in v1.2.0:** Theorem 5, Geodesic Deletion for every connected Cayley graph of a finite abelian group with at
 least three vertices, all degrees, **Lean-checked** (`GDAbelian.lean`, restated in `Check.lean` against the definitions of #334), with a new
@@ -9,7 +18,7 @@ any abelian group, finite or not; Lean-checked; degree 5 needs finiteness) and T
 S, |S| ≥ 8; paper); Theorem 7, Fair Traversal for every connected Cayley graph of a generalized dihedral or
 generalized dicyclic group (paper; proof due to Gemini 4 Neon); and, **preliminary** (one independent referee before the release review), Theorem 8,
 Fair Traversal for index-2 extensions by a power map τaτ⁻¹ = ka under a condition (O) on k, which covers every finite group of order 2^a·p^b with a cyclic
-subgroup of index 2 (§8). §11 describes concurrent work on Left to Solve (PRs #13005 and #14143).
+subgroup of index 2 (§8). §12 describes concurrent work on Left to Solve (PRs #13005 and #14143).
 
 **New in v1.1.0:** Lean proofs of Theorems 2 and 3 (`GDProduct.lean`, `FTProduct.lean`, restated in `Check.lean`
 against the Left to Solve definitions), and Theorem 4 (Geodesic Deletion for every connected 4-regular Cayley graph
@@ -29,8 +38,9 @@ Status of each result:
 | **Theorem 5.** Geodesic Deletion (as GD+) holds for every connected Cayley graph of a finite abelian group with at least three vertices | **Lean-checked** (`GDAbelian.main_abelian_cayley`; `Check.lean`: `main_334_with_abelian_labelling`, `theorem5`) and proved here (§6, new in v1.2) |
 | **Theorem 6.** GD+ for every connected Cayley graph Cay(A, S), S finite with \|S\| ≥ 6, of any abelian group A, finite or infinite; degree 5 needs finiteness (ℤ × ℤ_2) | degree ≥ 6 **Lean-checked** (`gd_abelian_card_ge_six`; `Check.lean`: `theorem6`); the degree-5 statements paper only (§6) |
 | **Theorem 5′.** GD+ for Cay(Γ, S), Γ any group, S conjugation-closed with \|S\| ≥ 8 | paper only (§6.5) |
-| **Theorem 7** and **Corollary 7′.** Fair Traversal for every connected Cayley graph of a generalized dihedral or generalized dicyclic group | paper only (§7; proof due to Gemini 4 Neon) |
-| **Theorem 8** and **Corollary 8′.** Fair Traversal for index-2 extensions A ∪ Aτ with τaτ⁻¹ = ka (condition (O)); every group of order 2^a·p^b with a cyclic subgroup of index 2 | **preliminary**: paper only; one independent referee (Fable) before the release review, then checked by Astra 6.2 and Gemini 4 Neon in that review (§8) |
+| **Theorem 7** and **Corollary 7′.** Fair Traversal for every connected Cayley graph of a generalized dihedral or generalized dicyclic group | proved here (§7; proof due to Gemini 4 Neon); **Lean-checked in v1.3** for every Dih(A) and for Mathlib's dicyclic groups `QuaternionGroup n` (`FTDih.main_dih_cayley`, `main_dihedralGroup_cayley`, `main_quaternionGroup_cayley`; `Check.lean` §7); Dic(A, z) with A not cyclic: paper only |
+| **Theorem 8** and **Corollary 8′.** Fair Traversal for index-2 extensions A ∪ Aτ with τaτ⁻¹ = ka (condition (O)); every group of order 2^a·p^b with a cyclic subgroup of index 2 | **preliminary**: paper only; one independent referee (Fable) before the release review, then checked by Astra 6.2 and Gemini 4 Neon in that review (§8). The sharper form of §8.7 (new in v1.3): **preliminary**, paper only |
+| **Theorem 9.** Fair Traversal for the generalized Petersen graphs GP(m, k) with k² ≡ 1 (mod m) (all Cayley ones), with k² ≡ −1 (mod m) and m even, and for GP(10, 2) | **preliminary** (new in v1.3): paper only, with computer checks; one independent referee (Fable) before the release review (§9) |
 
 None of these settles either conjecture. Both remain open.
 
@@ -73,7 +83,7 @@ with A by a ↦ a(x_0) and putting S = {s : x_0 ~ s(x_0)} makes G the Cayley gra
 with 0 ∉ S (no loops), S = −S (symmetry) and ⟨S⟩ = A (connectivity). So "connected Cayley graph of a finite abelian
 group" and "connected graph with an abelian subgroup of automorphisms acting transitively on the vertices" are the
 same class. (The full automorphism group need not be abelian: for the 5-cycle it is the dihedral group of order 10.) The Lean
-hypothesis (§10) is a third form: a bijection e : V ≃ A onto a finite abelian group and a set S with
+hypothesis (§11) is a third form: a bijection e : V ≃ A onto a finite abelian group and a set S with
 u ~ v ⇔ e(v) − e(u) ∈ S.
 
 ## 2. Theorem 1: Fair Traversal for abelian Cayley graphs
@@ -189,7 +199,7 @@ members. This is independent of e and positive since n ≥ 2. (It is an integer 
 
 **Lean.** Theorem 1 is proved in `FTAbelian.lean` along exactly these lines: Lemma 4 is `FTAbelian.weber`, Lemma 2 is
 `inv_list`/`inv_step` (with invariant `Inv`), Lemma 3 is `adm_x`, Lemma 1 is `sum_count_edgesL`, and the assembly is
-`fair_traversal_cayley`. See §10 for the statements.
+`fair_traversal_cayley`. See §11 for the statements.
 
 ### Theorem 1′ (paper only)
 
@@ -260,7 +270,7 @@ The two #334-shaped versions in `GDProduct.lean` are **corollaries with extra hy
 G_1 □ G_2 satisfies the hypotheses of #334), and `gd_boxProd` assumes the conditional form `GD` of #334 ("if
 connected, vertex-transitive and with ≥ 3 vertices, then GD+") for **both** factors, both finite and
 vertex-transitive, one of them with at least 3 vertices. Note that this conditional `GD` holds vacuously for K_2,
-whereas GD+ fails for K_2; Theorem 2 needs GD+ itself for the second factor. See §10.
+whereas GD+ fails for K_2; Theorem 2 needs GD+ itself for the second factor. See §11.
 
 **Corollary 2.1** (Lean-checked for Hamming graphs and hypercubes: `gdPlus_top`, `gdPlus_hamming`, `gdPlus_Q2`,
 `gdPlus_hypercube`; the C_m base case and the general families of tori, rook graphs and prisms are paper only;
@@ -367,7 +377,7 @@ analysis below is complete; the computer checks at the end are a sanity check on
 
 *Credit.* Fable (Anthropic) proposed the contact and collar argument for type (i) and the reduction of type (ii) in a
 brainstorm; Gemini 4 Neon independently proposed a different proof. We wrote out and checked every step, and Astra 6.2
-and Gemini 4 Neon refereed the proof independently (both: correct). Known ingredients, credited in §11: the lattice
+and Gemini 4 Neon refereed the proof independently (both: correct). Known ingredients, credited in §12: the lattice
 model of 4-regular circulants and its distance formula, and the border-connectedness theorem of digital topology,
 of which the collar lemma below is a special case.
 
@@ -554,7 +564,7 @@ group, equivalently for every connected graph with an abelian group of automorph
 vertices (§1).
 
 **Lean:** `GDAbelian.main_abelian_cayley` (#334's statement with an abelian labelling added) and
-`GDAbelian.gd_abelian`; restated in `Check.lean` as `main_334_with_abelian_labelling` and `theorem5` (§10).
+`GDAbelian.gd_abelian`; restated in `Check.lean` as `main_334_with_abelian_labelling` and `theorem5` (§11).
 
 **Theorem 6 (infinite abelian groups).** Let A be any abelian group (finite or infinite) and S ⊆ A ∖ {0} finite
 with S = −S, ⟨S⟩ = A and d = |S| ≥ 6. Then Cay(A, S) has GD+ for every (finite) geodesic. For d = 5 finiteness is
@@ -835,7 +845,7 @@ vertex-transitivity hypothesis is redundant but kept, as in #334. The file also 
 ≥ 4, 5, 6, 8 (`main_abelian_cayley_ge_four` etc.; these carry #334's `[Fintype V]`, so the infinite case is only in
 `gd_abelian_card_ge_six`).
 
-## 7. Theorem 7: Fair Traversal for generalized dihedral and generalized dicyclic groups (paper only, new in v1.2)
+## 7. Theorem 7: Fair Traversal for generalized dihedral and generalized dicyclic groups (new in v1.2; Lean-checked in v1.3 except Dic(A, z) for non-cyclic A)
 
 Theorem 1′ needs ⟨s⟩ ⊴ Γ for every generator s. A reflection of a dihedral group generates a non-normal subgroup, and
 some greedy vectors are then not realisable by Hamiltonian paths (a parity obstruction). This section handles every
@@ -1027,13 +1037,58 @@ automorphism ι; they do not state it in this form). The edge-set computation ab
   the equal-weight combination.
 - **Even valency on Dih(ℤ_p), of order 2p.** Zhou, Xu, Cui, Feng and Ding (2020) proved that every connected Cayley
   graph on the dihedral group of order 2p (their D_{2p}), p prime, has a Hamilton decomposition (in odd valency, Hamilton cycles plus a perfect matching). In even valency this
-  gives fairness at once (§9, "Hamilton decompositions give fairness"), so that case of Theorem 7 follows from their
+  gives fairness at once (§10, "Hamilton decompositions give fairness"), so that case of Theorem 7 follows from their
   theorem, though it does not seem to have been stated. Odd valency does not follow: the leftover matching edges receive no coverage from that
   construction.
 - With f = 1 the graph is Cay(A, R) □ K_2 (also covered by Theorem 1); with R = ∅ it is a Haar graph H(A, F).
 - The parity obstruction (from the same brainstorm; not used in the proof and not checked here): orderings that put a
   rotation of even order between two reflections can have unrealisable greedy vectors (Gemini 4 Neon's example: D_6,
   S = {τ, ρ³, ρτ}). The proof never uses such orderings.
+
+### 7.8 The Lean formalisation of Theorem 7 (new in v1.3)
+
+`FTDihedral.lean` (2,677 lines; it imports `FTAbelian.lean` for Weber's lemma `FTAbelian.weber`) proves Theorem 7
+for every finite abelian group A, and Corollary 7′ for Mathlib's dicyclic groups:
+
+```lean
+theorem FTDih.main_dih_cayley :
+    ∀ {V : Type} [Fintype V] [DecidableEq V] (G : SimpleGraph V),
+      G.Connected →
+      (∃ (A : Type) (_ : AddCommGroup A) (_ : Fintype A) (_ : DecidableEq A) (e : V ≃ Dih A)
+        (S : Finset (Dih A)), ∀ u v, G.Adj u v ↔ (e u)⁻¹ * e v ∈ S) →
+      2 ≤ Fintype.card V →
+      ∃ (r k : ℕ), 0 < r ∧ 0 < k ∧
+        ∃ (a b : Fin r → V) (P : ∀ i, G.Walk (a i) (b i)),
+          (∀ i, (P i).IsHamiltonian) ∧
+          ∀ e ∈ G.edgeSet, (Finset.univ.filter fun i => e ∈ (P i).edges).card = k
+```
+
+The conclusion is #339's, word for word; the hypothesis `IsVertexTransitive G` of #339 is replaced by a labelling of
+the vertices by Dih(A), so that G ≅ Cay(Dih(A), S) with x ~ xs, and `isVertexTransitive_of_group_labelling` shows
+that any group labelling implies #339's `IsVertexTransitive`. `Dih A` is our own structure on A × Bool with
+⟨a, i⟩⟨b, j⟩ = ⟨a ± b, i xor j⟩ (−b iff i), i.e. A ⋊ ⟨τ⟩ with τaτ = −a; `dihZMod n : Dih (ZMod n) ≃* DihedralGroup n`
+matches it with Mathlib for cyclic A. `main_dihedralGroup_cayley n` states the theorem for Mathlib's `DihedralGroup n`
+(order 2n) and `main_quaternionGroup_cayley n` for Mathlib's `QuaternionGroup n` (the dicyclic group of order 4n; the
+generalized quaternion groups when n is a power of 2), through the vertex bijection of §7.5.
+
+The route is that of §§7.1–7.4 with different bookkeeping: the players are the elements of S, not inverse classes
+(counts are compared through count(s) + count(s⁻¹)); Weber's lemma is applied once, on all of S, to the blended game
+λv₁ + (1 − λ)v₂, whose greedy vectors are λ times a Family 1 vector plus (1 − λ) times a Family 2 vector, because
+greedy vectors are linear in the game and split over rotations and reflections; v is written by its explicit formula,
+so no subgroups of Dih(A) are used; and the case f = 1 of Lemma 7.3 is absorbed (there the second difference is
+−1/2 times the first, so it is ≤ 0).
+
+`Check.lean` §7 restates the results with #339's definitions: `main_339_with_dihedralGroup_labelling` and
+`main_339_with_quaternionGroup_labelling` (#339 with all of its hypotheses kept and a labelling by Mathlib's
+`DihedralGroup n` or `QuaternionGroup n` added; these use no definition from `FTDihedral.lean`),
+`main_339_with_dih_labelling` (the same for `Dih A`, whose multiplication is displayed and checked by `rfl`),
+elaborator checks that the three `FTDih` theorems have exactly the displayed types, and non-vacuity on the complete
+graphs of D_3 and Q_8. All report only `propext`, `Classical.choice` and `Quot.sound` (`isVertexTransitive_of_group_labelling`:
+`propext` and `Quot.sound`; `BUILD-LOG.txt`).
+
+**Not covered in Lean:** the generalized dicyclic groups Dic(A, z) for A not cyclic (Corollary 7′ in that generality
+is paper only, §7.5), and Theorems 8 and 9. The Lean proof was written by a Claude Code agent; it was first compiled
+as a single 3,584-line file containing a verbatim copy of `FTAbelian.lean`, which is replaced here by an import.
 
 ## 8. Theorem 8 (preliminary): Fair Traversal for index-2 extensions by a power map (paper only, new in v1.2)
 
@@ -1230,7 +1285,169 @@ left translates. (R = ∅: Family 1 alone, as in §7.4; m = 1: K_2.) ∎
 
 *Credit.* The proof of Theorem 8 is ours (Claude Code agents); Fable refereed it (above). Lean: not started.
 
-## 9. Remarks
+### 8.7 A sharper form (new in v1.3; preliminary)
+
+Lemma 8.A, and with it (O), is used at one place only: Family 2, step 2, at a stage j with σ = 1 and
+q_j = [L_j : L_{j−1}] odd. (Even q_j uses case (b) of Lemma 8.A, which needs only gcd(k, q_j) = 1; stages with σ = 0 and
+stages with q_j = 1 use no alternating sequence; Family 1 uses Lemma 7.1 only.) Since K_F = L_0 ≤ L_{j−1} ≤ L_j ≤ A,
+the cyclic group L_j/L_{j−1} is a section of A/K_F, so q_j divides the exponent of A/K_F (and gcd(k, q_j) = 1 because q_j
+divides e). If k ≡ ε (mod o_F), ε = ±1, where o_F is the odd part of the exponent of A/K_F, then k ≡ ε (mod q_j) for
+every odd q_j, and case (a) of Lemma 8.A applies. This holds for every ordering of C_R, which is what Lemma 4 needs.
+Hence:
+
+**Theorem 8 (sharper form).** In Theorem 8, condition (O) may be replaced, for the given S = R ∪ Fτ, by
+
+  (O_S) k ≡ 1 or k ≡ −1 modulo the odd part of the exponent of A/⟨F − F⟩.
+
+In particular Cay(Γ(A, k, z), S) is fair for every admissible k (k² ≡ 1 mod e, kz = z) whenever A/⟨F − F⟩ is a
+2-group, e.g. when ⟨F − F⟩ = A, or when R = ∅ (then ⟨S⟩ = Γ forces ⟨F − F⟩ = A).
+
+Two further remarks, not needed for the statement: σ stays 1 only while every non-trivial stage so far has odd q_j
+(after a stage with even q_j the path ends on side 0, and every later stage is a σ = 0 stage); and an odd q_j that is
+a prime power needs no hypothesis, since k² ≡ 1 (mod p^b) forces k ≡ ±1 (mod p^b). (O_S) does not help for the
+generalized Petersen graphs of §9: there F = {0}, so ⟨F − F⟩ = 0 and (O_S) is (O).
+
+*Status.* The observation was made in a Fable brainstorm and checked by us; it is a reading of the proof in §8.3, not
+a new construction, and the computer checks of §8.6 do not test it separately. It is labelled preliminary with the
+rest of Theorem 8.
+
+## 9. Theorem 9 (preliminary): Fair Traversal for generalized Petersen graphs (paper only, new in v1.3)
+
+**Status, stated plainly.** Paper proof (Claude Code agents) with computer checks. **One** independent referee so
+far: Fable (Anthropic), in a fresh context and by hand, found Theorem 9 as stated **correct**, with seven minor or
+cosmetic issues, all fixed below (`reviews/ftgp-r1-fable.md`; its §1–§4 are §9.1–§9.4 here). It had not been
+refereed by Astra 6.2 or Gemini 4 Neon before this release. We publish it now, labelled preliminary, to give it a
+dated public record. Not formalised.
+
+GP(m, k) (m ≥ 3, 1 ≤ k < m, k ≠ m/2) has outer vertices O_x and inner vertices I_x (x ∈ ℤ_m), outer rim edges
+O_xO_{x+1}, inner rim edges I_xI_{x+k} and spokes O_xI_x. GP(m, k) = GP(m, m − k) (the same edge set). To keep k for
+the parameter, the multiplicity of Fair Traversal is called μ in this section. Frucht, Graver and Watkins (1971)
+proved that GP(m, k) is vertex-transitive iff k² ≡ ±1 (mod m) or (m, k) = (10, 2), and Nedela and Škoviera (1995)
+that it is a Cayley graph iff k² ≡ 1 (mod m). If k² ≡ ±1 then gcd(k, m) = 1, which §§9.1–9.2 use.
+
+For k² ≡ 1, GP(m, k) is the Cayley graph Cay(Γ(ℤ_m, k, 0), {τ, ρ, ρ⁻¹}) of §8 (O_a = (a, 0), I_a = (a, 1),
+R = {±1}, F = {0}). Theorem 8 covers it only under (O), and §8.7 does not help (F = {0}); for example GP(15, 4), with
+Γ ≅ ℤ_3 × D_5, is the graph of §8.5, whose reflections-first greedy vector is not realisable. The construction below
+is elementary and does not use §§7–8.
+
+**Theorem 9.** Fair Traversal holds for GP(m, k)
+- whenever k² ≡ 1 (mod m), that is, for every generalized Petersen graph that is a Cayley graph;
+- whenever k² ≡ −1 (mod m) and m is even;
+- for GP(10, 2) (the dodecahedron).
+
+The remaining vertex-transitive case, k² ≡ −1 (mod m) with m odd (m = 5, 13, 17, 25, 29, …; every prime factor of
+m is then ≡ 1 mod 4), is **open** here, except for the nine graphs settled by computer in §9.4.
+
+### 9.1 Reduction to one number (k² ≡ ±1)
+
+Let H be the group of permutations of the vertices generated by the translations O_x ↦ O_{x+1}, I_x ↦ I_{x+1} and
+by φ: O_x ↦ I_{kx}, I_x ↦ O_{kx}. Then φ is an automorphism: O_xO_{x+1} ↦ I_{kx}I_{kx+k} (an inner rim edge),
+I_xI_{x+k} ↦ O_{kx}O_{kx+k²} = O_{kx}O_{kx±1} (an outer rim edge) and O_xI_x ↦ I_{kx}O_{kx} (a spoke). (For k² ≡ 1, φ
+is left multiplication by τ in Γ(ℤ_m, k, 0).) So H is transitive on the vertices and has exactly two orbits on the
+edges: the 2m rim edges and the m spokes. For a Hamiltonian path P and an H-orbit O of edges, the multiset
+{h(P) : h ∈ H} covers every edge of O exactly |H|·|P ∩ O|/|O| times (orbit counting). A Hamiltonian path has 2m − 1
+edges; if it has s spokes it has 2m − 1 − s rim edges. Hence the H-symmetrisation of a rational mixture of
+Hamiltonian paths with average spoke count s̄ is fair iff s̄/m = (2m − 1 − s̄)/(2m), i.e.
+
+  s̄ = (2m − 1)/3,
+
+and so a fair multiset exists as soon as some rational mixture has s̄ = (2m − 1)/3. The path
+
+  P_low = O_0, O_1, …, O_{m−1}, I_{m−1}, I_{m−1+k}, …, I_{m−1+(m−1)k}
+
+(the inner rim is one m-cycle, as gcd(k, m) = 1) has 1 spoke, and 1 ≤ (2m − 1)/3. So **Fair Traversal (with some
+μ ≥ 1) holds for GP(m, k), k² ≡ ±1, as soon as some Hamiltonian path has at least (2m − 1)/3 spokes**: mix it with
+P_low with rational weights, symmetrise over H and clear denominators.
+
+### 9.2 Band paths (gcd(k + 1, m) ≥ 2)
+
+Let d = gcd(k + 1, m) ≥ 2 and p = m/d. The row of O_x and of I_x is x mod d. An outer rim step +1 raises the row by 1
+and an inner rim step +k lowers it by 1 (k ≡ −1 mod d). The subgroup ⟨1 + k⟩ = dℤ_m has p elements. If d is odd
+then m is odd (if m is even, k is odd since gcd(k, m) = 1, so d is even), so 2 is a unit and ⟨2(1 + k)⟩ = dℤ_m too.
+
+*Square band* on rows {i, i + 1}, entered at O_x with x ≡ i: the closed walk
+
+  O_x, O_{x+1}, I_{x+1}, I_{x+1+k}, O_{x+1+k}, O_{x+2+k}, I_{x+2+k}, …
+
+(period: outer step +1, spoke, inner step +k, spoke; advance 1 + k). Over p periods its outer vertices are
+x + j(1 + k) and x + 1 + j(1 + k), and its inner vertices x + 1 + j(1 + k) and x + (j + 1)(1 + k) (0 ≤ j < p): exactly
+the 4p vertices of rows i and i + 1, each once. So it is a cycle (a 4-cycle if p = 1), half of whose 4p edges are
+spokes, and in it O_x is adjacent to O_{x+1} and to I_x.
+
+*Hexagon band* (d odd) on rows {i, i + 1, i + 2}: O_x, O_{x+1}, O_{x+2}, I_{x+2}, I_{x+2+k}, I_{x+2+2k}, O_{x+2+2k}, …
+(advance 2(1 + k)). Over p periods it visits the 6p vertices of the three rows once: a cycle with 2p spokes, in which
+O_x is adjacent to O_{x+1} and to I_x.
+
+*Chain.* Take the bands on rows {0, 1}, {2, 3}, …, {d − 2, d − 1} if d is even, and {0, 1}, …, {d − 5, d − 4} and the
+hexagon {d − 3, d − 2, d − 1} if d is odd (for d = 3, the hexagon alone). Start at O_0. In a band entered at O_x (x in
+its lowest row), go round its cycle from O_x through I_x to O_{x+1}, leaving out the edge O_xO_{x+1}; then take the
+outer edge O_{x+1}O_{x+2} into the next band, which is entered at O_{x+2}. The entries are O_0, O_2, O_4, … with
+x < d ≤ m, so nothing wraps round. The result is a Hamiltonian path that contains every spoke of the square bands and
+2p spokes of the hexagon:
+
+  spokes = m (d even),   spokes = (d − 1)m/d ≥ 2m/3 (d odd, d ≥ 3).
+
+Both are at least (2m − 1)/3. ∎
+
+(Examples, checked by hand by the referee: GP(4, 1) = Q_3 gives the 8-cycle O_0 O_1 I_1 I_2 O_2 O_3 I_3 I_0 minus one
+rim edge; GP(8, 3) has d = 4, p = 2; GP(15, 4) has d = 5 and a path with 12 ≥ 29/3 spokes.)
+
+### 9.3 Proof of Theorem 9
+
+*k² ≡ 1.* Then (k − 1)(k + 1) ≡ 0 (mod m); if gcd(k + 1, m) = gcd(k − 1, m) = 1 then m | 1, which is impossible, so
+gcd(k + 1, m) ≥ 2 or gcd(k − 1, m) ≥ 2. In the second case replace k by m − k (the same graph, and
+gcd(m − k + 1, m) = gcd(k − 1, m)). §9.2 gives a Hamiltonian path with at least (2m − 1)/3 spokes, and §9.1 gives Fair
+Traversal.
+
+*k² ≡ −1, m even.* Then k is odd and gcd(k + 1, m) ≥ 2. In fact gcd(k + 1, m) divides k² − 1 and (as m | k² + 1)
+k² + 1, hence divides 2: so d = 2, m ≡ 2 (mod 4), and the band path is a single square band, a Hamiltonian cycle that
+alternates rim edges and spokes, minus one rim edge. It has m spokes, and §9.1 applies.
+
+*GP(10, 2).* The dodecahedron is arc-transitive, in particular edge-transitive, and has a Hamiltonian path; averaging
+one Hamiltonian path over the automorphism group gives a fair multiset (§10, "Edge-transitive graphs"; with |Aut| = 120
+each of the 30 edges is covered 120·19/30 = 76 times). ∎
+
+(If k² ≡ −1 and m is odd, gcd(k ± 1, m) divides k² − 1 and k² + 1, hence 2, hence is 1: there are no bands. The band
+path exists for every GP(m, k) with gcd(k + 1, m) ≥ 2 or gcd(k − 1, m) ≥ 2, but Fair Traversal follows from it only
+with the group H of §9.1, that is, for k² ≡ ±1.)
+
+### 9.4 The case k² ≡ −1, m odd (open; partial results)
+
+Here every prime factor of m is ≡ 1 (mod 4). If ℤ_m has an *alternating sequence* (c_0 = 0, c_1, …, c_{m−1}, all
+distinct mod m, so all of ℤ_m, with c_{t+1} − c_t = ±k for even t and ±1 for odd t; compare Lemma 8.A), then
+O_{c_0} I_{c_0} I_{c_1} O_{c_1} O_{c_2} I_{c_2} … is a Hamiltonian path with all m spokes. Our depth-first searches
+found one for (m, k) = (5, 2), (13, 5), (25, 7), (41, 9), (61, 11), (85, 13), and exhaustive searches (ours) found none for
+(17, 4), (29, 12), (37, 6), (53, 23). For (17, 4), (29, 12) and (37, 6) a pruned depth-first search finds Hamiltonian
+paths with 15 ≥ 11, 24 ≥ 19 and 31 ≥ 73/3 spokes. So, by §9.1, **Fair Traversal holds (computer-assisted) for
+GP(5, 2) (the Petersen graph), GP(13, 5), GP(17, 4), GP(25, 7), GP(29, 12), GP(37, 6), GP(41, 9), GP(61, 11) and
+GP(85, 13)**, each certified by an explicit path in `code/gp/gp_odd.out`. It is open here in general; below m = 100
+the graphs GP(53, 23), GP(65, 8), GP(65, 18), GP(73, 27), GP(85, 38), GP(89, 34) and GP(97, 22) are not settled by us.
+(Our census, §7.6, covers every vertex-transitive graph on at most 47 vertices, so GP(m, k) for m ≤ 23.)
+
+### 9.5 Computer checks (sanity checks, not part of the proof of Theorem 9; `code/gp/`)
+
+- `python3 gp_band.py 400` builds the band path of §9.2 for every 3 ≤ m < 400 and every 1 ≤ k < m with k² ≡ ±1
+  (mod m) and gcd(k + 1, m) ≥ 2 or gcd(k − 1, m) ≥ 2 (replacing k by m − k when needed), and checks that it is a
+  Hamiltonian path of GP(m, k) with exactly m (d even) or (d − 1)m/d (d odd) spokes, at least (2m − 1)/3:
+  `OK 1742 pairs` (`gp_band.out`, 0.4 s). These 1,742 pairs (k and m − k counted separately) are all pairs with
+  3 ≤ m < 400 and either k² ≡ 1 (1,678 pairs) or k² ≡ −1 with m even (64 pairs); the other 126 pairs with k² ≡ −1
+  (m odd) are the open case.
+- `python3 gp_odd.py` produces and independently checks the paths of §9.4 for the nine settled graphs
+  (`gp_odd.out`, a few seconds; standard library only).
+- `gp_band.py` was written for the project by a Claude Code agent from Fable's construction; `gp_odd.py` was written
+  for this release.
+
+### 9.6 Credits and remarks
+
+- The band construction for odd m with k² ≡ 1 was given by **Fable** (Anthropic) in a brainstorm; we generalised it to
+  every m and every k with gcd(k + 1, m) ≥ 2, proved §9.1 and §9.3, and checked it by computer. Fable then refereed
+  the result in a fresh context (above).
+- Hamiltonicity of generalized Petersen graphs is classical (Alspach 1983† classified the Hamiltonian ones); Fair
+  Traversal asks for more, an equal-coverage family, and the reduction of §9.1 turns it into a bound on the number
+  of spokes. We found no earlier statement of Theorem 9 (recency check: Left to Solve, GitHub, Zenodo, 28 November
+  2026); no separate literature search was made.
+
+## 10. Remarks
 
 - **LP form.** By LP duality, a vertex-transitive graph G is fair iff for every Aut(G)-invariant edge weighting y some
   Hamiltonian path has total weight ≥ (n − 1) · (mean edge weight). Lemma 3 together with the snake (order the
@@ -1254,7 +1471,7 @@ left translates. (R = ∅: Family 1 alone, as in §7.4; m = 1: K_2.) ∎
   this is Lemma 2 for an ordering of S that puts s and −s next to each other. The scripts are a sanity check, not part
   of the proof. `code/nonnormal_witness.py` is the exhaustive search for the two examples after Theorem 1′.
 
-## 10. The Lean formalisation (Theorems 1–6)
+## 11. The Lean formalisation (Theorems 1–7)
 
 `FTAbelian.lean` (928 lines; Lean v4.33.1, Mathlib `0df444a360eaa60ab8c11dca51a86af692955474`, the version Left to
 Solve CI uses) proves
@@ -1330,14 +1547,17 @@ one added antecedent, states `theorem5` for the from-scratch Cayley graph `cay A
 on the infinite graph Cay(ℤ, {±1, ±2, ±3}) (`int123_geodesicDeletion`). All report only `propext`,
 `Classical.choice` and `Quot.sound` (`BUILD-LOG.txt`).
 
-Theorems 1′, 5′, 7 and 8, the degree-5 statements of Theorem 6, Corollary 2.2 and the lattice proof of Theorem 4 are
-not formalised.
+`FTDihedral.lean` (2,677 lines, new in v1.3) proves Theorem 7 for every Dih(A) and Corollary 7′ for Mathlib's
+dicyclic groups; its statements and its `Check.lean` restatements are in §7.8.
+
+Theorems 1′, 5′, 8 and 9, Corollary 7′ for Dic(A, z) with A not cyclic, the degree-5 statements of Theorem 6,
+Corollary 2.2 and the lattice proof of Theorem 4 are not formalised.
 
 This is not a Left to Solve submission: the Left to Solve statements are the full conjectures, which remain open.
-(`main_abelian_cayley` would fit a reduction step of #334 that assumes an abelian labelling; see §11 for the
+(`main_abelian_cayley` would fit a reduction step of #334 that assumes an abelian labelling; see §12 for the
 concurrent Left to Solve PR #14143, which proves that case.)
 
-## 11. Novelty, credits and concurrent work
+## 12. Novelty, credits and concurrent work
 
 We searched Gillibert's repository and its PRs, Left to Solve (PRs and issues), Zenodo, GitHub code and repositories,
 ProofAtlas and arXiv (27 November 2026, repeated for Theorem 4 at about 21:20 UTC and for Theorems 5–7 between 23:10
@@ -1369,7 +1589,8 @@ Theorem 4 we read the relevant parts of the Bermond–Comellas–Hsu survey (§3
 | Theorem 5′ (conjugation-closed S, \|S\| ≥ 8) | **new as far as we searched** |
 | Theorem 7 | **new as far as we searched**. Hamiltonian paths in these Cayley graphs are known (Witte 1982†, Theorem 5.1, quoted from Miraftab–Stavropoulos 2022; **we have not read Witte's paper**). The even-valency case on Dih(ℤ_p), of order 2p, follows from the Hamilton decompositions of Zhou, Xu, Cui, Feng and Ding (2020). Lemma 7.1 is the classical coset construction (Witte–Gallian 1984†). The two families, the λ-blend and Lemmas 7.3–7.4 were found nowhere. |
 | Corollary 7′ | as an FT statement **new as far as we searched**; the reduction to Dih(A) is **known in substance** (implicit in Godsil 1981† and Morris–Spiga–Verret 2015, Lemma 3.2). |
-| Theorem 8 (preliminary) | recency check only (no prior Fair Traversal result for these groups on Left to Solve, Zenodo, GitHub, ProofAtlas or arXiv as of 27 November 2026); Hamiltonian paths are again covered by Witte (1982). |
+| Theorem 8 (preliminary) | recency check only (no prior Fair Traversal result for these groups on Left to Solve, Zenodo, GitHub, ProofAtlas or arXiv as of 27 November 2026); Hamiltonian paths are again covered by Witte (1982). The sharper form (§8.7, v1.3) is a reading of the same proof. |
+| Theorem 9 (preliminary, v1.3) | recency check only (Left to Solve PRs, GitHub, Zenodo, 28 November 2026: no Fair Traversal result for generalized Petersen graphs). The vertex-transitive and Cayley classifications are Frucht–Graver–Watkins (1971) and Nedela–Škoviera (1995); Hamiltonicity is Alspach (1983)†. The reduction to a spoke count (§9.1) and the band paths with their spoke counts (§9.2) were found nowhere. |
 
 **Concurrent work on Left to Solve (27 November 2026).** Two pull requests to the Left to Solve repository
 (GuillaumeBAUD-coder/open-math-agents) address Geodesic Deletion as reduction steps of #334:
@@ -1399,11 +1620,15 @@ after Theorem 1′ and the proof for Petersen □ C_m (`reviews/`, `REVIEW-RESPO
 Theorems 4–6 and 5′ and the proof of Theorem 8 are ours; the proof of Theorem 7 (the two path families, the λ-blend
 and Lemmas 7.3–7.4) was proposed by Gemini 4 Neon in a brainstorm and checked and written out by us; Fable refereed
 §6, §7 and §8 inside the project and found the ℤ × ℤ_2 example; Astra 6.2 and Gemini 4 Neon refereed §6 and §7
-independently and reviewed this release separately before publication. The author directed the work and is
-responsible for it.
+independently and reviewed this release separately before publication. For v1.3: the Lean proof of Theorem 7
+(`FTDihedral.lean`) was written by a Claude Code agent; Fable proposed the band construction of §9.2 (for odd m and
+k² ≡ 1) and the observation of §8.7 in brainstorms, and refereed Theorem 9 in a fresh context; the rest of §9 is ours.
+The author directed the work and is responsible for it.
 
 ## References
 
+- B. Alspach, The classification of Hamiltonian generalized Petersen graphs, J. Combin. Theory Ser. B 34 (1983)
+  293–312, doi:10.1016/0095-8956(83)90042-4 (not read; title and abstract only).
 - J.-C. Bermond, F. Comellas, D. F. Hsu, Distributed loop computer networks: a survey, J. Parallel Distrib.
   Comput. 24 (1995) 2–10, doi:10.1006/jpdc.1995.1002.
 - J.-C. Bermond, O. Favaron, M. Maheo, Hamiltonian decomposition of Cayley graphs of degree 4, J. Combin. Theory
@@ -1418,6 +1643,8 @@ responsible for it.
   38 (1989) 1586–1591, doi:10.1109/12.42131.
 - M. A. Fiol, J. L. A. Yebra, I. Alegre, M. Valero, Discrete optimization problem in local networks and data
   alignment, IEEE Trans. Comput. C-36 (1987) 702–713, doi:10.1109/TC.1987.1676963.
+- R. Frucht, J. E. Graver, M. E. Watkins, The groups of the generalized Petersen graphs, Proc. Cambridge Philos.
+  Soc. 70 (1971) 211–218, doi:10.1017/S0305004100049811.
 - H.-S. Gan, H. Mokhtar, S. Zhou, Forwarding and optical indices of 4-regular circulant networks, J. Discrete
   Algorithms 35 (2015) 27–39, doi:10.1016/j.jda.2015.09.002 (arXiv:1405.6848).
 - L. Gillibert (with GPT 6 Astra), The Fair Traversal Conjecture; The Geodesic Deletion Conjecture; notes dated
@@ -1436,6 +1663,8 @@ responsible for it.
 - J. Morris, P. Spiga, G. Verret, Automorphisms of Cayley graphs on generalised dicyclic groups, European J. Combin. 43
   (2015) 68–81, doi:10.1016/j.ejc.2014.07.003.
 - H. Narayanan, M. N. Vartak, On molecular and atomic matroids, LNM 885 (1981) 358–364, doi:10.1007/BFb0092281.
+- R. Nedela, M. Škoviera, Which generalized Petersen graphs are Cayley graphs?, J. Graph Theory 19 (1995) 1–11,
+  doi:10.1002/jgt.3190190102.
 - A. Rosenfeld, Adjacency in digital pictures, Inform. Control 26 (1974) 24–33, doi:10.1016/S0019-9958(74)90696-2.
 - L. S. Shapley, Cores of convex games, Internat. J. Game Theory 1 (1971) 11–26, doi:10.1007/BF01753431.
 - M. E. Watkins, Connectivity of transitive graphs, J. Combin. Theory 8 (1970) 23–29,

@@ -1,9 +1,10 @@
 # Review responses
 
-Rounds 1 and 2 reviewed v1.0.0; rounds 3 and 4 review the v1.1.0 additions; rounds 5–7 review the v1.2.0 additions. Every finding is listed with what we
+Rounds 1 and 2 reviewed v1.0.0; rounds 3 and 4 review the v1.1.0 additions; rounds 5–7 review the v1.2.0 additions;
+round 8 reviews the v1.3.0 additions. Every finding is listed with what we
 did. Full review texts, and the prompts that produced them, are in `reviews/`, unedited. Section numbers of `NOTE.md`
 in rounds 1 and 2 refer to v1.0.0 (v1.1.0 inserted §5, so old §5–§7 became §6–§8; v1.2.0 inserted §6–§8, so
-the v1.1 §6–§8 are now §9–§11).
+the v1.1 §6–§8 became §9–§11; v1.3.0 inserted §9, so the v1.2 §9–§11 are now §10–§12).
 
 ## Round 1: referee reviews of the mathematics (27 November 2026)
 
@@ -240,3 +241,21 @@ statement, and the concurrent-work descriptions against our internal notes: **OK
 | P7-25 | Gemini (optional) | Print the axioms of `gd_abelian_card_ge_five`. | **Not added:** it is used by `gd_abelian` and `main_abelian_cayley_ge_five`, whose axiom reports are standard, and `GDAbelian.lean` has no escape hatch; avoiding another rebuild after the reviewed build. |
 | P7-26 | Gemini | Harmless dead code in `exp7.py`, `test2.py`, `exp_t8.py:68`; `blend_t8.py` asserts slack ≥ 0 at the full sets, where equality holds algebraically. | **Answered:** the shipped scripts are the ones that produced the outputs and are left unchanged. |
 
+## Round 8: referee review of Theorem 9 (preliminary, v1.3)
+
+Reviewer: Fable (claude-fable-5-2), fresh context, no tools (`reviews/ftgp-r1-fable.md`, prompt
+`reviews/ftgp-r1-fable-prompt.md`; its FT-GP.md §1–§4 are `NOTE.md` §9.1–§9.4). **Verdict: CORRECT** for Theorem 9
+as stated, with seven minor or cosmetic issues and a list of computational claims it could not check by hand.
+
+| # | Finding | Response |
+|---|---|---|
+| 8.1 | The "iff" of §1 is loose: fairness holds after symmetrisation; the converse is double counting. | Reworded (§9.1). |
+| 8.2 | The standing hypothesis gcd(k, m) = 1 excludes GP(10, 2). | GP(m, k) is now defined in general; coprimality is derived from k² ≡ ±1 and used only in §§9.1–9.2. |
+| 8.3 | The parenthetical on m odd was sloppy. | Rewritten: gcd(k ± 1, m) divides k² − 1 and k² + 1, hence 2, hence is 1 (§9.3). |
+| 8.4 | k² ≡ −1, m even forces d = 2 and m ≡ 2 (mod 4). | Stated (§9.3). |
+| 8.5 | §3 and §4 disagreed on (41, 9). | Fixed; §9.4 lists the nine computer-settled graphs, each with a certificate path in `code/gp/gp_odd.out`. |
+| 8.6 | The length of the alternating sequence was implicit. | Defined (c_0, …, c_{m−1}, all of ℤ_m). |
+| 8.7 | Notation (k used twice) and scope of the credit line. | Multiplicity renamed μ; the end of §9.3 says that Fair Traversal follows from the band path only with the group of §9.1, i.e. for k² ≡ ±1; "used by neither" dropped. |
+| 8.8 | Computational claims unverified by the referee. | `code/gp/gp_band.py 400` rerun for v1.3 (1,742 pairs, all pass); `code/gp/gp_odd.py` written for v1.3 and run (nine certificates, each re-checked independently in the script). The non-existence of alternating sequences for (17, 4), (29, 12), (37, 6), (53, 23) rests on our exhaustive searches and is not used. |
+
+The Astra 6.2 and Gemini 4 Neon reviews of Theorem 9 and of the sharper form of Theorem 8 (§8.7) follow in round 9.

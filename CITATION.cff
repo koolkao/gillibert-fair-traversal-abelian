@@ -10,7 +10,21 @@ abstract: >-
   Partial results on two open conjectures of Luc Gillibert about finite connected vertex-transitive graphs. Fair
   Traversal (at least two vertices): the graph has a nonempty finite multiset of Hamiltonian paths covering every edge
   equally often. Geodesic Deletion (at least three vertices): deleting the vertices of any geodesic leaves a connected
-  graph. Version 1.2.0 adds: Theorem 5 (Lean-checked): Geodesic Deletion holds for every connected Cayley graph of a
+  graph.
+  Version 1.3.0 adds: Theorem 7 is now Lean-checked (Lean 4 / Mathlib, FTDihedral.lean) for every generalized
+  dihedral group Dih(A), A finite abelian, and for Mathlib's dicyclic groups (QuaternionGroup n, including the
+  generalized quaternion groups); the Lean theorems are the Left to Solve statement of Fair Traversal (PR #339) with
+  a group labelling in place of vertex-transitivity and the same conclusion word for word; the generalized dicyclic
+  groups Dic(A, z) with A not cyclic remain paper only. A sharper form of Theorem 8 (PRELIMINARY, paper): condition
+  (O) is needed only modulo the odd part of the exponent of A/<F - F>, where F tau is the set of generators outside
+  A. Theorem 9 (PRELIMINARY, paper, one independent referee before the release review): Fair Traversal holds for the
+  generalized Petersen graphs GP(m, k) with k^2 = 1 mod m (all Cayley generalized Petersen graphs, by
+  Nedela-Skoviera 1995), with k^2 = -1 mod m and m even, and for GP(10, 2); the proof reduces fairness to a Hamiltonian
+  path with at least (2m - 1)/3 spokes and builds one from 'band' cycles (construction due to Fable); the remaining
+  vertex-transitive case (Frucht-Graver-Watkins 1971), k^2 = -1 mod m with m odd, is open here except for nine
+  graphs settled by computer (GP(5,2), GP(13,5), GP(17,4), GP(25,7), GP(29,12), GP(37,6), GP(41,9), GP(61,11),
+  GP(85,13)). A computer check builds the band path for all 1,742 pairs (m, k) with m < 400 in the proved cases.
+  Version 1.2.0 added: Theorem 5 (Lean-checked): Geodesic Deletion holds for every connected Cayley graph of a
   finite abelian group with at least three vertices, all degrees; the Lean theorem is the Left to Solve statement of
   Geodesic Deletion (PR #334) with one added hypothesis, an abelian labelling, and the same conclusion; the proof
   deletes the geodesic one end vertex at a time and checks that the off-path neighbours of the end vertex stay
@@ -30,8 +44,8 @@ abstract: >-
   proof compiled at about 23:15 UTC but was not public until this release; #14143 is the earliest public claim of that
   case we located, its CI pending when we checked). Credits for v1.2: Witte 1982 (Hamiltonian paths in Cayley graphs
   of these groups; not read, cited from Miraftab-Stavropoulos 2022), Zhou, Xu, Cui, Feng and Ding 2020 (even valency
-  on Dih(Z_p) of order 2p follows from their Hamilton decompositions), Morris-Spiga-Verret 2015 (the dicyclic-to-
-  dihedral reduction is implicit there). Earlier results: Lean-checked (Lean 4 / Mathlib, Lean v4.33.1): Theorem 1,
+  on Dih(Z_p) of order 2p follows from their Hamilton decompositions), Morris-Spiga-Verret 2015 (the dicyclic-to-dihedral
+  reduction is implicit there). Earlier results: Lean-checked (Lean 4 / Mathlib, Lean v4.33.1): Theorem 1,
   Fair Traversal holds for every connected Cayley graph of a finite abelian group with at least two vertices
   (equivalently, every such graph that admits a transitive abelian subgroup of automorphisms); the Lean theorem is the
   Left to Solve statement (PR #339) with an abelian-labelling hypothesis in place of vertex-transitivity and the same
@@ -52,11 +66,11 @@ abstract: >-
   Gillibert's own notes contain the cases of cycles and complete graphs. Written by Claude Code agents directed by the
   author, who is responsible for the work; Gemini 4 Neon and Fable contributed in brainstorms and refereeing, and
   Astra 6.2 and Gemini 4 Neon reviewed the mathematics and each release independently.
-version: 1.2.0
+version: 1.3.0
 date-released: 2026-11-28
 license: Apache-2.0
 repository-code: "https://github.com/koolkao/gillibert-fair-traversal-abelian"
-keywords: [vertex-transitive graphs, generalized dihedral groups, dicyclic groups, Cayley graphs, circulant graphs, Hamiltonian paths, Lovász conjecture, geodesics, Cartesian product, Weber set, Lean 4]
+keywords: [vertex-transitive graphs, generalized Petersen graphs, generalized dihedral groups, dicyclic groups, Cayley graphs, circulant graphs, Hamiltonian paths, Lovász conjecture, geodesics, Cartesian product, Weber set, Lean 4]
 references:
   - type: generic
     title: "The Fair Traversal Conjecture; The Geodesic Deletion Conjecture"
@@ -184,3 +198,30 @@ references:
     end: 81
     year: 2015
     doi: 10.1016/j.ejc.2014.07.003
+  - type: article
+    title: "The groups of the generalized Petersen graphs"
+    authors: [{family-names: Frucht, given-names: R.}, {family-names: Graver, given-names: Jack E.}, {family-names: Watkins, given-names: Mark E.}]
+    journal: "Proceedings of the Cambridge Philosophical Society"
+    volume: 70
+    start: 211
+    end: 218
+    year: 1971
+    doi: 10.1017/S0305004100049811
+  - type: article
+    title: "Which generalized Petersen graphs are Cayley graphs?"
+    authors: [{family-names: Nedela, given-names: Roman}, {family-names: Škoviera, given-names: Martin}]
+    journal: "Journal of Graph Theory"
+    volume: 19
+    start: 1
+    end: 11
+    year: 1995
+    doi: 10.1002/jgt.3190190102
+  - type: article
+    title: "The classification of Hamiltonian generalized Petersen graphs"
+    authors: [{family-names: Alspach, given-names: Brian}]
+    journal: "Journal of Combinatorial Theory, Series B"
+    volume: 34
+    start: 293
+    end: 312
+    year: 1983
+    doi: 10.1016/0095-8956(83)90042-4

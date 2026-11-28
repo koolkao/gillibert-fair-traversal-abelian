@@ -2,17 +2,19 @@ import FTAbelian
 import GDProduct
 import FTProduct
 import GDAbelian
+import FTDihedral
 
 /-!
 # Independent check: Fair Traversal and Geodesic Deletion for Cayley graphs of finite abelian groups, and the
   product theorems
 
 This file restates, without using any definition from `FTAbelian.lean`, `GDProduct.lean`,
-`FTProduct.lean` or `GDAbelian.lean`, what the proofs establish (one exception: the hypercube example in section 4 uses
-`GDProduct.hammingGraph`, whose definition is displayed there), and prints the axioms of every main
-theorem.
+`FTProduct.lean`, `GDAbelian.lean` or `FTDihedral.lean`, what the proofs establish (two exceptions: the hypercube
+example in section 4 uses `GDProduct.hammingGraph`, and `main_339_with_dih_labelling` in section 7 uses the group
+`FTDih.Dih A`; both definitions are displayed there), and prints the axioms of every main theorem.
 Sections 1–3: Theorem 1 against statement #339. Section 4: Theorem 2 against statement #334.
 Section 5: Theorem 3 against statement #339. Section 6 (new in v1.2): Theorems 5 and 6 against statement #334.
+Section 7 (new in v1.3): Theorem 7 against statement #339.
 
 **The conjecture** (Luc Gillibert and GPT 6 Astra, "The Fair Traversal Conjecture", note dated
 17 November 2026, https://github.com/Gillibert/ConjecturesGillibert/blob/main/fair_traversal_conjecture.tex):
@@ -319,6 +321,95 @@ theorem int123_geodesicDeletion :
     GeodesicDeletion (cay ℤ {1, 2, 3, -1, -2, -3} (by decide) (by decide)) :=
   theorem6 ℤ _ _ _ (cay_int_connected _ _ _ (by decide)) (by decide)
 
+/-! ## 7. Theorem 7: generalized dihedral and dicyclic groups (statement #339, new in v1.3)
+
+The dihedral and dicyclic statements use only Mathlib's `DihedralGroup n` and `QuaternionGroup n` (no
+definition from `FTDihedral.lean`). `main_339_with_dih_labelling` uses `FTDih.Dih A`, the generalized dihedral
+group `A ⋊ ⟨τ⟩` of `FTDihedral.lean`, whose multiplication is displayed (and checked by `rfl`) below. For cyclic `A`,
+`FTDih.dihZMod n : Dih (ZMod n) ≃* DihedralGroup n` matches it with Mathlib. Not covered in Lean: the
+generalized dicyclic groups `Dic(A, z)` for non-cyclic `A` (NOTE.md §7, paper only). -/
+
+/-- **Theorem 7 for the dihedral groups (order `2n`)**, in the form of #339: all of #339's hypotheses
+kept, a labelling by Mathlib's `DihedralGroup n` added (`u ~ v ↔ (e u)⁻¹ * e v ∈ S`, any `S`). -/
+theorem main_339_with_dihedralGroup_labelling (n : ℕ) [NeZero n] :
+    ∀ {V : Type} [Fintype V] [DecidableEq V] (G : SimpleGraph V),
+      G.Connected → IsVertexTransitive G → 2 ≤ Fintype.card V →
+      (∃ (e : V ≃ DihedralGroup n) (S : Finset (DihedralGroup n)),
+        ∀ u v, G.Adj u v ↔ (e u)⁻¹ * e v ∈ S) → FairFamily G :=
+  fun G hc _ hn hlab => FTDih.main_dihedralGroup_cayley n G hc hlab hn
+
+/-- **Theorem 7 for the dicyclic groups `QuaternionGroup n` (order `4n`; the generalized quaternion
+groups when `n` is a power of 2)**, in the form of #339 (Corollary 7′). -/
+theorem main_339_with_quaternionGroup_labelling (n : ℕ) [NeZero n] :
+    ∀ {V : Type} [Fintype V] [DecidableEq V] (G : SimpleGraph V),
+      G.Connected → IsVertexTransitive G → 2 ≤ Fintype.card V →
+      (∃ (e : V ≃ QuaternionGroup n) (S : Finset (QuaternionGroup n)),
+        ∀ u v, G.Adj u v ↔ (e u)⁻¹ * e v ∈ S) → FairFamily G :=
+  fun G hc _ hn hlab => FTDih.main_quaternionGroup_cayley n G hc hlab hn
+
+/-- `FTDih.main_dihedralGroup_cayley` has exactly this type (checked by the elaborator). -/
+example (n : ℕ) [NeZero n] :
+    ∀ {V : Type} [Fintype V] [DecidableEq V] (G : SimpleGraph V),
+      G.Connected →
+      (∃ (e : V ≃ DihedralGroup n) (S : Finset (DihedralGroup n)),
+        ∀ u v, G.Adj u v ↔ (e u)⁻¹ * e v ∈ S) →
+      2 ≤ Fintype.card V → FairFamily G :=
+  @FTDih.main_dihedralGroup_cayley n _
+
+/-- `FTDih.main_quaternionGroup_cayley` has exactly this type (checked by the elaborator). -/
+example (n : ℕ) [NeZero n] :
+    ∀ {V : Type} [Fintype V] [DecidableEq V] (G : SimpleGraph V),
+      G.Connected →
+      (∃ (e : V ≃ QuaternionGroup n) (S : Finset (QuaternionGroup n)),
+        ∀ u v, G.Adj u v ↔ (e u)⁻¹ * e v ∈ S) →
+      2 ≤ Fintype.card V → FairFamily G :=
+  @FTDih.main_quaternionGroup_cayley n _
+
+/-- Non-vacuity: the complete graph on `DihedralGroup 3` (order 6) is `Cay(D_3, D_3 ∖ {1})`. -/
+theorem dihedral3_complete_fair : FairFamily (⊤ : SimpleGraph (DihedralGroup 3)) := by
+  refine FTDih.main_dihedralGroup_cayley 3 ⊤ SimpleGraph.connected_top
+    ⟨Equiv.refl _, Finset.univ.erase 1, fun u v => ?_⟩ (by simp [DihedralGroup.card])
+  simp [Finset.mem_erase, inv_mul_eq_one]
+
+/-- Non-vacuity: the complete graph on `QuaternionGroup 2` (the quaternion group `Q_8`). -/
+theorem quaternion8_complete_fair : FairFamily (⊤ : SimpleGraph (QuaternionGroup 2)) := by
+  refine FTDih.main_quaternionGroup_cayley 2 ⊤ SimpleGraph.connected_top
+    ⟨Equiv.refl _, Finset.univ.erase 1, fun u v => ?_⟩ (by simp [QuaternionGroup.card])
+  simp [Finset.mem_erase, inv_mul_eq_one]
+
+/-- The multiplication of `FTDih.Dih A`: `⟨a, i⟩ ⟨b, j⟩ = ⟨a ± b, i xor j⟩`, with `-b` iff `i`
+(so `Dih A = A ⋊ ⟨τ⟩`, `τ = ⟨0, true⟩`, `τ ⟨a, false⟩ τ = ⟨-a, false⟩`). -/
+example (A : Type) [AddCommGroup A] (a b : A) (i j : Bool) :
+    (⟨a, i⟩ : FTDih.Dih A) * ⟨b, j⟩ = ⟨a + (if i then -b else b), xor i j⟩ := by
+  cases i <;> rfl
+
+/-- **Theorem 7 (generalized dihedral groups)** in the form of #339: all of #339's hypotheses kept, a
+labelling by `Dih A` (`A` any finite abelian group) added. -/
+theorem main_339_with_dih_labelling :
+    ∀ {V : Type} [Fintype V] [DecidableEq V] (G : SimpleGraph V),
+      G.Connected → IsVertexTransitive G → 2 ≤ Fintype.card V →
+      (∃ (A : Type) (_ : AddCommGroup A) (_ : Fintype A) (_ : DecidableEq A)
+        (e : V ≃ FTDih.Dih A) (S : Finset (FTDih.Dih A)),
+        ∀ u v, G.Adj u v ↔ (e u)⁻¹ * e v ∈ S) → FairFamily G :=
+  fun G hc _ hn hlab => FTDih.main_dih_cayley G hc hlab hn
+
+/-- `FTDih.main_dih_cayley` has exactly this type (checked by the elaborator). -/
+example :
+    ∀ {V : Type} [Fintype V] [DecidableEq V] (G : SimpleGraph V),
+      G.Connected →
+      (∃ (A : Type) (_ : AddCommGroup A) (_ : Fintype A) (_ : DecidableEq A)
+        (e : V ≃ FTDih.Dih A) (S : Finset (FTDih.Dih A)),
+        ∀ u v, G.Adj u v ↔ (e u)⁻¹ * e v ∈ S) →
+      2 ≤ Fintype.card V → FairFamily G :=
+  @FTDih.main_dih_cayley
+
+/-- A group labelling gives vertex-transitivity in #339's sense, so these classes are subclasses of
+#339's class. -/
+theorem isVertexTransitive_of_group_labelling {V : Type} (G : SimpleGraph V) (Γ : Type) [Group Γ]
+    (e : V ≃ Γ) (S : Set Γ) (hG : ∀ u v, G.Adj u v ↔ (e u)⁻¹ * e v ∈ S) :
+    IsVertexTransitive G :=
+  FTDih.isVertexTransitive_of_group_labelling G Γ e S hG
+
 end FTCheck
 
 /-! ## Axioms -/
@@ -351,3 +442,13 @@ end FTCheck
 #print axioms GDAbelian.gd_abelian
 #print axioms GDAbelian.gd_abelian_card_ge_six
 #print axioms GDAbelian.gd_abelian_card_four
+#print axioms FTCheck.main_339_with_dihedralGroup_labelling
+#print axioms FTCheck.main_339_with_quaternionGroup_labelling
+#print axioms FTCheck.dihedral3_complete_fair
+#print axioms FTCheck.quaternion8_complete_fair
+#print axioms FTCheck.main_339_with_dih_labelling
+#print axioms FTCheck.isVertexTransitive_of_group_labelling
+#print axioms FTDih.main_dih_cayley
+#print axioms FTDih.main_dihedralGroup_cayley
+#print axioms FTDih.main_quaternionGroup_cayley
+#print axioms FTDih.ft_dih
