@@ -56256,3 +56256,29 @@ info: Check.lean:1186:0: 'FTCheck.family_b10' depends on axioms: [propext, Class
 info: Check.lean:1187:0: 'FTCheck.prop9_6''' depends on axioms: [propext, Classical.choice, Quot.sound]
 Build completed successfully (8743 jobs).
 exit 0
+
+=== part 5 (v1.12.0, 2026-11-28T18:42:38Z): new modules built sequentially with `lake build <module>` (compile gate), on the v1.11.1 build products; peak memory by /usr/bin/time -l ===
+FTGPB12c1 exit=0 6.68 GB 61.86s
+FTGPB12c5 exit=0 6.75 GB 47.75s
+FTGPB12c7 exit=0 6.77 GB 44.86s
+FTGPB12c11 exit=0 6.54 GB 36.58s
+FTGPB12c13 exit=0 6.49 GB 35.62s
+FTGPB12c17 exit=0 7.05 GB 44.87s
+FTGPB12c19 exit=0 6.82 GB 38.98s
+FTGPB12c23 exit=0 6.68 GB 42.33s
+FTGPB14c1 exit=0 6.97 GB 58.02s
+FTGPB14c3 exit=0 6.91 GB 92.21s
+FTGPB14c5 exit=0 6.73 GB 99.69s
+FTGPB14c9 exit=0 7.23 GB 131.75s
+FTGPB14c11 exit=0 6.63 GB 111.13s
+FTGPB14c13 exit=0 6.66 GB 124.97s
+FTGPB14c15 exit=1 6.52 GB 223.74s
+FTGPB14c17 exit=0 6.94 GB 121.90s
+FTGPB14c19 exit=0 6.80 GB 165.63s
+FTGPB14c23 exit=0 7.19 GB 130.89s
+FTGPB14c25 exit=0 6.90 GB 151.47s
+FTGPB14c27 exit=0 6.98 GB 195.98s
+FTGPB14c15: first attempt hit maxHeartbeats in lemma spokesb14c15; fixed by set_option maxHeartbeats 4000000 before that lemma (now emitted by patchgen.py); rebuilt:
+FTGPB14c15 exit=0 6.75 GB 240.85s
+Check exit=0 6.46 GB 40.73s
+#print axioms FTCheck.family_b12, family_b14: [propext, Classical.choice, Quot.sound]

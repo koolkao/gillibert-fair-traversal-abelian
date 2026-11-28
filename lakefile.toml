@@ -1,5 +1,5 @@
 name = "ftabelian"
-defaultTargets = ["FTAbelian", "GDProduct", "FTProduct", "GDAbelian", "FTDihedral", "FTPower", "FTGP", "FTGPNeg", "FTGP102", "FTGPCert", "FTGPFam", "FTGPFamSteps", "FTGPB4c1", "FTGPB4c3", "FTGPB4c5", "FTGPB4c7", "FTGPB6c1", "FTGPB6c5", "FTGPB6c7", "FTGPB6c11", "FTGPB8c1", "FTGPB8c3", "FTGPB8c5", "FTGPB8c7", "FTGPB8c9", "FTGPB8c11", "FTGPB8c13", "FTGPB8c15", "FTGPB10c1", "FTGPB10c3", "FTGPB10c7", "FTGPB10c9", "FTGPB10c11", "FTGPB10c13", "FTGPB10c17", "FTGPB10c19", "Check"]
+defaultTargets = ["FTAbelian", "GDProduct", "FTProduct", "GDAbelian", "FTDihedral", "FTPower", "FTGP", "FTGPNeg", "FTGP102", "FTGPCert", "FTGPFam", "FTGPFamSteps", "FTGPB4c1", "FTGPB4c3", "FTGPB4c5", "FTGPB4c7", "FTGPB6c1", "FTGPB6c5", "FTGPB6c7", "FTGPB6c11", "FTGPB8c1", "FTGPB8c3", "FTGPB8c5", "FTGPB8c7", "FTGPB8c9", "FTGPB8c11", "FTGPB8c13", "FTGPB8c15", "FTGPB10c1", "FTGPB10c3", "FTGPB10c7", "FTGPB10c9", "FTGPB10c11", "FTGPB10c13", "FTGPB10c17", "FTGPB10c19", "FTGPB12c1", "FTGPB12c5", "FTGPB12c7", "FTGPB12c11", "FTGPB12c13", "FTGPB12c17", "FTGPB12c19", "FTGPB12c23", "FTGPB14c1", "FTGPB14c3", "FTGPB14c5", "FTGPB14c9", "FTGPB14c11", "FTGPB14c13", "FTGPB14c15", "FTGPB14c17", "FTGPB14c19", "FTGPB14c23", "FTGPB14c25", "FTGPB14c27", "Check"]
 
 # Mathlib is pinned to one commit (the v4.33.1 release, the version used by Left to Solve CI);
 # lean-toolchain names the matching Lean.
@@ -118,3 +118,63 @@ name = "FTGPB10c19"
 
 [[lean_lib]]
 name = "Check"
+
+[[lean_lib]]
+name = "FTGPB12c1"
+
+[[lean_lib]]
+name = "FTGPB12c5"
+
+[[lean_lib]]
+name = "FTGPB12c7"
+
+[[lean_lib]]
+name = "FTGPB12c11"
+
+[[lean_lib]]
+name = "FTGPB12c13"
+
+[[lean_lib]]
+name = "FTGPB12c17"
+
+[[lean_lib]]
+name = "FTGPB12c19"
+
+[[lean_lib]]
+name = "FTGPB12c23"
+
+[[lean_lib]]
+name = "FTGPB14c1"
+
+[[lean_lib]]
+name = "FTGPB14c3"
+
+[[lean_lib]]
+name = "FTGPB14c5"
+
+[[lean_lib]]
+name = "FTGPB14c9"
+
+[[lean_lib]]
+name = "FTGPB14c11"
+
+[[lean_lib]]
+name = "FTGPB14c13"
+
+[[lean_lib]]
+name = "FTGPB14c15"
+
+[[lean_lib]]
+name = "FTGPB14c17"
+
+[[lean_lib]]
+name = "FTGPB14c19"
+
+[[lean_lib]]
+name = "FTGPB14c23"
+
+[[lean_lib]]
+name = "FTGPB14c25"
+
+[[lean_lib]]
+name = "FTGPB14c27"

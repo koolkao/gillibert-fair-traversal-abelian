@@ -2,7 +2,10 @@
 import sys, sympy as sp
 from infer import infer, check, s_, t_
 import genfam
+import os
 RULES=eval(open('../gen2/bfamily.py').read().split('RULES=')[1].split('\nb,A0,A')[0])
+if os.environ.get('GEN3'):
+    sys.path.insert(0,'../gen3'); import rules as _r3; RULES.update(_r3.RULES)
 def shifted(info,sh):
     f=lambda e: sp.expand(e.subs(s_,s_+sh)) if e is not None else None
     ps=[]

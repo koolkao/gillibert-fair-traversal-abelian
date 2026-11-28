@@ -2,7 +2,20 @@
 
 Zenodo concept DOI (all versions): [10.5281/zenodo.24605477](https://doi.org/10.5281/zenodo.24605477).
 
-## v1.11.1 (28 November 2026)
+## v1.12.0 (28 November 2026)
+
+- **Theorem 9.11 (Lean): Fair Traversal for even member b = 12, 14** in the open case k² ≡ −1, m odd. 20 generated
+  modules `FTGPB12c{1,5,7,11,13,17,19,23}.lean`, `FTGPB14c{1,3,5,9,11,13,15,17,19,23,25,27}.lean`
+  (`FTGPF.ft_b{b}c{c}`); `Check.lean`: `family_b12_core`, `family_b12`, `family_b14_core`, `family_b14` (both signs),
+  examples GP(169, 70), GP(205, 73). Lean excludes only a = 15 for b = 14 (computer-checked).
+- New search `code/gp/gen3/`: `anneal.c` (row + vertical dominoes + two ends; simulated annealing on the number of
+  components over three values of a per class), `checkrules.py` (independent check with `gen2/ftpath.py`), rule
+  tables `rules_b{12,14,16}.txt`, `check_all.out` (b = 16: every class, every coprime odd a with 3 ≤ a ≤ 401), `rules.py`,
+  `mkmods.py`, `gencheck3.py`, `addlake.py`, `famrun.sh`; `lean-gen/famdrv.py` reads the gen3 rules with `GEN3=1`.
+- `FTGPB14c15`: `set_option maxHeartbeats 4000000` before `spokesb14c15` (first build timed out); `patchgen.py` now emits it before every `spokes` lemma.
+- NOTE §9.4: Theorem 9.11 and the b ≤ 30 computer check; status lines. BUILD-LOG.txt part 5. isNewVersionOf v1.11.1 (10.5281/zenodo.24633507).
+
+## v1.11.1 (28 November 2026), doi:10.5281/zenodo.24633507
 
 - Review round 17 (`reviews/v1.11.0-{astra-6.2,gemini-4-neon}.md`; both "OK after fixes"): `Check.lean`: `family_b4` …
   `family_b10` now take b·k ≡ ±a (the old statements are `family_b*_core`), new `prop9_6''` (2k ≡ ±a), examples

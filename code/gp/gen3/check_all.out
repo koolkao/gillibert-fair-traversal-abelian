@@ -1,0 +1,6 @@
+b=12 classes=8 instances=133 (python-checked a<=401) failures: []
+exit 0
+b=14 classes=12 instances=171 (python-checked a<=401) failures: []
+exit 0
+b=16 classes=16 instances=200 (python-checked a<=401) failures: []
+exit 0

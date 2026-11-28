@@ -1,0 +1,8 @@
+c=11 FOUND b=12 a0=35 ninst=3 it=271 D= E=1,4;-2,10
+c=13 FOUND b=12 a0=13 ninst=3 it=2133 D= E=1,13;-2,12
+c=19 FOUND b=12 a0=19 ninst=3 it=2933 D=0,4 E=-2,5;-2,8
+c=5 FOUND b=12 a0=29 ninst=3 it=1486 D=-2,1;1,2 E=0,11;-1,8
+c=7 FOUND b=12 a0=31 ninst=3 it=1839 D=-1,3;2,2 E=-2,9;1,7
+c=17 FOUND b=12 a0=17 ninst=3 it=12346 D=-3,5;2,6 E=-2,9;1,2
+c=23 FOUND b=12 a0=23 ninst=3 it=8660 D=0,8;-1,3;0,4;-1,7 E=-1,-1;-2,13
+c=1 FOUND b=12 a0=25 ninst=3 it=33250 D=-1,9;0,4;0,8;0,0;-1,5 E=2,0;2,2

@@ -3,6 +3,15 @@
 Partial results on two open conjectures of Luc Gillibert about vertex-transitive graphs, **Fair Traversal** and
 **Geodesic Deletion**. Both conjectures remain open. The mathematics is in [`NOTE.md`](NOTE.md).
 
+**Version 1.12.0** added:
+- **Theorem 9.11: Fair Traversal for even member b = 12 and b = 14, Lean-checked except (15, 14)** (open case k² ≡ −1, m odd):
+  `Check.lean` `family_b12` (every odd a with 3 ∤ a), `family_b14` (every odd a with 7 ∤ a, a ≠ 15; (15, 14) is
+  computer-checked), every k with b·k ≡ ±a (mod m). 20 new generated modules `FTGPB12c*.lean`, `FTGPB14c*.lean`.
+  The row-and-domino rules come from a new simulated-annealing search (`code/gp/gen3/anneal.c`).
+- **Computer check for b = 16**: a rule for every class of a mod 32, each checked by the independent path builder
+  for every coprime odd a with 3 ≤ a ≤ 401 (`code/gp/gen3/`, `check_all.out`). Not a proof for all a. A uniform rule is open.
+- Build: `./seqbuild.sh` builds the new modules too (they peak at 6.49–7.23 GB, BUILD-LOG.txt part 5).
+
 **Version 1.11.1** (review round 17): `family_b*` and `prop9_6''` accept b·k ≡ ±a (mod m); five non-vacuity
 examples; wording (Fair Traversal conclusions are Lean-checked; exact spoke counts by computer); build/memory notes.
 Only `Check.lean` changed among the Lean files (rebuilt: BUILD-LOG.txt part 4).
