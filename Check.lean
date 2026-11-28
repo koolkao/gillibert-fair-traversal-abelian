@@ -1293,7 +1293,8 @@ theorem family_b14_core (m : ℕ) [NeZero m] (a : ℕ) (k : ℤ) (hodd : a % 2 =
     rw [gp_cast m k _ hkm]
     exact FTGPF.ft_b14c27 s (by rw [hm]; ring)
 
-/-- **b = 14, both signs** (v1.12.0): Fair Traversal for GP(a² + 196, k) whenever 14k ≡ ±a (mod m). -/
+/-- **b = 14, both signs** (v1.12.0): Fair Traversal for GP(a² + 196, k) whenever 14k ≡ ±a (mod m), for every odd a
+with 7 ∤ a and a ≠ 15 ((15, 14) is computer-checked, `code/gp/gen3/checkrules.py`). -/
 theorem family_b14 (m : ℕ) [NeZero m] (a : ℕ) (k : ℤ) (hodd : a % 2 = 1) (h7 : a % 7 ≠ 0) (hex : a ≠ 15) (hm : m = a ^ 2 + 196)
     (hk : (m : ℤ) ∣ 14 * k + a ∨ (m : ℤ) ∣ 14 * k - a) : FairFamily (gpGraph m k) := by
   rcases hk with hk | hk

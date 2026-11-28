@@ -56282,3 +56282,6 @@ FTGPB14c15: first attempt hit maxHeartbeats in lemma spokesb14c15; fixed by set_
 FTGPB14c15 exit=0 6.75 GB 240.85s
 Check exit=0 6.46 GB 40.73s
 #print axioms FTCheck.family_b12, family_b14: [propext, Classical.choice, Quot.sound]
+
+=== part 6 (v1.12.1, 2026-11-28T19:08:55Z): Check.lean rebuilt after a docstring change (family_b14) ===
+Check exit=0 6.45 GB 91.67s

@@ -2,7 +2,16 @@
 
 Zenodo concept DOI (all versions): [10.5281/zenodo.24605477](https://doi.org/10.5281/zenodo.24605477).
 
-## v1.12.0 (28 November 2026)
+## v1.12.1 (28 November 2026)
+
+- Review round 18 (`reviews/v1.12.0-gemini-4-neon.md`, "OK after fixes"; Astra 6.2 round in v1.12.0): status row of
+  Theorem 9 qualified ((15, 14) computer-checked; a = b ± 1 now Lean-checked for b = 12, 14 via Theorem 9.11);
+  `rules_b16.txt` named; "every odd class of a mod 32"; proof of Theorem 9.11 states what Lean checks and what the
+  computer checks; `family_b14` docstring lists its hypotheses (Check.lean rebuilt, BUILD-LOG part 6);
+  `checkrules.py` hardened (b in each rule line must match, duplicate classes rejected, explicit checks instead of
+  `assert`). isNewVersionOf v1.12.0 (10.5281/zenodo.24634762).
+
+## v1.12.0 (28 November 2026), doi:10.5281/zenodo.24634762
 
 - **Theorem 9.11 (Lean): Fair Traversal for even member b = 12, 14** in the open case k² ≡ −1, m odd. 20 generated
   modules `FTGPB12c{1,5,7,11,13,17,19,23}.lean`, `FTGPB14c{1,3,5,9,11,13,15,17,19,23,25,27}.lean`
@@ -13,7 +22,7 @@ Zenodo concept DOI (all versions): [10.5281/zenodo.24605477](https://doi.org/10.
   tables `rules_b{12,14,16}.txt`, `check_all.out` (b = 16: every class, every coprime odd a with 3 ≤ a ≤ 401), `rules.py`,
   `mkmods.py`, `gencheck3.py`, `addlake.py`, `famrun.sh`; `lean-gen/famdrv.py` reads the gen3 rules with `GEN3=1`.
 - `FTGPB14c15`: `set_option maxHeartbeats 4000000` before `spokesb14c15` (first build timed out); `patchgen.py` now emits it before every `spokes` lemma.
-- NOTE §9.4: Theorem 9.11 and the b ≤ 30 computer check; status lines. BUILD-LOG.txt part 5. isNewVersionOf v1.11.1 (10.5281/zenodo.24633507).
+- NOTE §9.4: Theorem 9.11 and the b = 16 computer check; status lines. BUILD-LOG.txt part 5. isNewVersionOf v1.11.1 (10.5281/zenodo.24633507).
 
 ## v1.11.1 (28 November 2026), doi:10.5281/zenodo.24633507
 
