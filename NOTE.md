@@ -1,7 +1,13 @@
 # Partial results on Gillibert's vertex-transitive graph conjectures: Fair Traversal and Geodesic Deletion for abelian Cayley graphs (partly Lean-checked)
 
-Ming-Chih Kao (Stanford University). Version 1.8.5, 28 November 2026 (v1.0.0 and v1.1.0: 27 November 2026; v1.2.0 to
-v1.8.4: 28 November 2026).
+Ming-Chih Kao (Stanford University). Version 1.9.0, 28 November 2026 (v1.0.0 and v1.1.0: 27 November 2026; v1.2.0 to
+v1.8.5: 28 November 2026).
+
+**New in v1.9.0:** **Theorem 9.9** (preliminary, paper only): in the open case k² ≡ −1, m odd, Fair Traversal holds
+whenever the even member b of the attached representation m = a² + b² is at most 10 (or a = 1, or a = b ± 1). New
+ingredients: **Propositions 9.9 (b = 8) and 9.10 (b = 10)**, row 0 of crossing cells plus up to four vertical dominoes,
+with explicit ends in each class of a mod 2b; 16 Fable proofs, each refereed by Astra 6.2. Lean files unchanged from
+v1.8.0.
 
 **New in v1.8.5:** **Proposition 9.8** (preliminary, paper only; proofs by Fable, each of four classes refereed by
 Astra 6.2): Fair Traversal for GP(a² + 36, −a/6), a odd, 3 ∤ a (m = 61, 85, 157, 205, …), the case b = 6, a fifth
@@ -1490,8 +1496,8 @@ is elementary and does not use §§7–8.
 - for GP(10, 2) (the dodecahedron).
 
 The remaining vertex-transitive case, k² ≡ −1 (mod m) with m odd (m = 5, 13, 17, 25, 29, …; every prime factor of
-m is then ≡ 1 mod 4), is **open** here in general. Settled: the families GP(k² + 1, k), k even, GP((k² + 1)/2, k), k odd, GP(a² + 4, −a/2), GP(a² + 16, −a/4) and GP(a² + 36, −a/6) (a odd; 3 ∤ a in the last) (Propositions
-9.4–9.8, preliminary, paper only), and, by explicit certificates (§9.4; 47 graphs in v1.8.0, all 63 since v1.8.3), every graph with m < 400,
+m is then ≡ 1 mod 4), is **open** here in general. Settled: the families GP(k² + 1, k), k even, GP((k² + 1)/2, k), k odd, GP(a² + b², −a/b) for b = 2, 4, 6, 8, 10 (Propositions
+9.4–9.10 and Theorem 9.9, preliminary, paper only), and, by explicit certificates (§9.4; 47 graphs in v1.8.0, all 63 since v1.8.3), every graph with m < 400,
 the 24 with m < 150 Lean-checked.
 
 ### 9.1 Reduction to one number (k² ≡ ±1)
@@ -1733,6 +1739,48 @@ values of a; `reviews/gp-family5-astra-6.2-*.md`): a ≡ 5, 7, 1 (mod 12) **CORR
 strip-type statements exclude the split strip A₀, and the last iteration of one loop uses the separately stated wrap;
 errata to `gp-family5-fable-proof-11.md`). The written proofs need a ≥ 17 (a ≡ 5) and a ≥ 19 (a ≡ 7); a = 5, 7 are
 covered by the checker and by Proposition 9.5. One referee per class; preliminary.
+
+**Propositions 9.9 and 9.10 (new in v1.9.0; preliminary, paper only): b = 8 and b = 10.** Let b ∈ {8, 10}, a odd with
+gcd(a, b) = 1, m = a² + b², k ≡ −a/b (mod m), x(i, j) = i + jk, R₀ = {m − a, …, m − 1} (row 0) and
+v(i, j) = {x(i, j), x(i, j + 1)} (a vertical domino). With R = R₀ ∪ (patch) and ends (p, q) as follows (by a mod 2b), the
+crossing-set edge set of Proposition 9.7 is a single Hamiltonian path of GP(m, k) with m − |R| ≥ (2m − 1)/3 spokes, so
+**Fair Traversal holds for GP(a² + 64, −a/8) and GP(a² + 100, −a/10)**:
+
+| b | a mod 2b | patch | ends (p, q) as (i, j) |
+|---|---|---|---|
+| 8 | 3, 5, 7, 9, 11, 13 | none | (0,5),(1,3); (−2,2),(1,1); (−2,4),(1,2); (−2,−1),(1,0); (0,7),(1,1); (−2,5),(1,2) |
+| 8 | 15 | v(−1,3), v(0,4) | (0,7),(1,1) |
+| 8 | 1 | v(−1,3), v(0,2), v(2,−2) | (0,−3),(0,−1) |
+| 10 | 3, 7, 9, 11, 13 | none | (−1,3),(0,6); (−2,2),(−1,1); (−2,6),(1,2); (−2,−1),(1,0); (0,9),(1,1) |
+| 10 | 17 | v(−1,7) | (−1,3),(1,8) |
+| 10 | 19 | v(−1,3), v(0,0), v(0,4) | (−2,−1),(0,7) |
+| 10 | 1 | v(−1,3), v(0,2), v(2,−2), v(−1,−2) | (−2,8),(−1,6) |
+
+The patch has at most 4 dominoes, so m − |R| ≥ m − a − 8 and 3(m − a − 8) − (2m − 1) = a² − 3a + b² − 23 > 0 for b ≥ 8.
+
+*Status.* Patches found by OCaml searches over "row + dominoes" sets (`code/gp/search/ocaml/`: `threepatch.ml`,
+`extendpatch.ml`), ends by enumeration; `code/gp/gp_family_b.py` checks b = 6, 8, 10 for every admissible a ≤ 401
+(`gp_family_b.out`: 133, 200 and 160 values). Proofs by Fable, one no-tools session per class (16 classes; template the
+refereed b = 6, a ≡ 1 proof; `reviews/gp-family-b{8,10}-fable-{prompt,proof}-*.md`), each refereed by Astra 6.2 (read
+only, by hand and by comparing the written walk with the checker for three values of a;
+`reviews/gp-family-b{8,10}-astra-6.2-*.md`): b = 8: seven classes **CORRECT**, a ≡ 11 **CORRECT after fixes**; b = 10:
+a ≡ 9, 13, 17, 19 **CORRECT**, a ≡ 1, 3, 7, 11 **CORRECT after fixes**. The fixes are local (a parity sub-case in the
+derivation of the τ-phase table, whose printed entries are right; qualifiers on strip-type statements; coverage
+bookkeeping); in every class the written walk was confirmed. The written proofs exclude only small a: b = 8, a = 3, 5,
+7, 9 (m = 73, 89, 113, 145) and b = 10, a = 3, 7, 9 (m = 109, 149, 181); each of these is covered by the checker, and
+also by the Lean certificates for m < 150 or by Proposition 9.5 ((9, 8), (9, 10)). One referee per class; preliminary.
+
+**Theorem 9.9 (new in v1.9.0; preliminary, paper only).** Let k² ≡ −1 (mod m), m odd, and let m = a² + b² be the
+primitive representation attached to k (k ≡ ±a/b, b even, a odd). If b ≤ 10, or a = 1, or a = b ± 1, then Fair
+Traversal holds for GP(m, k).
+
+*Proof.* b = 2: Proposition 9.6 for a ≥ 5, and (a, b) = (1, 2), (3, 2) are the Petersen graph and Proposition 9.5.
+b = 4, 6: Propositions 9.7 and 9.8 (with Proposition 9.5 for (3, 4), (5, 4), (5, 6), (7, 6)). b = 8, 10: Propositions
+9.9 and 9.10. a = 1: Proposition 9.4 (GP(b² + 1, b)). a = b ± 1: Proposition 9.5. ∎
+
+So, as far as the preliminary propositions go, the open case reduces to the graphs whose even member b is ≥ 12 (and
+a ≠ 1, b ± 1). The constructions suggest a uniform rule — the patch for a ≡ ±1 (mod 2b) grows by about one domino as b
+grows by 2, with a common core v(−1, 3) — but we have no proof for general b.
 
 **Certificates (new in v1.8.0).** For each GP(m, k) with k² ≡ −1, m odd and m < 400 (63 graphs, one k per graph up
 to k ↔ −k) we searched for a Hamiltonian path with at least (2m − 1)/3 spokes, using Propositions 9.4 and 9.5, the

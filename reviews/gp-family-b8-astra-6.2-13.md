@@ -1,0 +1,14 @@
+**CORRECT.** The written walk is a Hamiltonian path for every \(a=16c+13\) with \(c\ge0\). No small value is excluded. I also compared the expanded walk vertex by vertex with `ftpath.build` for three values of \(a\).
+
+| \(a\) | \(k\) | Turn cells / spokes | Ordered vertices compared | Result |
+|---:|---:|---:|---:|---|
+| 13 | 144 | 220 | 466 | Exact match |
+| 29 | 562 | 876 | 1,810 | Exact match |
+| 45 | 1300 | 2,044 | 4,178 | Exact match |
+
+For each comparison I expanded the strips by the stated zigzag, read the individual coordinates from steps 2–11, and expanded each successive pair through crossing cells on its prescribed layer. I oriented the `build` path from \(O_p\). The separate `bfamily.py` checks also passed.
+
+- **Domain and \(\sigma\), lines 7–29.** The lattice generators lie in the kernel and have determinant \(m\). The domain has \(m\) cells. The norm bound excludes coefficient-square sums at least four, and the listed coordinate bounds exclude all remaining nonzero differences. In particular, a difference \((-8,a)\) puts the higher cell in a short column. Both top wraps and the representative \(q=(-7,a+2)\) are correct. There is no patch. Every inner crossing chain is a singleton, and the remaining gaps have even lengths \(a-3\) and \(a+5\), giving precisely \(\sigma1\)–\(\sigma3\).
+- **Rim and \(\tau\), lines 33–82.** After short row \(a+s\), the number of positive full rows is \(\lfloor(a+s-1)/8\rfloor\). In the stated rim order these counts give every entry of the \(X\) and \(N\)-parity tables, including \(X(0)=m-a\). The displayed \(p\) is odd and \(q\) even. Skipping them reverses the pairing phase exactly on \(p<x<q\). Substitution gives the stated full- and short-row pairings. The row-5 entry overrides the generic \(r=5\) entry at \(w=0\). At the neighbours of row 0, line 55 gives the pair across the run.
+- **Strips and links, lines 84–125.** Following each rung and then stepping left visits both cells of each successive column. Odd width gives the stated exit row. The truncated \(B'_0\) starts at \(p\), ends at \((-a,5)\), and leaves exactly \((-1,4),(-1,5)\). The link \((-a,j)\sim(-1,j+8)\) joins successive strips in the stated orientations. The terminal row indices for \(\mathcal A,\mathcal B,\mathcal C,\mathcal E\) are respectively \(a-3,a-8,a-7,a-4\), with the listed partners.
+- **Explicit walk and coverage, lines 129–158.** The rung and rim steps in 2, 4, 5, 7 and 11 agree with the tables, including entry into and exit from the reversed \(\mathcal A\). In step 8 each iteration uses \(\sigma2,\tau,\sigma2,\tau\) and advances two columns left in row 1. The final column is \(8-a\), exactly where step 9 uses \(\sigma2\) to reach \((-a,a-1)\). Its subsequent top-to-row-1 links all use \(\sigma3\). The walk ends at the unpaired \(q\). The strands cover \((a-3)a-2\) cells, and the remaining steps cover \(2a+66\) distinct cells, giving \(m-a\) in total. The spoke inequality follows as written.

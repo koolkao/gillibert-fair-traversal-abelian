@@ -2,7 +2,17 @@
 
 Zenodo concept DOI (all versions): [10.5281/zenodo.24605477](https://doi.org/10.5281/zenodo.24605477).
 
-## v1.8.5 (28 November 2026)
+## v1.9.0 (28 November 2026)
+
+- **Theorem 9.9 (new; preliminary, paper only):** open case k² ≡ −1, m odd: Fair Traversal whenever the even member b of
+  the attached m = a² + b² is ≤ 10 (also a = 1, a = b ± 1). **Propositions 9.9 (b = 8) and 9.10 (b = 10)** (new):
+  row 0 of crossing cells plus at most four vertical dominoes, explicit ends per class of a mod 2b (`NOTE.md` §9.4).
+- `code/gp/gp_family_b.py` (+ `.out`): checker for b = 6, 8, 10, all admissible a ≤ 401. `code/gp/search/ocaml/`:
+  `threepatch.ml`, `extendpatch.ml`. `reviews/gp-family-b{8,10}-*`: 16 Fable prompts and proofs, 16 Astra 6.2 reports
+  (11 CORRECT, 5 CORRECT after local fixes).
+- **Lean unchanged from v1.8.0; BUILD-LOG.txt is the v1.8.0 build.** isNewVersionOf v1.8.5 (10.5281/zenodo.24624448).
+
+## v1.8.5 (28 November 2026), doi:10.5281/zenodo.24624448
 
 - **Proposition 9.8 (new; preliminary, paper only):** Fair Traversal for GP(a² + 36, −a/6), a odd, 3 ∤ a (`NOTE.md`
   §9.4), the case b = 6 of the open case: row 0 of crossing cells plus a domino (a ≡ 11 mod 12) or 2 × 2 square

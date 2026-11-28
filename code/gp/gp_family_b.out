@@ -1,0 +1,3 @@
+b=6: checked 133 values of a in [3,401]; failures: []
+b=8: checked 200 values of a in [3,401]; failures: []
+b=10: checked 160 values of a in [3,401]; failures: []
