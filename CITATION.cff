@@ -11,6 +11,7 @@ abstract: >-
   Traversal (at least two vertices): the graph has a nonempty finite multiset of Hamiltonian paths covering every edge
   equally often. Geodesic Deletion (at least three vertices): deleting the vertices of any geodesic leaves a connected
   graph.
+  Version 1.7.0 added: Theorem 9 is now Lean-checked in full. The last case, GP(10, 2) (the dodecahedron), is FTGP102.ft_gp_10_2: a perfect 1-factorization gives three Hamiltonian cycles covering every edge twice, so 60 Hamiltonian paths cover every edge 38 times (checked by decide); FTGP102.ft_gp_all and Check.lean theorem9 state Theorem 9 in full (k^2 = 1 mod m; k^2 = -1 mod m with m even; m = 10, k = +-2 mod 10). Still paper only and PRELIMINARY: Propositions 9.4 and 9.5 (the open case k^2 = -1 mod m, m odd). 
   Version 1.6.1 (documentation corrections, no theorem changed): fixes from the Astra 6.2 and Gemini 4 Neon reviews of v1.6.0 (status lines, the positivity condition of the two-path assembly, README module list). Lean files unchanged from v1.6.0. 
   Version 1.6.0 added: Theorem 9 is now Lean-checked also for k^2 = -1 mod m with m even (FTGPNeg.lean, FTGPN.ft_gp_neg_even; restated in Check.lean section 9 as theorem9_neg_even with vertex-transitivity and non-vacuity on GP(10, 3), GP(26, 5)); these graphs are not Cayley graphs and the proof symmetrises over an explicit group of 4m automorphisms. Theorem 9 is now Lean-checked in every case except GP(10, 2). Still paper only and PRELIMINARY: GP(10, 2), Propositions 9.4 and 9.5. 
   Version 1.5.2 added: Proposition 9.5 (PRELIMINARY, paper only; proof by Fable, refereed by Astra 6.2): an explicit alternating sequence, hence a Hamiltonian path through all spokes and Fair Traversal, for GP((k^2 + 1)/2, k), k odd >= 3 (m = 5, 13, 25, 41, 61, 85, 113, ...), a second infinite family in the open case k^2 = -1 mod m with m odd (checked by computer for all odd k <= 401). Lean files unchanged from v1.5.0. 
@@ -75,7 +76,7 @@ abstract: >-
   Gillibert's own notes contain the cases of cycles and complete graphs. Written by Claude Code agents directed by the
   author, who is responsible for the work; Gemini 4 Neon and Fable contributed in brainstorms and refereeing, and
   Astra 6.2 and Gemini 4 Neon reviewed the mathematics and releases v1.0.0-v1.2.0 independently; v1.3.1, v1.4.0 and v1.5.0 were reviewed by Astra 6.2 and Gemini 4 Neon.
-version: 1.6.1
+version: 1.7.0
 date-released: 2026-11-28
 license: Apache-2.0
 repository-code: "https://github.com/koolkao/gillibert-fair-traversal-abelian"

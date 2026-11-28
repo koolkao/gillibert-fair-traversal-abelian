@@ -10,7 +10,7 @@ the 4m maps `act (t, p, n) : (x, s) ↦ (c(p, n) x + t, s xor p)`, `c(p, n) = (�
 * Edge kinds `E c x` (outer rim, inner rim, spoke); `map_E`: `act g` maps kind c to kind `kap p c`; `sum_E`, `weight`:
   for edges f, e the number of g with g·f = e is 2 (both rims), 4 (both spokes) or 0.
 * `orbit_path`: for a path P and an edge e of kind c', ∑_g [e ∈ g·P] = Σ_{f ∈ P} weight; `assemble2`: two Hamiltonian
-  paths with multiplicities A, B balancing 2(A r₁ + B r₂) = 4(A s₁ + B s₂) give the #339 conclusion (any m ≥ 3 with
+  paths with multiplicities A, B balancing 2(A r₁ + B r₂) = 4(A s₁ + B s₂) > 0 give the #339 conclusion (any m ≥ 3 with
   k² ≡ −1; parts up to here do not use m even).
 * m even: m = 2p, 1 + k = 2e, gcd(e, p) = 1; the band path `bandL` (rows 0, 1 of NOTE.md §9.2, m spokes) and the low
   path O_0 … O_{m−1} I_{m−1} I_{m−1+k} … (1 spoke), with A = 4p', B = 2p' + 3 (m = 2p' + 2): `ft_gp_neg_even`.

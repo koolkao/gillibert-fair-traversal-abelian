@@ -17,7 +17,7 @@ with `S = {ρ, ρ⁻¹, τ}` (ρ = ⟨1, 0⟩, τ = ⟨0, 1⟩), under the ident
   (d − 1)m/d spokes (`ft_gp_band`); `ft_gp_odd`.
 * `ft_gp_cayley`: m ≥ 3 and m ∣ k² − 1 ⇒ GP(m, k) satisfies the #339 conclusion.
 
-Not covered here (paper only, NOTE.md §9): k² ≡ −1 with m even, and GP(10, 2).
+Not covered here: k² ≡ −1 with m even (`FTGPNeg.lean`, v1.6.0) and GP(10, 2) (`FTGP102.lean`, v1.7.0).
 -/
 
 open Finset

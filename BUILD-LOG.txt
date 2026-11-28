@@ -1,12 +1,12 @@
 Build log: Lean v4.33.1 / Mathlib 0df444a360eaa60ab8c11dca51a86af692955474 (the Left to Solve CI pin), from-scratch build
-of this package's nine modules (fresh git clone, so no .lake/build; Mathlib already compiled), started 2026-11-28T06:29:42Z,
+of this package's ten modules (fresh git clone, so no .lake/build; Mathlib already compiled), started 2026-11-28T07:36:45Z,
 in a fresh clone whose .lake/packages are symlinks to an existing checkout of the same pinned Mathlib (no downloads).
-Exit code 0. The lake output below is unedited. The 307 warnings are linter notices (unused simp arguments, section
+Exit code 0. The lake output below is unedited. The 308 warnings are linter notices (unused simp arguments, section
 variables included but unused, deprecated lemma or tactic names, style); none is a proof warning. There is no
 `declaration uses 'sorry'` line.
 
 $ lake build
-⚠ [8706/8723] Built GDProduct (13s)
+⚠ [8706/8725] Built GDProduct (33s)
 warning: GDProduct.lean:544:12: This simp argument is unused:
   Walk.cons_isPath_iff
 
@@ -19,7 +19,7 @@ info: GDProduct.lean:573:0: 'GDProduct.geodesicDeletion_boxProd' depends on axio
 info: GDProduct.lean:574:0: 'GDProduct.gd_boxProd' depends on axioms: [propext, Classical.choice, Quot.sound]
 info: GDProduct.lean:575:0: 'GDProduct.gdPlus_hamming' depends on axioms: [propext, Classical.choice, Quot.sound]
 info: GDProduct.lean:576:0: 'GDProduct.gdPlus_hypercube' depends on axioms: [propext, Classical.choice, Quot.sound]
-⚠ [8708/8723] Built FTProduct (14s)
+⚠ [8708/8725] Built FTProduct (35s)
 warning: FTProduct.lean:369:0: automatically included section variable(s) unused in theorem `FTProduct.IsHamList.ne_nil`:
   [DecidableEq V]
 consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
@@ -101,7 +101,7 @@ consider restructuring your `variable` declarations so that the variables are no
 
 Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
 info: FTProduct.lean:871:0: 'FTProduct.ft_boxProd' depends on axioms: [propext, Classical.choice, Quot.sound]
-⚠ [8710/8723] Built FTAbelian (15s)
+⚠ [8710/8725] Built FTAbelian (37s)
 warning: FTAbelian.lean:191:28: This simp argument is unused:
   union_comm
 
@@ -218,7 +218,7 @@ consider restructuring your `variable` declarations so that the variables are no
 Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
 info: FTAbelian.lean:927:0: 'FTAbelian.main_abelian_cayley' depends on axioms: [propext, Classical.choice, Quot.sound]
 info: FTAbelian.lean:928:0: 'FTAbelian.isVertexTransitive_of_labelling' depends on axioms: [propext, Classical.choice, Quot.sound]
-⚠ [8712/8723] Built GDAbelian (28s)
+⚠ [8712/8725] Built GDAbelian (53s)
 warning: GDAbelian.lean:297:0: automatically included section variable(s) unused in theorem `GDAbelian.neg_mem_of`:
   [DecidableEq A]
 consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
@@ -405,7 +405,7 @@ info: GDAbelian.lean:2999:0: 'GDAbelian.main_abelian_cayley_ge_six' depends on a
 info: GDAbelian.lean:3000:0: 'GDAbelian.main_abelian_cayley_ge_five' depends on axioms: [propext, Classical.choice, Quot.sound]
 info: GDAbelian.lean:3001:0: 'GDAbelian.main_abelian_cayley_ge_four' depends on axioms: [propext, Classical.choice, Quot.sound]
 info: GDAbelian.lean:3002:0: 'GDAbelian.main_abelian_cayley' depends on axioms: [propext, Classical.choice, Quot.sound]
-⚠ [8714/8723] Built FTDihedral (24s)
+⚠ [8714/8725] Built FTDihedral (35s)
 warning: FTDihedral.lean:92:8: automatically included section variable(s) unused in theorem `FTDih.rot_r`:
   [AddCommGroup A]
 consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
@@ -944,7 +944,7 @@ Hint: Omit it from the simp argument list.
 Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
 info: FTDihedral.lean:2676:0: 'FTDih.main_dihedralGroup_cayley' depends on axioms: [propext, Classical.choice, Quot.sound]
 info: FTDihedral.lean:2677:0: 'FTDih.main_quaternionGroup_cayley' depends on axioms: [propext, Classical.choice, Quot.sound]
-⚠ [8716/8723] Built FTPower (18s)
+⚠ [8716/8725] Built FTPower (26s)
 warning: FTPower.lean:89:0: automatically included section variable(s) unused in theorem `FTDih.kz`:
   hk
 consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
@@ -1204,7 +1204,7 @@ info: FTPower.lean:1439:0: 'FTDih.isVertexTransitive_of_pow_labelling' depends o
 info: FTPower.lean:1525:0: 'FTDih.main_semidihedral_cayley' depends on axioms: [propext, Classical.choice, Quot.sound]
 info: FTPower.lean:1526:0: 'FTDih.main_modular_cayley' depends on axioms: [propext, Classical.choice, Quot.sound]
 info: FTPower.lean:1527:0: 'FTDih.pw_relations' depends on axioms: [propext, Quot.sound]
-⚠ [8718/8723] Built FTGP (12s)
+⚠ [8718/8725] Built FTGP (15s)
 warning: FTGP.lean:68:0: automatically included section variable(s) unused in theorem `FTGP.ksmul`:
   [NeZero m]
   [Fact (∀ (a : ZMod m), k • k • a = a)]
@@ -1592,7 +1592,7 @@ Note: This linter can be disabled with `set_option linter.style.haveILetI false`
 info: FTGP.lean:1085:0: 'FTGP.ft_gp_band' depends on axioms: [propext, Classical.choice, Quot.sound]
 info: FTGP.lean:1086:0: 'FTGP.ft_gp_odd' depends on axioms: [propext, Classical.choice, Quot.sound]
 info: FTGP.lean:1087:0: 'FTGP.ft_gp_cayley' depends on axioms: [propext, Classical.choice, Quot.sound]
-⚠ [8720/8723] Built FTGPNeg (10s)
+⚠ [8720/8725] Built FTGPNeg (12s)
 warning: FTGPNeg.lean:59:0: automatically included section variable(s) unused in theorem `FTGPN.s_eq`:
   [NeZero m]
 consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
@@ -1823,15 +1823,26 @@ Hint: Omit it from the simp argument list.
 
 Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
 info: FTGPNeg.lean:879:0: 'FTGPN.ft_gp_neg_even' depends on axioms: [propext, Classical.choice, Quot.sound]
-⚠ [8722/8723] Built Check (9.6s)
-warning: Check.lean:493:76: This simp argument is unused:
+⚠ [8722/8725] Built FTGP102 (14s)
+warning: FTGP102.lean:92:46: This simp argument is unused:
+  not_and
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [h, reduceCtorEq, false_and, and_false, or_false, false_or, true_and, and_true, Bool.false_eq_true,
+    ne_eq, Prod.mk.injEq]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+info: FTGP102.lean:121:0: 'FTGP102.ft_gp_10_2' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: FTGP102.lean:122:0: 'FTGP102.ft_gp_all' depends on axioms: [propext, Classical.choice, Quot.sound]
+⚠ [8724/8725] Built Check (10s)
+warning: Check.lean:494:76: This simp argument is unused:
   neg_one_zsmul
 
 Hint: Omit it from the simp argument list.
   [apply] simp
 
 Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
-warning: Check.lean:599:2: Try this: 
+warning: Check.lean:600:2: Try this: 
   haveI̵
 
 The goal is a proposition, so `have` is preferred over `haveI`.
@@ -1839,90 +1850,94 @@ The difference between `have` and `haveI` is that `haveI` inlines the value.
 But this is not relevant for proofs because of proof irrelevance.
 
 Note: This linter can be disabled with `set_option linter.style.haveILetI false`
-info: Check.lean:673:0: 'FTCheck.main_339_with_abelian_labelling' depends on axioms: [propext, Classical.choice, Quot.sound]
-info: Check.lean:674:0: 'FTCheck.isVertexTransitive_of_hasAbelianLabelling' depends on axioms: [propext, Classical.choice, Quot.sound]
-info: Check.lean:675:0: 'FTCheck.theorem1' depends on axioms: [propext, Classical.choice, Quot.sound]
-info: Check.lean:676:0: 'FTCheck.cycle5_fair' depends on axioms: [propext, Classical.choice, Quot.sound]
-info: Check.lean:677:0: 'FTAbelian.main_abelian_cayley' depends on axioms: [propext, Classical.choice, Quot.sound]
-info: Check.lean:678:0: 'FTAbelian.fair_traversal_cayley' depends on axioms: [propext, Classical.choice, Quot.sound]
-info: Check.lean:679:0: 'FTAbelian.weber' depends on axioms: [propext, Classical.choice, Quot.sound]
-info: Check.lean:680:0: 'FTCheck.theorem2' depends on axioms: [propext, Classical.choice, Quot.sound]
-info: Check.lean:681:0: 'FTCheck.main_334_boxProd' depends on axioms: [propext, Classical.choice, Quot.sound]
-info: Check.lean:682:0: 'FTCheck.rook33_geodesicDeletion' depends on axioms: [propext, Classical.choice, Quot.sound]
-info: Check.lean:683:0: 'FTCheck.theorem3' depends on axioms: [propext, Classical.choice, Quot.sound]
-info: Check.lean:684:0: 'FTCheck.main_339_boxProd' depends on axioms: [propext, Classical.choice, Quot.sound]
-info: Check.lean:685:0: 'FTCheck.cycle5_box_cycle5_fair' depends on axioms: [propext, Classical.choice, Quot.sound]
-info: Check.lean:686:0: 'GDProduct.gdPlus_boxProd' depends on axioms: [propext, Classical.choice, Quot.sound]
-info: Check.lean:687:0: 'GDProduct.geodesicDeletion_boxProd' depends on axioms: [propext, Classical.choice, Quot.sound]
-info: Check.lean:688:0: 'GDProduct.gd_boxProd' depends on axioms: [propext, Classical.choice, Quot.sound]
-info: Check.lean:689:0: 'GDProduct.gdPlus_hamming' depends on axioms: [propext, Classical.choice, Quot.sound]
-info: Check.lean:690:0: 'GDProduct.gdPlus_hypercube' depends on axioms: [propext, Classical.choice, Quot.sound]
-info: Check.lean:691:0: 'FTProduct.ft_boxProd' depends on axioms: [propext, Classical.choice, Quot.sound]
-info: Check.lean:692:0: 'FTCheck.main_334_with_abelian_labelling' depends on axioms: [propext, Classical.choice, Quot.sound]
-info: Check.lean:693:0: 'FTCheck.theorem5' depends on axioms: [propext, Classical.choice, Quot.sound]
-info: Check.lean:694:0: 'FTCheck.theorem6' depends on axioms: [propext, Classical.choice, Quot.sound]
-info: Check.lean:695:0: 'FTCheck.cycle5_geodesicDeletion' depends on axioms: [propext, Classical.choice, Quot.sound]
-info: Check.lean:696:0: 'FTCheck.int123_geodesicDeletion' depends on axioms: [propext, Classical.choice, Quot.sound]
-info: Check.lean:697:0: 'GDAbelian.main_abelian_cayley' depends on axioms: [propext, Classical.choice, Quot.sound]
-info: Check.lean:698:0: 'GDAbelian.gd_abelian' depends on axioms: [propext, Classical.choice, Quot.sound]
-info: Check.lean:699:0: 'GDAbelian.gd_abelian_card_ge_six' depends on axioms: [propext, Classical.choice, Quot.sound]
-info: Check.lean:700:0: 'GDAbelian.gd_abelian_card_four' depends on axioms: [propext, Classical.choice, Quot.sound]
-info: Check.lean:701:0: 'FTCheck.main_339_with_dihedralGroup_labelling' depends on axioms: [propext, Classical.choice, Quot.sound]
-info: Check.lean:702:0: 'FTCheck.main_339_with_quaternionGroup_labelling' depends on axioms: [propext, Classical.choice, Quot.sound]
-info: Check.lean:703:0: 'FTCheck.dihedral3_complete_fair' depends on axioms: [propext, Classical.choice, Quot.sound]
-info: Check.lean:704:0: 'FTCheck.quaternion8_complete_fair' depends on axioms: [propext, Classical.choice, Quot.sound]
-info: Check.lean:705:0: 'FTCheck.main_339_with_dih_labelling' depends on axioms: [propext, Classical.choice, Quot.sound]
-info: Check.lean:706:0: 'FTCheck.isVertexTransitive_of_group_labelling' depends on axioms: [propext, Quot.sound]
-info: Check.lean:707:0: 'FTDih.main_dih_cayley' depends on axioms: [propext, Classical.choice, Quot.sound]
-info: Check.lean:708:0: 'FTDih.main_dihedralGroup_cayley' depends on axioms: [propext, Classical.choice, Quot.sound]
-info: Check.lean:709:0: 'FTDih.main_quaternionGroup_cayley' depends on axioms: [propext, Classical.choice, Quot.sound]
-info: Check.lean:710:0: 'FTDih.ft_dih' depends on axioms: [propext, Classical.choice, Quot.sound]
-info: Check.lean:711:0: 'FTCheck.main_339_with_pow_labelling' depends on axioms: [propext, Classical.choice, Quot.sound]
-info: Check.lean:712:0: 'FTCheck.main_339_with_semidihedral_labelling' depends on axioms: [propext, Classical.choice, Quot.sound]
-info: Check.lean:713:0: 'FTCheck.main_339_with_modular_labelling' depends on axioms: [propext, Classical.choice, Quot.sound]
-info: Check.lean:714:0: 'FTCheck.main_339_with_dic_labelling' depends on axioms: [propext, Classical.choice, Quot.sound]
-info: Check.lean:715:0: 'FTCheck.sd16_complete_fair' depends on axioms: [propext, Classical.choice, Quot.sound]
-info: Check.lean:716:0: 'FTDih.main_pow_cayley' depends on axioms: [propext, Classical.choice, Quot.sound]
-info: Check.lean:717:0: 'FTDih.ft_pow' depends on axioms: [propext, Classical.choice, Quot.sound]
-info: Check.lean:718:0: 'FTDih.main_semidihedral_cayley' depends on axioms: [propext, Classical.choice, Quot.sound]
-info: Check.lean:719:0: 'FTDih.main_modular_cayley' depends on axioms: [propext, Classical.choice, Quot.sound]
-info: Check.lean:720:0: 'FTDih.pw_relations' depends on axioms: [propext, Quot.sound]
-info: Check.lean:721:0: 'FTDih.isVertexTransitive_of_pow_labelling' depends on axioms: [propext, Quot.sound]
-info: Check.lean:722:0: 'FTCheck.gpGraph_eq' depends on axioms: [propext, Quot.sound]
-info: Check.lean:723:0: 'FTCheck.theorem9_even' depends on axioms: [propext, Classical.choice, Quot.sound]
-info: Check.lean:724:0: 'FTCheck.gpGraph_isVertexTransitive' depends on axioms: [propext, Classical.choice, Quot.sound]
-info: Check.lean:725:0: 'FTCheck.gp_4_1_fair' depends on axioms: [propext, Classical.choice, Quot.sound]
-info: Check.lean:726:0: 'FTCheck.gp_8_3_fair' depends on axioms: [propext, Classical.choice, Quot.sound]
-info: Check.lean:727:0: 'FTCheck.gp_8_3_isVertexTransitive' depends on axioms: [propext, Classical.choice, Quot.sound]
-info: Check.lean:728:0: 'FTGP.ft_gp_even' depends on axioms: [propext, Classical.choice, Quot.sound]
-info: Check.lean:729:0: 'FTCheck.theorem9_odd' depends on axioms: [propext, Classical.choice, Quot.sound]
-info: Check.lean:730:0: 'FTCheck.theorem9_cayley' depends on axioms: [propext, Classical.choice, Quot.sound]
-info: Check.lean:731:0: 'FTCheck.gp_5_1_fair' depends on axioms: [propext, Classical.choice, Quot.sound]
-info: Check.lean:732:0: 'FTCheck.gp_15_4_fair' depends on axioms: [propext, Classical.choice, Quot.sound]
-info: Check.lean:733:0: 'FTCheck.gp_15_4_isVertexTransitive' depends on axioms: [propext, Classical.choice, Quot.sound]
-info: Check.lean:734:0: 'FTGP.ft_gp_odd' depends on axioms: [propext, Classical.choice, Quot.sound]
-info: Check.lean:735:0: 'FTGP.ft_gp_cayley' depends on axioms: [propext, Classical.choice, Quot.sound]
-info: Check.lean:736:0: 'FTCheck.theorem9_neg_even' depends on axioms: [propext, Classical.choice, Quot.sound]
-info: Check.lean:737:0: 'FTCheck.gpGraph_isVertexTransitive_neg' depends on axioms: [propext, Classical.choice, Quot.sound]
-info: Check.lean:738:0: 'FTCheck.gp_10_3_fair' depends on axioms: [propext, Classical.choice, Quot.sound]
-info: Check.lean:739:0: 'FTCheck.gp_26_5_fair' depends on axioms: [propext, Classical.choice, Quot.sound]
-info: Check.lean:740:0: 'FTCheck.gp_10_3_isVertexTransitive' depends on axioms: [propext, Classical.choice, Quot.sound]
-info: Check.lean:741:0: 'FTGPN.ft_gp_neg_even' depends on axioms: [propext, Classical.choice, Quot.sound]
-Build completed successfully (8723 jobs).
+info: Check.lean:697:0: 'FTCheck.main_339_with_abelian_labelling' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Check.lean:698:0: 'FTCheck.isVertexTransitive_of_hasAbelianLabelling' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Check.lean:699:0: 'FTCheck.theorem1' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Check.lean:700:0: 'FTCheck.cycle5_fair' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Check.lean:701:0: 'FTAbelian.main_abelian_cayley' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Check.lean:702:0: 'FTAbelian.fair_traversal_cayley' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Check.lean:703:0: 'FTAbelian.weber' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Check.lean:704:0: 'FTCheck.theorem2' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Check.lean:705:0: 'FTCheck.main_334_boxProd' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Check.lean:706:0: 'FTCheck.rook33_geodesicDeletion' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Check.lean:707:0: 'FTCheck.theorem3' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Check.lean:708:0: 'FTCheck.main_339_boxProd' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Check.lean:709:0: 'FTCheck.cycle5_box_cycle5_fair' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Check.lean:710:0: 'GDProduct.gdPlus_boxProd' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Check.lean:711:0: 'GDProduct.geodesicDeletion_boxProd' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Check.lean:712:0: 'GDProduct.gd_boxProd' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Check.lean:713:0: 'GDProduct.gdPlus_hamming' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Check.lean:714:0: 'GDProduct.gdPlus_hypercube' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Check.lean:715:0: 'FTProduct.ft_boxProd' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Check.lean:716:0: 'FTCheck.main_334_with_abelian_labelling' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Check.lean:717:0: 'FTCheck.theorem5' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Check.lean:718:0: 'FTCheck.theorem6' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Check.lean:719:0: 'FTCheck.cycle5_geodesicDeletion' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Check.lean:720:0: 'FTCheck.int123_geodesicDeletion' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Check.lean:721:0: 'GDAbelian.main_abelian_cayley' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Check.lean:722:0: 'GDAbelian.gd_abelian' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Check.lean:723:0: 'GDAbelian.gd_abelian_card_ge_six' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Check.lean:724:0: 'GDAbelian.gd_abelian_card_four' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Check.lean:725:0: 'FTCheck.main_339_with_dihedralGroup_labelling' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Check.lean:726:0: 'FTCheck.main_339_with_quaternionGroup_labelling' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Check.lean:727:0: 'FTCheck.dihedral3_complete_fair' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Check.lean:728:0: 'FTCheck.quaternion8_complete_fair' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Check.lean:729:0: 'FTCheck.main_339_with_dih_labelling' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Check.lean:730:0: 'FTCheck.isVertexTransitive_of_group_labelling' depends on axioms: [propext, Quot.sound]
+info: Check.lean:731:0: 'FTDih.main_dih_cayley' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Check.lean:732:0: 'FTDih.main_dihedralGroup_cayley' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Check.lean:733:0: 'FTDih.main_quaternionGroup_cayley' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Check.lean:734:0: 'FTDih.ft_dih' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Check.lean:735:0: 'FTCheck.main_339_with_pow_labelling' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Check.lean:736:0: 'FTCheck.main_339_with_semidihedral_labelling' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Check.lean:737:0: 'FTCheck.main_339_with_modular_labelling' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Check.lean:738:0: 'FTCheck.main_339_with_dic_labelling' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Check.lean:739:0: 'FTCheck.sd16_complete_fair' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Check.lean:740:0: 'FTDih.main_pow_cayley' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Check.lean:741:0: 'FTDih.ft_pow' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Check.lean:742:0: 'FTDih.main_semidihedral_cayley' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Check.lean:743:0: 'FTDih.main_modular_cayley' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Check.lean:744:0: 'FTDih.pw_relations' depends on axioms: [propext, Quot.sound]
+info: Check.lean:745:0: 'FTDih.isVertexTransitive_of_pow_labelling' depends on axioms: [propext, Quot.sound]
+info: Check.lean:746:0: 'FTCheck.gpGraph_eq' depends on axioms: [propext, Quot.sound]
+info: Check.lean:747:0: 'FTCheck.theorem9_even' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Check.lean:748:0: 'FTCheck.gpGraph_isVertexTransitive' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Check.lean:749:0: 'FTCheck.gp_4_1_fair' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Check.lean:750:0: 'FTCheck.gp_8_3_fair' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Check.lean:751:0: 'FTCheck.gp_8_3_isVertexTransitive' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Check.lean:752:0: 'FTGP.ft_gp_even' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Check.lean:753:0: 'FTCheck.theorem9_odd' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Check.lean:754:0: 'FTCheck.theorem9_cayley' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Check.lean:755:0: 'FTCheck.gp_5_1_fair' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Check.lean:756:0: 'FTCheck.gp_15_4_fair' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Check.lean:757:0: 'FTCheck.gp_15_4_isVertexTransitive' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Check.lean:758:0: 'FTGP.ft_gp_odd' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Check.lean:759:0: 'FTGP.ft_gp_cayley' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Check.lean:760:0: 'FTCheck.theorem9_neg_even' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Check.lean:761:0: 'FTCheck.gpGraph_isVertexTransitive_neg' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Check.lean:762:0: 'FTCheck.gp_10_3_fair' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Check.lean:763:0: 'FTCheck.gp_26_5_fair' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Check.lean:764:0: 'FTCheck.gp_10_3_isVertexTransitive' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Check.lean:765:0: 'FTGPN.ft_gp_neg_even' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Check.lean:766:0: 'FTCheck.theorem9_gp_10_2' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Check.lean:767:0: 'FTCheck.theorem9' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Check.lean:768:0: 'FTGP102.ft_gp_10_2' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Check.lean:769:0: 'FTGP102.ft_gp_all' depends on axioms: [propext, Classical.choice, Quot.sound]
+Build completed successfully (8725 jobs).
 
 
 $ grep -nwE "sorry|admit|axiom|native_decide|implemented_by|extern|unsafe|partial|opaque|csimp" *.lean
-Check.lean:45:  sorry
-Check.lean:63:  sorry
+Check.lean:46:  sorry
+Check.lean:64:  sorry
 FTAbelian.lean:907:restricted to graphs that admit a regular abelian group of automorphisms** (equivalently, Cayley
 FTDihedral.lean:2210:graphs that admit such a labelling (conclusion word for word), and
 FTProduct.lean:8:for word as `FTConcl`, then so does `G □ H`. (Connectivity is not needed.) No sorry; axioms propext,
 (every match is inside a comment or docstring: FTAbelian.lean:907 and FTDihedral.lean:2210 are the English word
  'admit'; FTProduct.lean:8 is the phrase 'No sorry' in the module docstring; the Check.lean matches are in the module
  docstring quoting the upstream Left to Solve statements #339 and #334, whose proofs are 'sorry' because the
- conjectures are open; GDAbelian.lean, FTPower.lean, FTGP.lean and FTGPNeg.lean have no match)
+ conjectures are open; GDAbelian.lean, FTPower.lean, FTGP.lean, FTGPNeg.lean and FTGP102.lean have no match)
 
-$ wc -l FTAbelian.lean GDProduct.lean FTProduct.lean GDAbelian.lean FTDihedral.lean FTPower.lean FTGP.lean FTGPNeg.lean Check.lean
+$ wc -l FTAbelian.lean GDProduct.lean FTProduct.lean GDAbelian.lean FTDihedral.lean FTPower.lean FTGP.lean FTGPNeg.lean FTGP102.lean Check.lean
      928 FTAbelian.lean
      576 GDProduct.lean
      871 FTProduct.lean
@@ -1931,19 +1946,21 @@ $ wc -l FTAbelian.lean GDProduct.lean FTProduct.lean GDAbelian.lean FTDihedral.l
     1527 FTPower.lean
     1087 FTGP.lean
      879 FTGPNeg.lean
-     741 Check.lean
-   12288 total
+     122 FTGP102.lean
+     769 Check.lean
+   12438 total
 
-$ shasum -a 256 FTAbelian.lean GDProduct.lean FTProduct.lean GDAbelian.lean FTDihedral.lean FTPower.lean FTGP.lean FTGPNeg.lean Check.lean
+$ shasum -a 256 FTAbelian.lean GDProduct.lean FTProduct.lean GDAbelian.lean FTDihedral.lean FTPower.lean FTGP.lean FTGPNeg.lean FTGP102.lean Check.lean
 d4773d490f9a9dc6282b610097ad1a32c4091dcacf69554616f32b19ca883980  FTAbelian.lean
 98aabaeefb092070ef97760ce85916926106eecb5b0d37e33b0300c4cca2bd67  GDProduct.lean
 d91c7a466f089eb8ef2f511603a82adac0314d5d1112cca6ba9c0e5543462ff4  FTProduct.lean
 baabf2550bfbeee94ac2fb2dc033f523ed8cd5db1790de13c713b2caec71e72f  GDAbelian.lean
 d57a87a156da221d56d39b13bc00f9c8e5cc0a1444b072f104d9267e81b95129  FTDihedral.lean
 57243644ce03033861c2bd5f25d14fbfd1e9a816ddc8354bb791301c11a3062b  FTPower.lean
-17b78a08b995c676aff334e42c3b40f83724c7d59c5eb118e63c4bba99e284d3  FTGP.lean
-307d496ebb128e8f273dd110b121a0aa0184b1b3cd056e7ad43878d7e3ce80b8  FTGPNeg.lean
-ef62ee6d95b0c89d13fc81a1b4b90893d9f6836820b0002b0514c0e0a39df463  Check.lean
+da91443c70207419309b68fe985bc21d87055de15b1e246874901739c86f8691  FTGP.lean
+8100add8303bcd01be41ab81ca67a14c4ecbc7b54907b551aa100cde5b79be11  FTGPNeg.lean
+2e3456434181d0632b86ca14ed110b0dcdf2b1a8619dfd7d9a8dab5761c53326  FTGP102.lean
+8a647d4934039828be183bc86a315c6939a39e38e3622794aefb1afa1a4fab81  Check.lean
 
 $ lake env lean --version
 Lean (version 4.33.1, arm64-apple-darwin24.6.0, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)

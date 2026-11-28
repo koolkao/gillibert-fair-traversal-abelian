@@ -3,6 +3,14 @@
 Partial results on two open conjectures of Luc Gillibert about vertex-transitive graphs, **Fair Traversal** and
 **Geodesic Deletion**. Both conjectures remain open. The mathematics is in [`NOTE.md`](NOTE.md).
 
+**Version 1.7.0** added:
+- **Theorem 9 is now Lean-checked in full.** The last case, GP(10, 2) (the dodecahedron), is `FTGP102.ft_gp_10_2`
+  (`FTGP102.lean`, new): three Hamiltonian cycles from a perfect 1-factorization cover every edge twice, so their 60
+  edge-deleted paths cover every edge 38 times (checked by `decide`). `FTGP102.ft_gp_all` and `Check.lean`'s `theorem9`
+  state all of Theorem 9: GP(m, k), m ≥ 3, satisfies #339's conclusion when k² ≡ 1, or k² ≡ −1 with m even, or m = 10,
+  k ≡ ±2. **Still paper only and preliminary:** Propositions 9.4 and 9.5 (the open case k² ≡ −1, m odd). Also three
+  docstring corrections deferred from v1.6.1. See `CHANGELOG.md`.
+
 **Version 1.6.1** (documentation corrections, no theorem changed): fixes from the Astra 6.2 and Gemini 4 Neon reviews of
 v1.6.0 (`REVIEW-RESPONSES.md` round 13): status lines for Theorem 9, the positivity condition of `assemble2` in
 `NOTE.md` §9.7, an `FTGPNeg.lean` entry in the module list. **Lean unchanged from v1.6.0; BUILD-LOG.txt is the v1.6.0
@@ -112,7 +120,8 @@ doi:[10.5281/zenodo.24618992](https://doi.org/10.5281/zenodo.24618992), v1.5.0
 doi:[10.5281/zenodo.24619136](https://doi.org/10.5281/zenodo.24619136), v1.5.1
 doi:[10.5281/zenodo.24619860](https://doi.org/10.5281/zenodo.24619860), v1.5.2
 doi:[10.5281/zenodo.24620057](https://doi.org/10.5281/zenodo.24620057), v1.6.0
-doi:[10.5281/zenodo.24620987](https://doi.org/10.5281/zenodo.24620987); all versions (concept DOI)
+doi:[10.5281/zenodo.24620987](https://doi.org/10.5281/zenodo.24620987), v1.6.1
+doi:[10.5281/zenodo.24621135](https://doi.org/10.5281/zenodo.24621135); all versions (concept DOI)
 doi:[10.5281/zenodo.24605477](https://doi.org/10.5281/zenodo.24605477).
 
 ## 1. The conjectures
@@ -153,7 +162,7 @@ independent checks so far, to be read as less certain.
 | Theorem 5′ (GD+, conjugation-closed S, \|S\| ≥ 8) | | yes | |
 | Theorem 7 (FT, generalized dihedral) and Corollary 7′ (dicyclic) | **yes, new in v1.3** (Dic(A, z) for every A: v1.3.1, via Theorem 8 with k = −1) | yes | |
 | Theorem 8, Corollary 8′ (FT, power-map extensions) | **Theorem 8: yes, new in v1.3.1** (Corollary 8′: explicit semidihedral and modular models only; for abstract groups paper only, preliminary) | yes | sharper form §8.7 and Corollary 8′ for abstract groups: **yes** |
-| Theorem 9 (FT, generalized Petersen graphs) | **k² ≡ 1 (mod m), all Cayley GP graphs: yes** (m even new in v1.4.0, m odd new in v1.5.0); **k² ≡ −1 with m even: yes, new in v1.6.0**; GP(10, 2): no (paper only) | yes | GP(10, 2) and Propositions 9.4, 9.5: **yes** |
+| Theorem 9 (FT, generalized Petersen graphs) | **k² ≡ 1 (mod m), all Cayley GP graphs: yes** (m even new in v1.4.0, m odd new in v1.5.0); **k² ≡ −1 with m even: yes, new in v1.6.0**; **GP(10, 2): yes, new in v1.7.0** (Theorem 9 in full: `theorem9`) | yes | Propositions 9.4, 9.5: **yes** |
 
 GD+ means: deleting the vertices of any geodesic (one-vertex geodesics included) leaves a connected, nonempty graph.
 For connected vertex-transitive graphs with at least 3 vertices it is the same as Geodesic Deletion (`NOTE.md` §3).
@@ -172,9 +181,9 @@ For connected vertex-transitive graphs with at least 3 vertices it is the same a
 | **Theorem 5′** | GD+ for Cay(Γ, S), Γ any group, S closed under conjugation with \|S\| ≥ 8 (e.g. Cay(S_n, transpositions), n ≥ 5). | — | §6.5 |
 | **Theorem 7**, **Corollary 7′** | Fair Traversal for every connected Cayley graph of a generalized dihedral group Dih(A) or a generalized dicyclic group Dic(A, z), A finite abelian (all dihedral groups Dih(ℤ_m), of order 2m, and the dicyclic and generalized quaternion groups). | **checked** (new in v1.3) for every Dih(A) and for Mathlib's `DihedralGroup n` and `QuaternionGroup n`: `FTDih.main_dih_cayley`, `main_dihedralGroup_cayley`, `main_quaternionGroup_cayley`; `Check.lean`: `main_339_with_dih_labelling`, `main_339_with_dihedralGroup_labelling`, `main_339_with_quaternionGroup_labelling`. Dic(A, z) for every finite abelian A (new in v1.3.1): the model Γ(A, −1, z) of Theorem 8, `Check.lean`: `main_339_with_dic_labelling` | §7 (Lean: §7.8, §8.8) |
 | **Theorem 8**, **Corollary 8′** | Fair Traversal for every connected Cayley graph of Γ = A ∪ Aτ, A finite abelian, with τaτ⁻¹ = ka, τ² = z, kz = z, k² ≡ 1 modulo the exponent of A and k ≡ ±1 modulo its odd part (condition (O)); so for every finite group of order 2^a·p^b with a cyclic subgroup of index 2. Refereed by Fable, then by Astra 6.2 and Gemini 4 Neon in the v1.2 release review. **Sharper form** (v1.3, **preliminary**, paper): (O) only modulo the odd part of the exponent of A/⟨F − F⟩. | Theorem 8 **checked** (new in v1.3.1): `FTDih.main_pow_cayley`, `ft_pow`; corollaries `main_semidihedral_cayley`, `main_modular_cayley` (explicit models Γ(ℤ_{2^(n+2)}, 2^(n+1) ∓ 1, 0)); `Check.lean`: `main_339_with_pow_labelling`, `main_339_with_semidihedral_labelling`, `main_339_with_modular_labelling`. Not formalised: the sharper form, Corollary 8′ for abstract groups | §8 (sharper form: §8.7; Lean: §8.8) |
-| **Theorem 9** (new in v1.3; **Lean-checked** for k² ≡ 1 (m even since v1.4.0, m odd since v1.5.0) and for k² ≡ −1 with m even (since v1.6.0); GP(10, 2) **preliminary, paper only**) | Fair Traversal for the generalized Petersen graphs GP(m, k) with k² ≡ 1 (mod m) (all Cayley GP graphs), with k² ≡ −1 (mod m) and m even, and for GP(10, 2). Open here: k² ≡ −1 with m odd, except nine graphs settled by computer (GP(5, 2), GP(13, 5), GP(17, 4), GP(25, 7), GP(29, 12), GP(37, 6), GP(41, 9), GP(61, 11), GP(85, 13)) and, since v1.5.1/v1.5.2, the families GP(k² + 1, k), k even ≥ 4, and GP((k² + 1)/2, k), k odd ≥ 3 (Propositions 9.4 and 9.5, preliminary, one referee each). One independent referee (Fable) before the v1.4.0 release reviews (Astra 6.2, Gemini 4 Neon). | k² ≡ 1 **checked** (m even new in v1.4.0, m odd new in v1.5.0): `FTGP.ft_gp_even`, `ft_gp_odd`, `ft_gp_cayley`; `Check.lean`: `theorem9_even`, `theorem9_odd`, `theorem9_cayley`, `gpGraph_isVertexTransitive`. k² ≡ −1 with m even **checked** (new in v1.6.0): `FTGPN.ft_gp_neg_even`; `Check.lean`: `theorem9_neg_even`, `gpGraph_isVertexTransitive_neg`. Not formalised: GP(10, 2) | §9 (Lean: §9.7) |
+| **Theorem 9** (new in v1.3; **Lean-checked in full**: k² ≡ 1 since v1.4.0/v1.5.0, k² ≡ −1 with m even since v1.6.0, GP(10, 2) since v1.7.0) | Fair Traversal for the generalized Petersen graphs GP(m, k) with k² ≡ 1 (mod m) (all Cayley GP graphs), with k² ≡ −1 (mod m) and m even, and for GP(10, 2). Open here: k² ≡ −1 with m odd, except nine graphs settled by computer (GP(5, 2), GP(13, 5), GP(17, 4), GP(25, 7), GP(29, 12), GP(37, 6), GP(41, 9), GP(61, 11), GP(85, 13)) and, since v1.5.1/v1.5.2, the families GP(k² + 1, k), k even ≥ 4, and GP((k² + 1)/2, k), k odd ≥ 3 (Propositions 9.4 and 9.5, preliminary, one referee each). One independent referee (Fable) before the v1.4.0 release reviews (Astra 6.2, Gemini 4 Neon). | k² ≡ 1 **checked** (m even new in v1.4.0, m odd new in v1.5.0): `FTGP.ft_gp_even`, `ft_gp_odd`, `ft_gp_cayley`; `Check.lean`: `theorem9_even`, `theorem9_odd`, `theorem9_cayley`, `gpGraph_isVertexTransitive`. k² ≡ −1 with m even **checked** (new in v1.6.0): `FTGPN.ft_gp_neg_even`; `Check.lean`: `theorem9_neg_even`, `gpGraph_isVertexTransitive_neg`. GP(10, 2) **checked** (new in v1.7.0): `FTGP102.ft_gp_10_2`; all of Theorem 9: `FTGP102.ft_gp_all`, `Check.lean`: `theorem9` | §9 (Lean: §9.7) |
 
-The Lean theorems of Theorems 1–3 and 5–8 (and Corollary 7′), and of Theorem 9 (all cases except GP(10, 2)), are restated in `Check.lean` with Gillibert's own Left to Solve
+The Lean theorems of Theorems 1–3 and 5–8 (and Corollary 7′), and of Theorem 9 (all cases), are restated in `Check.lean` with Gillibert's own Left to Solve
 definitions (#334 and #339), copied verbatim. `GDProduct.lean` also contains two #334-shaped versions of Theorem 2,
 `geodesicDeletion_boxProd` and `gd_boxProd`; these are **corollaries with extra hypotheses** (finite vertex-transitive
 factors, and in `gd_boxProd` the conditional form of #334 for both factors), not the one-sided theorem.
@@ -246,11 +255,11 @@ Requirements: [elan](https://github.com/leanprover/elan). The toolchain (Lean v4
 ```
 lake exe cache get   # downloads the compiled Mathlib (several GB)
 lake build           # builds FTAbelian.lean, GDProduct.lean, FTProduct.lean, GDAbelian.lean, FTDihedral.lean,
-                     # FTPower.lean, FTGP.lean, FTGPNeg.lean and Check.lean
+                     # FTPower.lean, FTGP.lean, FTGPNeg.lean, FTGP102.lean and Check.lean
 ```
 
 The build prints `#print axioms` for each main theorem; each must report only
-`[propext, Classical.choice, Quot.sound]`. `BUILD-LOG.txt` records a from-scratch build of the eight proof modules and `Check.lean`, and a
+`[propext, Classical.choice, Quot.sound]`. `BUILD-LOG.txt` records a from-scratch build of the nine proof modules and `Check.lean`, and a
 scan for `sorry`, `admit`, `axiom`, `native_decide` and similar escape hatches (no active occurrence in any build
 target; the textual matches are inside comments).
 
@@ -393,6 +402,9 @@ both take seconds and need only the Python standard library (`NOTE.md` §9.5).
   `(m : ℤ) ∣ k * k + 1`. GP(m, k) is not a Cayley graph here; the proof symmetrises over the 4m automorphisms
   (x, s) ↦ ((−1)^n k^p x + t, s xor p) (`aut`), counts edge orbits (`sum_E`, `weight`, `orbit_path`), and assembles two
   Hamiltonian paths (`assemble2`). It imports `FTGP.lean`.
+- **`FTGP102.lean`** (122 lines, new in v1.7.0) proves Theorem 9 for GP(10, 2) (`FTGP102.ft_gp_10_2`: 60 Hamiltonian
+  paths from a perfect 1-factorization, each edge on 38, checked by `decide`) and Theorem 9 in full
+  (`FTGP102.ft_gp_all`). It imports `FTGPNeg.lean`.
 - **`Check.lean`** restates the results without using the definitions of the proof files (three displayed
   exceptions: `GDProduct.hammingGraph`, `FTDih.Dih` and `FTDih.Pw`, whose multiplications are displayed). It copies #339's
   `IsVertexTransitive` and conclusion (`FairFamily`) and #334's conclusion (`GeodesicDeletion`) verbatim, checks by
@@ -424,9 +436,10 @@ both take seconds and need only the Python standard library (`NOTE.md` §9.5).
     and GP(15, 4);
   - `theorem9_neg_even` and `gpGraph_isVertexTransitive_neg` (new in v1.6.0): k² ≡ −1 with m even; non-vacuity on
     GP(10, 3) and GP(26, 5);
+  - `theorem9_gp_10_2` and `theorem9` (new in v1.7.0): GP(10, 2), and Theorem 9 in full with #339's conclusion;
   - and it prints the axioms of every main theorem.
 
-**Not formalised:** Theorems 1′ and 5′, Theorem 9 for GP(10, 2), Propositions 9.4 and 9.5, the sharper form of Theorem 8, Corollary 8′ for abstract groups, the infinite degree-5 statements
+**Not formalised:** Theorems 1′ and 5′, Propositions 9.4 and 9.5, the sharper form of Theorem 8, Corollary 8′ for abstract groups, the infinite degree-5 statements
 of Theorem 6, Corollary 2.2, and the lattice proof of Theorem 4 (paper proofs in `NOTE.md`). This is not a Left to Solve submission, because the Left to Solve
 statements are the full conjectures.
 
@@ -461,6 +474,7 @@ PRs, GitHub, Zenodo; repeated for v1.3.1 on 28 November 2026); the vertex-transi
 | `FTDihedral.lean` | the Lean proof of Theorem 7 (generalized dihedral groups; dihedral and dicyclic groups of Mathlib) |
 | `FTPower.lean` | the Lean proof of Theorem 8 (power-map extensions Γ(A, k, z); semidihedral and modular models) |
 | `FTGP.lean` | the Lean proof of Theorem 9 for k² ≡ 1 (mod m) (all Cayley generalized Petersen graphs) |
+| `FTGP102.lean` | the Lean proof of Theorem 9 for GP(10, 2), and Theorem 9 in full |
 | `FTGPNeg.lean` | the Lean proof of Theorem 9 for k² ≡ −1 (mod m), m even (non-Cayley; symmetrisation over 4m automorphisms) |
 | `CHANGELOG.md` | what changed in each version |
 | `Check.lean` | the independent restatement and the axiom report |
@@ -489,14 +503,15 @@ PRs, GitHub, Zenodo; repeated for v1.3.1 on 28 November 2026); the vertex-transi
   of Theorem 9 is ours. For v1.5.1, Fable gave the construction and proof of Proposition 9.4 (GP(k² + 1, k), k even)
   in a brainstorm, and Astra 6.2 refereed it; the checker script is ours. For v1.5.2, the sign rule of Proposition 9.5
   was read off our searches, Fable gave the proof in a brainstorm, and Astra 6.2 refereed it. For v1.6.0, the Lean proof of Theorem 9 for k² ≡ −1 with m even was
-  written by a Claude Code agent. For v1.3.1, the Lean proof of Theorem 8 was written by a Claude Code agent. For v1.4.0, the Lean proof of
+  written by a Claude Code agent. For v1.7.0, the Lean proof for GP(10, 2) (and the perfect 1-factorization behind
+  it, found by computer search) was by a Claude Code agent. For v1.3.1, the Lean proof of Theorem 8 was written by a Claude Code agent. For v1.4.0, the Lean proof of
   Theorem 9 for m even and k² ≡ 1 was written by a Claude Code agent, and for v1.5.0 the odd case (band paths,
   Fable's construction) also. The author directed
   the work and is responsible for it.
 - **Credit:** the conjectures and their Lean statements are Luc Gillibert's.
 - **License:** Apache License 2.0 (`LICENSE`) for the code and text in this repository. The conjecture statements
   quoted in `NOTE.md`, and the definitions and statement text copied from the Left to Solve statements into
-  `FTAbelian.lean`, `GDProduct.lean`, `FTProduct.lean`, `GDAbelian.lean`, `FTDihedral.lean`, `FTPower.lean`, `FTGP.lean`, `FTGPNeg.lean` and `Check.lean`, are Gillibert's and are reproduced for
+  `FTAbelian.lean`, `GDProduct.lean`, `FTProduct.lean`, `GDAbelian.lean`, `FTDihedral.lean`, `FTPower.lean`, `FTGP.lean`, `FTGPNeg.lean`, `FTGP102.lean` and `Check.lean`, are Gillibert's and are reproduced for
   reference only; they are not covered by this license.
 
 To cite, see `CITATION.cff`.

@@ -6,20 +6,21 @@ import FTDihedral
 import FTPower
 import FTGP
 import FTGPNeg
+import FTGP102
 
 /-!
 # Independent check: Fair Traversal and Geodesic Deletion for Cayley graphs of finite abelian groups, and the
   product theorems
 
 This file restates, without using any definition from `FTAbelian.lean`, `GDProduct.lean`,
-`FTProduct.lean`, `GDAbelian.lean`, `FTDihedral.lean`, `FTPower.lean`, `FTGP.lean` or `FTGPNeg.lean`, what the proofs establish (three
+`FTProduct.lean`, `GDAbelian.lean`, `FTDihedral.lean`, `FTPower.lean`, `FTGP.lean`, `FTGPNeg.lean` or `FTGP102.lean`, what the proofs establish (three
 exceptions: the hypercube example in section 4 uses `GDProduct.hammingGraph`, `main_339_with_dih_labelling` in
 section 7 uses the group `FTDih.Dih A`, and section 8 uses the group `FTDih.Pw A k z`; these definitions are
 displayed there), and prints the axioms of every main theorem.
 Sections 1–3: Theorem 1 against statement #339. Section 4: Theorem 2 against statement #334.
 Section 5: Theorem 3 against statement #339. Section 6 (new in v1.2): Theorems 5 and 6 against statement #334.
 Section 7 (new in v1.3): Theorem 7 against statement #339. Section 8 (new in v1.3.1): Theorem 8 against
-statement #339. Section 9 (new in v1.4.0; extended in v1.5.0 and v1.6.0): Theorem 9 for k² ≡ 1 (mod m) and for k² ≡ −1 with m even, against statement #339.
+statement #339. Section 9 (new in v1.4.0; extended in v1.5.0, v1.6.0 and v1.7.0): Theorem 9 in full, against statement #339.
 
 **The conjecture** (Luc Gillibert and GPT 6 Astra, "The Fair Traversal Conjecture", note dated
 17 November 2026, https://github.com/Gillibert/ConjecturesGillibert/blob/main/fair_traversal_conjecture.tex):
@@ -537,8 +538,8 @@ example : (⟨1, false⟩ : FTDih.Pw (ZMod 16) 7 0) ^ 16 = 1 ∧
 spokes O_x I_x. `gpGraph_eq` identifies it with `FTGP.gp` (FTGP.lean). Lean-checked: every m ≥ 3 with
 m ∣ k² − 1 (`theorem9_even`, `theorem9_odd`, `theorem9_cayley`), i.e. every Cayley generalized Petersen graph.
 k² ≡ −1 with m even (m ≡ 2 mod 4) is Lean-checked since v1.6.0 (`theorem9_neg_even`; not a Cayley graph).
-NOT Lean-checked (paper only, NOTE.md §9): GP(10, 2), and Propositions 9.4 and 9.5. The case k² ≡ −1
-with m odd is open. -/
+GP(10, 2) is Lean-checked since v1.7.0 (`theorem9_gp_10_2`), so Theorem 9 is Lean-checked in full.
+NOT Lean-checked (paper only, NOTE.md §9): Propositions 9.4 and 9.5. The case k² ≡ −1 with m odd is open in general. -/
 
 /-- GP(m, k) from scratch. -/
 def gpGraph (m : ℕ) (k : ℤ) : SimpleGraph (ZMod m × Bool) where
@@ -666,6 +667,29 @@ theorem gp_26_5_fair : FairFamily (gpGraph 26 5) :=
 theorem gp_10_3_isVertexTransitive : IsVertexTransitive (gpGraph 10 3) :=
   gpGraph_isVertexTransitive_neg 10 3 (by norm_num) (by norm_num)
 
+/-- **Theorem 9, case GP(10, 2)** (the dodecahedron; new in v1.7.0), in the form of #339's conclusion: an explicit
+family of 60 Hamiltonian paths (a perfect 1-factorization, `FTGP102`), each edge on exactly 38 of them. -/
+theorem theorem9_gp_10_2 : FairFamily (gpGraph 10 2) := by
+  rw [gpGraph_eq]; exact FTGP102.ft_gp_10_2
+
+/-- **Theorem 9 in full** (new in v1.7.0): GP(m, k) with m ≥ 3 satisfies #339's conclusion whenever k² ≡ 1 (mod m), or
+k² ≡ −1 (mod m) with m even, or m = 10 and k ≡ ±2 (mod 10). -/
+theorem theorem9 (m : ℕ) [NeZero m] (k : ℤ) (hm : 3 ≤ m)
+    (H : (m : ℤ) ∣ k * k - 1 ∨ (Even m ∧ (m : ℤ) ∣ k * k + 1) ∨
+      (m = 10 ∧ (((k : ℤ) : ZMod m) = 2 ∨ ((k : ℤ) : ZMod m) = -2))) :
+    FairFamily (gpGraph m k) := by
+  rw [gpGraph_eq]; exact FTGP102.ft_gp_all m k hm H
+
+/-- `FTGP102.ft_gp_all` has exactly this type (checked by the elaborator). -/
+example : ∀ (m : ℕ) [NeZero m] (k : ℤ), 3 ≤ m →
+    ((m : ℤ) ∣ k * k - 1 ∨ (Even m ∧ (m : ℤ) ∣ k * k + 1) ∨
+      (m = 10 ∧ (((k : ℤ) : ZMod m) = 2 ∨ ((k : ℤ) : ZMod m) = -2))) →
+    ∃ (r k' : ℕ), 0 < r ∧ 0 < k' ∧
+      ∃ (a b : Fin r → ZMod m × Bool) (P : ∀ i, (FTGP.gp m k).Walk (a i) (b i)),
+        (∀ i, (P i).IsHamiltonian) ∧
+        ∀ e ∈ (FTGP.gp m k).edgeSet, (Finset.univ.filter fun i => e ∈ (P i).edges).card = k' :=
+  @FTGP102.ft_gp_all
+
 end FTCheck
 
 /-! ## Axioms -/
@@ -739,3 +763,7 @@ end FTCheck
 #print axioms FTCheck.gp_26_5_fair
 #print axioms FTCheck.gp_10_3_isVertexTransitive
 #print axioms FTGPN.ft_gp_neg_even
+#print axioms FTCheck.theorem9_gp_10_2
+#print axioms FTCheck.theorem9
+#print axioms FTGP102.ft_gp_10_2
+#print axioms FTGP102.ft_gp_all

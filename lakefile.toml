@@ -1,5 +1,5 @@
 name = "ftabelian"
-defaultTargets = ["FTAbelian", "GDProduct", "FTProduct", "GDAbelian", "FTDihedral", "FTPower", "FTGP", "FTGPNeg", "Check"]
+defaultTargets = ["FTAbelian", "GDProduct", "FTProduct", "GDAbelian", "FTDihedral", "FTPower", "FTGP", "FTGPNeg", "FTGP102", "Check"]
 
 # Mathlib is pinned to one commit (the v4.33.1 release, the version used by Left to Solve CI);
 # lean-toolchain names the matching Lean.
@@ -31,6 +31,9 @@ name = "FTGP"
 
 [[lean_lib]]
 name = "FTGPNeg"
+
+[[lean_lib]]
+name = "FTGP102"
 
 [[lean_lib]]
 name = "Check"

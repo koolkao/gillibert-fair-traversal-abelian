@@ -2,7 +2,20 @@
 
 Zenodo concept DOI (all versions): [10.5281/zenodo.24605477](https://doi.org/10.5281/zenodo.24605477).
 
-## v1.6.1 (28 November 2026)
+## v1.7.0 (28 November 2026)
+
+- **Theorem 9 is Lean-checked in full.** New `FTGP102.lean` (imports `FTGPNeg.lean`): `FTGP102.ft_gp_10_2` for GP(10, 2)
+  by a perfect 1-factorization (three Hamiltonian cycles `cyc0`–`cyc2`, 60 edge-deleted paths, every edge on 38),
+  checked by `decide`; `gp_neg` (`gp m k` depends only on ±k mod m); `FTGP102.ft_gp_all` (all three cases). Axioms:
+  `propext`, `Classical.choice`, `Quot.sound`.
+- `Check.lean` §9: `theorem9_gp_10_2`, `theorem9` (Theorem 9 in full, #339's conclusion), an elaborator check of
+  `ft_gp_all`.
+- Deferred from v1.6.1: the `FTGP.lean` module docstring, "> 0" in the `FTGPNeg.lean` overview, the `Check.lean` §9
+  heading ("open in general").
+- `NOTE.md` §9.7, §9, status table, §11, §12; README, CITATION.cff, .zenodo.json (isNewVersionOf v1.6.1,
+  10.5281/zenodo.24621135); lakefile.toml; BUILD-LOG.txt.
+
+## v1.6.1 (28 November 2026), doi:10.5281/zenodo.24621135
 
 Documentation corrections from the Astra 6.2 and Gemini 4 Neon reviews of v1.6.0 (`reviews/prepub-v1.6.0-astra-6.2.md`,
 `reviews/prepub-v1.6.0-gemini-4-neon.md`; `REVIEW-RESPONSES.md` round 13). No theorem changed. **Lean unchanged from
