@@ -2,7 +2,20 @@
 
 Zenodo concept DOI (all versions): [10.5281/zenodo.24605477](https://doi.org/10.5281/zenodo.24605477).
 
-## v1.10.1 (28 November 2026)
+## v1.11.0 (28 November 2026)
+
+- **Lean: Theorem 9.9 for b ≤ 10.** 24 generated modules `FTGPB{b}c{c}.lean` (b = 4, 6, 8, 10; one per class of a
+  mod 2b; `FTGPF.ft_b{b}c{c}`), helper `FTGPFamSteps.lean`; `Check.lean`: `gp_cast`, `prop9_6'` (every k ≡ −a/2),
+  `family_b4`, `family_b6`, `family_b8`, `family_b10` (every admissible a, every k with b·k ≡ −a; a = 1 via
+  `prop9_4`), GP(53, 23) example (review round 16, G3 and G6).
+- `code/gp/lean-gen/`: `infer.py` (paths of the §9.4 rules for six a per class, greedy periodic-block skeleton,
+  polynomial fits, recheck for s = 0..14), `famdrv.py` (driver; shifts s so every block count is ≥ 1; unrolls
+  constant-count blocks), `genfam.py` (Lean generator), `patchgen.py`, `fixnames.py`, `split_mods.py`, `gencheck.py`.
+- `seqbuild.sh`: sequential build. Peak memory per module (tools/memgate.py measure, BUILD-LOG.txt part 3): 6.0–7.3 GB, of which about
+  6 GB is the import of `FTGPFam` alone.
+- NOTE.md header, §9.4 (Theorem 9.9), §11, status table; README. isNewVersionOf v1.10.1 (10.5281/zenodo.24631695).
+
+## v1.10.1 (28 November 2026), doi:10.5281/zenodo.24631695
 
 - Corrections from the Astra 6.2 review of v1.10.0 (`reviews/v1.10.0-astra-6.2.md`): Propositions 9.4 and 9.6 are
   Lean-checked in their Fair Traversal conclusion (through a path with at least (2m − 1)/3 spokes; the exact spoke

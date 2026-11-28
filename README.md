@@ -3,6 +3,15 @@
 Partial results on two open conjectures of Luc Gillibert about vertex-transitive graphs, **Fair Traversal** and
 **Geodesic Deletion**. Both conjectures remain open. The mathematics is in [`NOTE.md`](NOTE.md).
 
+**Version 1.11.0** added:
+- **Theorem 9.9 Lean-checked for b ≤ 10** (open case k² ≡ −1, m odd; m = a² + b²): `Check.lean` `family_b4`,
+  `family_b6`, `family_b8`, `family_b10` (Fair Traversal for every odd a, with 3 ∤ a resp. 5 ∤ a for b = 6, 10, and
+  every k with b·k ≡ −a mod m) and `prop9_6'` (b = 2, every k ≡ −a/2). So Propositions 9.7–9.10 are Lean-checked as
+  families. 24 generated modules `FTGPB{b}c{c}.lean`, one per class of a mod 2b, produced by an automatic pipeline
+  (`code/gp/lean-gen/`: block inference from the computed paths, then a Lean generator). Also a GP(53, 23) example.
+  Build: `./seqbuild.sh` (one Lean process at a time; each module needs about 6 GB). BUILD-LOG.txt: from-scratch
+  sequential build of all 37 modules.
+
 **Version 1.10.1** (corrections, no theorem or Lean file changed): fixes from the Astra 6.2 review of v1.10.0
 (scope of the Lean-checked families: the Fair Traversal conclusion, via at least (2m − 1)/3 spokes; stale status lines;
 module list) and page-level citations of Witte–Gallian 1984, Marušič 1983 and Bermond–Favaron–Maheo 1989 (`NOTE.md` §12).
@@ -331,12 +340,17 @@ Requirements: [elan](https://github.com/leanprover/elan). The toolchain (Lean v4
 ```
 lake exe cache get   # downloads the compiled Mathlib (several GB)
 lake build           # builds FTAbelian.lean, GDProduct.lean, FTProduct.lean, GDAbelian.lean, FTDihedral.lean,
-                     # FTPower.lean, FTGP.lean, FTGPNeg.lean, FTGP102.lean, FTGPCert.lean, FTGPFam.lean
-                     # and Check.lean
+                     # FTPower.lean, FTGP.lean, FTGPNeg.lean, FTGP102.lean, FTGPCert.lean, FTGPFam.lean,
+                     # FTGPFamSteps.lean, the 24 generated FTGPB*.lean and Check.lean
+                     # (or ./seqbuild.sh: the same, one module at a time, to stay within ~6 GB of memory)
 ```
 
+**Building note (v1.11.0):** modules peak at ≈ 6–7.5 GB of memory (6.0–7.3 GB measured), mostly from importing `FTGPFam` (the import alone
+measures about 6 GB); build sequentially (`./seqbuild.sh`) on a machine with ≥ 16 GB. Per-module peaks
+(`tools/memgate.py measure`) are listed at the end of `BUILD-LOG.txt`.
+
 The build prints `#print axioms` for each main theorem; each must report only
-`[propext, Classical.choice, Quot.sound]`. `BUILD-LOG.txt` records a from-scratch build of the eleven proof modules and `Check.lean` with the axiom reports.
+`[propext, Classical.choice, Quot.sound]`. `BUILD-LOG.txt` records a from-scratch build of the 36 proof modules and `Check.lean` with the axiom reports.
 A scan for `sorry`, `admit`, `axiom`, `native_decide` and similar escape hatches (run by us and by the release
 referees; it is not part of the log) finds no active occurrence in any build target; the textual matches are inside
 comments.

@@ -9,6 +9,30 @@ import FTGPNeg
 import FTGP102
 import FTGPCert
 import FTGPFam
+import FTGPB4c1
+import FTGPB4c3
+import FTGPB4c5
+import FTGPB4c7
+import FTGPB6c1
+import FTGPB6c5
+import FTGPB6c7
+import FTGPB6c11
+import FTGPB8c1
+import FTGPB8c3
+import FTGPB8c5
+import FTGPB8c7
+import FTGPB8c9
+import FTGPB8c11
+import FTGPB8c13
+import FTGPB8c15
+import FTGPB10c1
+import FTGPB10c3
+import FTGPB10c7
+import FTGPB10c9
+import FTGPB10c11
+import FTGPB10c13
+import FTGPB10c17
+import FTGPB10c19
 
 /-!
 # Independent check: Fair Traversal and Geodesic Deletion for Cayley graphs of finite abelian groups, and the
@@ -740,6 +764,279 @@ example (a : ℕ) (hodd : Odd a) : 2 * (a * ((a - 1) / 2) + 2) + a = a ^ 2 + 4 :
 example : FairFamily (gpGraph 17 4) := by simpa using prop9_4 17 4 le_rfl ⟨2, rfl⟩ rfl
 example : FairFamily (gpGraph 29 12) := by simpa using prop9_6 29 5 le_rfl ⟨2, rfl⟩ rfl
 
+
+/-- `gp m k` depends on k only through its residue modulo m. -/
+lemma gp_cast (m : ℕ) (k k' : ℤ) (h : ((k : ℤ) : ZMod m) = ((k' : ℤ) : ZMod m)) : FTGP.gp m k = FTGP.gp m k' := by
+  unfold FTGP.gp
+  congr 1
+  funext u v
+  simp only [FTGP.gpRel, h]
+
+/-- **Proposition 9.6 for every k ≡ −a/2 (mod m)** (new in v1.11.0; review round 16, G3). -/
+theorem prop9_6' (m : ℕ) [NeZero m] (a : ℕ) (k : ℤ) (ha : 5 ≤ a) (hodd : Odd a) (hm : m = a ^ 2 + 4)
+    (hk : (m : ℤ) ∣ 2 * k + a) : FairFamily (gpGraph m k) := by
+  obtain ⟨r, rfl⟩ := hodd
+  have h0 : (((2 * r + 1) ^ 2 + 4 : ℕ) : ZMod m) = 0 := by rw [← hm]; exact ZMod.natCast_self m
+  have hk' : ((2 * k + ((2 * r + 1 : ℕ) : ℤ) : ℤ) : ZMod m) = 0 := (ZMod.intCast_zmod_eq_zero_iff_dvd _ _).2 hk
+  have hkm : ((k : ℤ) : ZMod m) = (((((2 * r + 1) * ((2 * r + 1 - 1) / 2) + 2 : ℕ)) : ℤ) : ZMod m) := by
+    rw [show (2 * r + 1 - 1) / 2 = r by omega]
+    push_cast at hk' h0 ⊢
+    linear_combination (2 * (r : ZMod m) ^ 2 + 2 * r + 3) * hk' + (-(k : ZMod m) - (r + 1)) * h0
+  have h96 := prop9_6 m (2 * r + 1) ha ⟨r, rfl⟩ hm
+  rw [gpGraph_eq] at h96 ⊢
+  rw [gp_cast m k _ hkm]; exact h96
+
+/-- non-vacuity for the a ≡ 3 (mod 4) branch: GP(53, 23) (a = 7). -/
+example : FairFamily (gpGraph 53 23) := by simpa using prop9_6 53 7 (by norm_num) ⟨3, rfl⟩ rfl
+
+/-! ### Theorem 9.9 in Lean: b = 4, 6, 8, 10 (new in v1.11.0)
+
+For m = a² + b² with a odd and gcd(a, b) = 1 and k with b·k ≡ −a (mod m) (so k² ≡ −1), Fair Traversal for GP(m, k),
+for every such a. Each residue class of a modulo 2b is one generated module `FTGPB{b}c{c}.lean` (`FTGPF.ft_b{b}c{c}`);
+a = 1 is Proposition 9.4 (k ≡ b). With Proposition 9.6 (b = 2, `prop9_6'`) this is Theorem 9.9 of NOTE.md §9.4 for
+the even member b ≤ 10, except b = 2 with a = 1, 3 (GP(5, 2), GP(13, 5): certificates) and the other cases a = b ± 1
+and a = 1 of Theorem 9.9 that are outside b ≤ 10 (Proposition 9.5 is paper only; Proposition 9.4 is `prop9_4`). -/
+
+/-- **b = 4 in Lean** (new in v1.11.0): for every odd a, m = a² + 16 and every k with
+4k ≡ −a (mod m), GP(m, k) has Fair Traversal (classes of a mod 8: `FTGPF.ft_b4c*`). -/
+theorem family_b4 (m : ℕ) [NeZero m] (a : ℕ) (k : ℤ) (hodd : a % 2 = 1)  (hm : m = a ^ 2 + 16)
+    (hk : (m : ℤ) ∣ 4 * k + a) : FairFamily (gpGraph m k) := by
+  rw [gpGraph_eq]
+  have hk' : ((4 * k + a : ℤ) : ZMod m) = 0 := (ZMod.intCast_zmod_eq_zero_iff_dvd _ _).2 hk
+  by_cases h1 : a = 1
+  · -- a = 1: m = 4² + 1 and k ≡ 4 (mod m): Proposition 9.4 with k = 4
+    subst h1
+    have h0 : (((1 : ℕ) ^ 2 + 16 : ℕ) : ZMod m) = 0 := by rw [← hm]; exact ZMod.natCast_self m
+    have hkm : ((k : ℤ) : ZMod m) = (((4 : ℕ) : ℤ) : ZMod m) := by
+      push_cast at hk' h0 ⊢
+      linear_combination (-4 : ZMod m) * hk' + (k : ZMod m) * h0
+    have h94 := prop9_4 m 4 (by norm_num) (by decide) (by rw [hm]; norm_num)
+    rw [gpGraph_eq] at h94
+    rw [gp_cast m k _ hkm]; exact h94
+  rcases (by omega : a % 8 = 1 ∨ a % 8 = 3 ∨ a % 8 = 5 ∨ a % 8 = 7) with hc | hc | hc | hc
+  · obtain ⟨s, rfl⟩ : ∃ s, a = 9 + 8 * s := ⟨(a - 9) / 8, by omega⟩
+    have h0 : (((9 + 8 * s) ^ 2 + 16 : ℕ) : ZMod m) = 0 := by rw [← hm]; exact ZMod.natCast_self m
+    have hkm : ((k : ℤ) : ZMod m) = ((16*s^2+34*s+22 : ℤ) : ZMod m) := by
+      push_cast at hk' h0 ⊢
+      linear_combination (48*(s : ZMod m)^2 + 108*(s : ZMod m) + 73) * hk' + (-3 * (k : ZMod m) + (-6*(s : ZMod m) - 7)) * h0
+    rw [gp_cast m k _ hkm]
+    exact FTGPF.ft_b4c1 s (by rw [hm]; ring)
+  · obtain ⟨s, rfl⟩ : ∃ s, a = 3 + 8 * s := ⟨(a - 3) / 8, by omega⟩
+    have h0 : (((3 + 8 * s) ^ 2 + 16 : ℕ) : ZMod m) = 0 := by rw [← hm]; exact ZMod.natCast_self m
+    have hkm : ((k : ℤ) : ZMod m) = ((48*s^2+34*s+18 : ℤ) : ZMod m) := by
+      push_cast at hk' h0 ⊢
+      linear_combination (48*(s : ZMod m)^2 + 36*(s : ZMod m) + 19) * hk' + (-3 * (k : ZMod m) + (-6*(s : ZMod m) - 3)) * h0
+    rw [gp_cast m k _ hkm]
+    exact FTGPF.ft_b4c3 s (by rw [hm]; ring)
+  · obtain ⟨s, rfl⟩ : ∃ s, a = 5 + 8 * s := ⟨(a - 5) / 8, by omega⟩
+    have h0 : (((5 + 8 * s) ^ 2 + 16 : ℕ) : ZMod m) = 0 := by rw [← hm]; exact ZMod.natCast_self m
+    have hkm : ((k : ℤ) : ZMod m) = ((16*s^2+18*s+9 : ℤ) : ZMod m) := by
+      push_cast at hk' h0 ⊢
+      linear_combination (48*(s : ZMod m)^2 + 60*(s : ZMod m) + 31) * hk' + (-3 * (k : ZMod m) + (-6*(s : ZMod m) - 4)) * h0
+    rw [gp_cast m k _ hkm]
+    exact FTGPF.ft_b4c5 s (by rw [hm]; ring)
+  · obtain ⟨s, rfl⟩ : ∃ s, a = 7 + 8 * s := ⟨(a - 7) / 8, by omega⟩
+    have h0 : (((7 + 8 * s) ^ 2 + 16 : ℕ) : ZMod m) = 0 := by rw [← hm]; exact ZMod.natCast_self m
+    have hkm : ((k : ℤ) : ZMod m) = ((48*s^2+82*s+47 : ℤ) : ZMod m) := by
+      push_cast at hk' h0 ⊢
+      linear_combination (48*(s : ZMod m)^2 + 84*(s : ZMod m) + 49) * hk' + (-3 * (k : ZMod m) + (-6*(s : ZMod m) - 6)) * h0
+    rw [gp_cast m k _ hkm]
+    exact FTGPF.ft_b4c7 s (by rw [hm]; ring)
+
+/-- **b = 6 in Lean** (new in v1.11.0): for every odd a with 3 ∤ a, m = a² + 36 and every k with
+6k ≡ −a (mod m), GP(m, k) has Fair Traversal (classes of a mod 12: `FTGPF.ft_b6c*`). -/
+theorem family_b6 (m : ℕ) [NeZero m] (a : ℕ) (k : ℤ) (hodd : a % 2 = 1) (h3 : a % 3 ≠ 0) (hm : m = a ^ 2 + 36)
+    (hk : (m : ℤ) ∣ 6 * k + a) : FairFamily (gpGraph m k) := by
+  rw [gpGraph_eq]
+  have hk' : ((6 * k + a : ℤ) : ZMod m) = 0 := (ZMod.intCast_zmod_eq_zero_iff_dvd _ _).2 hk
+  by_cases h1 : a = 1
+  · -- a = 1: m = 6² + 1 and k ≡ 6 (mod m): Proposition 9.4 with k = 6
+    subst h1
+    have h0 : (((1 : ℕ) ^ 2 + 36 : ℕ) : ZMod m) = 0 := by rw [← hm]; exact ZMod.natCast_self m
+    have hkm : ((k : ℤ) : ZMod m) = (((6 : ℕ) : ℤ) : ZMod m) := by
+      push_cast at hk' h0 ⊢
+      linear_combination (-6 : ZMod m) * hk' + (k : ZMod m) * h0
+    have h94 := prop9_4 m 6 (by norm_num) (by decide) (by rw [hm]; norm_num)
+    rw [gpGraph_eq] at h94
+    rw [gp_cast m k _ hkm]; exact h94
+  rcases (by omega : a % 12 = 1 ∨ a % 12 = 5 ∨ a % 12 = 7 ∨ a % 12 = 11) with hc | hc | hc | hc
+  · obtain ⟨s, rfl⟩ : ∃ s, a = 13 + 12 * s := ⟨(a - 13) / 12, by omega⟩
+    have h0 : (((13 + 12 * s) ^ 2 + 36 : ℕ) : ZMod m) = 0 := by rw [← hm]; exact ZMod.natCast_self m
+    have hkm : ((k : ℤ) : ZMod m) = ((24*s^2+50*s+32 : ℤ) : ZMod m) := by
+      push_cast at hk' h0 ⊢
+      linear_combination (120*(s : ZMod m)^2 + 260*(s : ZMod m) + 171) * hk' + (-5 * (k : ZMod m) + (-10*(s : ZMod m) - 11)) * h0
+    rw [gp_cast m k _ hkm]
+    exact FTGPF.ft_b6c1 s (by rw [hm]; ring)
+  · obtain ⟨s, rfl⟩ : ∃ s, a = 5 + 12 * s := ⟨(a - 5) / 12, by omega⟩
+    have h0 : (((5 + 12 * s) ^ 2 + 36 : ℕ) : ZMod m) = 0 := by rw [← hm]; exact ZMod.natCast_self m
+    have hkm : ((k : ℤ) : ZMod m) = ((120*s^2+98*s+50 : ℤ) : ZMod m) := by
+      push_cast at hk' h0 ⊢
+      linear_combination (120*(s : ZMod m)^2 + 100*(s : ZMod m) + 51) * hk' + (-5 * (k : ZMod m) + (-10*(s : ZMod m) - 5)) * h0
+    rw [gp_cast m k _ hkm]
+    exact FTGPF.ft_b6c5 s (by rw [hm]; ring)
+  · obtain ⟨s, rfl⟩ : ∃ s, a = 7 + 12 * s := ⟨(a - 7) / 12, by omega⟩
+    have h0 : (((7 + 12 * s) ^ 2 + 36 : ℕ) : ZMod m) = 0 := by rw [← hm]; exact ZMod.natCast_self m
+    have hkm : ((k : ℤ) : ZMod m) = ((24*s^2+26*s+13 : ℤ) : ZMod m) := by
+      push_cast at hk' h0 ⊢
+      linear_combination (120*(s : ZMod m)^2 + 140*(s : ZMod m) + 71) * hk' + (-5 * (k : ZMod m) + (-10*(s : ZMod m) - 6)) * h0
+    rw [gp_cast m k _ hkm]
+    exact FTGPF.ft_b6c7 s (by rw [hm]; ring)
+  · obtain ⟨s, rfl⟩ : ∃ s, a = 11 + 12 * s := ⟨(a - 11) / 12, by omega⟩
+    have h0 : (((11 + 12 * s) ^ 2 + 36 : ℕ) : ZMod m) = 0 := by rw [← hm]; exact ZMod.natCast_self m
+    have hkm : ((k : ℤ) : ZMod m) = ((120*s^2+218*s+129 : ℤ) : ZMod m) := by
+      push_cast at hk' h0 ⊢
+      linear_combination (120*(s : ZMod m)^2 + 220*(s : ZMod m) + 131) * hk' + (-5 * (k : ZMod m) + (-10*(s : ZMod m) - 10)) * h0
+    rw [gp_cast m k _ hkm]
+    exact FTGPF.ft_b6c11 s (by rw [hm]; ring)
+
+/-- **b = 8 in Lean** (new in v1.11.0): for every odd a, m = a² + 64 and every k with
+8k ≡ −a (mod m), GP(m, k) has Fair Traversal (classes of a mod 16: `FTGPF.ft_b8c*`). -/
+theorem family_b8 (m : ℕ) [NeZero m] (a : ℕ) (k : ℤ) (hodd : a % 2 = 1)  (hm : m = a ^ 2 + 64)
+    (hk : (m : ℤ) ∣ 8 * k + a) : FairFamily (gpGraph m k) := by
+  rw [gpGraph_eq]
+  have hk' : ((8 * k + a : ℤ) : ZMod m) = 0 := (ZMod.intCast_zmod_eq_zero_iff_dvd _ _).2 hk
+  by_cases h1 : a = 1
+  · -- a = 1: m = 8² + 1 and k ≡ 8 (mod m): Proposition 9.4 with k = 8
+    subst h1
+    have h0 : (((1 : ℕ) ^ 2 + 64 : ℕ) : ZMod m) = 0 := by rw [← hm]; exact ZMod.natCast_self m
+    have hkm : ((k : ℤ) : ZMod m) = (((8 : ℕ) : ℤ) : ZMod m) := by
+      push_cast at hk' h0 ⊢
+      linear_combination (-8 : ZMod m) * hk' + (k : ZMod m) * h0
+    have h94 := prop9_4 m 8 (by norm_num) (by decide) (by rw [hm]; norm_num)
+    rw [gpGraph_eq] at h94
+    rw [gp_cast m k _ hkm]; exact h94
+  rcases (by omega : a % 16 = 1 ∨ a % 16 = 3 ∨ a % 16 = 5 ∨ a % 16 = 7 ∨ a % 16 = 9 ∨ a % 16 = 11 ∨ a % 16 = 13 ∨ a % 16 = 15) with hc | hc | hc | hc | hc | hc | hc | hc
+  · obtain ⟨s, rfl⟩ : ∃ s, a = 17 + 16 * s := ⟨(a - 17) / 16, by omega⟩
+    have h0 : (((17 + 16 * s) ^ 2 + 64 : ℕ) : ZMod m) = 0 := by rw [← hm]; exact ZMod.natCast_self m
+    have hkm : ((k : ℤ) : ZMod m) = ((32*s^2+66*s+42 : ℤ) : ZMod m) := by
+      push_cast at hk' h0 ⊢
+      linear_combination (224*(s : ZMod m)^2 + 476*(s : ZMod m) + 309) * hk' + (-7 * (k : ZMod m) + (-14*(s : ZMod m) - 15)) * h0
+    rw [gp_cast m k _ hkm]
+    exact FTGPF.ft_b8c1 s (by rw [hm]; ring)
+  · obtain ⟨s, rfl⟩ : ∃ s, a = 3 + 16 * s := ⟨(a - 3) / 16, by omega⟩
+    have h0 : (((3 + 16 * s) ^ 2 + 64 : ℕ) : ZMod m) = 0 := by rw [← hm]; exact ZMod.natCast_self m
+    have hkm : ((k : ℤ) : ZMod m) = ((96*s^2+34*s+27 : ℤ) : ZMod m) := by
+      push_cast at hk' h0 ⊢
+      linear_combination (224*(s : ZMod m)^2 + 84*(s : ZMod m) + 64) * hk' + (-7 * (k : ZMod m) + (-14*(s : ZMod m) - 3)) * h0
+    rw [gp_cast m k _ hkm]
+    exact FTGPF.ft_b8c3 s (by rw [hm]; ring)
+  · obtain ⟨s, rfl⟩ : ∃ s, a = 5 + 16 * s := ⟨(a - 5) / 16, by omega⟩
+    have h0 : (((5 + 16 * s) ^ 2 + 64 : ℕ) : ZMod m) = 0 := by rw [← hm]; exact ZMod.natCast_self m
+    have hkm : ((k : ℤ) : ZMod m) = ((160*s^2+98*s+55 : ℤ) : ZMod m) := by
+      push_cast at hk' h0 ⊢
+      linear_combination (224*(s : ZMod m)^2 + 140*(s : ZMod m) + 78) * hk' + (-7 * (k : ZMod m) + (-14*(s : ZMod m) - 5)) * h0
+    rw [gp_cast m k _ hkm]
+    exact FTGPF.ft_b8c5 s (by rw [hm]; ring)
+  · obtain ⟨s, rfl⟩ : ∃ s, a = 7 + 16 * s := ⟨(a - 7) / 16, by omega⟩
+    have h0 : (((7 + 16 * s) ^ 2 + 64 : ℕ) : ZMod m) = 0 := by rw [← hm]; exact ZMod.natCast_self m
+    have hkm : ((k : ℤ) : ZMod m) = ((224*s^2+194*s+98 : ℤ) : ZMod m) := by
+      push_cast at hk' h0 ⊢
+      linear_combination (224*(s : ZMod m)^2 + 196*(s : ZMod m) + 99) * hk' + (-7 * (k : ZMod m) + (-14*(s : ZMod m) - 7)) * h0
+    rw [gp_cast m k _ hkm]
+    exact FTGPF.ft_b8c7 s (by rw [hm]; ring)
+  · obtain ⟨s, rfl⟩ : ∃ s, a = 9 + 16 * s := ⟨(a - 9) / 16, by omega⟩
+    have h0 : (((9 + 16 * s) ^ 2 + 64 : ℕ) : ZMod m) = 0 := by rw [← hm]; exact ZMod.natCast_self m
+    have hkm : ((k : ℤ) : ZMod m) = ((32*s^2+34*s+17 : ℤ) : ZMod m) := by
+      push_cast at hk' h0 ⊢
+      linear_combination (224*(s : ZMod m)^2 + 252*(s : ZMod m) + 127) * hk' + (-7 * (k : ZMod m) + (-14*(s : ZMod m) - 8)) * h0
+    rw [gp_cast m k _ hkm]
+    exact FTGPF.ft_b8c9 s (by rw [hm]; ring)
+  · obtain ⟨s, rfl⟩ : ∃ s, a = 11 + 16 * s := ⟨(a - 11) / 16, by omega⟩
+    have h0 : (((11 + 16 * s) ^ 2 + 64 : ℕ) : ZMod m) = 0 := by rw [← hm]; exact ZMod.natCast_self m
+    have hkm : ((k : ℤ) : ZMod m) = ((96*s^2+130*s+68 : ℤ) : ZMod m) := by
+      push_cast at hk' h0 ⊢
+      linear_combination (224*(s : ZMod m)^2 + 308*(s : ZMod m) + 162) * hk' + (-7 * (k : ZMod m) + (-14*(s : ZMod m) - 10)) * h0
+    rw [gp_cast m k _ hkm]
+    exact FTGPF.ft_b8c11 s (by rw [hm]; ring)
+  · obtain ⟨s, rfl⟩ : ∃ s, a = 13 + 16 * s := ⟨(a - 13) / 16, by omega⟩
+    have h0 : (((13 + 16 * s) ^ 2 + 64 : ℕ) : ZMod m) = 0 := by rw [← hm]; exact ZMod.natCast_self m
+    have hkm : ((k : ℤ) : ZMod m) = ((160*s^2+258*s+144 : ℤ) : ZMod m) := by
+      push_cast at hk' h0 ⊢
+      linear_combination (224*(s : ZMod m)^2 + 364*(s : ZMod m) + 204) * hk' + (-7 * (k : ZMod m) + (-14*(s : ZMod m) - 12)) * h0
+    rw [gp_cast m k _ hkm]
+    exact FTGPF.ft_b8c13 s (by rw [hm]; ring)
+  · obtain ⟨s, rfl⟩ : ∃ s, a = 15 + 16 * s := ⟨(a - 15) / 16, by omega⟩
+    have h0 : (((15 + 16 * s) ^ 2 + 64 : ℕ) : ZMod m) = 0 := by rw [← hm]; exact ZMod.natCast_self m
+    have hkm : ((k : ℤ) : ZMod m) = ((224*s^2+418*s+251 : ℤ) : ZMod m) := by
+      push_cast at hk' h0 ⊢
+      linear_combination (224*(s : ZMod m)^2 + 420*(s : ZMod m) + 253) * hk' + (-7 * (k : ZMod m) + (-14*(s : ZMod m) - 14)) * h0
+    rw [gp_cast m k _ hkm]
+    exact FTGPF.ft_b8c15 s (by rw [hm]; ring)
+
+/-- **b = 10 in Lean** (new in v1.11.0): for every odd a with 5 ∤ a, m = a² + 100 and every k with
+10k ≡ −a (mod m), GP(m, k) has Fair Traversal (classes of a mod 20: `FTGPF.ft_b10c*`). -/
+theorem family_b10 (m : ℕ) [NeZero m] (a : ℕ) (k : ℤ) (hodd : a % 2 = 1) (h5 : a % 5 ≠ 0) (hm : m = a ^ 2 + 100)
+    (hk : (m : ℤ) ∣ 10 * k + a) : FairFamily (gpGraph m k) := by
+  rw [gpGraph_eq]
+  have hk' : ((10 * k + a : ℤ) : ZMod m) = 0 := (ZMod.intCast_zmod_eq_zero_iff_dvd _ _).2 hk
+  by_cases h1 : a = 1
+  · -- a = 1: m = 10² + 1 and k ≡ 10 (mod m): Proposition 9.4 with k = 10
+    subst h1
+    have h0 : (((1 : ℕ) ^ 2 + 100 : ℕ) : ZMod m) = 0 := by rw [← hm]; exact ZMod.natCast_self m
+    have hkm : ((k : ℤ) : ZMod m) = (((10 : ℕ) : ℤ) : ZMod m) := by
+      push_cast at hk' h0 ⊢
+      linear_combination (-10 : ZMod m) * hk' + (k : ZMod m) * h0
+    have h94 := prop9_4 m 10 (by norm_num) (by decide) (by rw [hm]; norm_num)
+    rw [gpGraph_eq] at h94
+    rw [gp_cast m k _ hkm]; exact h94
+  rcases (by omega : a % 20 = 1 ∨ a % 20 = 3 ∨ a % 20 = 7 ∨ a % 20 = 9 ∨ a % 20 = 11 ∨ a % 20 = 13 ∨ a % 20 = 17 ∨ a % 20 = 19) with hc | hc | hc | hc | hc | hc | hc | hc
+  · obtain ⟨s, rfl⟩ : ∃ s, a = 21 + 20 * s := ⟨(a - 21) / 20, by omega⟩
+    have h0 : (((21 + 20 * s) ^ 2 + 100 : ℕ) : ZMod m) = 0 := by rw [← hm]; exact ZMod.natCast_self m
+    have hkm : ((k : ℤ) : ZMod m) = ((40*s^2+82*s+52 : ℤ) : ZMod m) := by
+      push_cast at hk' h0 ⊢
+      linear_combination (360*(s : ZMod m)^2 + 756*(s : ZMod m) + 487) * hk' + (-9 * (k : ZMod m) + (-18*(s : ZMod m) - 19)) * h0
+    rw [gp_cast m k _ hkm]
+    exact FTGPF.ft_b10c1 s (by rw [hm]; ring)
+  · obtain ⟨s, rfl⟩ : ∃ s, a = 3 + 20 * s := ⟨(a - 3) / 20, by omega⟩
+    have h0 : (((3 + 20 * s) ^ 2 + 100 : ℕ) : ZMod m) = 0 := by rw [← hm]; exact ZMod.natCast_self m
+    have hkm : ((k : ℤ) : ZMod m) = ((280*s^2+82*s+76 : ℤ) : ZMod m) := by
+      push_cast at hk' h0 ⊢
+      linear_combination (40*(s : ZMod m)^2 + 12*(s : ZMod m) + 11) * hk' + (-1 * (k : ZMod m) + (-2*(s : ZMod m) - 1)) * h0
+    rw [gp_cast m k _ hkm]
+    exact FTGPF.ft_b10c3 s (by rw [hm]; ring)
+  · obtain ⟨s, rfl⟩ : ∃ s, a = 7 + 20 * s := ⟨(a - 7) / 20, by omega⟩
+    have h0 : (((7 + 20 * s) ^ 2 + 100 : ℕ) : ZMod m) = 0 := by rw [← hm]; exact ZMod.natCast_self m
+    have hkm : ((k : ℤ) : ZMod m) = ((120*s^2+82*s+44 : ℤ) : ZMod m) := by
+      push_cast at hk' h0 ⊢
+      linear_combination (40*(s : ZMod m)^2 + 28*(s : ZMod m) + 15) * hk' + (-1 * (k : ZMod m) + (-2*(s : ZMod m) - 1)) * h0
+    rw [gp_cast m k _ hkm]
+    exact FTGPF.ft_b10c7 s (by rw [hm]; ring)
+  · obtain ⟨s, rfl⟩ : ∃ s, a = 9 + 20 * s := ⟨(a - 9) / 20, by omega⟩
+    have h0 : (((9 + 20 * s) ^ 2 + 100 : ℕ) : ZMod m) = 0 := by rw [← hm]; exact ZMod.natCast_self m
+    have hkm : ((k : ℤ) : ZMod m) = ((360*s^2+322*s+162 : ℤ) : ZMod m) := by
+      push_cast at hk' h0 ⊢
+      linear_combination (360*(s : ZMod m)^2 + 324*(s : ZMod m) + 163) * hk' + (-9 * (k : ZMod m) + (-18*(s : ZMod m) - 9)) * h0
+    rw [gp_cast m k _ hkm]
+    exact FTGPF.ft_b10c9 s (by rw [hm]; ring)
+  · obtain ⟨s, rfl⟩ : ∃ s, a = 11 + 20 * s := ⟨(a - 11) / 20, by omega⟩
+    have h0 : (((11 + 20 * s) ^ 2 + 100 : ℕ) : ZMod m) = 0 := by rw [← hm]; exact ZMod.natCast_self m
+    have hkm : ((k : ℤ) : ZMod m) = ((40*s^2+42*s+21 : ℤ) : ZMod m) := by
+      push_cast at hk' h0 ⊢
+      linear_combination (360*(s : ZMod m)^2 + 396*(s : ZMod m) + 199) * hk' + (-9 * (k : ZMod m) + (-18*(s : ZMod m) - 10)) * h0
+    rw [gp_cast m k _ hkm]
+    exact FTGPF.ft_b10c11 s (by rw [hm]; ring)
+  · obtain ⟨s, rfl⟩ : ∃ s, a = 13 + 20 * s := ⟨(a - 13) / 20, by omega⟩
+    have h0 : (((13 + 20 * s) ^ 2 + 100 : ℕ) : ZMod m) = 0 := by rw [← hm]; exact ZMod.natCast_self m
+    have hkm : ((k : ℤ) : ZMod m) = ((280*s^2+362*s+187 : ℤ) : ZMod m) := by
+      push_cast at hk' h0 ⊢
+      linear_combination (40*(s : ZMod m)^2 + 52*(s : ZMod m) + 27) * hk' + (-1 * (k : ZMod m) + (-2*(s : ZMod m) - 2)) * h0
+    rw [gp_cast m k _ hkm]
+    exact FTGPF.ft_b10c13 s (by rw [hm]; ring)
+  · obtain ⟨s, rfl⟩ : ∃ s, a = 17 + 20 * s := ⟨(a - 17) / 20, by omega⟩
+    have h0 : (((17 + 20 * s) ^ 2 + 100 : ℕ) : ZMod m) = 0 := by rw [← hm]; exact ZMod.natCast_self m
+    have hkm : ((k : ℤ) : ZMod m) = ((120*s^2+202*s+115 : ℤ) : ZMod m) := by
+      push_cast at hk' h0 ⊢
+      linear_combination (40*(s : ZMod m)^2 + 68*(s : ZMod m) + 39) * hk' + (-1 * (k : ZMod m) + (-2*(s : ZMod m) - 2)) * h0
+    rw [gp_cast m k _ hkm]
+    exact FTGPF.ft_b10c17 s (by rw [hm]; ring)
+  · obtain ⟨s, rfl⟩ : ∃ s, a = 19 + 20 * s := ⟨(a - 19) / 20, by omega⟩
+    have h0 : (((19 + 20 * s) ^ 2 + 100 : ℕ) : ZMod m) = 0 := by rw [← hm]; exact ZMod.natCast_self m
+    have hkm : ((k : ℤ) : ZMod m) = ((360*s^2+682*s+413 : ℤ) : ZMod m) := by
+      push_cast at hk' h0 ⊢
+      linear_combination (360*(s : ZMod m)^2 + 684*(s : ZMod m) + 415) * hk' + (-9 * (k : ZMod m) + (-18*(s : ZMod m) - 18)) * h0
+    rw [gp_cast m k _ hkm]
+    exact FTGPF.ft_b10c19 s (by rw [hm]; ring)
+
 end FTCheck
 
 /-! ## Axioms -/
@@ -825,3 +1122,8 @@ end FTCheck
 #print axioms FTGPF.ft_b1
 #print axioms FTGPF.ft_b2_A
 #print axioms FTGPF.ft_b2_B
+#print axioms FTCheck.prop9_6'
+#print axioms FTCheck.family_b4
+#print axioms FTCheck.family_b6
+#print axioms FTCheck.family_b8
+#print axioms FTCheck.family_b10
