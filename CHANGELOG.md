@@ -2,9 +2,20 @@
 
 Zenodo concept DOI (all versions): [10.5281/zenodo.24605477](https://doi.org/10.5281/zenodo.24605477).
 
-## v1.10.0 (28 November 2026)
+## v1.10.1 (28 November 2026)
 
-- **Lean: Propositions 9.4 and 9.6 for all parameters** (new module `FTGPFam.lean`, 817 lines): `FTGPF.ft_b1`
+- Corrections from the Astra 6.2 review of v1.10.0 (`reviews/v1.10.0-astra-6.2.md`): Propositions 9.4 and 9.6 are
+  Lean-checked in their Fair Traversal conclusion (through a path with at least (2m − 1)/3 spokes; the exact spoke
+  counts k² − k − 1 and m − a are checked by computer); stale status lines in NOTE.md §9, §9.4 and §11 and in the
+  README; README build list and BUILD-LOG description; `FTGPFam.lean` has 820 lines.
+- `REVIEW-RESPONSES.md` round 16; reviews in `reviews/v1.10.0-{astra-6.2,gemini-4-neon}.md` (Gemini: OK as published).
+- Citations read and made page-level: Witte–Gallian 1984 (§3, p. 295, Theorem 3.3), Marušič 1983 (Corollary 3.2,
+  p. 51; new reference), Bermond–Favaron–Maheo 1989 (Main Theorem, p. 143); † removed.
+- **Lean unchanged from v1.10.0; BUILD-LOG.txt is the v1.10.0 build.** isNewVersionOf v1.10.0 (10.5281/zenodo.24631015).
+
+## v1.10.0 (28 November 2026), doi:10.5281/zenodo.24631015
+
+- **Lean: Propositions 9.4 and 9.6 for all parameters** (new module `FTGPFam.lean`, 820 lines): `FTGPF.ft_b1`
   (GP(4n² + 16n + 17, 2n + 4)), `FTGPF.ft_b2_A`, `FTGPF.ft_b2_B` (GP(a² + 4, a(a − 1)/2 + 2), a = 4s + 7, 4s + 5);
   generic `ft_of_ylist`, `ft_of_zlist` (a covering list of length 2m with ≥ (2m − 1)/3 spokes gives #339's conclusion
   via `FTGPC.ft_of_path`), block lists `blk` with chain, membership and spoke lemmas. `Check.lean` §9: `prop9_4`,

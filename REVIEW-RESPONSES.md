@@ -377,3 +377,23 @@ and Gemini 4 Neon (no tools, delta inline; `reviews/prepub-v1.8.0-gemini-4-neon.
 | G6 | The certificates paragraph sits between Proposition 9.5's proof and its Status. | **Answered:** kept (it follows the proposition it uses); the Status paragraph refers to Proposition 9.5 explicitly. |
 | A6 | `gp_17_4_fair` docstring claims no all-spoke Hamiltonian path exists (not proved here); the brainstorm's "endpoints are turn cells" is a restriction of its scheme. | **Deferred** (Lean docstring) to the next Lean release; noted in CHANGELOG. Astra's separate exhaustive check confirms the negative for m = 17. |
 | A7, G7, G8 | `FTGPCert.lean` header points to `code/gp/certify.py`; development path in `certify.py`; `FTGP102.lean` is 123 lines. | Line counts and `search/README.md` **fixed**; the Lean header is **deferred**. |
+
+## Round 16: Astra 6.2 and Gemini 4 Neon reviews of v1.10.0 (after its publication) → v1.10.1
+
+Astra 6.2 (read-only, with the clone; `reviews/v1.10.0-astra-6.2.md`) and Gemini 4 Neon (no tools, delta inline;
+`reviews/v1.10.0-gemini-4-neon.md`). **Verdicts: Astra "OK after fixes (v1.10.1)", Gemini "OK as published".** Both
+found `prop9_4`/`prop9_6` faithful to Propositions 9.4/9.6 with #339's conclusion verbatim, the generic reduction
+(`nodup_of_all`, `ft_of_ylist`, `ft_of_zlist`, `sc_map`, the superadditive spoke bound) sound, the hypotheses `hm`
+satisfiable for every parameter, and the non-vacuity examples real. Astra re-ran `b1y.py` and `b2x.py`.
+
+| # | Finding | Response |
+|---|---|---|
+| A1 | The paper asserts exact spoke counts; Lean proves a lower bound, which is what Fair Traversal needs. | **Fixed:** proposition headings say the Fair Traversal conclusion is Lean-checked via at least (2m − 1)/3 spokes; exact counts by computer. |
+| A5 | Stale status summaries (§9, §9.4 lattice paragraph, §11, README tables, build list, BUILD-LOG description). | **Fixed.** |
+| A6 | `FTGPFam.lean` has 820 lines, not 817. | **Fixed.** |
+| G3 | `prop9_6` fixes one representative k; a form for every k ≡ −a/2 would mirror `theorem9_even`. | **Deferred to v1.11.0** (Lean change; mathematically equivalent since `gpGraph` reads k only in ZMod m). |
+| G6 | Add a non-vacuity example for the a ≡ 3 (mod 4) branch, GP(53, 23). | **Deferred to v1.11.0** (Lean change). |
+| G7 | Make the tactic macros local. | **Answered:** they are scoped by `set_option hygiene false in`; renaming deferred. |
+| G8.1 | Note that a = 1, 3 are covered elsewhere. | **Fixed** (Proposition 9.6). |
+| G8.2 | Theorem 9.9 vs Proposition 9.9 numbering. | **Answered:** kept (theorem and proposition counters are separate in §9.4); no change to avoid breaking citations. |
+

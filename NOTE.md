@@ -1,7 +1,13 @@
 # Partial results on Gillibert's vertex-transitive graph conjectures: Fair Traversal and Geodesic Deletion for abelian Cayley graphs (partly Lean-checked)
 
-Ming-Chih Kao. Version 1.10.0, 28 November 2026 (v1.0.0 and v1.1.0: 27 November 2026; v1.2.0 to
-v1.9.0: 28 November 2026).
+Ming-Chih Kao. Version 1.10.1, 28 November 2026 (v1.0.0 and v1.1.0: 27 November 2026; v1.2.0 to
+v1.10.0: 28 November 2026).
+
+**New in v1.10.1** (corrections, no theorem or Lean file changed): fixes from the Astra 6.2 review of v1.10.0 (the
+Lean theorems check the Fair Traversal conclusion, through a path with at least (2m − 1)/3 spokes, not the exact spoke
+counts of Propositions 9.4 and 9.6; stale status lines in §9, §11 and the README; module list and line count), and
+page-level citations of Witte–Gallian (1984), Marušič (1983, new reference) and Bermond–Favaron–Maheo (1989), now
+read (§12).
 
 **New in v1.10.0:** **Propositions 9.4 and 9.6 are Lean-checked as infinite families** (`FTGPFam.lean`; restated in
 `Check.lean` §9 as `prop9_4` and `prop9_6`): Fair Traversal (statement #339, conclusion word for word) for GP(k² + 1, k),
@@ -998,8 +1004,9 @@ path of the "directed" Cayley graph, x_0 = 0, x_t − x_{t−1} = d_{i_t}, in wh
 
 *Proof.* Given Q_{i−1} on B_{i−1} from 0 to u, let q = [B_i : B_{i−1}] and concatenate the translates
 (tu + td_i) + Q_{i−1}, t = 0, …, q − 1: block t lists the coset td_i + B_{i−1} (u ∈ B_{i−1}) and ends at
-(t + 1)u + td_i, one step d_i before the start of block t + 1. ∎ (This is the classical coset construction; see the
-survey of Witte and Gallian.)
+(t + 1)u + td_i, one step d_i before the start of block t + 1. ∎ (This is the classical coset construction: it is the induction in the
+proof of Theorem 3.3 of the survey of Witte and Gallian (1984, p. 295; Holsztyński–Nathanson), a Hamiltonian path in
+every Cayley digraph of an abelian group.)
 
 ### 7.3 Lemma 7.2 (two families of realisable greedy vectors)
 
@@ -1482,8 +1489,9 @@ one independent referee, Fable (Anthropic), in a fresh context and by hand, foun
 seven minor or cosmetic issues, all fixed below (`reviews/ftgp-r1-fable.md`; its §1–§4 are §9.1–§9.4 here). It was
 published in v1.3, labelled preliminary, to give it a dated public record; Astra 6.2 and Gemini 4 Neon then reviewed §9
 in the v1.4.0 and v1.5.0 release reviews (`REVIEW-RESPONSES.md` rounds 11 and 12). **Lean:** the case k² ≡ 1 (mod m) is formalised (§9.7; m even in v1.4.0, m odd in v1.5.0), and
-so is k² ≡ −1 with m even (v1.6.0) and GP(10, 2) (v1.7.0): Theorem 9 is Lean-checked in full. Propositions 9.4 and 9.5
-remain preliminary and paper only.
+so is k² ≡ −1 with m even (v1.6.0) and GP(10, 2) (v1.7.0): Theorem 9 is Lean-checked in full. In the open case,
+Propositions 9.4 and 9.6 are Lean-checked as families since v1.10.0 (`FTGPFam.lean`); Propositions 9.5 and 9.7–9.10
+and Theorem 9.9 remain preliminary and paper only.
 
 GP(m, k) (m ≥ 3, 1 ≤ k < m, k ≠ m/2) has outer vertices O_x and inner vertices I_x (x ∈ ℤ_m), outer rim edges
 O_xO_{x+1}, inner rim edges I_xI_{x+k} and spokes O_xI_x. GP(m, k) = GP(m, m − k) (the same edge set). To keep k for
@@ -1597,7 +1605,7 @@ GP(53, 23), GP(65, 18), GP(73, 27), GP(85, 38), GP(89, 34) and GP(97, 22) below 
 of them are, by the certificates below, Lean-checked in `FTGPCert.lean`.)
 (Our census, §7.6, covers every vertex-transitive graph on at most 47 vertices, so GP(m, k) for m ≤ 23.)
 
-**Proposition 9.4 (new in v1.5.1; Lean-checked for every k in v1.10.0, `FTGPF.ft_b1`, `Check.lean` `prop9_4`).** Let k ≥ 4 be even and m = k² + 1 (so m is odd and
+**Proposition 9.4 (new in v1.5.1; its Fair Traversal conclusion Lean-checked for every k in v1.10.0, `FTGPF.ft_b1`, `Check.lean` `prop9_4`; Lean checks a path of this form with at least (2m − 1)/3 spokes, which is what Fair Traversal needs; the exact count is checked by computer).** Let k ≥ 4 be even and m = k² + 1 (so m is odd and
 k² ≡ −1 mod m). Then GP(m, k) has a Hamiltonian path with k² − k − 1 ≥ (2m − 1)/3 spokes, so by §9.1 **Fair
 Traversal holds for GP(k² + 1, k), k even, k ≥ 4** (m = 17, 37, 65, 101, …; k = 2 is the Petersen graph, settled
 above). This is the first infinite family in the open case settled here.
@@ -1651,10 +1659,10 @@ satisfy 0 ≤ p ≤ k, 0 ≤ q ≤ k − 1. Two points with equal c differ by Δ
 norm k² + 1; the bounds give |Δ|² < 2(k² + 1), so Δ ∈ {0, ±(1, k), ±(k, −1)}; ±(1, k) violates |Δq| ≤ k − 1, and
 ±(k, −1) would join the only point with p = 0, the origin, to (k, −1), which has q < 0. So Δ = 0. ∎
 
-**Proposition 9.6 (new in v1.8.2; Lean-checked for every a in v1.10.0, `FTGPF.ft_b2_A`, `FTGPF.ft_b2_B`, `Check.lean` `prop9_6`).** Let a ≥ 5 be odd, m = a² + 4 and k ≡ −a/2 (mod m)
+**Proposition 9.6 (new in v1.8.2; its Fair Traversal conclusion Lean-checked for every a in v1.10.0, `FTGPF.ft_b2_A`, `FTGPF.ft_b2_B`, `Check.lean` `prop9_6`; Lean checks a path of this form with at least (2m − 1)/3 spokes, which is what Fair Traversal needs; the exact count is checked by computer).** Let a ≥ 5 be odd, m = a² + 4 and k ≡ −a/2 (mod m)
 (so 4k² ≡ a² ≡ −4, k² ≡ −1; in lattice terms the case b = 2 of m = a² + b²). Then GP(m, k) has a Hamiltonian path with
 m − a spokes, and m − a ≥ (2m − 1)/3 (3(m − a) − (2m − 1) = a² − 3a + 5 > 0), so by §9.1 **Fair Traversal holds for
-GP(a² + 4, k), a odd ≥ 5** (m = 29, 53, 85, 125, 173, …).
+GP(a² + 4, k), a odd ≥ 5** (m = 29, 53, 85, 125, 173, …). (a = 1 and a = 3 give GP(5, 2) and GP(13, 5), Lean-checked by `gp_5_2_fair` and the certificates of `FTGPCert.lean`.)
 
 *Construction* (the "one rim run" scheme of `reviews/gp-general-fable-brainstorm.md`, §2, with r = a). The cells
 R = {m − a, …, m − 1} are crossing cells (spokes not used); every other cell is a spoke cell. Outer edges: the run
@@ -1807,7 +1815,7 @@ each certificate gives Fair Traversal. **For m < 150 all 24 certificates are Lea
 `sc`, `count_sc`) into the #339 conclusion by `FTGPN.assemble2`, mixing it with the one-spoke low path with
 multiplicities 2(m − 2) and 3s + 1 − 2m; each `FTGPC.ft_gp_m_k` checks its path by `decide`. In lattice terms every
 such graph is a primitive representation m = a² + b² (the torus ℤ²/⟨(a, b), (−b, a)⟩); Propositions 9.4 and 9.5 are
-b = 1 and a = b + 1; a construction for all (a, b) is open.
+b = 1 and a = b + 1 (9.4 Lean-checked as a family since v1.10.0, as is 9.6, b = 2); a construction for all (a, b) is open.
 
 *Status.* The sign rule was read off depth-first-search solutions (`code/gp/gp_family2_dfs.py`) by a Claude Code agent;
 the proof is by Fable (Anthropic) in a no-tools brainstorm (`reviews/gp-family2-fable-prompt.md`,
@@ -2046,7 +2054,10 @@ restatements are in §9.7.
 `FTGPCert.lean` (506 lines, new in v1.8.0) proves Fair Traversal for all 24 GP(m, k) with k² ≡ −1, m odd, m < 150
 (certificates); see §9.4.
 
-Theorems 1′ and 5′, Propositions 9.4 and 9.5, the sharper form of Theorem 8 (§8.7), Corollary 8′ for abstract groups, the infinite degree-5 statements of Theorem 6,
+`FTGPFam.lean` (820 lines, new in v1.10.0) proves Fair Traversal for the families of Propositions 9.4 and 9.6 for all
+parameters (`ft_b1`, `ft_b2_A`, `ft_b2_B`; generic `ft_of_ylist`, `ft_of_zlist`); see §9.7.
+
+Theorems 1′ and 5′, Propositions 9.5 and 9.7–9.10 and Theorem 9.9 as families (Propositions 9.4 and 9.6 are Lean-checked since v1.10.0), the sharper form of Theorem 8 (§8.7), Corollary 8′ for abstract groups, the infinite degree-5 statements of Theorem 6,
 Corollary 2.2 and the lattice proof of Theorem 4 are not formalised.
 
 This is not a Left to Solve submission: the Left to Solve statements are the full conjectures, which remain open.
@@ -2063,14 +2074,15 @@ recency check, not a separate literature search). Gillibert's notes contain the 
 the examples K_{2,3} and Q_3, and the implication FT ⇒ Lovász (see §1); Corollary 2.1 uses his base cases. Some of
 the classical papers below were checked only through abstracts, Crossref and secondary statements (marked †); for
 Theorem 4 we read the relevant parts of the Bermond–Comellas–Hsu survey (§3), Gan–Mokhtar–Zhou and Kong–Rosenfeld (Theorem 6.1). In v1.8.3 we read Mader (1971), Esfahanian (1989) and
-Chen–Quimpo (1981) in full (previously secondary) and made the pointers below precise.
+Chen–Quimpo (1981) in full (previously secondary) and made the pointers below precise; in v1.10.1 we read
+Witte–Gallian (1984), Marušič (1983) and Bermond–Favaron–Maheo (1989) (previously secondary).
 
 | Claim | Verdict |
 |---|---|
-| Theorem 1 | **new as far as we searched**. The 4-valent case follows from Bermond–Favaron–Maheo (1989)†; edge-transitive cases are trivial. The new step (as far as we searched) is Lemma 2 (the coset snake realises every greedy vector, after pairing each generator with its inverse), combined with Weber/Edmonds. |
+| Theorem 1 | **new as far as we searched**. The 4-valent case follows from Bermond–Favaron–Maheo (1989, Main Theorem, p. 143: every 4-regular connected Cayley graph of a finite abelian group decomposes into two Hamiltonian cycles); edge-transitive cases are trivial. The new step (as far as we searched) is Lemma 2 (the coset snake realises every greedy vector, after pairing each generator with its inverse), combined with Weber/Edmonds. |
 | Theorem 1′ | **new as far as we searched** |
 | Lemma 1 | standard (averaging over a regular group) |
-| Lemma 2 | **new as far as we searched**. The coset snake itself is the classical inductive construction of Hamiltonian paths in connected Cayley graphs of abelian groups (see the survey of Witte and Gallian 1984†); tracking its generator counts is new as far as we searched. Chen–Quimpo (1981, Theorems 4–5) characterise the abelian Cayley graphs with a Hamiltonian path between every two vertices (exactly those that are neither cycles nor bipartite); this says nothing about generator counts, so it does not give fairness. |
+| Lemma 2 | **new as far as we searched**. The coset snake itself is the classical inductive construction of Hamiltonian paths in connected Cayley graphs of abelian groups (Witte–Gallian 1984, §3, p. 295: a Hamiltonian cycle in every Cayley graph of an abelian group, "the proof is easy", and Theorem 3.3 with its inductive proof, a Hamiltonian path in every Cayley digraph of an abelian group; Marušič 1983, Corollary 3.2, p. 51: every connected Cayley graph of an abelian group of order at least 3 is Hamiltonian); tracking its generator counts is new as far as we searched. Chen–Quimpo (1981, Theorems 4–5) characterise the abelian Cayley graphs with a Hamiltonian path between every two vertices (exactly those that are neither cycles nor bipartite); this says nothing about generator counts, so it does not give fairness. |
 | Lemma 3 | **known in substance**: Mader (1971, Satz 6: a connected vertex-transitive d-regular graph has edge connectivity d) plus counting; Narayanan–Vartak (1981)† for edge-transitive graphs |
 | Lemma 4 | **known**: Weber (1988), Theorem 14, applied to the dual game (we read the 1978 discussion paper); also Edmonds (1970)† and Shapley (1971)† since v is submodular; Derks (1992)† |
 | Theorem 2 and Corollaries 2.1, 2.2 | **new as far as we searched**. Hypercubes Q_d, d ≥ 4, follow from Esfahanian (1989, Theorem 1). Product-graph facts: Hammack–Imrich–Klavžar (2011)†. |
@@ -2084,7 +2096,7 @@ Chen–Quimpo (1981) in full (previously secondary) and made the pointers below 
 | Peeling method (Lemmas 5.1–5.4) and the second proof of Theorem 4 | **new as far as we searched**; #14143 uses a different method. Deleting a ball of radius 1 (Hamidoune–Lladó–López 2011†) and structure connectivity κ(G; P_k) for bounded k and specific networks are different questions. |
 | Theorem 6 (infinite abelian groups, degree ≥ 6) and the ℤ × ℤ_2 example | **new as far as we searched** (#14143 is for finite groups) |
 | Theorem 5′ (conjugation-closed S, \|S\| ≥ 8) | **new as far as we searched** |
-| Theorem 7 | **new as far as we searched**. Hamiltonian paths in these Cayley graphs are known (Witte 1982, Theorem 5.1; read in full for v1.4.0). The even-valency case on Dih(ℤ_p), of order 2p, follows from the Hamilton decompositions of Zhou, Xu, Cui, Feng and Ding (2020). Lemma 7.1 is the classical coset construction (Witte–Gallian 1984†). The two families, the λ-blend and Lemmas 7.3–7.4 were found nowhere. |
+| Theorem 7 | **new as far as we searched**. Hamiltonian paths in these Cayley graphs are known (Witte 1982, Theorem 5.1; read in full for v1.4.0). The even-valency case on Dih(ℤ_p), of order 2p, follows from the Hamilton decompositions of Zhou, Xu, Cui, Feng and Ding (2020). Lemma 7.1 is the classical coset construction (Witte–Gallian 1984, Theorem 3.3 and its proof, p. 295). The two families, the λ-blend and Lemmas 7.3–7.4 were found nowhere. |
 | Corollary 7′ | as an FT statement **new as far as we searched**; the reduction to Dih(A) is **known in substance** (implicit in Godsil 1981† and Morris–Spiga–Verret 2015, Lemma 3.2). |
 | Theorem 8 (Lean-checked in v1.3.1; sharper form preliminary) | recency check only (no prior Fair Traversal result for these groups on Left to Solve, Zenodo, GitHub, ProofAtlas or arXiv as of 27 November 2026); Hamiltonian paths are again covered by Witte (1982). The sharper form (§8.7, v1.3) is a reading of the same proof. |
 | Theorem 9 (v1.3; Lean-checked in full by v1.7.0) | recency check only (Left to Solve PRs, GitHub, Zenodo, 28 November 2026: no Fair Traversal result for generalized Petersen graphs). The vertex-transitive and Cayley classifications are Frucht–Graver–Watkins (1971) and Nedela–Škoviera (1995); Hamiltonicity is Alspach (1983)†. The reduction to a spoke count (§9.1) and the band paths with their spoke counts (§9.2) were found nowhere. |
@@ -2157,6 +2169,7 @@ For v1.3.1: the Lean proof of Theorem 8 (`FTPower.lean`) was written by a Claude
   2026, doi:10.5281/zenodo.24598314.
 - T. Y. Kong, A. Rosenfeld, Digital topology: introduction and survey, Comput. Vision Graphics Image Process. 48
   (1989) 357–393, doi:10.1016/0734-189X(89)90147-3.
+- D. Marušič, Hamiltonian circuits in Cayley graphs, Discrete Math. 46 (1983) 49–54, doi:10.1016/0012-365X(83)90269-8.
 - W. Mader, Über den Zusammenhang symmetrischer Graphen, Arch. Math. 21 (1970) 331–336, doi:10.1007/BF01220924.
 - W. Mader, Minimale n-fach kantenzusammenhängende Graphen, Math. Ann. 191 (1971) 21–28, doi:10.1007/BF01433466.
 - B. Miraftab, K. Stavropoulos, Hamiltonicity in generalized quasi-dihedral groups, arXiv:2204.05484 (2022).
