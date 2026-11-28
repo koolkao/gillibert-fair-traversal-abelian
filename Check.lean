@@ -4,20 +4,21 @@ import FTProduct
 import GDAbelian
 import FTDihedral
 import FTPower
+import FTGP
 
 /-!
 # Independent check: Fair Traversal and Geodesic Deletion for Cayley graphs of finite abelian groups, and the
   product theorems
 
 This file restates, without using any definition from `FTAbelian.lean`, `GDProduct.lean`,
-`FTProduct.lean`, `GDAbelian.lean`, `FTDihedral.lean` or `FTPower.lean`, what the proofs establish (three
+`FTProduct.lean`, `GDAbelian.lean`, `FTDihedral.lean`, `FTPower.lean` or `FTGP.lean`, what the proofs establish (three
 exceptions: the hypercube example in section 4 uses `GDProduct.hammingGraph`, `main_339_with_dih_labelling` in
 section 7 uses the group `FTDih.Dih A`, and section 8 uses the group `FTDih.Pw A k z`; these definitions are
 displayed there), and prints the axioms of every main theorem.
 Sections 1–3: Theorem 1 against statement #339. Section 4: Theorem 2 against statement #334.
 Section 5: Theorem 3 against statement #339. Section 6 (new in v1.2): Theorems 5 and 6 against statement #334.
 Section 7 (new in v1.3): Theorem 7 against statement #339. Section 8 (new in v1.3.1): Theorem 8 against
-statement #339.
+statement #339. Section 9 (new in v1.4.0): Theorem 9 for m even, k² ≡ 1 (mod m), against statement #339.
 
 **The conjecture** (Luc Gillibert and GPT 6 Astra, "The Fair Traversal Conjecture", note dated
 17 November 2026, https://github.com/Gillibert/ConjecturesGillibert/blob/main/fair_traversal_conjecture.tex):
@@ -528,6 +529,70 @@ example : (⟨1, false⟩ : FTDih.Pw (ZMod 16) 7 0) ^ 16 = 1 ∧
   · rw [show (⟨1, false⟩ : FTDih.Pw (ZMod 16) 7 0) = FTDih.prot 1 from rfl, hp 8]; decide
   · rw [show (⟨1, false⟩ : FTDih.Pw (ZMod 16) 7 0) = FTDih.prot 1 from rfl, hp 7]; decide
 
+/-! ## 9. Theorem 9, the Lean-checked case: GP(m, k) with m even and k² ≡ 1 (mod m) (statement #339, new in v1.4.0)
+
+`gpGraph m k` is the generalized Petersen graph GP(m, k), written out here from scratch on `ZMod m × Bool`
+(`(x, false)` = outer vertex O_x, `(x, true)` = inner vertex I_x): outer rim O_x O_{x+1}, inner rim I_x I_{x+k},
+spokes O_x I_x. `gpGraph_eq` identifies it with `FTGP.gp` (FTGP.lean). Lean-checked: m ≥ 3 even and
+m ∣ k² − 1 (`theorem9_even`). NOT Lean-checked (paper only, NOTE.md §9): m odd with k² ≡ 1, k² ≡ −1 with
+m even (m ≡ 2 mod 4), and GP(10, 2). The case k² ≡ −1 with m odd is open. -/
+
+/-- GP(m, k) from scratch. -/
+def gpGraph (m : ℕ) (k : ℤ) : SimpleGraph (ZMod m × Bool) where
+  Adj u v := u ≠ v ∧
+    ((u.2 = false ∧ v.2 = false ∧ (v.1 = u.1 + 1 ∨ u.1 = v.1 + 1)) ∨
+      (u.2 = true ∧ v.2 = true ∧ (v.1 = u.1 + k ∨ u.1 = v.1 + k)) ∨
+      (u.1 = v.1 ∧ u.2 ≠ v.2))
+  symm := ⟨fun u v ⟨h, h'⟩ => ⟨h.symm, by
+    rcases h' with ⟨a, b, c | c⟩ | ⟨a, b, c | c⟩ | ⟨a, b⟩
+    · exact Or.inl ⟨b, a, Or.inr c⟩
+    · exact Or.inl ⟨b, a, Or.inl c⟩
+    · exact Or.inr (Or.inl ⟨b, a, Or.inr c⟩)
+    · exact Or.inr (Or.inl ⟨b, a, Or.inl c⟩)
+    · exact Or.inr (Or.inr ⟨a.symm, Ne.symm b⟩)⟩⟩
+  loopless := ⟨fun u h => h.1 rfl⟩
+
+/-- The from-scratch graph is `FTGP.gp`. -/
+theorem gpGraph_eq (m : ℕ) (k : ℤ) : gpGraph m k = FTGP.gp m k := by
+  ext ⟨x, i⟩ ⟨y, j⟩
+  simp only [gpGraph, FTGP.gp, SimpleGraph.fromRel_adj, FTGP.gpRel]
+  cases i <;> cases j <;> simp [eq_comm]
+
+/-- **Theorem 9, case m even, k² ≡ 1 (mod m)**, in the form of #339's conclusion. -/
+theorem theorem9_even (m : ℕ) [NeZero m] (k : ℤ) (hm : 3 ≤ m) (he : Even m) (hk : (m : ℤ) ∣ k * k - 1) :
+    FairFamily (gpGraph m k) := by
+  rw [gpGraph_eq]; exact FTGP.ft_gp_even m k hm he hk
+
+/-- `FTGP.ft_gp_even` has exactly this type (checked by the elaborator). -/
+example : ∀ (m : ℕ) [NeZero m] (k : ℤ), 3 ≤ m → Even m → (m : ℤ) ∣ k * k - 1 →
+    ∃ (r k' : ℕ), 0 < r ∧ 0 < k' ∧
+      ∃ (a b : Fin r → ZMod m × Bool) (P : ∀ i, (FTGP.gp m k).Walk (a i) (b i)),
+        (∀ i, (P i).IsHamiltonian) ∧
+        ∀ e ∈ (FTGP.gp m k).edgeSet, (Finset.univ.filter fun i => e ∈ (P i).edges).card = k' :=
+  @FTGP.ft_gp_even
+
+/-- These graphs are in #339's class: GP(m, k) with k² ≡ 1 is a Cayley graph of `Γ(ℤ_m, k, 0)`
+(`FTGP.adj_iff`), hence vertex-transitive. -/
+theorem gpGraph_isVertexTransitive (m : ℕ) [NeZero m] (k : ℤ) (hm : 3 ≤ m) (hk : (m : ℤ) ∣ k * k - 1) :
+    IsVertexTransitive (gpGraph m k) := by
+  haveI : Fact (∀ a : ZMod m, k • k • a = a) := ⟨fun a => by
+    rw [smul_smul, zsmul_eq_mul]
+    have : ((k * k : ℤ) : ZMod m) = 1 := by
+      have h := (ZMod.intCast_zmod_eq_zero_iff_dvd (k * k - 1) m).2 hk
+      push_cast at h ⊢; linear_combination h
+    rw [this, one_mul]⟩
+  rw [gpGraph_eq]
+  exact FTDih.isVertexTransitive_of_group_labelling (FTGP.gp m k) _ (FTGP.lab m k)
+    (FTGP.Sg m k : Set (FTGP.Γ m k)) (fun u v => by rw [FTGP.adj_iff m k hm]; rfl)
+
+/-- Non-vacuity: the cube GP(4, 1) and the Möbius–Kantor graph GP(8, 3). -/
+theorem gp_4_1_fair : FairFamily (gpGraph 4 1) := theorem9_even 4 1 (by norm_num) (by decide) (by norm_num)
+
+theorem gp_8_3_fair : FairFamily (gpGraph 8 3) := theorem9_even 8 3 (by norm_num) (by decide) (by norm_num)
+
+theorem gp_8_3_isVertexTransitive : IsVertexTransitive (gpGraph 8 3) :=
+  gpGraph_isVertexTransitive 8 3 (by norm_num) (by norm_num)
+
 end FTCheck
 
 /-! ## Axioms -/
@@ -581,3 +646,10 @@ end FTCheck
 #print axioms FTDih.main_modular_cayley
 #print axioms FTDih.pw_relations
 #print axioms FTDih.isVertexTransitive_of_pow_labelling
+#print axioms FTCheck.gpGraph_eq
+#print axioms FTCheck.theorem9_even
+#print axioms FTCheck.gpGraph_isVertexTransitive
+#print axioms FTCheck.gp_4_1_fair
+#print axioms FTCheck.gp_8_3_fair
+#print axioms FTCheck.gp_8_3_isVertexTransitive
+#print axioms FTGP.ft_gp_even

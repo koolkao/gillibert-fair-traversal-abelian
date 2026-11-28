@@ -2,7 +2,23 @@
 
 Zenodo concept DOI (all versions): [10.5281/zenodo.24605477](https://doi.org/10.5281/zenodo.24605477).
 
-## v1.3.2 (28 November 2026)
+## v1.4.0 (28 November 2026)
+
+- **Theorem 9 is Lean-checked in the case m even, k² ≡ 1 (mod m)** (`FTGP.lean`, new, imports `FTPower.lean`):
+  `FTGP.ft_gp_even` — for m ≥ 3 even and m ∣ k² − 1, GP(m, k) (`FTGP.gp m k` on `ZMod m × Bool`) satisfies #339's
+  conclusion. Route: GP(m, k) is the Cayley graph of Γ(ℤ_m, k, 0) (`adj_iff`); the spoke-count reduction of
+  `NOTE.md` §9.1 (`ft_gp_of_word`, via `FTDih.assemble`); an all-spoke Hamiltonian path from the alternating
+  sequence of Lemma 8.A (`FTDih.lemmaA`). Axioms: `propext`, `Classical.choice`, `Quot.sound`.
+- `Check.lean` §9: GP(m, k) written out from scratch (`gpGraph`, `gpGraph_eq`), `theorem9_even` with #339's verbatim
+  conclusion, an elaborator check of `FTGP.ft_gp_even`'s type, `gpGraph_isVertexTransitive`, and non-vacuity on
+  GP(4, 1) and GP(8, 3).
+- `NOTE.md` §9.7 (new), status table, §9 status paragraph and §11; README, CITATION.cff, .zenodo.json
+  (isNewVersionOf v1.3.2, doi:10.5281/zenodo.24618651); BUILD-LOG.txt.
+- **Unchanged and still preliminary, paper only:** Theorem 9 for m odd with k² ≡ 1, for k² ≡ −1 with m even, and for
+  GP(10, 2); the case k² ≡ −1 with m odd is open here (nine computer-settled graphs). Also unchanged: the sharper form
+  of Theorem 8 (§8.7) and Corollary 8′ for abstract groups.
+
+## v1.3.2 (28 November 2026), doi:10.5281/zenodo.24618651
 
 Corrections from the Gemini 4 Neon review of v1.3.1 (`reviews/prepub-v1.3.1-gemini-4-neon.md`, `REVIEW-RESPONSES.md`
 round 10). No theorem changed.
