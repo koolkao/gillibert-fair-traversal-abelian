@@ -1,8 +1,9 @@
 # Review responses
 
-Rounds 1 and 2 reviewed v1.0.0; rounds 3 and 4 review the v1.1.0 additions. Every finding is listed with what we
+Rounds 1 and 2 reviewed v1.0.0; rounds 3 and 4 review the v1.1.0 additions; rounds 5–7 review the v1.2.0 additions. Every finding is listed with what we
 did. Full review texts, and the prompts that produced them, are in `reviews/`, unedited. Section numbers of `NOTE.md`
-in rounds 1 and 2 refer to v1.0.0 (v1.1.0 inserted §5, so old §5–§7 are now §6–§8).
+in rounds 1 and 2 refer to v1.0.0 (v1.1.0 inserted §5, so old §5–§7 became §6–§8; v1.2.0 inserted §6–§8, so
+the v1.1 §6–§8 are now §9–§11).
 
 ## Round 1: referee reviews of the mathematics (27 November 2026)
 
@@ -155,4 +156,87 @@ non-vacuity examples genuine, and the build and axioms acceptable.
 | P4-8.5 | Gemini | `geobig.c` silently skips a malformed header line. | **Fixed:** blank lines are skipped, malformed headers count as rejected inputs (exit 1). `run_small.sh` re-run: unchanged. |
 | P4-8.6 | Gemini (optional) | Collar row: name the (4, 8) convention; mention Fiol (1995) for non-cyclic groups. | (4, 8) added. Fiol (1995) not added: we have not read it, and the type (i) model used here is the elementary lattice description proved in §5. |
 | P4-8.7 | Gemini | Part 2 could not re-check `Check.lean` against the upstream texts (#334, #339) or rows 3.1–3.4, 3.15. | **Answered:** both were checked in part 1 by both referees (Astra against the attached upstream files; Gemini against the copies in `Check.lean`). We also diffed the upstream files at commit c5a7aa9 against the round-3 copies (identical apart from a trailing newline), and `GeodesicDeletion` and `FairFamily` in `Check.lean` are copied from them character for character. |
+
+## Round 5: referee reviews of Theorems 5–7 (v1.2 additions, 27 November 2026)
+
+Reviewers: Astra 6.2 and Gemini 4 Neon, independently (`reviews/gdab-r1-review-prompt.md`; reports
+`reviews/gdab-r1-astra-6.2.md`, `reviews/gdab-r1-gemini-4-neon.md`). They were given the draft write-ups of the
+Geodesic Deletion results (now NOTE.md §6) and of Theorem 7 (now §7), the statement of `main_abelian_cayley`, and the
+Left to Solve statements #334 and #339. Both: **CORRECT** on every item (the peeling reduction, the degree-5
+exception, the infinite-group remarks, the second degree-4 proof, Theorem 5′, Theorem 7, Corollary 7′, and the
+faithfulness of `main_abelian_cayley` to #334). Earlier, Fable had refereed both drafts inside the project (Geodesic
+Deletion: fixable gaps, all fixed, including the false claim that d = 5 works for infinite A; Theorem 7: correct, 11
+presentation issues, fixed).
+
+| # | Reviewer | Finding | Response |
+|---|---|---|---|
+| 5.1 | Astra | Theorem 7: the Weber-lemma wording "the anticore lies in the *rational* convex hull" is false for real anticores (two elements, all values 1: the whole segment). The application is sound because all data are rational. | **Fixed** (§7.4): Lemma 4 is quoted for rational data, with the real/rational distinction stated. |
+| 5.2 | Astra, Gemini | Corollary 7′ should state "finite" (and keep "connected" in the summary). | **Fixed** (§7). |
+| 5.3 | Astra, Gemini | `main_abelian_cayley_ge_six` still assumes `[Fintype V]`; the infinite degree-6 result is not that theorem. | **Fixed by labelling:** the infinite case is `gd_abelian_card_ge_six`, which assumes no finiteness; `Check.lean` restates it as `theorem6` with an infinite instance, Cay(ℤ, {±1, ±2, ±3}). §6.6 says the #334-shaped corollaries carry `[Fintype V]`. |
+| 5.4 | Astra | Theorem 5′ and Lemma 5.2: for L = 1, omit the undefined r from the forbidden set. | **Fixed.** |
+| 5.5 | Gemini | Lemma 5.4 should state "A finite" and \|S\| = 5. | **Fixed.** |
+| 5.6 | Gemini | Lemma C, case {q_1, r}, subcase −q_1 = q_1: one alternative gives r = 0, not r ∈ S. | **Fixed.** |
+| 5.7 | Gemini | Mention d = 0 next to d = 1; self-containment of the citations of Theorem 2 and of Lemma 4 (Weber); the Möbius ladder uses x ↦ −x. | **Fixed** (§6.2, §7.1, §7.4 now cite Theorem 2 and Lemmas 1 and 4 of this note). |
+| 5.8 | Gemini | Lemma D, (A) with (B1′), ε = 1, σ = −2s_1: −3s_1 = −s_1 + σ ∈ S + S directly, without 7s_1 = 0. | **Adopted.** |
+| 5.9 | Gemini | Confirm that `IsVertexTransitive` in `GDAbelian.lean` is #334's. | **Checked:** the same text; `Check.lean` passes its own verbatim copy to `GDAbelian.main_abelian_cayley`, and the elaborator accepts it. |
+| 5.10 | Gemini | For infinite A, degree 4 fails: Cay(ℤ × ℤ_2, {(±1, 0), (±1, 1)}). | **Adopted** as a remark after Theorem 6, credited. |
+| 5.11 | Gemini | References offered (Watkins 1970, Mader 1970, Weber 1988, Chen–Quimpo). | Watkins (1970) and Weber (1988) were already cited, and so is Mader (1970), *Arch. Math.* 21 (the vertex-connectivity bound, in the reference list next to Mader 1971, which we use for Lemma 3). Chen–Quimpo concerns Hamiltonicity, not Fair Traversal; not added. (Corrected in round 7, part 2: an earlier version of this row named Astra too and did not distinguish the two Mader papers.) |
+
+## Round 6: referee review of Theorem 8 (preliminary)
+
+Reviewer: Fable (claude-fable-5-2), fresh context, inside the project (`reviews/ftpow-r1-fable-prompt.md`,
+`reviews/ftpow-r1-fable.md`). Verdict **CORRECT**, ten presentation issues. Issues 1–9 (the list of facts used in the
+blend, the domain of the identification with Γ quantities, the label convention, the justifications after Lemma 8.A,
+(O) as a sufficient condition, Corollary 8′, its examples, the indexing of B̄_j, and v ∈ b_1 + L_{j−1} and class
+preservation) are fixed in NOTE.md §8. Issue 10 (Lemma 7.3, case f = 1: the step t/r ≤ (h_T − 1)/h_T needs r ≥ t + 1
+and t ≤ h_T − 1 stated) is fixed in §7.4. The referee could not check the computational non-existence claims of §8.2
+and §8.5 (not load-bearing) or the logs (`code/power/` now ships the scripts and outputs). Theorem 8 has had no
+other independent referee before the pre-publication review below; NOTE.md labels it preliminary.
+
+## Round 7: pre-publication review of the v1.2.0 delta (28 November 2026, about 00:00 UTC)
+
+Reviewers: Astra 6.2 and Gemini 4 Neon, separately; neither saw the other's report
+(`reviews/prepub-v1.2-review-prompt.md`, `reviews/prepub-v1.2-astra-6.2.md`, `reviews/prepub-v1.2-gemini-4-neon.md`).
+Both verdicts: **PUBLISH AFTER FIXES**. Both found the mathematics of §§6–8 correct, **including a full referee check of
+Theorem 8 and Corollary 8′ by each** (Astra findings 8–12, Gemini item (c)); so Theorem 8 now has three independent
+checks (Fable, Astra, Gemini). We keep the "preliminary" label because it has not had the separate round of
+mathematical review that Theorems 5–7 had. Gemini's input was truncated after about 188 KB (in `BUILD-LOG.txt`); the
+files it could not see were sent to it in a second, separate run (part 2, below).
+
+| # | Reviewer | Finding | Response |
+|---|---|---|---|
+| P7-1 | Astra 3 | Theorem 5′: the detour s, st, t needs s, t ∈ S ∖ {q_1}; q_2 and the three-point ball need L ≥ 2. | **Fixed** (§6.5, §6.1). |
+| P7-2 | Astra 4 | Summaries drop hypotheses: Theorem 5 needs ≥ 3 vertices; Theorem 6 is for finite S; the README Theorem 6 row should say which degree-5 parts are paper only. | **Fixed** in NOTE.md header and table, README, CITATION.cff and .zenodo.json; the README row names `gd_abelian_card_ge_five` for the finite degree-5 case. |
+| P7-3 | Astra 7 | The two `exp6.py` runs are described imprecisely (the capped run starts at order 2 and is sampled at order 8). | **Fixed** (§7.6): 44,667 (orders ≤ 8, exhaustive); 37,269 in the capped run, 26,881 of orders 9–15. |
+| P7-4 | Astra 10 | "For odd q with k ≢ ±1 no alternating sequence exists" reads as a converse and is false (q = 5, k = 2: 0, 2, 1, 3, 4). Astra also gave a short proof of the q = 15, k = 4 obstruction. | **Fixed** (§8.2, §8.6), crediting Astra's argument. |
+| P7-5 | Astra 13 | Narrower coverage than reported: `run_t8.py` samples (k, z); `blend_t8.py` checks Lemma 8.0's formula only on evaluated sets; only some k on ℤ_15, ℤ_21 violate (O); `t2.log` comes from an earlier `test2.py` revision; `test2.py` tests the hull of all candidate vectors; `nest.py` is a floating-point LP needing NumPy/SciPy. | **Fixed** (§8.6 states each). |
+| P7-6 | Astra 13 | `exp_t8.py` reduces coefficients modulo 10^9 before `A.mul`, unjustified in general. | **Answered:** harmless for the recorded runs (coefficients are far smaller), as Astra notes; the shipped script is the one that produced `run_t8.out`, so it is not edited. |
+| P7-7 | Astra 14, Gemini 1 | D_m (order 2m) clashes with Zhou et al.'s D_{2p} (order 2p) and with D_{2^n} in Corollary 8′; "matching edges lie on no path" is too broad. | **Fixed:** "Dih(ℤ_p), of order 2p" in NOTE.md, README and metadata; Corollary 8′ names the groups by order; "receive no coverage from that construction". |
+| P7-8 | Gemini 1 | Corollary 8′: give the ranges n ≥ 3 (dihedral, quaternion) and n ≥ 4 (semidihedral, modular). | **Fixed.** |
+| P7-9 | Astra 15 | #14143's CI was queued when checked; say "earliest public claim we located". | **Fixed** (NOTE.md §11, README). |
+| P7-10 | Astra 17, Gemini 2 | README: "All graphs are finite" (Theorems 2, 6 allow infinite graphs); "four modules"; CITATION.cff still lists Theorem 4 under "Paper only"; the short Theorem 8 announcements omit (O). | **Fixed** (README §1 and §3; CITATION.cff "Paper only (as of v1.1)"; NOTE.md and README announcements mention (O)). |
+| P7-11 | Astra 18 | Date the referee count for Theorem 8 and record the release-review outcome; the round-5 Gemini report says "Pierre Gillibert". | **Fixed:** "one independent referee before the release review", with this round recording the two further checks. The conjectures are by **Luc** Gillibert; the round-5 report is kept unedited, and this note corrects it. |
+| P7-12 | Gemini 3 | README: the paragraph under the results table names only Theorems 2 and 3 as restated in `Check.lean`. | **Fixed** (Theorems 1–3, 5 and 6). |
+| P7-13 | Gemini 4 | `Check.lean` title omits Geodesic Deletion. | **Fixed** (docstring; rebuilt). |
+| P7-14 | Gemini 5 | Docstrings of `main_abelian_cayley_ge_six/eight` omit "finite". | **Fixed** (docstrings only; proofs unchanged; rebuilt). |
+| P7-15 | Gemini 6 | Print the axioms of `gd_abelian_card_four`, cited for Theorem 4. | **Done** (`Check.lean`; standard axioms). |
+| P7-16 | Gemini 7 | §8.3: "k · (±r_j)" has a redundant sign. | **Kept:** the side-1 half of P_1 is traversed backwards (i = h − 1, …, 0), so consecutive differences are −k r_j; the sign covers both directions. |
+| P7-17 | Gemini 8 | Mark Witte (1982) with † in the §11 table; alphabetise Mader before Miraftab. | **Fixed.** |
+| P7-18 | Gemini 9 | Truncated input: build-log tail, metadata, responses, scripts and outputs, upstream #334 and the internal notes unchecked. | **Sent in part 2** (below). We also checked the build log ourselves: 0 errors, no `sorry`, standard axioms for every printed declaration. |
+
+**Gemini part 2** (`reviews/prepub-v1.2-gemini-part2-prompt.md`, `reviews/prepub-v1.2-gemini-4-neon-part2.md`): the
+files it could not see in part 1, in their versions after the round-7 fixes. `BUILD-LOG.txt` (0 errors, no `sorry`,
+all 42 axiom reports standard), the scripts and every quoted count, `lakefile.toml`, upstream #334 against the Lean
+statement, and the concurrent-work descriptions against our internal notes: **OK**. Verdict PUBLISH AFTER FIXES.
+
+| # | Reviewer | Finding | Response |
+|---|---|---|---|
+| P7-19 | Gemini | `.zenodo.json` still lists Theorem 4 under "Paper only". | **Fixed** ("Paper only (as of v1.1)", with Theorem 4's Lean status). |
+| P7-20 | Gemini | CITATION.cff and .zenodo.json say only Theorems 2 and 3 are restated against #334/#339. | **Fixed** (Theorems 1–3, 5 and 6). |
+| P7-21 | Gemini | Metadata omit hypotheses: Theorem 7 "finite"; Theorem 8 "connected", "finite abelian A", (O); Theorem 6's degree-5 clause should say "paper only". | **Fixed** in both files and in the README Theorem 8 row. |
+| P7-22 | Gemini | The metadata description of #13005 omits complete graphs and the note that it appears to be independent. | **Fixed;** the #14143 sentence now also says "earliest public claim we located" and that its CI was pending. |
+| P7-23 | Gemini | Response 5.11 names Astra and conflates Mader 1970 with Mader 1971. | **Fixed** (row 5.11). |
+| P7-24 | Gemini | README Theorem 7 row still writes D_m without its order. | **Fixed** ("Dih(ℤ_m), of order 2m"). |
+| P7-25 | Gemini (optional) | Print the axioms of `gd_abelian_card_ge_five`. | **Not added:** it is used by `gd_abelian` and `main_abelian_cayley_ge_five`, whose axiom reports are standard, and `GDAbelian.lean` has no escape hatch; avoiding another rebuild after the reviewed build. |
+| P7-26 | Gemini | Harmless dead code in `exp7.py`, `test2.py`, `exp_t8.py:68`; `blend_t8.py` asserts slack ≥ 0 at the full sets, where equality holds algebraically. | **Answered:** the shipped scripts are the ones that produced the outputs and are left unchanged. |
 

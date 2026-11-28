@@ -1,23 +1,10 @@
 Build log: Lean v4.33.1 / Mathlib 0df444a360eaa60ab8c11dca51a86af692955474 (the Left to Solve CI pin), from-scratch build
-of this package's four modules (.lake/build removed first; Mathlib already compiled), 2026-11-27T23:22:15Z. Exit code 0.
-The lake output below is unedited. The 33 warnings are linter notices (unused simp arguments, section variables included
-but unused, deprecated lemma names); none is a proof warning. There is no `declaration uses 'sorry'` line.
+of this package's five modules (.lake/build removed first; Mathlib already compiled), started 2026-11-28T00:09:04Z. Exit code 0.
+The lake output below is unedited. The 71 warnings are linter notices (unused simp arguments, section variables
+included but unused, deprecated lemma names, style); none is a proof warning. There is no `declaration uses 'sorry'` line.
 
 $ rm -rf .lake/build && lake build
-⚠ [8706/8713] Built GDProduct (23s)
-warning: GDProduct.lean:544:12: This simp argument is unused:
-  Walk.cons_isPath_iff
-
-Hint: Omit it from the simp argument list.
-  [apply] simp at hpath
-
-Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
-info: GDProduct.lean:572:0: 'GDProduct.gdPlus_boxProd' depends on axioms: [propext, Classical.choice, Quot.sound]
-info: GDProduct.lean:573:0: 'GDProduct.geodesicDeletion_boxProd' depends on axioms: [propext, Classical.choice, Quot.sound]
-info: GDProduct.lean:574:0: 'GDProduct.gd_boxProd' depends on axioms: [propext, Classical.choice, Quot.sound]
-info: GDProduct.lean:575:0: 'GDProduct.gdPlus_hamming' depends on axioms: [propext, Classical.choice, Quot.sound]
-info: GDProduct.lean:576:0: 'GDProduct.gdPlus_hypercube' depends on axioms: [propext, Classical.choice, Quot.sound]
-⚠ [8708/8713] Built FTProduct (24s)
+⚠ [8706/8715] Built FTProduct (10s)
 warning: FTProduct.lean:369:0: automatically included section variable(s) unused in theorem `FTProduct.IsHamList.ne_nil`:
   [DecidableEq V]
 consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
@@ -99,7 +86,20 @@ consider restructuring your `variable` declarations so that the variables are no
 
 Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
 info: FTProduct.lean:871:0: 'FTProduct.ft_boxProd' depends on axioms: [propext, Classical.choice, Quot.sound]
-⚠ [8710/8713] Built FTAbelian (25s)
+⚠ [8708/8715] Built GDProduct (12s)
+warning: GDProduct.lean:544:12: This simp argument is unused:
+  Walk.cons_isPath_iff
+
+Hint: Omit it from the simp argument list.
+  [apply] simp at hpath
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+info: GDProduct.lean:572:0: 'GDProduct.gdPlus_boxProd' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: GDProduct.lean:573:0: 'GDProduct.geodesicDeletion_boxProd' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: GDProduct.lean:574:0: 'GDProduct.gd_boxProd' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: GDProduct.lean:575:0: 'GDProduct.gdPlus_hamming' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: GDProduct.lean:576:0: 'GDProduct.gdPlus_hypercube' depends on axioms: [propext, Classical.choice, Quot.sound]
+⚠ [8710/8715] Built FTAbelian (14s)
 warning: FTAbelian.lean:191:28: This simp argument is unused:
   union_comm
 
@@ -216,52 +216,252 @@ consider restructuring your `variable` declarations so that the variables are no
 Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
 info: FTAbelian.lean:927:0: 'FTAbelian.main_abelian_cayley' depends on axioms: [propext, Classical.choice, Quot.sound]
 info: FTAbelian.lean:928:0: 'FTAbelian.isVertexTransitive_of_labelling' depends on axioms: [propext, Classical.choice, Quot.sound]
-ℹ [8712/8713] Built Check (7.4s)
-info: Check.lean:245:0: 'FTCheck.main_339_with_abelian_labelling' depends on axioms: [propext, Classical.choice, Quot.sound]
-info: Check.lean:246:0: 'FTCheck.isVertexTransitive_of_hasAbelianLabelling' depends on axioms: [propext, Classical.choice, Quot.sound]
-info: Check.lean:247:0: 'FTCheck.theorem1' depends on axioms: [propext, Classical.choice, Quot.sound]
-info: Check.lean:248:0: 'FTCheck.cycle5_fair' depends on axioms: [propext, Classical.choice, Quot.sound]
-info: Check.lean:249:0: 'FTAbelian.main_abelian_cayley' depends on axioms: [propext, Classical.choice, Quot.sound]
-info: Check.lean:250:0: 'FTAbelian.fair_traversal_cayley' depends on axioms: [propext, Classical.choice, Quot.sound]
-info: Check.lean:251:0: 'FTAbelian.weber' depends on axioms: [propext, Classical.choice, Quot.sound]
-info: Check.lean:252:0: 'FTCheck.theorem2' depends on axioms: [propext, Classical.choice, Quot.sound]
-info: Check.lean:253:0: 'FTCheck.main_334_boxProd' depends on axioms: [propext, Classical.choice, Quot.sound]
-info: Check.lean:254:0: 'FTCheck.rook33_geodesicDeletion' depends on axioms: [propext, Classical.choice, Quot.sound]
-info: Check.lean:255:0: 'FTCheck.theorem3' depends on axioms: [propext, Classical.choice, Quot.sound]
-info: Check.lean:256:0: 'FTCheck.main_339_boxProd' depends on axioms: [propext, Classical.choice, Quot.sound]
-info: Check.lean:257:0: 'FTCheck.cycle5_box_cycle5_fair' depends on axioms: [propext, Classical.choice, Quot.sound]
-info: Check.lean:258:0: 'GDProduct.gdPlus_boxProd' depends on axioms: [propext, Classical.choice, Quot.sound]
-info: Check.lean:259:0: 'GDProduct.geodesicDeletion_boxProd' depends on axioms: [propext, Classical.choice, Quot.sound]
-info: Check.lean:260:0: 'GDProduct.gd_boxProd' depends on axioms: [propext, Classical.choice, Quot.sound]
-info: Check.lean:261:0: 'GDProduct.gdPlus_hamming' depends on axioms: [propext, Classical.choice, Quot.sound]
-info: Check.lean:262:0: 'GDProduct.gdPlus_hypercube' depends on axioms: [propext, Classical.choice, Quot.sound]
-info: Check.lean:263:0: 'FTProduct.ft_boxProd' depends on axioms: [propext, Classical.choice, Quot.sound]
-Build completed successfully (8713 jobs).
+⚠ [8712/8715] Built GDAbelian (25s)
+warning: GDAbelian.lean:297:0: automatically included section variable(s) unused in theorem `GDAbelian.neg_mem_of`:
+  [DecidableEq A]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [DecidableEq A] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: GDAbelian.lean:303:0: automatically included section variable(s) unused in theorem `GDAbelian.zero_notMem_of`:
+  [DecidableEq A]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [DecidableEq A] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: GDAbelian.lean:349:0: automatically included section variable(s) unused in theorem `GDAbelian.gf_of_geodesic`:
+  [DecidableEq A]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [DecidableEq A] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: GDAbelian.lean:536:15: Variable name `hS0` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hS0
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: GDAbelian.lean:770:0: automatically included section variable(s) unused in theorem `GDAbelian.dist_add_right`:
+  [DecidableEq A]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [DecidableEq A] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: GDAbelian.lean:836:0: automatically included section variable(s) unused in theorem `GDAbelian.notMem_of_two_le_dist`:
+  [DecidableEq A]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [DecidableEq A] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: GDAbelian.lean:836:29: Variable name `hc` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hc
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: GDAbelian.lean:881:0: automatically included section variable(s) unused in theorem `GDAbelian.cfgα`:
+  hyS
+  hzg
+  hyz
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit hyS hzg hyz in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: GDAbelian.lean:905:0: automatically included section variable(s) unused in theorem `GDAbelian.cfgβ`:
+  hS0
+  hr
+  hyS
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit hS0 hr hyS in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: GDAbelian.lean:948:0: automatically included section variable(s) unused in theorem `GDAbelian.cfgγ`:
+  hyg
+  hxz
+  hyz
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit hyg hxz hyz in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: GDAbelian.lean:1106:0: automatically included section variable(s) unused in theorem `GDAbelian.card_le_three_of_cover`:
+  [AddCommGroup A]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [AddCommGroup A] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: GDAbelian.lean:1117:0: automatically included section variable(s) unused in theorem `GDAbelian.excl_side`:
+  [DecidableEq A]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [DecidableEq A] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: GDAbelian.lean:1160:0: automatically included section variable(s) unused in theorem `GDAbelian.pairA4`:
+  [DecidableEq A]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [DecidableEq A] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: GDAbelian.lean:1253:0: automatically included section variable(s) unused in theorem `GDAbelian.pairB1B2_4`:
+  [DecidableEq A]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [DecidableEq A] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: GDAbelian.lean:1275:0: automatically included section variable(s) unused in theorem `GDAbelian.pairB2B2_4`:
+  [DecidableEq A]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [DecidableEq A] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: GDAbelian.lean:1302:0: automatically included section variable(s) unused in theorem `GDAbelian.pairB_3`:
+  [DecidableEq A]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [DecidableEq A] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: GDAbelian.lean:1349:13: Variable name `hS0` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hS0
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: GDAbelian.lean:1349:33: Variable name `hsym` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hsym
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: GDAbelian.lean:1830:0: automatically included section variable(s) unused in theorem `GDAbelian.chain_av`:
+  [DecidableEq A]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [DecidableEq A] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: GDAbelian.lean:1858:5: Variable name `hk1` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hk1
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: GDAbelian.lean:2045:85: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+warning: GDAbelian.lean:2056:70: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+warning: GDAbelian.lean:2068:74: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+warning: GDAbelian.lean:2088:70: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+warning: GDAbelian.lean:2092:76: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+warning: GDAbelian.lean:2105:85: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+warning: GDAbelian.lean:2126:68: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+warning: GDAbelian.lean:2129:95: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+warning: GDAbelian.lean:1943:72: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: GDAbelian.lean:2032:74: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: GDAbelian.lean:2045:85: Unused tactic linter: `abel` does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: GDAbelian.lean:2056:70: Unused tactic linter: `abel` does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: GDAbelian.lean:2068:74: Unused tactic linter: `abel` does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: GDAbelian.lean:2088:70: Unused tactic linter: `abel` does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: GDAbelian.lean:2092:76: Unused tactic linter: `abel` does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: GDAbelian.lean:2105:85: Unused tactic linter: `abel` does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: GDAbelian.lean:2126:68: Unused tactic linter: `abel` does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: GDAbelian.lean:2129:95: Unused tactic linter: `abel` does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+info: GDAbelian.lean:2997:0: 'GDAbelian.main_abelian_cayley_ge_eight' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: GDAbelian.lean:2998:0: 'GDAbelian.gd_abelian_card_ge_eight' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: GDAbelian.lean:2999:0: 'GDAbelian.main_abelian_cayley_ge_six' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: GDAbelian.lean:3000:0: 'GDAbelian.main_abelian_cayley_ge_five' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: GDAbelian.lean:3001:0: 'GDAbelian.main_abelian_cayley_ge_four' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: GDAbelian.lean:3002:0: 'GDAbelian.main_abelian_cayley' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [8714/8715] Built Check (9.0s)
+info: Check.lean:326:0: 'FTCheck.main_339_with_abelian_labelling' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Check.lean:327:0: 'FTCheck.isVertexTransitive_of_hasAbelianLabelling' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Check.lean:328:0: 'FTCheck.theorem1' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Check.lean:329:0: 'FTCheck.cycle5_fair' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Check.lean:330:0: 'FTAbelian.main_abelian_cayley' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Check.lean:331:0: 'FTAbelian.fair_traversal_cayley' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Check.lean:332:0: 'FTAbelian.weber' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Check.lean:333:0: 'FTCheck.theorem2' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Check.lean:334:0: 'FTCheck.main_334_boxProd' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Check.lean:335:0: 'FTCheck.rook33_geodesicDeletion' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Check.lean:336:0: 'FTCheck.theorem3' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Check.lean:337:0: 'FTCheck.main_339_boxProd' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Check.lean:338:0: 'FTCheck.cycle5_box_cycle5_fair' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Check.lean:339:0: 'GDProduct.gdPlus_boxProd' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Check.lean:340:0: 'GDProduct.geodesicDeletion_boxProd' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Check.lean:341:0: 'GDProduct.gd_boxProd' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Check.lean:342:0: 'GDProduct.gdPlus_hamming' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Check.lean:343:0: 'GDProduct.gdPlus_hypercube' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Check.lean:344:0: 'FTProduct.ft_boxProd' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Check.lean:345:0: 'FTCheck.main_334_with_abelian_labelling' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Check.lean:346:0: 'FTCheck.theorem5' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Check.lean:347:0: 'FTCheck.theorem6' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Check.lean:348:0: 'FTCheck.cycle5_geodesicDeletion' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Check.lean:349:0: 'FTCheck.int123_geodesicDeletion' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Check.lean:350:0: 'GDAbelian.main_abelian_cayley' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Check.lean:351:0: 'GDAbelian.gd_abelian' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Check.lean:352:0: 'GDAbelian.gd_abelian_card_ge_six' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Check.lean:353:0: 'GDAbelian.gd_abelian_card_four' depends on axioms: [propext, Classical.choice, Quot.sound]
+Build completed successfully (8715 jobs).
 
 $ grep -nwE "sorry|admit|axiom|native_decide|implemented_by|extern|unsafe|partial|opaque|csimp" FTAbelian.lean
 907:restricted to graphs that admit a regular abelian group of automorphisms** (equivalently, Cayley
 $ grep -nwE "sorry|admit|axiom|native_decide|implemented_by|extern|unsafe|partial|opaque|csimp" GDProduct.lean
 $ grep -nwE "sorry|admit|axiom|native_decide|implemented_by|extern|unsafe|partial|opaque|csimp" FTProduct.lean
 8:for word as `FTConcl`, then so does `G □ H`. (Connectivity is not needed.) No sorry; axioms propext,
+$ grep -nwE "sorry|admit|axiom|native_decide|implemented_by|extern|unsafe|partial|opaque|csimp" GDAbelian.lean
 $ grep -nwE "sorry|admit|axiom|native_decide|implemented_by|extern|unsafe|partial|opaque|csimp" Check.lean
-36:  sorry
-54:  sorry
+38:  sorry
+56:  sorry
 (every match is inside a comment or docstring: FTAbelian.lean:907 is the English word 'admit'; FTProduct.lean:8 is
  the phrase 'No sorry' in the module docstring; the Check.lean matches are in the module docstring quoting the
- upstream Left to Solve statements #339 and #334, whose proofs are 'sorry' because the conjectures are open)
+ upstream Left to Solve statements #339 and #334, whose proofs are 'sorry' because the conjectures are open;
+ GDAbelian.lean has no match)
 
-$ wc -l FTAbelian.lean GDProduct.lean FTProduct.lean Check.lean
+$ wc -l FTAbelian.lean GDProduct.lean FTProduct.lean GDAbelian.lean Check.lean
      928 FTAbelian.lean
      576 GDProduct.lean
      871 FTProduct.lean
-     263 Check.lean
-    2638 total
+    3002 GDAbelian.lean
+     353 Check.lean
+    5730 total
 
-$ shasum -a 256 FTAbelian.lean GDProduct.lean FTProduct.lean Check.lean
+$ shasum -a 256 FTAbelian.lean GDProduct.lean FTProduct.lean GDAbelian.lean Check.lean
 d4773d490f9a9dc6282b610097ad1a32c4091dcacf69554616f32b19ca883980  FTAbelian.lean
 98aabaeefb092070ef97760ce85916926106eecb5b0d37e33b0300c4cca2bd67  GDProduct.lean
 d91c7a466f089eb8ef2f511603a82adac0314d5d1112cca6ba9c0e5543462ff4  FTProduct.lean
-4fd7591de8ee4ba94cbcef67169867eb043dfaf16d3610efcb8997c131302e20  Check.lean
+baabf2550bfbeee94ac2fb2dc033f523ed8cd5db1790de13c713b2caec71e72f  GDAbelian.lean
+667eb506dd2fa2ff1f322a543d2d9fc20651b56cec05be9cb3b116325fb57bd2  Check.lean
 
 $ lake env lean --version
 Lean (version 4.33.1, arm64-apple-darwin24.6.0, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)

@@ -1,0 +1,102 @@
+32 A=(8, 2) k=3 z=(0, 0) cond {'S': 30, 'Rbad': 0, 'Fbad': 0, 'blend': 0, 'skip': 0}
+32 A=(8, 2) k=3 z=(4, 0) cond {'S': 30, 'Rbad': 0, 'Fbad': 0, 'blend': 0, 'skip': 0}
+32 A=(8, 2) k=3 z=(0, 1) cond {'S': 30, 'Rbad': 0, 'Fbad': 0, 'blend': 0, 'skip': 0}
+32 A=(8, 2) k=3 z=(4, 1) cond {'S': 30, 'Rbad': 0, 'Fbad': 0, 'blend': 0, 'skip': 0}
+32 A=(8, 2) k=5 z=(0, 0) cond {'S': 30, 'Rbad': 0, 'Fbad': 0, 'blend': 0, 'skip': 0}
+32 A=(8, 2) k=5 z=(2, 0) cond {'S': 30, 'Rbad': 0, 'Fbad': 0, 'blend': 0, 'skip': 0}
+32 A=(8, 2) k=5 z=(4, 0) cond {'S': 30, 'Rbad': 0, 'Fbad': 0, 'blend': 0, 'skip': 0}
+32 A=(8, 2) k=5 z=(6, 0) cond {'S': 30, 'Rbad': 0, 'Fbad': 0, 'blend': 0, 'skip': 0}
+32 A=(8, 2) k=5 z=(0, 1) cond {'S': 30, 'Rbad': 0, 'Fbad': 0, 'blend': 0, 'skip': 0}
+32 A=(8, 2) k=5 z=(2, 1) cond {'S': 30, 'Rbad': 0, 'Fbad': 0, 'blend': 0, 'skip': 0}
+32 A=(8, 2) k=5 z=(4, 1) cond {'S': 30, 'Rbad': 0, 'Fbad': 0, 'blend': 0, 'skip': 0}
+32 A=(8, 2) k=5 z=(6, 1) cond {'S': 30, 'Rbad': 0, 'Fbad': 0, 'blend': 0, 'skip': 0}
+48 A=(12, 2) k=5 z=(0, 0) cond {'S': 30, 'Rbad': 0, 'Fbad': 0, 'blend': 0, 'skip': 0}
+48 A=(12, 2) k=5 z=(3, 0) cond {'S': 30, 'Rbad': 0, 'Fbad': 0, 'blend': 0, 'skip': 0}
+48 A=(12, 2) k=5 z=(6, 0) cond {'S': 30, 'Rbad': 0, 'Fbad': 0, 'blend': 0, 'skip': 0}
+48 A=(12, 2) k=5 z=(9, 0) cond {'S': 30, 'Rbad': 0, 'Fbad': 0, 'blend': 0, 'skip': 0}
+48 A=(12, 2) k=5 z=(0, 1) cond {'S': 30, 'Rbad': 0, 'Fbad': 0, 'blend': 0, 'skip': 0}
+48 A=(12, 2) k=5 z=(3, 1) cond {'S': 30, 'Rbad': 0, 'Fbad': 0, 'blend': 0, 'skip': 0}
+48 A=(12, 2) k=5 z=(6, 1) cond {'S': 30, 'Rbad': 0, 'Fbad': 0, 'blend': 0, 'skip': 0}
+48 A=(12, 2) k=5 z=(9, 1) cond {'S': 30, 'Rbad': 0, 'Fbad': 0, 'blend': 0, 'skip': 0}
+48 A=(12, 2) k=7 z=(0, 0) cond {'S': 30, 'Rbad': 0, 'Fbad': 0, 'blend': 0, 'skip': 0}
+48 A=(12, 2) k=7 z=(2, 0) cond {'S': 30, 'Rbad': 0, 'Fbad': 0, 'blend': 0, 'skip': 0}
+48 A=(12, 2) k=7 z=(4, 0) cond {'S': 30, 'Rbad': 0, 'Fbad': 0, 'blend': 0, 'skip': 0}
+48 A=(12, 2) k=7 z=(6, 0) cond {'S': 30, 'Rbad': 0, 'Fbad': 0, 'blend': 0, 'skip': 0}
+48 A=(12, 2) k=7 z=(8, 0) cond {'S': 30, 'Rbad': 0, 'Fbad': 0, 'blend': 0, 'skip': 0}
+48 A=(12, 2) k=7 z=(10, 0) cond {'S': 30, 'Rbad': 0, 'Fbad': 0, 'blend': 0, 'skip': 0}
+48 A=(12, 2) k=7 z=(0, 1) cond {'S': 30, 'Rbad': 0, 'Fbad': 0, 'blend': 0, 'skip': 0}
+48 A=(12, 2) k=7 z=(2, 1) cond {'S': 30, 'Rbad': 0, 'Fbad': 0, 'blend': 0, 'skip': 0}
+48 A=(12, 2) k=7 z=(4, 1) cond {'S': 30, 'Rbad': 0, 'Fbad': 0, 'blend': 0, 'skip': 0}
+48 A=(12, 2) k=7 z=(6, 1) cond {'S': 30, 'Rbad': 0, 'Fbad': 0, 'blend': 0, 'skip': 0}
+48 A=(12, 2) k=7 z=(8, 1) cond {'S': 30, 'Rbad': 0, 'Fbad': 0, 'blend': 0, 'skip': 0}
+48 A=(12, 2) k=7 z=(10, 1) cond {'S': 30, 'Rbad': 0, 'Fbad': 0, 'blend': 0, 'skip': 0}
+   BAD A=(21,) k=8 z=(0,) S=[4, 10, 11, 17, 28] cl=[(4, 17), (10, 11), (28,)] R?=[True, True, False] Rbad=False Fbad=True e.g. [(2, 0, 1), (2, 1, 0)]
+   BAD A=(21,) k=8 z=(0,) S=[5, 16, 28] cl=[(5, 16), (28,)] R?=[True, False] Rbad=False Fbad=True e.g. [(1, 0)]
+42 A=(21,) k=8 z=(0,) NOCOND {'S': 30, 'Rbad': 0, 'Fbad': 2, 'blend': 0, 'skip': 0}
+42 A=(21,) k=8 z=(3,) NOCOND {'S': 30, 'Rbad': 0, 'Fbad': 0, 'blend': 0, 'skip': 0}
+   BAD A=(21,) k=8 z=(6,) S=[5, 16, 32] cl=[(5, 16), (32,)] R?=[True, False] Rbad=False Fbad=True e.g. [(1, 0)]
+   BAD A=(21,) k=8 z=(6,) S=[5, 9, 12, 16, 32] cl=[(5, 16), (9, 12), (32,)] R?=[True, True, False] Rbad=False Fbad=True e.g. [(2, 0, 1)]
+   BAD A=(21,) k=8 z=(6,) S=[1, 20, 32] cl=[(1, 20), (32,)] R?=[True, False] Rbad=False Fbad=True e.g. [(1, 0)]
+   BAD A=(21,) k=8 z=(6,) S=[2, 4, 7, 14, 17, 19, 32] cl=[(2, 19), (4, 17), (7, 14), (32,)] R?=[True, True, True, False] Rbad=False Fbad=True e.g. [(3, 0, 1, 2), (3, 0, 2, 1)]
+42 A=(21,) k=8 z=(6,) NOCOND {'S': 30, 'Rbad': 0, 'Fbad': 4, 'blend': 0, 'skip': 0}
+42 A=(21,) k=8 z=(9,) NOCOND {'S': 30, 'Rbad': 0, 'Fbad': 0, 'blend': 0, 'skip': 0}
+   BAD A=(21,) k=8 z=(12,) S=[10, 11, 29] cl=[(10, 11), (29,)] R?=[True, False] Rbad=False Fbad=True e.g. [(1, 0)]
+   BAD A=(21,) k=8 z=(12,) S=[2, 5, 16, 19, 29] cl=[(2, 19), (5, 16), (29,)] R?=[True, True, False] Rbad=False Fbad=True e.g. [(2, 0, 1), (2, 1, 0)]
+   BAD A=(21,) k=8 z=(12,) S=[7, 8, 13, 14, 36] cl=[(7, 14), (8, 13), (36,)] R?=[True, True, False] Rbad=False Fbad=True e.g. [(2, 1, 0)]
+42 A=(21,) k=8 z=(12,) NOCOND {'S': 30, 'Rbad': 0, 'Fbad': 3, 'blend': 0, 'skip': 0}
+   BAD A=(21,) k=8 z=(15,) S=[1, 20, 24] cl=[(1, 20), (24,)] R?=[True, False] Rbad=False Fbad=True e.g. [(1, 0)]
+42 A=(21,) k=8 z=(15,) NOCOND {'S': 30, 'Rbad': 0, 'Fbad': 1, 'blend': 0, 'skip': 0}
+   BAD A=(21,) k=8 z=(18,) S=[4, 7, 8, 13, 14, 17, 26] cl=[(4, 17), (7, 14), (8, 13), (26,)] R?=[True, True, True, False] Rbad=False Fbad=True e.g. [(3, 0, 1, 2), (3, 0, 2, 1)]
+   BAD A=(21,) k=8 z=(18,) S=[8, 13, 40] cl=[(8, 13), (40,)] R?=[True, False] Rbad=False Fbad=True e.g. [(1, 0)]
+42 A=(21,) k=8 z=(18,) NOCOND {'S': 30, 'Rbad': 0, 'Fbad': 2, 'blend': 0, 'skip': 0}
+   BAD A=(21,) k=13 z=(0,) S=[1, 3, 10, 11, 18, 20, 33] cl=[(1, 20), (3, 18), (10, 11), (33,)] R?=[True, True, True, False] Rbad=False Fbad=True e.g. [(3, 0, 1, 2), (3, 0, 2, 1)]
+   BAD A=(21,) k=13 z=(0,) S=[4, 9, 12, 17, 36] cl=[(4, 17), (9, 12), (36,)] R?=[True, True, False] Rbad=False Fbad=True e.g. [(2, 0, 1)]
+   BAD A=(21,) k=13 z=(0,) S=[4, 8, 13, 17, 36] cl=[(4, 17), (8, 13), (36,)] R?=[True, True, False] Rbad=False Fbad=True e.g. [(2, 0, 1), (2, 1, 0)]
+   BAD A=(21,) k=13 z=(0,) S=[2, 3, 6, 15, 18, 19, 24] cl=[(2, 19), (3, 18), (6, 15), (24,)] R?=[True, True, True, False] Rbad=False Fbad=True e.g. [(3, 0, 1, 2), (3, 0, 2, 1)]
+42 A=(21,) k=13 z=(0,) NOCOND {'S': 30, 'Rbad': 0, 'Fbad': 4, 'blend': 0, 'skip': 0}
+42 A=(21,) k=13 z=(7,) NOCOND {'S': 30, 'Rbad': 0, 'Fbad': 0, 'blend': 0, 'skip': 0}
+   BAD A=(21,) k=13 z=(14,) S=[3, 10, 11, 18, 35] cl=[(3, 18), (10, 11), (35,)] R?=[True, True, False] Rbad=False Fbad=True e.g. [(2, 1, 0)]
+   BAD A=(21,) k=13 z=(14,) S=[2, 4, 17, 19, 29] cl=[(2, 19), (4, 17), (29,)] R?=[True, True, False] Rbad=False Fbad=True e.g. [(2, 0, 1), (2, 1, 0)]
+   BAD A=(21,) k=13 z=(14,) S=[1, 6, 8, 13, 15, 20, 38] cl=[(1, 20), (6, 15), (8, 13), (38,)] R?=[True, True, True, False] Rbad=False Fbad=True e.g. [(3, 0, 1, 2), (3, 0, 2, 1)]
+   BAD A=(21,) k=13 z=(14,) S=[2, 3, 4, 8, 13, 17, 18, 19, 26] cl=[(2, 19), (3, 18), (4, 17), (8, 13), (26,)] R?=[True, True, True, True, False] Rbad=False Fbad=True e.g. [(4, 0, 1, 2, 3), (4, 0, 1, 3, 2)]
+   BAD A=(21,) k=13 z=(14,) S=[10, 11, 35] cl=[(10, 11), (35,)] R?=[True, False] Rbad=False Fbad=True e.g. [(1, 0)]
+42 A=(21,) k=13 z=(14,) NOCOND {'S': 30, 'Rbad': 0, 'Fbad': 5, 'blend': 0, 'skip': 0}
+48 A=(24,) k=5 z=(0,) cond {'S': 30, 'Rbad': 0, 'Fbad': 0, 'blend': 0, 'skip': 0}
+48 A=(24,) k=5 z=(6,) cond {'S': 30, 'Rbad': 0, 'Fbad': 0, 'blend': 0, 'skip': 0}
+48 A=(24,) k=5 z=(12,) cond {'S': 30, 'Rbad': 0, 'Fbad': 0, 'blend': 0, 'skip': 0}
+48 A=(24,) k=5 z=(18,) cond {'S': 30, 'Rbad': 0, 'Fbad': 0, 'blend': 0, 'skip': 0}
+48 A=(24,) k=7 z=(0,) cond {'S': 30, 'Rbad': 0, 'Fbad': 0, 'blend': 0, 'skip': 0}
+48 A=(24,) k=7 z=(4,) cond {'S': 30, 'Rbad': 0, 'Fbad': 0, 'blend': 0, 'skip': 0}
+48 A=(24,) k=7 z=(8,) cond {'S': 30, 'Rbad': 0, 'Fbad': 0, 'blend': 0, 'skip': 0}
+48 A=(24,) k=7 z=(12,) cond {'S': 30, 'Rbad': 0, 'Fbad': 0, 'blend': 0, 'skip': 0}
+48 A=(24,) k=7 z=(16,) cond {'S': 30, 'Rbad': 0, 'Fbad': 0, 'blend': 0, 'skip': 0}
+48 A=(24,) k=7 z=(20,) cond {'S': 30, 'Rbad': 0, 'Fbad': 0, 'blend': 0, 'skip': 0}
+48 A=(24,) k=11 z=(0,) cond {'S': 30, 'Rbad': 0, 'Fbad': 0, 'blend': 0, 'skip': 0}
+48 A=(24,) k=11 z=(12,) cond {'S': 30, 'Rbad': 0, 'Fbad': 0, 'blend': 0, 'skip': 0}
+48 A=(24,) k=13 z=(0,) cond {'S': 30, 'Rbad': 0, 'Fbad': 0, 'blend': 0, 'skip': 0}
+48 A=(24,) k=13 z=(2,) cond {'S': 30, 'Rbad': 0, 'Fbad': 0, 'blend': 0, 'skip': 0}
+48 A=(24,) k=13 z=(4,) cond {'S': 30, 'Rbad': 0, 'Fbad': 0, 'blend': 0, 'skip': 0}
+48 A=(24,) k=13 z=(6,) cond {'S': 30, 'Rbad': 0, 'Fbad': 0, 'blend': 0, 'skip': 0}
+48 A=(24,) k=13 z=(8,) cond {'S': 30, 'Rbad': 0, 'Fbad': 0, 'blend': 0, 'skip': 0}
+48 A=(24,) k=13 z=(10,) cond {'S': 30, 'Rbad': 0, 'Fbad': 0, 'blend': 0, 'skip': 0}
+48 A=(24,) k=13 z=(12,) cond {'S': 30, 'Rbad': 0, 'Fbad': 0, 'blend': 0, 'skip': 0}
+48 A=(24,) k=13 z=(14,) cond {'S': 30, 'Rbad': 0, 'Fbad': 0, 'blend': 0, 'skip': 0}
+48 A=(24,) k=13 z=(16,) cond {'S': 30, 'Rbad': 0, 'Fbad': 0, 'blend': 0, 'skip': 0}
+48 A=(24,) k=13 z=(18,) cond {'S': 30, 'Rbad': 0, 'Fbad': 0, 'blend': 0, 'skip': 0}
+48 A=(24,) k=13 z=(20,) cond {'S': 30, 'Rbad': 0, 'Fbad': 0, 'blend': 0, 'skip': 0}
+48 A=(24,) k=13 z=(22,) cond {'S': 30, 'Rbad': 0, 'Fbad': 0, 'blend': 0, 'skip': 0}
+48 A=(24,) k=17 z=(0,) cond {'S': 30, 'Rbad': 0, 'Fbad': 0, 'blend': 0, 'skip': 0}
+48 A=(24,) k=17 z=(3,) cond {'S': 30, 'Rbad': 0, 'Fbad': 0, 'blend': 0, 'skip': 0}
+48 A=(24,) k=17 z=(6,) cond {'S': 30, 'Rbad': 0, 'Fbad': 0, 'blend': 0, 'skip': 0}
+48 A=(24,) k=17 z=(9,) cond {'S': 30, 'Rbad': 0, 'Fbad': 0, 'blend': 0, 'skip': 0}
+48 A=(24,) k=17 z=(12,) cond {'S': 30, 'Rbad': 0, 'Fbad': 0, 'blend': 0, 'skip': 0}
+48 A=(24,) k=17 z=(15,) cond {'S': 30, 'Rbad': 0, 'Fbad': 0, 'blend': 0, 'skip': 0}
+48 A=(24,) k=17 z=(18,) cond {'S': 30, 'Rbad': 0, 'Fbad': 0, 'blend': 0, 'skip': 0}
+48 A=(24,) k=17 z=(21,) cond {'S': 30, 'Rbad': 0, 'Fbad': 0, 'blend': 0, 'skip': 0}
+48 A=(24,) k=19 z=(0,) cond {'S': 30, 'Rbad': 0, 'Fbad': 0, 'blend': 0, 'skip': 0}
+48 A=(24,) k=19 z=(4,) cond {'S': 30, 'Rbad': 0, 'Fbad': 0, 'blend': 0, 'skip': 0}
+48 A=(24,) k=19 z=(8,) cond {'S': 30, 'Rbad': 0, 'Fbad': 0, 'blend': 0, 'skip': 0}
+48 A=(24,) k=19 z=(12,) cond {'S': 30, 'Rbad': 0, 'Fbad': 0, 'blend': 0, 'skip': 0}
+48 A=(24,) k=19 z=(16,) cond {'S': 30, 'Rbad': 0, 'Fbad': 0, 'blend': 0, 'skip': 0}
+48 A=(24,) k=19 z=(20,) cond {'S': 30, 'Rbad': 0, 'Fbad': 0, 'blend': 0, 'skip': 0}
+nice -n 10 python3 test2.py 30 2  7.04s user 0.09s system 93% cpu 7.640 total

@@ -1,16 +1,18 @@
 import FTAbelian
 import GDProduct
 import FTProduct
+import GDAbelian
 
 /-!
-# Independent check: Fair Traversal for Cayley graphs of finite abelian groups, and the product theorems
+# Independent check: Fair Traversal and Geodesic Deletion for Cayley graphs of finite abelian groups, and the
+  product theorems
 
-This file restates, without using any definition from `FTAbelian.lean`, `GDProduct.lean` or
-`FTProduct.lean`, what the proofs establish (one exception: the hypercube example in section 4 uses
+This file restates, without using any definition from `FTAbelian.lean`, `GDProduct.lean`,
+`FTProduct.lean` or `GDAbelian.lean`, what the proofs establish (one exception: the hypercube example in section 4 uses
 `GDProduct.hammingGraph`, whose definition is displayed there), and prints the axioms of every main
 theorem.
 Sections 1–3: Theorem 1 against statement #339. Section 4: Theorem 2 against statement #334.
-Section 5: Theorem 3 against statement #339.
+Section 5: Theorem 3 against statement #339. Section 6 (new in v1.2): Theorems 5 and 6 against statement #334.
 
 **The conjecture** (Luc Gillibert and GPT 6 Astra, "The Fair Traversal Conjecture", note dated
 17 November 2026, https://github.com/Gillibert/ConjecturesGillibert/blob/main/fair_traversal_conjecture.tex):
@@ -55,7 +57,9 @@ theorem main :
 ```
 
 Its conclusion is copied below as `GeodesicDeletion`. We do not prove that statement either; section 4
-proves that its conclusion passes from a connected graph `H` to `G □ H` for every connected `G`.
+proves that its conclusion passes from a connected graph `H` to `G □ H` for every connected `G`, and
+section 6 proves it for the graphs that carry an abelian labelling (rechecked for v1.2 against upstream
+`main` at commit 00f030ca8b5dbed7adba2e297b38ca66c49fece4: unchanged).
 -/
 
 namespace FTCheck
@@ -238,6 +242,83 @@ theorem cycle5_box_cycle5_fair :
       ⟨ZMod 5, inferInstance, inferInstance, inferInstance, Equiv.refl _, {1, 4}, fun _ _ => Iff.rfl⟩
   exact theorem3 _ _ hvt hvt (by simp) (by simp) cycle5_fair cycle5_fair
 
+/-! ## 6. Theorems 5 and 6: Geodesic Deletion for abelian Cayley graphs (statement #334, new in v1.2)
+
+`GDAbelian.lean` has its own copy of #334's `IsVertexTransitive` (the same text); the elaborator
+accepts the copy above in its place below because the two definitions unfold to the same term. -/
+
+/-- **Theorem 5 in the form of #334**: #334's statement with all of its hypotheses kept (connected,
+vertex-transitive, at least three vertices) and the abelian labelling added; the conclusion is #334's,
+verbatim. Any degree. -/
+theorem main_334_with_abelian_labelling :
+    ∀ {V : Type} [Fintype V] (G : SimpleGraph V),
+      G.Connected → IsVertexTransitive G → 3 ≤ Fintype.card V →
+      HasAbelianLabelling G → GeodesicDeletion G := by
+  intro V _ G hc hvt hn hlab
+  obtain ⟨A, _, _, _, e, S, hG⟩ := hlab
+  exact GDAbelian.main_abelian_cayley G hc hvt hn ⟨A, inferInstance, inferInstance, e, S, hG⟩
+
+/-- `GDAbelian.main_abelian_cayley` has exactly this type: #334's `main` (copied from the header
+above) with one added antecedent, the abelian labelling (checked by the elaborator). -/
+example :
+    ∀ {V : Type} [Fintype V] (G : SimpleGraph V),
+      G.Connected → IsVertexTransitive G → 3 ≤ Fintype.card V →
+      (∃ (A : Type) (_ : AddCommGroup A) (_ : DecidableEq A) (e : V ≃ A) (S : Finset A),
+        ∀ u v, G.Adj u v ↔ e v - e u ∈ S) →
+      ∀ (u v : V) (p : G.Walk u v), p.IsPath → p.length = G.dist u v →
+        (G.induce {x | x ∉ p.support}).Connected :=
+  @GDAbelian.main_abelian_cayley
+
+/-- **Theorem 5** in the paper's form: for a finite abelian group `A` with `|A| ≥ 3` and `S` with
+`0 ∉ S`, `S = -S`, every connected `Cay(A, S)` (written out from scratch in section 2) satisfies the
+conclusion of #334. -/
+theorem theorem5 (A : Type) [AddCommGroup A] [Fintype A] [DecidableEq A] (S : Finset A)
+    (h0 : (0 : A) ∉ S) (hneg : ∀ s ∈ S, -s ∈ S) (hc : (cay A S h0 hneg).Connected)
+    (hn : 3 ≤ Fintype.card A) :
+    GeodesicDeletion (cay A S h0 hneg) :=
+  GDAbelian.gd_abelian S (cay A S h0 hneg) (fun _ _ => Iff.rfl) hc hn
+
+/-- **Theorem 6** (degree at least 6, any abelian group, finite or not): every connected
+`Cay(A, S)` with `|S| ≥ 6` satisfies the conclusion of #334. No finiteness is assumed. -/
+theorem theorem6 (A : Type) [AddCommGroup A] [DecidableEq A] (S : Finset A)
+    (h0 : (0 : A) ∉ S) (hneg : ∀ s ∈ S, -s ∈ S) (hc : (cay A S h0 hneg).Connected)
+    (h6 : 6 ≤ S.card) :
+    GeodesicDeletion (cay A S h0 hneg) :=
+  GDAbelian.gd_abelian_card_ge_six S (cay A S h0 hneg) (fun _ _ => Iff.rfl) hc h6
+
+/-- A graph with a Hamiltonian walk is connected. -/
+lemma connected_of_isHamiltonian {V : Type} [DecidableEq V] {G : SimpleGraph V} {a b : V}
+    (P : G.Walk a b) (hP : P.IsHamiltonian) : G.Connected := by
+  have hr : ∀ x, G.Reachable a x := fun x => ⟨P.takeUntil x (hP.mem_support x)⟩
+  exact (connected_iff_exists_forall_reachable G).2 ⟨a, hr⟩
+
+/-- Non-vacuity of Theorem 5: the 5-cycle `Cay(ℤ/5, {1, 4})` (connected, as it carries the
+Hamiltonian paths of `cycle5_fair`). -/
+theorem cycle5_geodesicDeletion :
+    GeodesicDeletion (cay (ZMod 5) {1, 4} (by decide) (by decide)) := by
+  obtain ⟨r, _, hr, _, _, _, P, hP, _⟩ := cycle5_fair
+  exact theorem5 (ZMod 5) {1, 4} (by decide) (by decide)
+    (connected_of_isHamiltonian (P ⟨0, hr⟩) (hP ⟨0, hr⟩)) (by simp)
+
+/-- `Cay(ℤ, S)` is connected when `1 ∈ S`. -/
+lemma cay_int_connected (S : Finset ℤ) (h0 : (0 : ℤ) ∉ S) (hneg : ∀ s ∈ S, -s ∈ S)
+    (h1 : (1 : ℤ) ∈ S) : (cay ℤ S h0 hneg).Connected := by
+  refine (connected_iff_exists_forall_reachable _).2 ⟨0, fun n => ?_⟩
+  refine Int.induction_on n (Reachable.refl _) (fun i ih => ?_) (fun i ih => ?_)
+  · refine ih.trans (Adj.reachable ?_)
+    show ((i : ℤ) + 1) - i ∈ S
+    rw [add_sub_cancel_left]
+    exact h1
+  · refine ih.trans (Adj.reachable ?_)
+    show (-(i : ℤ) - 1) - -(i : ℤ) ∈ S
+    rw [show (-(i : ℤ) - 1) - -(i : ℤ) = -1 by ring]
+    exact hneg 1 h1
+
+/-- Non-vacuity of Theorem 6 on an infinite group: `Cay(ℤ, {±1, ±2, ±3})`. -/
+theorem int123_geodesicDeletion :
+    GeodesicDeletion (cay ℤ {1, 2, 3, -1, -2, -3} (by decide) (by decide)) :=
+  theorem6 ℤ _ _ _ (cay_int_connected _ _ _ (by decide)) (by decide)
+
 end FTCheck
 
 /-! ## Axioms -/
@@ -261,3 +342,12 @@ end FTCheck
 #print axioms GDProduct.gdPlus_hamming
 #print axioms GDProduct.gdPlus_hypercube
 #print axioms FTProduct.ft_boxProd
+#print axioms FTCheck.main_334_with_abelian_labelling
+#print axioms FTCheck.theorem5
+#print axioms FTCheck.theorem6
+#print axioms FTCheck.cycle5_geodesicDeletion
+#print axioms FTCheck.int123_geodesicDeletion
+#print axioms GDAbelian.main_abelian_cayley
+#print axioms GDAbelian.gd_abelian
+#print axioms GDAbelian.gd_abelian_card_ge_six
+#print axioms GDAbelian.gd_abelian_card_four

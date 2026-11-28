@@ -1,6 +1,15 @@
-# Fair Traversal for abelian Cayley graphs, product theorems, and degree-4 Geodesic Deletion: partial results on Gillibert's vertex-transitive graph conjectures (partly Lean-checked)
+# Partial results on Gillibert's vertex-transitive graph conjectures: Fair Traversal and Geodesic Deletion for abelian Cayley graphs (partly Lean-checked)
 
-Ming-Chih Kao (Stanford University). Version 1.1.0, 27 November 2026 (v1.0.0: 27 November 2026).
+Ming-Chih Kao (Stanford University). Version 1.2.0, 28 November 2026 (v1.0.0 and v1.1.0: 27 November 2026).
+
+**New in v1.2.0:** Theorem 5, Geodesic Deletion for every connected Cayley graph of a finite abelian group with at
+least three vertices, all degrees, **Lean-checked** (`GDAbelian.lean`, restated in `Check.lean` against the definitions of #334), with a new
+peeling proof that also gives a second proof of Theorem 4 (now Lean-checked as well); Theorem 6 (finite generating sets of size ≥ 6 in
+any abelian group, finite or not; Lean-checked; degree 5 needs finiteness) and Theorem 5′ (any group, conjugation-closed
+S, |S| ≥ 8; paper); Theorem 7, Fair Traversal for every connected Cayley graph of a generalized dihedral or
+generalized dicyclic group (paper; proof due to Gemini 4 Neon); and, **preliminary** (one independent referee before the release review), Theorem 8,
+Fair Traversal for index-2 extensions by a power map τaτ⁻¹ = ka under a condition (O) on k, which covers every finite group of order 2^a·p^b with a cyclic
+subgroup of index 2 (§8). §11 describes concurrent work on Left to Solve (PRs #13005 and #14143).
 
 **New in v1.1.0:** Lean proofs of Theorems 2 and 3 (`GDProduct.lean`, `FTProduct.lean`, restated in `Check.lean`
 against the Left to Solve definitions), and Theorem 4 (Geodesic Deletion for every connected 4-regular Cayley graph
@@ -16,7 +25,12 @@ Status of each result:
 | **Corollary 2.1.** Geodesic Deletion holds for Hamming graphs, hypercubes, tori, rook graphs and prisms over GD graphs | Hamming graphs and hypercubes **Lean-checked** (`gdPlus_hamming`, `gdPlus_hypercube`); the rest paper only |
 | **Corollary 2.2.** A smallest vertex-transitive counterexample to Geodesic Deletion is Cartesian-prime | paper only |
 | **Theorem 3.** Fair Traversal is closed under Cartesian products of finite vertex-transitive graphs | **Lean-checked** (`FTProduct.ft_boxProd`; restated as `theorem3` in `Check.lean`) and proved here |
-| **Theorem 4.** Geodesic Deletion (as GD+) holds for every connected 4-regular Cayley graph of a finite abelian group | paper only (new in v1.1) |
+| **Theorem 4.** Geodesic Deletion (as GD+) holds for every connected 4-regular Cayley graph of a finite abelian group | paper (§5, v1.1); **Lean-checked in v1.2** by the second proof of §6.3 (`GDAbelian.gd_abelian_card_four`) |
+| **Theorem 5.** Geodesic Deletion (as GD+) holds for every connected Cayley graph of a finite abelian group with at least three vertices | **Lean-checked** (`GDAbelian.main_abelian_cayley`; `Check.lean`: `main_334_with_abelian_labelling`, `theorem5`) and proved here (§6, new in v1.2) |
+| **Theorem 6.** GD+ for every connected Cayley graph Cay(A, S), S finite with \|S\| ≥ 6, of any abelian group A, finite or infinite; degree 5 needs finiteness (ℤ × ℤ_2) | degree ≥ 6 **Lean-checked** (`gd_abelian_card_ge_six`; `Check.lean`: `theorem6`); the degree-5 statements paper only (§6) |
+| **Theorem 5′.** GD+ for Cay(Γ, S), Γ any group, S conjugation-closed with \|S\| ≥ 8 | paper only (§6.5) |
+| **Theorem 7** and **Corollary 7′.** Fair Traversal for every connected Cayley graph of a generalized dihedral or generalized dicyclic group | paper only (§7; proof due to Gemini 4 Neon) |
+| **Theorem 8** and **Corollary 8′.** Fair Traversal for index-2 extensions A ∪ Aτ with τaτ⁻¹ = ka (condition (O)); every group of order 2^a·p^b with a cyclic subgroup of index 2 | **preliminary**: paper only; one independent referee (Fable) before the release review, then checked by Astra 6.2 and Gemini 4 Neon in that review (§8) |
 
 None of these settles either conjecture. Both remain open.
 
@@ -59,7 +73,7 @@ with A by a ↦ a(x_0) and putting S = {s : x_0 ~ s(x_0)} makes G the Cayley gra
 with 0 ∉ S (no loops), S = −S (symmetry) and ⟨S⟩ = A (connectivity). So "connected Cayley graph of a finite abelian
 group" and "connected graph with an abelian subgroup of automorphisms acting transitively on the vertices" are the
 same class. (The full automorphism group need not be abelian: for the 5-cycle it is the dihedral group of order 10.) The Lean
-hypothesis (§7) is a third form: a bijection e : V ≃ A onto a finite abelian group and a set S with
+hypothesis (§10) is a third form: a bijection e : V ≃ A onto a finite abelian group and a set S with
 u ~ v ⇔ e(v) − e(u) ∈ S.
 
 ## 2. Theorem 1: Fair Traversal for abelian Cayley graphs
@@ -175,7 +189,7 @@ members. This is independent of e and positive since n ≥ 2. (It is an integer 
 
 **Lean.** Theorem 1 is proved in `FTAbelian.lean` along exactly these lines: Lemma 4 is `FTAbelian.weber`, Lemma 2 is
 `inv_list`/`inv_step` (with invariant `Inv`), Lemma 3 is `adm_x`, Lemma 1 is `sum_count_edgesL`, and the assembly is
-`fair_traversal_cayley`. See §7 for the statements.
+`fair_traversal_cayley`. See §10 for the statements.
 
 ### Theorem 1′ (paper only)
 
@@ -246,7 +260,7 @@ The two #334-shaped versions in `GDProduct.lean` are **corollaries with extra hy
 G_1 □ G_2 satisfies the hypotheses of #334), and `gd_boxProd` assumes the conditional form `GD` of #334 ("if
 connected, vertex-transitive and with ≥ 3 vertices, then GD+") for **both** factors, both finite and
 vertex-transitive, one of them with at least 3 vertices. Note that this conditional `GD` holds vacuously for K_2,
-whereas GD+ fails for K_2; Theorem 2 needs GD+ itself for the second factor. See §7.
+whereas GD+ fails for K_2; Theorem 2 needs GD+ itself for the second factor. See §10.
 
 **Corollary 2.1** (Lean-checked for Hamming graphs and hypercubes: `gdPlus_top`, `gdPlus_hamming`, `gdPlus_Q2`,
 `gdPlus_hypercube`; the C_m base case and the general families of tori, rook graphs and prisms are paper only;
@@ -341,7 +355,7 @@ properties: K_2 □ K_2 = C_4 is a Cayley graph and edge-transitive.
 - Then (a, b) ↦ aK is a well-defined surjection from B = D_m onto C_4 (well defined because the kernel of Γ → B is
   K). This is impossible: the abelianisation of D_m has exponent at most 2. ∎
 
-## 5. Theorem 4: Geodesic Deletion for degree-4 abelian Cayley graphs (paper only, new in v1.1)
+## 5. Theorem 4: Geodesic Deletion for degree-4 abelian Cayley graphs (new in v1.1; Lean-checked in v1.2 via §6.3)
 
 **Theorem 4.** Let A be a finite abelian group and S ⊆ A ∖ {0} with S = −S, |S| = 4 and ⟨S⟩ = A. Then
 G = Cay(A, S) has property GD+: for every geodesic P of G (one-vertex geodesics included), G − V(P) is connected
@@ -353,7 +367,7 @@ analysis below is complete; the computer checks at the end are a sanity check on
 
 *Credit.* Fable (Anthropic) proposed the contact and collar argument for type (i) and the reduction of type (ii) in a
 brainstorm; Gemini 4 Neon independently proposed a different proof. We wrote out and checked every step, and Astra 6.2
-and Gemini 4 Neon refereed the proof independently (both: correct). Known ingredients, credited in §8: the lattice
+and Gemini 4 Neon refereed the proof independently (both: correct). Known ingredients, credited in §11: the lattice
 model of 4-regular circulants and its distance formula, and the border-connectedness theorem of digital topology,
 of which the collar lemma below is a special case.
 
@@ -528,10 +542,695 @@ a contact; `lemmas_41_64.out`); each file's counts are cumulative within its own
 from `gen4.py` with a brute-force enumeration of all abelian groups and generating 4-sets; it agreed for n ≤ 32 when
 run during development, but its output is not part of this package. None of these runs is needed for the proof.
 
-**Not in Lean.** This release does not formalise Theorem 4; a formalisation would need the ℤ² lift and Watkins'
-connectivity bound (or a direct proof of 4-connectivity).
+**Lean (new in v1.2).** The lattice proof above is not formalised. Theorem 4 is Lean-checked in v1.2 by a
+different, shorter proof (peeling; §6.3), as `GDAbelian.gd_abelian_card_four`.
 
-## 6. Remarks
+## 6. Theorems 5, 5′ and 6: Geodesic Deletion for abelian Cayley graphs (Lean-checked, new in v1.2)
+
+**Theorem 5.** Let A be a finite abelian group with |A| ≥ 3 and S ⊆ A ∖ {0} with S = −S and ⟨S⟩ = A. Then
+G = Cay(A, S) has GD+: for every geodesic P of G (one-vertex geodesics included), G − V(P) is connected and
+nonempty. So Gillibert's Geodesic Deletion conjecture holds for every connected Cayley graph of a finite abelian
+group, equivalently for every connected graph with an abelian group of automorphisms acting transitively on the
+vertices (§1).
+
+**Lean:** `GDAbelian.main_abelian_cayley` (#334's statement with an abelian labelling added) and
+`GDAbelian.gd_abelian`; restated in `Check.lean` as `main_334_with_abelian_labelling` and `theorem5` (§10).
+
+**Theorem 6 (infinite abelian groups).** Let A be any abelian group (finite or infinite) and S ⊆ A ∖ {0} finite
+with S = −S, ⟨S⟩ = A and d = |S| ≥ 6. Then Cay(A, S) has GD+ for every (finite) geodesic. For d = 5 finiteness is
+needed: the proof below works for every A except A ≅ ℤ × ℤ_2 with S = {c, ±a, ±(a + c)}, and there GD fails (remark
+after Lemma 5.4). **Lean** for d ≥ 6: `GDAbelian.gd_abelian_card_ge_six`, which assumes no finiteness; restated as
+`theorem6` in `Check.lean`, with the instance Cay(ℤ, {±1, ±2, ±3}) (`int123_geodesicDeletion`). The statement for
+d = 5 and the example are paper only.
+
+For degree ≤ 4 the infinite case fails: Cay(ℤ, {±1}) (deleting one vertex) and Cay(ℤ × ℤ_2, {(±1, 0), (±1, 1)})
+(deleting the geodesic (0, 0), (1, 0), (0, 1), which contains the whole column 0; Gemini 4 Neon's example in its
+review).
+
+**Theorem 5′ (conjugation-closed generating sets; paper only).** Let Γ be any group (finite or infinite),
+S ⊆ Γ ∖ {1} finite with S = S⁻¹, ⟨S⟩ = Γ, gSg⁻¹ = S for all g ∈ Γ and |S| ≥ 8, and G = Cay(Γ, S) with g ~ gs. Then
+G has GD+. Examples: Cay(S_n, all transpositions) for n ≥ 5 (degree n(n − 1)/2 ≥ 10), and Cayley graphs on unions of
+conjugacy classes in general.
+
+Theorem 5 for degree 4 is Theorem 4 (§5). This section gives a second, shorter proof of it by the method used for
+degree ≥ 5, which is the proof formalised in Lean (§6.3).
+
+### Setting
+
+A is abelian (written additively), S ⊆ A ∖ {0} finite, S = −S, ⟨S⟩ = A, G = Cay(A, S) (x ~ y iff y − x ∈ S), and
+d = |S|. Translations x ↦ x + g are automorphisms. A geodesic P = (x_0, …, x_L) has *letters* s_i = x_i − x_{i−1} ∈ S.
+Subpaths and translates of geodesics are geodesics, and d(x_i, x_j) = |i − j|.
+
+### Lemma 5.1 (peeling one end; any connected graph)
+
+Let P = (x_0, …, x_L), L ≥ 1, be a geodesic of a connected graph G, T = V(P) and T′ = T ∖ {x_L} (the vertex set of
+the geodesic (x_0, …, x_{L−1})). If G − T′ is connected, N(x_L) ∖ T ≠ ∅, and N(x_L) ∖ T lies in one component of
+G − T, then G − T is connected and nonempty.
+
+*Proof.* Let y, z ∈ V ∖ T and let W be a walk from y to z in G − T′. If W avoids x_L, it lies in G − T. Otherwise
+let y′ be the vertex just before the first visit of W to x_L and z′ the vertex just after the last visit. Both are
+neighbours of x_L that are not in T′ and are not x_L, so they lie in N(x_L) ∖ T. The part of W from y to y′ and the
+part from z′ to z avoid T, and y′, z′ are joined in G − T by hypothesis. Nonemptiness: N(x_L) ∖ T ≠ ∅. ∎
+
+(Lean: `peel`; the induction along the geodesic is `gd_of_startCond`, and the version that may peel either end is
+`gd_of_startAt_either`.)
+
+### Lemma 5.2 (two-step routes at the start of a geodesic)
+
+Let Q = (z_0 = 0, z_1, …, z_L), L ≥ 1, be a geodesic of G starting at 0, with letters q_i, and r = q_1 + q_2 when
+L ≥ 2. Put T = V(Q) and V = S ∖ {q_1}.
+
+(a) V = N(0) ∖ T, and the only vertices of T at distance ≤ 2 from 0 are 0, q_1 and (if L ≥ 2) r, because
+d(0, z_m) = m.
+(b) If s, t ∈ V, t ∉ {s, −s}, and s + t ∉ {q_1, r} (s + t ≠ q_1 if L = 1), then s, s + t, t is a walk in G − T
+(s + t is a neighbour of s and of t, is ≠ 0, and is at distance ≤ 2 from 0).
+(c) Geodesic facts used below: q_1, q_2 ∈ S; r ∉ S ∪ {0} (d(0, r) = 2); S = −S.
+
+Call {s, t} ⊆ V (s ≠ t) *blocked* if t = −s, or s + t = q_1, or (L ≥ 2 and) s + t = r. For fixed s, each of the
+three conditions determines t, so s has at most 3 blocked partners (at most 2 if L = 1). Let Γ be the graph on V
+whose edges are the unblocked pairs. By (b), each component of Γ lies inside one component of G − T.
+
+### Lemma 5.3 (Γ is connected, with one exception)
+
+If d ≥ 5, then Γ is connected, except when d = 5, L = 1, q_1 = c is an involution and S = {c, ±a, ±(a + c)}.
+(For d ≥ 8 the first paragraph of the proof already gives a contradiction.)
+
+*Proof.* Suppose V = X ⊔ Y with X, Y ≠ ∅ and every pair {x, y} (x ∈ X, y ∈ Y) blocked; say |X| ≤ |Y|. Each x ∈ X
+has ≥ |Y| blocked partners, so |Y| ≤ 3 (≤ 2 if L = 1) and |V| = d − 1 ≤ 6 (≤ 4 if L = 1). Hence d ≤ 7, and d = 5
+if L = 1. For s ∈ V the possible blocked partners are −s, q_1 − s and r − s.
+
+*d = 7* (|X| = |Y| = 3, L ≥ 2). Every vertex has exactly 3 blocked partners, all on the other side. So no s ∈ V is
+an involution and −s ∈ V is on the other side of s; thus V = −V, and since S = −S, q_1 = −q_1. Also q_1 − s is on
+the other side of s. So τ(s) = −(q_1 − s) = s + q_1 maps X into X. τ is an involution of X (2q_1 = 0) without fixed
+points (q_1 ≠ 0), impossible on the 3-element set X.
+
+*d = 6* (|X| = 2, |Y| = 3, L ≥ 2). For each x ∈ X its three blocked partners are distinct and equal Y:
+Y = {−x, q_1 − x, r − x}. Let X = {x, x′}. Then −x is a blocked partner of x′ other than −x′, so −x = q_1 − x′ or
+−x = r − x′, i.e. x′ = x + q_1 or x′ = x + r.
+- x′ = x + q_1: comparing {−x′, q_1 − x′, r − x′} = {−x − q_1, −x, r − x − q_1} with Y gives
+  {−x − q_1, r − x − q_1} = {q_1 − x, r − x}. If −x − q_1 = r − x then r = −q_1 ∈ S, contradicting (c);
+  otherwise r − x − q_1 = r − x, so q_1 = 0.
+- x′ = x + r: {−x − r, q_1 − r − x, −x} = Y gives {−x − r, q_1 − r − x} = {q_1 − x, r − x}. If −x − r = q_1 − x
+  then r = −q_1 ∈ S; otherwise q_1 − r − x = q_1 − x, so r = 0. Both contradict (c).
+
+*d = 5, L ≥ 2, (|X|, |Y|) = (1, 3).* Then V = {x, −x, u, w} with u = q_1 − x, w = r − x, four distinct elements.
+Now q_2 ∈ S = {q_1, x, −x, u, w}. q_2 = x gives w = q_1 ∉ V; q_2 = −x gives r = u ∈ S; q_2 = w gives x = q_1 ∉ V.
+So q_2 ∈ {q_1, u}.
+- q_1 an involution: q_2 = q_1 gives r = 0; q_2 = u gives r = 2q_1 − x = −x ∈ S.
+- q_1 not an involution: −q_1 ∈ V. −q_1 = x or −x would put q_1 in V. If −q_1 = w then u = q_1 − x = −r, so
+  r = −u ∈ S. If −q_1 = u then x = 2q_1, and q_2 = q_1 gives r = 2q_1 = x ∈ S, q_2 = u = −q_1 gives r = 0.
+All cases contradict (c).
+
+*d = 5, L ≥ 2, (|X|, |Y|) = (2, 2).* Each vertex has ≥ 2 blocked partners on the other side.
+- If q_1 is not an involution, −q_1 ∈ V. −q_1 needs two distinct blocked partners in V and its candidate
+  −(−q_1) = q_1 is not in V, so its blocked partners are 2q_1 and r + q_1: they are distinct, both in V and on the
+  other side. Let v be the fourth element of V (on the side of −q_1). Then q_2 ∈ S = {q_1, −q_1, 2q_1, r + q_1, v}:
+  q_2 = q_1 gives r = 2q_1 ∈ S; q_2 = −q_1 gives r = 0; q_2 = r + q_1 gives 2q_1 = 0, contradicting that q_1 is not
+  an involution. If q_2 = v: v needs a blocked partner 2q_1, so v ∈ {−2q_1, −q_1, r − 2q_1}; v = −2q_1 gives
+  r = −q_1 ∈ S, v = −q_1 is excluded, v = r − 2q_1 = q_2 − q_1 gives q_1 = 0. If q_2 = 2q_1: r = 3q_1, the other
+  side is {2q_1, 4q_1}; v blocked with 2q_1 forces v = −2q_1 (the other candidates are −q_1, q_1), and v blocked with
+  4q_1 forces v ∈ {−4q_1, −3q_1, −q_1}, giving 2q_1 = 0 or q_1 = 0.
+- If q_1 is an involution: q_2 ∈ V (q_2 = q_1 would give r = 0). The blocked partners of q_2 are among −q_2 and
+  q_1 − q_2 (its third candidate r − q_2 = q_1 is not in V), so q_1 − q_2 ∈ V ⊆ S. Then q_2 − q_1 ∈ S, and
+  q_2 − q_1 = q_2 + q_1 = r, contradicting (c).
+
+*d = 5, L = 1, (|X|, |Y|) = (2, 2)* (only two kinds of blocking). Each s ∈ V has exactly the two blocked partners −s
+and q_1 − s, both in V and on the other side. So V has no involution and V = −V; hence q_1 = −q_1 =: c and
+V = {±a, ±b}. The partner c − a of a differs from a (partners are distinct from s) and from −a (c ≠ 0), so
+c − a = ±b, i.e. b = ±(a − c) = ±(a + c), and S = {c, ±a, ±(a + c)}. ∎
+
+(Lean: `core_card` for d ≥ 8; `core_gen` with `split23`, `split33` for d ≥ 6; `core5` with `split13`, `split22`
+for d = 5.)
+
+### Lemma 5.4 (the exception)
+
+Let A be finite, S = {c, ±a, ±(a + c)} with |S| = 5 and c an involution, and T = {0, c}. Then V = {±a, ±(a + c)}
+lies in one component of G − T.
+
+*Proof.* Let H = {0, c} and call the cosets y + H pairs. For every y, each vertex of y + H is adjacent to each vertex
+of y + a + H (the differences are a, a + c, a − c = a + c), and the two vertices of a pair are adjacent (c ∈ S). Let
+m be the order of a + H in A/H (finite since A is finite); m ≥ 3, because 2a = 0 would give a = −a and 2a = c would
+give −a = a + c, while S has 5 elements. The pairs a + H, 2a + H, …, (m − 1)a + H are different from H = T, and
+consecutive ones are completely joined, so their union is connected in G − T. It contains a, a + c and
+−a, −a + c = −(a + c) (as (m − 1)a + H = −a + H). ∎
+
+(Lean: `exc_walk`.)
+
+*Remark (finiteness at d = 5).* For infinite A, Lemma 5.4 fails: A = ℤ × ℤ_2, c = (0, 1), a = (1, 0),
+S = {c, ±a, ±(a + c)} (G = ℤ[K_2], the lexicographic product). The edge (0, c) is a geodesic, and G − {0, c} splits
+into the parts with first coordinate > 0 and < 0 (example found by Fable). It is the only infinite exception (up to isomorphism of the group and generating set): the
+exceptional configuration needs ⟨S⟩ = ⟨a, c⟩ = A, and if a + H has infinite order then A ≅ ℤ × ℤ_2 (ka = c would
+give 2ka = 0, so k = 0 and c = 0).
+
+### 6.1 Proof of the degree ≥ 5 case (Theorem 5 for d ≥ 5, and Theorem 6)
+
+Induction on L. *L = 0:* G − {0} is connected: every y ≠ 0 is joined to S = N(0) by a shortest path to 0 cut before
+0, and S lies in one component because s, t ∈ S with t ∉ {s, −s} are joined by s, s + t, t (s + t ≠ 0), and
+"t ∉ {s, −s}" is the complement of a matching on d ≥ 3 vertices, which is connected.
+
+*L ≥ 1:* let P = (x_0, …, x_L). By induction G − T′ is connected (T′ = V(x_0, …, x_{L−1}), a geodesic). Translate
+by −x_L: Q = (0, x_{L−1} − x_L, …, x_0 − x_L) is a geodesic from 0 with q_1 = −s_L, q_2 = −s_{L−1} (if L ≥ 2), and
+V(Q) = T − x_L. By Lemmas 5.2–5.4, N(0) ∖ V(Q) lies in one component of G − V(Q); translating back, N(x_L) ∖ T lies
+in one component of G − T, and it is nonempty (d ≥ 2). Lemma 5.1 gives G − T connected and nonempty. ∎
+
+Finiteness of A is used only in Lemma 5.4 (d = 5), and vertex-transitivity only through the translations. Where
+"geodesic" is used: T ∩ B_2(0) = {0, q_1, r} (just {0, q_1} if L = 1) and r ∉ S ∪ {0} (Lemma 5.2), and subpaths of geodesics are geodesics
+(the induction). Walks are finite, so the argument for d ≥ 6 is the same for infinite A; this proves Theorem 6.
+
+### 6.2 Degrees 2 and 3
+
+Let |A| ≥ 3. Degree 0 is excluded by connectivity and degree 1 forces A = ℤ_2.
+- d = 2: G is a cycle C_n (n ≥ 3; S = {±a}, or two involutions with A = ℤ_2², G = C_4). A geodesic has at most
+  ⌊n/2⌋ + 1 < n vertices, and C_n minus it is a nonempty path.
+- d = 3: S = {±a, c} (c an involution) or three involutions.
+  * c ∉ ⟨a⟩: G ≅ C_n □ K_2 (n = ord a ≥ 3), GD+ by Theorem 2 since C_n has GD+.
+  * c ∈ ⟨a⟩: A = ⟨a⟩ ≅ ℤ_{2m}, c = ma, G = Cay(ℤ_{2m}, {±1, m}): K_4 for m = 2 (geodesics have ≤ 2 vertices; K_4
+    minus ≤ 2 vertices is connected); for m ≥ 3 the Möbius ladder M (rim = the 2m-cycle of ±1 steps, chords
+    x ~ x + m). In an abelian Cayley graph a geodesic word never contains a letter together with its inverse and
+    contains each involution at most once (commute and cancel). So a geodesic of M uses at most one chord and its
+    rim steps all go one way (after the automorphism x ↦ −x if needed): V(P) = [i, i + p] (a rim arc;
+    p ≤ diam M = ⌊(m + 1)/2⌋ ≤ m − 1, so the rest of the rim is a nonempty path) or
+    V(P) = [i, i + p] ∪ [i + p + m, i + p + m + q] (arc, chord, arc; same direction). In the second case
+    p + q + 1 ≤ diam M gives p + q ≤ m − 2, so the rest of the rim is two nonempty arcs (i + p + 1 … i + p + m − 1)
+    and (i + p + m + q + 1 … i + 2m − 1), joined by the chord i + p + q + 1 ~ i + p + q + 1 + m (both ends lie in
+    those arcs).
+  * three involutions: A = ℤ_2³, G = Q_3 = C_4 □ K_2 (Theorem 2), or A = ℤ_2², G = K_4.
+
+(The Lean proof does degrees 2 and 3 directly, by the same peeling scheme with its own short case analysis:
+`gd_abelian_card_two`, `gd_abelian_card_three`.)
+
+### 6.3 Degree 4 by peeling (a second proof of Theorem 4)
+
+Let d = 4 and let P = (x_0, …, x_L) be a geodesic with letters s_i.
+
+*L ≤ 2.* A finite connected vertex-transitive graph of degree 4 is 4-connected (Watkins 1970: κ ≥ 2(d + 1)/3 = 10/3,
+and κ ≤ d), it has at least 5 vertices, and |V(P)| ≤ 3.
+
+*L ≥ 3.* Induction on L (the statement for all geodesics of length < L, including nonemptiness). Peel either end:
+G − V(P) is connected if G − V(x_0..x_{L−1}) is (induction) and Γ is connected at x_L, or if G − V(x_1..x_L) is and Γ
+is connected at x_0. At the start Γ is built from (q_1, q_2) = (s_1, s_2), at the other end from
+(q′_1, q′_2) = (−s_L, −s_{L−1}).
+
+**Lemma W (words).** For a set I of k distinct positions, d(0, Σ_{i∈I} s_i) ≥ k. In particular a sum of 2 letters at
+distinct positions is not in S ∪ {0}, a sum of 3 is not in {0} ∪ S ∪ (S + S), and a sum of 4 is not 0.
+*Proof.* x_L − x_0 = Σ_I s_i + Σ_{not I} s_i, so L = d(x_0, x_L) ≤ d(0, Σ_I s_i) + (L − k). ∎
+
+Here |V| = 3, so Γ is disconnected iff some x ∈ V is blocked with both other elements y, z; then x + y, x + z are two
+different elements of B = {0, q_1, r} (r = q_1 + q_2, with r ∉ S ∪ {0} and q_2 ∈ S).
+
+**Lemma C (configurations).** If Γ is disconnected at the start and L ≥ 3, then S has no involution and one of
+ (A) S = {±q_1, ±2q_1};
+ (B1) q_2 = q_1 and S = {±q_1, ±3q_1};
+ (B2) q_2 ∉ {±q_1}, 2(q_1 + q_2) = 0 and S = {±q_1, ±q_2}.
+*Proof.* Three cases for {x + y, x + z}.
+- {0, q_1}: S = {q_1, x, −x, q_1 − x}. Now −q_1 ∈ S. −q_1 = x or −x would put q_1 in V. If −q_1 = q_1, then
+  −(q_1 − x) = x + q_1 ∈ S, and the only possibility is x + q_1 = −x, i.e. q_1 = 2x, but then q_1 − x = x
+  (x + q_1 = q_1 − x would give 2x = 0, excluded as y = −x ≠ x). So −q_1 = q_1 − x, x = 2q_1: (A).
+- {0, r}: S = {q_1, x, −x, r − x}. If −q_1 = r − x then x = q_1 + r, and q_2 = r − q_1 ∈ S gives q_2 = q_1 (B1, with
+  x = 3q_1), or q_2 = −x, i.e. 2r = 0 (B2); q_2 = −q_1 gives r = 0, and q_2 = x gives −q_1 = q_1, impossible as
+  −q_1 = r − x ∈ V. −q_1 = ±x is impossible as before. If −q_1 = q_1: q_2 ∈ V forces q_2 = −x (q_2 = x would make
+  r − x = q_1, and q_2 = r − x would make x = q_1); then −(r − x) = 2x + q_1 ∈ S forces 4x = 0 (the other options
+  give 2x = 0, x = q_1 or r − x = x). So S = {q_1, ±x, q_1 − 2x}, z_2 = q_1 − x, and every third letter gives a
+  contradiction with Lemma W: q_1 or x repeats a letter or its inverse, −x gives z_3 = q_1 − 2x ∈ S, q_1 − 2x gives
+  z_3 = x ∈ S. So L ≤ 2.
+- {q_1, r}: S = {q_1, x, q_1 − x, r − x}. Again −q_1 ∈ S. −q_1 = r − x gives x = r + q_1, q_1 − x = −r ∈ S, so
+  r ∈ S, impossible. −q_1 = q_1: then x, q_1 − x, r − x are involutions (the inverse of each must be in S, and the
+  other choices give 0 ∈ S, x = q_1, r = 0 or r ∈ S), and q_2 = r + q_1 ∈ S is impossible (each choice gives r = 0,
+  r ∈ S or x = q_1). −q_1 = x: S = {±q_1, 2q_1, r + q_1}; −2q_1 ∈ S forces 4q_1 = 0 (then −(r + q_1) ∈ S forces
+  2(r + q_1) = 0 and q_2 ∈ S is impossible) or r = −3q_1 (−2q_1 = q_1 would repeat an element, −2q_1 = −q_1 gives
+  q_1 = 0). If r = −3q_1, q_2 = −4q_1 ∈ S forces 6q_1 = 0 (5q_1 = 0 gives r = 2q_1 ∈ S, 3q_1 = 0 repeats an
+  element, 2q_1 = 0 contradicts −q_1 = x ∈ V); then S ⊂ ⟨q_1⟩ ≅ ℤ_6 and G = Cay(ℤ_6, {±1, ±2}) = K_{2,2,2}, of
+  diameter 2, so L ≤ 2. −q_1 = q_1 − x: x = 2q_1, −2q_1 ∈ S forces 4q_1 = 0 (3q_1 = 0 repeats an element; q_1 = 0
+  and r = 0 are excluded), then −(r − 2q_1) ∈ S forces 2r = 0 (the alternatives give r = q_1, r = 0 or
+  r = −q_1 ∈ S) and q_2 ∈ S is impossible. ∎
+
+**Lemma D.** If L ≥ 3, Γ is connected at the start or at the end.
+*Proof.* Suppose both fail. The end configuration is Lemma C for the reversed geodesic: (A′), (B1′), (B2′) with
+q′_1 = −s_L, q′_2 = −s_{L−1}. Write ±α for the class of s_1.
+- (A) at the start: S = {±s_1, ±2s_1}. By Lemma W no s_j (j ≥ 2) lies in {±s_1}, and no two of them are inverse, so
+  s_2 = … = s_L = σ ∈ {±2s_1}. (A′): s_{L−1} + s_L = 2σ = −2q′_1 ∈ S. (B2′) needs q′_2 ∉ {±q′_1}, but q′_2 = q′_1.
+  (B1′): 3σ ∈ S; if L ≥ 4, s_{L−2} + s_{L−1} + s_L = 3σ ∈ S; if L = 3, 3σ = εs_1 and s_1 + 2σ = (1 + ε)s_1 − σ,
+  which is −σ ∈ S for ε = −1, 0 for ε = 1, σ = 2s_1, and −3s_1 = −s_1 + σ ∈ S + S for ε = 1, σ = −2s_1. All
+  contradict Lemma W. By symmetry (reverse P), (A′) at the end is also impossible.
+- (B1) and (B1′): s_1 = s_2 = α, s_{L−1} = s_L = β, S = {±α, ±3α} = {±β, ±3β}. β = −α: s_1 + s_L = 0. β = α: three
+  letters α (positions 1, 2, L, or 1, 2, 3 if L = 3) sum to 3α ∈ S. β = ±3α (then L ≥ 4, since for L = 3
+  s_2 = s_{L−1} forces β = α): 2α + β = −α ∈ S if β = −3α; if β = 3α, {±β, ±3β} = {±3α, ±9α} must equal
+  {±α, ±3α}, so 9α ∈ {±α}, giving 8α = 0 (2α + β = 5α = −β ∈ S) or 10α = 0 (α + 2β = 7α = −β ∈ S).
+- (B1) and (B2′): the end letters are one from each class; the one in ±α must be α (Lemma W with s_1). L ≥ 4: three
+  letters α sum to 3α ∈ S. L = 3: the word is (α, α, γ), γ = ±3α, 2(α + γ) = 0; 2α + γ is −α ∈ S (γ = −3α) or
+  5α = −3α = −γ ∈ S (γ = 3α, 8α = 0). (B2) and (B1′) is the mirror image.
+- (B2) and (B2′): α = s_1, γ = s_2 in the two classes, 2(α + γ) = 0; letters of the class of α other than s_1 equal
+  α, those of the class of γ other than s_2 equal γ. L ≥ 4: the end letters are α and γ at two new positions, and the
+  four letters sum to 2(α + γ) = 0. L = 3: the word is (α, γ, α) and 2α + γ = −γ ∈ S.
+All cases contradict Lemma W. ∎
+
+With Lemma 5.2 (Γ connected at an end ⇒ the hypothesis of Lemma 5.1 there) and the peeling induction this proves
+Theorem 4 again. **In Lean** (`gd_abelian_card_four`): Lemma W is `word_dist`, `w2`, `w3`, `w4`; Lemma C is
+`cfg4_of_fail`; Lemma D is `startAt_either_long`. For geodesics with at most three vertices the Lean proof does not
+use Watkins' bound: `startAt_short` checks the hypothesis of Lemma 5.1 at the start by explicit walks (cyclic chains
+along the multiples of a generator, a chain of pairs {kg, kg + c}, and a local three-step route).
+
+### 6.4 Proof of Theorem 5
+
+Degree 2 and 3: §6.2. Degree 4: Theorem 4 (§5), or §6.3. Degree ≥ 5: §6.1. ∎
+
+### 6.5 Proof of Theorem 5′
+
+The same induction: left multiplications are automorphisms, so Lemma 5.1 and the translation step carry over. For
+s, t ∈ S, st is adjacent to s (s⁻¹ · st = t) and to t (t⁻¹ · st = t⁻¹st ∈ S, by conjugation closure). Let Q be a
+geodesic from 1 and V = S ∖ {q_1} = N(1) ∖ V(Q). The only vertices of V(Q) within distance 2 of 1 are 1, q_1 and (if
+L ≥ 2) r = q_1q_2, so for s, t ∈ V, s, st, t is a walk in G − V(Q) unless st ∈ {1, q_1, r} (omit r when L = 1); the
+same holds with ts in place of st. Call {x, y} ⊆ V unblocked if xy or yx
+avoids {1, q_1, r}; for fixed x at most 3 values of y have xy ∈ {1, q_1, r}, so every vertex has at most 3 blocked
+partners. If V split as X ⊔ Y with every cross pair blocked, then |X|, |Y| ≤ 3, so |S| ≤ 7. No commutativity is used,
+and nothing needs Γ finite. L = 0 needs only |S| ≥ 3, since st = 1 iff t = s⁻¹ is still a matching. ∎
+
+(For |S| = 5, 6, 7 the case analysis of Lemma 5.3 uses commutativity; we have not attempted those degrees for this
+class.)
+
+### 6.6 Credits, review and Lean summary
+
+The peeling method (Lemma 5.1 with the graph Γ of Lemmas 5.2–5.4) and the second proof of Theorem 4 are ours (Claude
+Code agents). Fable (Anthropic) refereed the draft inside the project, found the ℤ × ℤ_2 example (the draft wrongly
+claimed d = 5 for infinite A) and re-derived the Möbius ladder case. Astra 6.2 and Gemini 4 Neon then refereed the
+whole of §6 independently (both: correct; `reviews/gdab-r1-*.md`).
+
+`GDAbelian.lean` (3,002 lines; only Mathlib) proves, with standard axioms only:
+
+```lean
+theorem GDAbelian.main_abelian_cayley :
+    ∀ {V : Type} [Fintype V] (G : SimpleGraph V),
+      G.Connected → IsVertexTransitive G → 3 ≤ Fintype.card V →
+      (∃ (A : Type) (_ : AddCommGroup A) (_ : DecidableEq A) (e : V ≃ A) (S : Finset A),
+        ∀ u v, G.Adj u v ↔ e v - e u ∈ S) →
+      ∀ (u v : V) (p : G.Walk u v), p.IsPath → p.length = G.dist u v →
+        (G.induce {x | x ∉ p.support}).Connected
+```
+
+This is #334's `main` with one added antecedent, the abelian labelling, and no other change; `IsVertexTransitive` is
+#334's definition. The labelling forces A to be finite (A ≃ V), 0 ∉ S (no loops), S = −S (symmetry) and, with
+connectivity, ⟨S⟩ = A, so it describes exactly the connected Cayley graphs of finite abelian groups; the
+vertex-transitivity hypothesis is redundant but kept, as in #334. The file also proves `gd_abelian` (the paper form),
+`gd_abelian_card_ge_six` (degree ≥ 6, any abelian group: Theorem 6), and #334-shaped corollaries for degree
+≥ 4, 5, 6, 8 (`main_abelian_cayley_ge_four` etc.; these carry #334's `[Fintype V]`, so the infinite case is only in
+`gd_abelian_card_ge_six`).
+
+## 7. Theorem 7: Fair Traversal for generalized dihedral and generalized dicyclic groups (paper only, new in v1.2)
+
+Theorem 1′ needs ⟨s⟩ ⊴ Γ for every generator s. A reflection of a dihedral group generates a non-normal subgroup, and
+some greedy vectors are then not realisable by Hamiltonian paths (a parity obstruction). This section handles every
+generating set of every generalized dihedral group.
+
+*Credit.* The proof (the two realisable families, the λ-blend and the two inequality lemmas) was proposed by
+**Gemini 4 Neon** (Google) in a brainstorm. We (Claude Code agents) re-derived every step, checked the constructions
+and the inequalities by computer (§7.6) and wrote this version. Fable refereed it inside the project (correct, 11
+presentation issues, fixed), and Astra 6.2 and Gemini 4 Neon refereed it independently (both: correct;
+`reviews/gdab-r1-*.md`).
+
+**Theorem 7.** Let A be a finite abelian group, Dih(A) = A ⋊ ⟨τ⟩ (τ² = 1, τaτ = −a), and S ⊆ Dih(A) ∖ {1} with
+S = S⁻¹ and ⟨S⟩ = Dih(A). Then Cay(Dih(A), S) (x ~ xs) is fair. In particular every connected Cayley graph of every
+dihedral group D_m = Dih(ℤ_m) is fair.
+
+**Corollary 7′ (generalized dicyclic groups).** Let A be a finite abelian group, z ∈ A of order 2, and
+Dic(A, z) = ⟨A, τ⟩ with τ² = z and τaτ⁻¹ = −a. Every connected Cayley graph Cay(Dic(A, z), S) is fair.
+
+So Fair Traversal holds for every connected Cayley graph of every finite group that has an abelian subgroup A of
+index 2 and an element outside A acting on A by inversion (such an element τ has z = τ² ∈ A with z = τzτ⁻¹ = −z, so
+the group is Dih(A) or Dic(A, z)). Theorem 8 (§8, preliminary) extends this to τ acting by suitable power maps.
+
+### 7.1 Model and reduction
+
+m = |A|, n = 2m. Write S = R ∪ Fτ with R = −R ⊆ A ∖ {0} (rotations) and F ⊆ A (reflections bτ, all involutions).
+Identify a ↔ (a, 0), aτ ↔ (a, 1). Right multiplication gives the edges
+  (a, 0) ~ (a + r, 0), (a, 1) ~ (a − r, 1) for r ∈ R (so both sides carry Cay(A, R)),
+  (a, 0) ~ (a + b, 1) for b ∈ F ((aτ)(bτ) = a − b, so this is the same edge seen from side 1).
+Left multiplications are automorphisms; left multiplication by g ∈ A is (x, i) ↦ (x + g, i).
+
+Put K_0 = ⟨R⟩, K_F = ⟨F − F⟩ (= ⟨b − b_1 : b ∈ F⟩), M_R = [A : K_0], M_F = [A : K_F], r = |R|, f = |F|. Since
+(bτ)(b′τ) = b − b′, ⟨S⟩ ∩ A = K_0 + K_F, so S generates iff F ≠ ∅ and K_0 + K_F = A.
+
+*Classes:* the inverse pairs {s, −s} ⊆ R (size 1 for involutions) form C_R, and the reflection classes are the
+singletons {bτ}, b ∈ F. For a Hamiltonian path P let w_c(P) be its number of edges in class c. An edge {u, us} lies
+on exactly one left translate gP per class-c edge of P if s² ≠ 1 (g{x, xs} = {u, us} forces g = ux⁻¹), and on exactly
+two if s² = 1 (g = ux⁻¹ or usx⁻¹); this is Lemma 1 (§2) read for any group. So it lies on (2/|c|) · w_c(P) of the n
+left translates of P. Hence a rational convex combination of Hamiltonian paths whose average class vector is
+
+  w*_c = |c|(2m − 1)/(r + f)
+
+gives a fair multiset (clear denominators and take all left translates). Let Q = conv{w(P)}. If m = 1 the graph is
+K_2; assume m ≥ 2.
+
+### 7.2 Lemma 7.1 (directed snake in an abelian group)
+
+Let B be a finite abelian group, (d_1, …, d_s) a sequence generating B, B_i = ⟨d_1, …, d_i⟩. There is a Hamiltonian
+path of the "directed" Cayley graph, x_0 = 0, x_t − x_{t−1} = d_{i_t}, in which index i is used
+[B : B_{i−1}] − [B : B_i] times.
+
+*Proof.* Given Q_{i−1} on B_{i−1} from 0 to u, let q = [B_i : B_{i−1}] and concatenate the translates
+(tu + td_i) + Q_{i−1}, t = 0, …, q − 1: block t lists the coset td_i + B_{i−1} (u ∈ B_{i−1}) and ends at
+(t + 1)u + td_i, one step d_i before the start of block t + 1. ∎ (This is the classical coset construction; see the
+survey of Witte and Gallian.)
+
+### 7.3 Lemma 7.2 (two families of realisable greedy vectors)
+
+Set functions (T = ∪U for U ⊆ C_R; every set function is 0 at ∅ by definition; for v_{F,i} the formula would give
+M_R resp. m there, and the first greedy increments M_R and m below depend on this convention):
+  v_{R,1}(U) = 2m − 2[A : ⟨T⟩],      v_{R,2}(U) = M_F − [A : ⟨K_F, T⟩],
+  v_{F,1}(T) = 2M_R − [A : ⟨K_0, T − T⟩],  v_{F,2}(T) = 2m − [A : ⟨T − T⟩]   (T ⊆ F nonempty).
+For every ordering L_R of C_R and L_F of F there are Hamiltonian paths with class vectors
+(g^{L_R}(v_{R,1}), g^{L_F}(v_{F,1})) (Family 1) and (g^{L_R}(v_{R,2}), g^{L_F}(v_{F,2})) (Family 2). Here
+B̄_j = (⟨b_1 − b_i : i ≤ j⟩ + K_0)/K_0 (so B̄_1 = 0).
+
+*Family 1 (rotations first).* L_R = (c_1, …, c_a) with representatives r_j, L_F = (b_1, …, b_f).
+1. Lemma 7.1 on K_0 with (r_1, …, r_a): Q_0 from 0 to u ∈ K_0, class c_j used [K_0 : K^{(j−1)}] − [K_0 : K^{(j)}]
+   times, where K^{(j)} = ⟨r_1, …, r_j⟩.
+2. P_1: (Q_0, side 0) from (0, 0) to (u, 0); the edge b_1τ to (u + b_1, 1); then (u + b_1 − Q_0, side 1) to (b_1, 1).
+   A step +r_j of Q_0 becomes a side-1 step −r_j, i.e. right multiplication by r_j: same class. P_1 covers
+   K_0 × {0} ∪ (K_0 + b_1) × {1}, from (0, 0) to (b_1, 1).
+3. In Ā = A/K_0 the elements (b_1 − b_j) + K_0, j ≥ 2, generate (K_0 + K_F = A). Lemma 7.1 gives coset
+   representatives a_0 = 0, a_t = a_{t−1} + b_1 − b_{i_t} running through all M_R cosets.
+4. Concatenate a_0 + P_1, …, a_{M_R−1} + P_1. The end (a_{t−1} + b_1, 1) and the next start
+   (a_t, 0) = (a_{t−1} + b_1 − b_{i_t}, 0) are joined by the reflection b_{i_t}τ.
+5. Counts: c_j: 2M_R([K_0 : K^{(j−1)}] − [K_0 : K^{(j)}]) = 2[A : K^{(j−1)}] − 2[A : K^{(j)}]; b_1: M_R; b_j (j ≥ 2):
+   [Ā : B̄_{j−1}] − [Ā : B̄_j]. These are the greedy increments of v_{R,1} and v_{F,1}.
+
+*Family 2 (reflections first).* (If R = ∅ then K_F = A and Family 2 is Family 1.)
+1. Lemma 7.1 on K_F with d_j = b_1 − b_{j+1} (j = 1, …, f − 1) gives a_0 = 0, a_t = a_{t−1} + b_1 − b_{i_t} running
+   through K_F. The blocks a_t + ((0, 0), (b_1, 1)), joined by the reflections b_{i_t}τ, form a Hamiltonian path of
+   K_F × {0} ∪ (K_F + b_1) × {1} from (0, 0) to some (w + b_1, 1), with the greedy counts of L_F for
+   T ↦ 2|K_F| − [K_F : ⟨T − T⟩] (b_1: |K_F| times). (F ⊄ K_F in general; only F ⊆ b_1 + K_F.)
+2. Add c_1, …, c_a in turn: L_j = ⟨K_F, r_1, …, r_j⟩, q_j = [L_j : L_{j−1}]. The current path P covers
+   L_{j−1} × {0} ∪ (L_{j−1} + b_1) × {1} from (0, 0) to (v, σ), so v ∈ L_{j−1} if σ = 0 and v ∈ b_1 + L_{j−1} if
+   σ = 1. If q_j ≥ 2:
+   * σ = 0: concatenate (tv + tr_j) + P, t < q_j, joined by side-0 steps +r_j;
+   * σ = 1: alternate tr_j + P (t even, (tr_j, 0) → (v + tr_j, 1)) and tr_j + reverse(P) (t odd), joined by side-1
+     steps (t even) and side-0 steps (t odd), all in class c_j.
+   Translations by A and reversal preserve classes, so the new path has q_j copies of the old counts plus q_j − 1
+   joins of class c_j. It starts at (0, 0) and ends on side 0 if σ = 0 or q_j is even, on side 1 otherwise, so the
+   hypothesis of the next stage holds. If q_j = 1 nothing is done.
+3. At the end L_a = K_F + K_0 = A. F-counts are multiplied by M_F (giving the increments of v_{F,2}), and c_j is used
+   (q_j − 1)[A : L_j] = [A : L_{j−1}] − [A : L_j] times (increments of v_{R,2}). ∎
+
+### 7.4 Blending and Weber's theorem
+
+Let P_{R,i} = conv{g^{L_R}(v_{R,i})} (ground set C_R) and P_{F,i} = conv{g^{L_F}(v_{F,i})} (ground set F). The two
+orderings are independent, so P_{R,i} × P_{F,i} ⊆ Q (i = 1, 2), and by convexity, for λ ∈ [0, 1],
+(λP_{R,1} + (1 − λ)P_{R,2}) × (λP_{F,1} + (1 − λ)P_{F,2}) ⊆ Q. For v^λ = λv_1 + (1 − λ)v_2 the greedy vectors
+satisfy g^L(v^λ) = λg^L(v_1) + (1 − λ)g^L(v_2), so conv{g^L(v^λ)} ⊆ λP_1 + (1 − λ)P_2.
+
+By Lemma 4 (§2; Weber's theorem), a rational vector x with x(T) ≤ v(T) for all T and x(E) = v(E), for a rational set
+function v, is a convex combination of the greedy vectors of v with rational coefficients. (The real anticore lies in
+the real convex hull of the greedy vectors; it need not consist of rational points, but all data here are rational.)
+So w* ∈ Q, with rational coefficients, once λ ∈ [0, 1] is rational and chosen with v^λ_R(C_R) = w*(C_R) and
+
+  (R) w*(U) ≤ v^λ_R(U) for all U ⊊ C_R,   (F) w*(T) ≤ v^λ_F(T) for all T ⊊ F.
+
+(The F-total then matches automatically: both families have 2m − 1 edges.)
+
+*R = ∅* (Haar graphs): Family 1 alone (λ = 1): v(T) = 2m − m/h_T, h_T = |⟨T − T⟩| ≥ |T|; for every T ⊊ F nonempty,
+t/f ≤ t/(t + 1) ≤ h_T/(h_T + 1) and v(T) − w*(T) ≥ (m − m/h_T + h_T)/(h_T + 1) > 0. So assume r ≥ 1.
+Common forms used below (h_R = |K_0|, h_F = |K_F|): N_λ = m(2r − r/h_F − f/h_F) + f and
+N_{1−λ} = 2m(f − f/h_R − r/h_R) + r.
+
+*λ.* With V_1 = v_{R,1}(C_R) = 2m − 2M_R and V_2 = v_{R,2}(C_R) = M_F − 1, λ = N_λ/D and 1 − λ = N_{1−λ}/D, where
+  D = (r + f)(2m − 2M_R − M_F + 1) > 0 (2m − 2M_R ≥ m > M_F − 1, as h_R = |K_0| ≥ 2),
+  N_λ = r(2m − 1) − (r + f)(M_F − 1) = r(2m − M_F) − f(M_F − 1),
+  N_{1−λ} = f(2m − 1) − (r + f)(2M_R − 1) = f(2m − 2M_R) − r(2M_R − 1).
+N_λ > 0: trivial if M_F = 1; else f ≤ h_F = |K_F| and N_λ ≥ (2h_FM_F − M_F) − h_FM_F + f = M_F(h_F − 1) + f.
+N_{1−λ} > 0: if M_R = 1, N_{1−λ} ≥ (2m − 2) − (m − 1); else f ≥ 2 and, with r ≤ h_R − 1,
+N_{1−λ} ≥ (2M_R + 1)(h_R − 1).
+
+**Lemma 7.3 (R).** Let U ⊊ C_R be nonempty, T = ∪U, t = |T|, q = r − t ≥ 1, h_T = |⟨T⟩| ≥ t + 1. Since
+w*(U) = (t/r)w*(C_R), (R) ⇔ N_λ · rΔ_1 ≥ N_{1−λ} · rΔ_2 with
+  rΔ_1 = 2m(q − r/h_T) + 2tM_R > 0 (q − r/h_T ≥ t(q − 1)/(t + 1) ≥ 0 as h_T ≥ t + 1),
+  rΔ_2 = t(M_F − 1) − rM_F(1 − 1/c), c = [⟨K_F, T⟩ : K_F].
+- f = 1: K_F = 0, K_0 = A, M_R = 1, v_{R,2} = v_{R,1}/2, so v^λ_R is a multiple of v_{R,1} and (R) reads
+  t/r ≤ v_{R,1}(U)/v_{R,1}(C_R) = (m − m/h_T)/(m − 1) = (m/(m − 1)) · (h_T − 1)/h_T. This holds because
+  r ≥ t + 1 (U ⊊ C_R) and t ≤ h_T − 1 (T ⊆ ⟨T⟩ ∖ {0}), so t/r ≤ t/(t + 1) ≤ (h_T − 1)/h_T. (If ⟨T⟩ = A the
+  right-hand side is 1 > t/r.)
+- [K_0 : ⟨T⟩] = 1: then ⟨K_F, T⟩ = A and v^λ_R(U) = v^λ_R(C_R) ≥ w*(U).
+- Otherwise (f ≥ 2, so h_F ≥ 2 and σ := f/h_F ≤ 1): N_λ = m(2r − r/h_F − σ) + f > m(3r/2 − 1), N_{1−λ} < 2fm, and if
+  rΔ_2 > 0 (which forces t − r(1 − 1/c) > 0), N_{1−λ}rΔ_2 < 2σm²(t − r(1 − 1/c)).
+  * q ≥ 2: rΔ_1 ≥ 2mt(q − 1)/(t + 1) (h_T ≥ t + 1), so N_λrΔ_1 > 2m²t(q − 1)(3(t + q)/2 − 1)/(t + 1) ≥ 2m²t.
+  * q = 1: R ∖ T is one involution, [K_0 : ⟨T⟩] = 2, 2M_R = m/h_T, rΔ_1 = m(2 − (t + 2)/h_T) ≥ mt/(t + 1).
+    c ≥ 2: t − r(1 − 1/c) ≤ (t − 1)/2 (≤ 0 if t = 1), and N_λrΔ_1 > m²t(3t + 1)/(2(t + 1)) > m²(t − 1).
+    c = 1: ⟨T⟩ ≤ K_0 ∩ K_F, so M_F = [K_0 : K_0 ∩ K_F] ≤ 2. M_F = 1 gives rΔ_2 = 0. M_F = 2: rΔ_2 = t, f ≤ m/2,
+    N_{1−λ} < m², m ≥ 2(t + 1), N_λ = (t + 1)(2m − 2) − f ≥ (2t + 1/2)m, so N_λrΔ_1 ≥ m²t(4t + 1)/(2(t + 1)) > m²t. ∎
+
+**Lemma 7.4 (F).** (r ≥ 1.) Let T ⊊ F be nonempty, t = |T|, q = f − t ≥ 1, h_T = |⟨T − T⟩| ≥ t. Then
+(F) ⇔ N_{1−λ} · fΓ_2 ≥ N_λ · fΓ_1, where
+  fΓ_2 = m(2q − f/h_T) + tM_F > 0,  fΓ_1 = t(2M_R − 1) − f(2M_R − M_R/c) ≤ (t − q)M_R − t,
+c = [⟨K_0, T − T⟩ : K_0]; fΓ_2 > 0 because 2q − f/h_T ≥ 2q − 1 − q/t ≥ 0 and tM_F > 0. If t ≤ q, fΓ_1 < 0. If
+t > q ≥ 1 (so t ≥ 2, f ≥ 3) and fΓ_1 > 0: with ρ = r/h_R ≤ 1 − 1/h_R, N_λ < 2rm gives N_λfΓ_1 < 2ρ(t − q)m²;
+N_{1−λ} = 2m(f − f/h_R − ρ) + r with f − f/h_R − ρ ≥ (f − 1)(1 − 1/h_R) > 0, and fΓ_2 ≥ m(2q − 1 − q/t) with
+2q − 1 − q/t > 0 (t > q), give N_{1−λ}fΓ_2 > 2m²(f − f/h_R − ρ)(2q − 1 − q/t). The difference of the two brackets is
+decreasing in ρ; at ρ = 1 − 1/h_R it is (1 − 1/h_R)[(t + q − 1)(2q − 1 − q/t) − (t − q)], which is 0 for q = 1 and
+positive for q ≥ 2. With the strict inequalities, N_{1−λ}fΓ_2 > N_λfΓ_1. ∎
+
+Lemmas 7.2–7.4 and §7.4 prove Theorem 7. ∎
+
+### 7.5 Proof of Corollary 7′
+
+Write S = R ∪ Fτ; (bτ)⁻¹ = (b + z)τ, so F = F + z. In the model (a, 0) = a, (a, 1) = aτ, right multiplication gives
+(a, i) · r = (a ± r, i) and (a, 0) · bτ = (a + b, 1), (a, 1) · bτ = (a − b + z, 0); the last edge is
+(a′, 0) ~ (a′ + b′, 1) with a′ = a − b + z and b′ = b + z ∈ F. So Cay(Dic(A, z), S) has exactly the edge set of the
+Dih(A) model with the same R and F, i.e. it is the graph Cay(Dih(A), R ∪ Fτ) on the same vertex set A × {0, 1}. It is
+connected because Cay(Dic(A, z), S) is, so R ∪ Fτ generates Dih(A), and Theorem 7 applies. Examples: the dicyclic
+groups Dic_n and the generalized quaternion groups Q_{2^k}. ∎
+
+The reduction is known in substance: every Cayley graph of a generalized dicyclic group is a Cayley graph of the
+generalized dihedral group on the same A (implicit in Morris, Spiga and Verret 2015, Lemma 3.2, with Godsil's
+automorphism ι; they do not state it in this form). The edge-set computation above is a self-contained proof.
+
+### 7.6 Computer checks (sanity checks, not part of the proof; `code/dihedral/`)
+
+- `exp7.py 24 3000 1` builds the Family 1 and Family 2 paths for random A (|A| ≤ 24), R, F and orderings and checks
+  that each is Hamiltonian with class counts equal to the stated greedy vectors: 5,558 paths, 0 failures
+  (`exp7.out`).
+- `exp6.py` checks λ ∈ [0, 1] and (R), (F) for every subset, in exact rational arithmetic. `exp6.py 8`: every abelian
+  group of order ≤ 8, every symmetric R and every nonempty F with K_0 + K_F = A, 44,667 instances, 0 failures
+  (`exp6_full8.out`; the counts printed are cumulative). `exp6.py 15 8 3000 1`: a separate sampled run over orders 2 to 15 with |F| ≤ 8 and at most 3,000
+  random candidate pairs per group (the cap is applied before the generation filter, so this run is sampled already
+  at order 8): 37,269 accepted instances in all, 26,881 of them of orders 9 to 15 (`exp6_sampled15.out`), 0 failures.
+- `exp8.py` checks the edge-set identity of Corollary 7′ on 2,033 random instances (|A| ≤ 24, all z of order 2):
+  identical edge sets (`exp8.out`).
+- Our census check (Equal Halves repository v1.2.0, `other-conjectures/RESULTS.md`) found every connected
+  vertex-transitive graph on at most 47 vertices fair (by linear programming, with each solution re-checked), which
+  includes every connected Cay(Dih(A), S) with |A| ≤ 23.
+
+### 7.7 Credits and remarks
+
+- **Hamiltonian paths are known.** Witte (1982), Theorem 5.1: if Γ has an index-2 subgroup all of whose subgroups are
+  normal in Γ, every connected Cayley graph of Γ has a Hamiltonian path. This covers Dih(A), Dic(A, z) and the groups
+  of Theorem 8, so Lovász's conjecture for these groups is known. We have **not read** Witte's paper; we rely on the
+  statement as quoted by Miraftab and Stavropoulos (2022). The new content of Theorem 7 is the edge-class counts and
+  the equal-weight combination.
+- **Even valency on Dih(ℤ_p), of order 2p.** Zhou, Xu, Cui, Feng and Ding (2020) proved that every connected Cayley
+  graph on the dihedral group of order 2p (their D_{2p}), p prime, has a Hamilton decomposition (in odd valency, Hamilton cycles plus a perfect matching). In even valency this
+  gives fairness at once (§9, "Hamilton decompositions give fairness"), so that case of Theorem 7 follows from their
+  theorem, though it does not seem to have been stated. Odd valency does not follow: the leftover matching edges receive no coverage from that
+  construction.
+- With f = 1 the graph is Cay(A, R) □ K_2 (also covered by Theorem 1); with R = ∅ it is a Haar graph H(A, F).
+- The parity obstruction (from the same brainstorm; not used in the proof and not checked here): orderings that put a
+  rotation of even order between two reflections can have unrealisable greedy vectors (Gemini 4 Neon's example: D_6,
+  S = {τ, ρ³, ρτ}). The proof never uses such orderings.
+
+## 8. Theorem 8 (preliminary): Fair Traversal for index-2 extensions by a power map (paper only, new in v1.2)
+
+**Status, stated plainly.** Paper proof (Claude Code agents) plus computer checks. **One** independent referee so far:
+Fable (Anthropic), in a fresh context, found it **correct** with ten presentation issues; issues 1–9 are fixed in the
+text below, and issue 10 (a missing sub-case of the case f = 1 in Lemma 7.3) is fixed in §7.4 (report:
+`reviews/ftpow-r1-fable.md`). It had not been refereed
+by Astra 6.2 or Gemini 4 Neon before this release; in the pre-publication review of the release itself both checked
+it in full and found it correct (`reviews/prepub-v1.2-*.md`, `REVIEW-RESPONSES.md` round 7). We publish it now, labelled preliminary, to give it a dated public record; treat it as
+less checked than Theorems 1–7.
+
+Theorem 8 extends Theorem 7 and Corollary 7′ from τ acting by inversion to τ acting by a power map a ↦ ka.
+
+**Theorem 8.** Let A be a finite abelian group with exponent e, k an integer with k² ≡ 1 (mod e), and z ∈ A with
+kz = z. Let Γ = Γ(A, k, z) = A ∪ Aτ be the group with τaτ⁻¹ = ka (a ∈ A) and τ² = z. Assume
+
+  (O) k ≡ 1 or k ≡ −1 modulo the odd part o of e.
+
+Then for every S ⊆ Γ ∖ {1} with S = S⁻¹ and ⟨S⟩ = Γ, Cay(Γ, S) (x ~ xs) is fair.
+
+(O) holds automatically when o is a prime power (k² ≡ 1 mod p^b forces k ≡ ±1 mod p^b), and for k = ±1 (k = −1 is
+Theorem 7 and Corollary 7′; k = 1, Γ abelian, is in Theorem 1).
+
+**Corollary 8′.** Fair Traversal holds for every connected Cayley graph of
+- every finite group Γ with a cyclic subgroup C = ⟨ρ⟩ of index 2 such that |C| = 2^a p^b (p an odd prime,
+  a, b ≥ 0). Indeed, for τ ∉ C, conjugation by τ is an automorphism of C, hence a power map ρ ↦ ρ^k; z := τ² ∈ C
+  centralises C, so k² ≡ 1 (mod |C|); τ commutes with τ², so kz = z; thus Γ = Γ(C, k, z), and k² ≡ 1 mod p^b forces
+  k ≡ ±1 mod p^b. In particular every finite 2-group with a cyclic subgroup of index 2: ℤ_{2^n},
+  ℤ_{2^{n−1}} × ℤ_2, the dihedral and generalized quaternion groups of order 2^n (n ≥ 3), the semidihedral groups
+  SD_{2^n} = ⟨ρ, τ | ρ^{2^{n−1}}, τ², τρτ⁻¹ = ρ^{2^{n−2}−1}⟩ and the modular groups
+  M_{2^n} = ⟨ρ, τ | ρ^{2^{n−1}}, τ², τρτ⁻¹ = ρ^{2^{n−2}+1}⟩ (n ≥ 4; all of order 2^n);
+- more generally every Γ(A, k, z) with (O), e.g. A = ℤ_120 with k = 91 (k ≡ 3 mod 8, k ≡ 1 mod 15;
+  k² = 8281 ≡ 1 mod 120), or A = ℤ_8 × ℤ_2 × ℤ_15 with the same k.
+
+Condition (O) is sufficient for the method; without it the method can fail (§8.5). We do not know whether Fair
+Traversal fails there (our census found every vertex-transitive graph on at most 47 vertices fair).
+
+### 8.1 Model
+
+m = |A|, n = 2m; identify a ↔ (a, 0), aτ ↔ (a, 1). Multiplication: (a, 0)(b, 0) = (a + b, 0),
+(a, 0)(b, 1) = (a + b, 1), (a, 1)(b, 0) = (a + kb, 1), (a, 1)(b, 1) = (a + kb + z, 0). (This is a group: θ = k· is an
+automorphism of A with θ² = id and θ(z) = z.) Write S = R ∪ Fτ with R = −R ⊆ A ∖ {0} and F ⊆ A. Right
+multiplication gives the edges
+
+  (a, 0) ~ (a + r, 0),  (a, 1) ~ (a + kr, 1)   (r ∈ R),       (a, 0) ~ (a + b, 1)   (b ∈ F).
+
+The edge of (a, 1) by bτ is {(a, 1), (a + kb + z, 0)} = {(a′, 0), (a′ + b*, 1)} with a′ = a + kb + z and
+b* = −kb − z; since (bτ)⁻¹ = b*τ and S = S⁻¹, F is closed under b ↦ b* (an involution: b** = k²b + kz − z = b). So the
+edge set is that of the Dih(A) model of §7.1 except that side 1 carries Cay(A, kR) instead of Cay(A, R). Left
+multiplication by (g, 0) is the translation (x, i) ↦ (x + g, i), an automorphism.
+
+*Label convention:* the edge (a, 0) ~ (a + b, 1) has label b (side-1 coordinate minus side-0 coordinate) and lies in
+the class {b, b*}. Translations (x, i) ↦ (x + g, i) and reversal preserve labels and classes.
+
+Classes (left-translation orbits of edges): C_R = the pairs {r, −r} ⊆ R (a class contains the side-0 edges labelled
+±r and the side-1 edges with difference ±kr, even if ±kr is itself in R), and the reflection classes {b, b*} ⊆ F (size
+1 when bτ is an involution, 2 otherwise). As in §7.1 (the translation count holds in any group), a rational convex
+combination of Hamiltonian paths with average class vector w*_c = |c|(n − 1)/|S| gives a fair multiset. r = |R| and
+f = |F| (element counts), |S| = r + f.
+
+**Lemma 8.0 (subgroups).** Every subgroup of A is k-invariant. Let T = T_R ∪ T_Fτ be a union of classes and
+W = ⟨T_R, T_F − T_F⟩ ≤ A. If T_F = ∅, ⟨T⟩ = ⟨T_R⟩; otherwise, for any b ∈ T_F, ⟨T⟩ = W ∪ (W + b)τ and
+|⟨T⟩| = 2|W|.
+
+*Proof.* ka ∈ ⟨a⟩. Let T_F ≠ ∅, b ∈ T_F, H = W ∪ (W + b)τ. H ⊆ ⟨T⟩: T_R ⊆ ⟨T⟩, c − c′ ∈ ⟨T⟩ for c, c′ ∈ T_F (since
+(c, 1) = (c − c′, 0)(c′, 1)), and (w + b)τ = w · bτ. H is a subgroup: (w, 0)(w′, 0), (w, 0)(w′ + b, 1) ∈ H;
+(w + b, 1)(w′, 0) = (w + b + kw′, 1) ∈ H (kW = W); (w + b, 1)(w′ + b, 1) = (w + kw′ + b + kb + z, 0) =
+(w + kw′ + (b − b*), 0) ∈ H since b* ∈ T_F (T is a union of classes). T ⊆ H (c = (c − b) + b). ∎
+
+So for every union of classes, v(T) = n − n/|⟨T⟩| is given by exactly the formula of the Dih(A) model with the same
+(A, R, F) (§7.3), and k does not enter. In particular ⟨S⟩ = Γ iff F ≠ ∅ and K_0 + K_F = A, where K_0 = ⟨R⟩ and
+K_F = ⟨F − F⟩; M_R = [A : K_0], M_F = [A : K_F]. Note b − b* ∈ K_F, so F ⊆ b_1 + K_F and
+⟨Fτ⟩ = K_F ∪ (K_F + b_1)τ.
+
+### 8.2 Lemma 8.A (alternating snake)
+
+Let q ≥ 1 and k an integer with gcd(k, q) = 1. Call a sequence c_0 = 0, c_1, …, c_{q−1} of integers *alternating* if
+c_{t+1} − c_t ∈ {k, −k} for even t and ∈ {1, −1} for odd t, and the c_t are distinct mod q.
+(a) If k ≡ ±1 (mod q), an alternating sequence exists. (b) If q is even, an alternating sequence exists.
+
+*Proof.* (a) If k ≡ ε (mod q), ε = ±1, take steps εk (even t) and +1 (odd t): c_t ≡ t.
+(b) k is odd. Let g = gcd(k + 1, q) (even) and h = q/g. Take g/2 super-blocks; super-block j (j = 0, …, g/2 − 1) is
+x_j, x_j + k, x_j + (k + 1), x_j + (k + 1) + k, …, x_j + (h − 1)(k + 1), x_j + (h − 1)(k + 1) + k, i.e. h pairs
+(+k, +1) with the last +1 omitted, and super-block j + 1 starts one step −1 after the last element of super-block j:
+x_{j+1} = x_j + (h − 1)(k + 1) + k − 1 = x_j + h(k + 1) − 2 ≡ x_j − 2 (mod q) (as q | h(k + 1)). Each super-block has
+even length 2h, so the steps alternate k-type / 1-type and start with +k. Super-block j covers the residues
+x_j + ⟨k + 1⟩ (even positions) and x_j + k + ⟨k + 1⟩ (odd positions) of ℤ_q, h elements each (⟨k + 1⟩ = gℤ_q has h
+elements). gℤ_q has the g cosets i + gℤ_q (0 ≤ i < g); x_j ≡ −2j covers the even i and x_j + k (k odd, g even) the
+odd i, each exactly once for 0 ≤ j < g/2. So all q residues are covered once. ∎
+
+(For some odd q with k ≢ ±1 no alternating sequence exists, e.g. q = 15, k = 4 (exhaustive search during
+development, and a short argument in the release review, `reviews/prepub-v1.2-astra-6.2.md`, finding 10; not
+load-bearing). This is not a converse: q = 5, k = 2 has the alternating sequence 0, 2, 1, 3, 4. This is where (O) is
+used.)
+
+Under (O), every cyclic quotient L′/L of order q of subgroups L ≤ L′ ≤ A satisfies (a) or (b): q divides e (the
+exponent of a section divides e), so gcd(k, q) = 1 (k² ≡ 1 mod e); if q is odd, q | o and k ≡ ±1 mod q.
+
+### 8.3 Lemma 8.B (two realisable families)
+
+Let L_R be an ordering of C_R (representatives r_1, …, r_a) and L_Φ an ordering of the reflection classes, written as
+an ordering b_1, …, b_f of F in which the two elements of each class of size 2 are adjacent. Then there are
+Hamiltonian paths with class vectors (g^{L_R}(v_{R,1}), g^{L_Φ}(v_{F,1})) (Family 1) and
+(g^{L_R}(v_{R,2}), g^{L_Φ}(v_{F,2})) (Family 2), where v_{R,i}, v_{F,i} are the set functions of Lemma 7.2 and the
+greedy vectors are taken over classes. (v_{R,i} and v_{F,i} are defined by the dihedral formulas on all subsets; by
+Lemma 8.0 they coincide on unions of classes with U ↦ v(U), U ↦ v(U ∪ Fτ) − v(Fτ), T ↦ v(R ∪ Tτ) − v(R),
+T ↦ v(Tτ), which is all that the greedy vectors over classes and §8.4 use.)
+
+In both families the paths below have, *per element* b ∈ F (by label), exactly the reflection counts of the dihedral
+construction for the element ordering (b_1, …, b_f); summing over a class {b, b*} (adjacent in the ordering) gives the
+class increment of v_{F,i}, because the class-prefix sets are element-prefix sets. Rotation counts are per class.
+
+*Family 1 (rotations first).*
+1. Lemma 7.1 on K_0 with (r_1, …, r_a): Q_0 = (q_0 = 0, …, q_{h−1} = u), h = |K_0|, steps r_j, class c_j used
+   [K_0 : K^{(j−1)}] − [K_0 : K^{(j)}] times.
+2. P_1 = (q_0, 0), …, (q_{h−1}, 0), then (u + b_1 + k(u − q_i), 1) for i = h − 1, …, 0. The edge (u, 0) ~ (u + b_1, 1)
+   is the reflection b_1; consecutive side-1 vertices differ by k(q_{i+1} − q_i) = k · (±r_j), a side-1 edge of
+   class c_j. The side-1 vertices are distinct and form b_1 + K_0 (kK_0 = K_0). P_1 covers
+   K_0 × {0} ∪ (b_1 + K_0) × {1} and ends at (b_1 + (1 + k)u, 1), with (1 + k)u ∈ K_0.
+3. In Ā = A/K_0 the classes of b_1 − b_j (j ≥ 2) generate (K_0 + K_F = A). Lemma 7.1 in Ā gives indices i_1, i_2, …
+   such that ā_0 = 0, ā_t = ā_{t−1} + (b_1 − b_{i_t}) runs through Ā. Put a_0 = 0,
+   a_t = a_{t−1} + (1 + k)u + b_1 − b_{i_t}; then a_t ≡ ā_t mod K_0.
+4. Concatenate a_0 + P_1, a_1 + P_1, …: block t − 1 ends at (a_{t−1} + b_1 + (1 + k)u, 1), which is joined to
+   (a_t, 0) by the reflection edge with label b_{i_t}. Block t covers (a_t + K_0) × {0} ∪ (a_t + b_1 + K_0) × {1};
+   these are disjoint for distinct ā_t and cover A × {0, 1}.
+5. Counts, as in §7.3 (side 1 of each block repeats the rotation counts of Q_0): c_j:
+   2M_R([K_0 : K^{(j−1)}] − [K_0 : K^{(j)}]); b_1: M_R; b_j (j ≥ 2): [Ā : B̄_{j−1}] − [Ā : B̄_j], with
+   B̄_j = (⟨b_1 − b_i : i ≤ j⟩ + K_0)/K_0.
+
+*Family 2 (reflections first).*
+1. Haar part, verbatim Family 2 step 1 of §7.3 (it uses only the edges (a, 0) ~ (a + b, 1), which are the same here):
+   a path P of K_F × {0} ∪ (K_F + b_1) × {1} from (0, 0), alternating between the sides, so it ends on side 1.
+2. Add c_1, …, c_a in turn: L_j = ⟨K_F, r_1, …, r_j⟩, q = [L_j : L_{j−1}], L_j/L_{j−1} cyclic generated by
+   r_j + L_{j−1}, on which multiplication by k is an automorphism. The current P covers
+   L_{j−1} × {0} ∪ (L_{j−1} + b_1) × {1}, from (0, 0) to (v, σ), so v ∈ L_{j−1} if σ = 0 and v ∈ b_1 + L_{j−1} if
+   σ = 1. If q = 1 do nothing. Otherwise:
+   * σ = 0: blocks g_t + P, g_0 = 0, g_{t+1} = g_t + v + r_j (side-0 joins (g_t + v, 0) ~ (g_t + v + r_j, 0)); the
+     g_t ≡ t r_j cover L_j/L_{j−1}. Ends on side 0.
+   * σ = 1: take an alternating sequence (c_t) for (q, k) (Lemma 8.A, using (O)) and g_t = c_t r_j. Block t is
+     g_t + P for even t (from (g_t, 0) to (g_t + v, 1)) and g_t + reverse(P) for odd t (from (g_t + v, 1) to
+     (g_t, 0)). Even t: the join (g_t + v, 1) ~ (g_t + v ± kr_j, 1) = (g_{t+1} + v, 1) is a side-1 edge of class c_j;
+     odd t: the join (g_t, 0) ~ (g_t ± r_j, 0) = (g_{t+1}, 0) is a side-0 edge of class c_j. The g_t are distinct
+     mod L_{j−1}, so the blocks cover L_j × {0} ∪ (L_j + b_1) × {1}. The new path starts at (0, 0) and ends on side 1
+     if q is odd (last block forward), on side 0 if q is even.
+   Counts: q copies of the old counts plus q − 1 joins of class c_j, as in §7.3.
+3. At the end L_a = K_F + K_0 = A. ∎
+
+### 8.4 Blending
+
+As in §7.4, with ground sets C_R and the reflection classes Φ. By Lemma 8.0 the set functions v_{R,i}, v_{F,i}, the
+numbers V_1, V_2, D, N_λ, N_{1−λ}, λ and the target totals are exactly those of the Dih(A) model with the same
+(A, R, F) (r, f element counts; w*(T) = |T|(2m − 1)/(r + f) for every union T of classes). The anticore conditions
+needed here, (R) for unions U ⊊ C_R and (F) for unions T ⊊ F of classes, are among those proved in Lemmas 7.3 and
+7.4: (A, R, F) is itself an instance of Theorem 7 (F ≠ ∅ arbitrary, K_0 + K_F = A, the same rotation classes, the same
+w*(T)), and Lemmas 7.3–7.4 are statements about (A, R, F) alone, for all U ⊊ C_R and all T ⊊ F; unions of reflection
+classes are a subfamily. Both families have 2m − 1 edges, so the totals match. With Lemma 8.B and Lemma 4 (§2) applied
+to v^λ_R on C_R and v^λ_F on Φ, w* is a rational convex combination of class vectors of Hamiltonian paths; take all
+left translates. (R = ∅: Family 1 alone, as in §7.4; m = 1: K_2.) ∎
+
+### 8.5 Limits of the method
+
+- Γ = ℤ_15 ⋊_4 ℤ_2 ≅ ℤ_3 × D_5, S = {τ, ρ^{±1}} (two 15-cycles, steps +1 and +4, joined by the matching
+  (a, 0) ~ (a, 1)): (O) fails. The reflections-first greedy vector (14, 15) is not realisable, the rotations-first one
+  (28, 1) is, and the target (58/3, 29/3) is not in the hull of the realisable greedy vectors. So any proof for this
+  graph must use Hamiltonian paths that are not of the nested type used here. The graph is still fair (census).
+- Non-power θ (e.g. ℤ_3² with θ = diag(1, −1), i.e. ℤ_3 × S_3, or θ on ℤ_2³ not fixing ⟨R⟩): rotations-first
+  orderings can fail when ⟨R⟩ is not θ-invariant, and the hull of the realisable greedy vectors can miss the target
+  (`test1.py`: 62 of 3,600 sampled S on order 18, `t1_18.log`; numerical, like `test2.py`).
+- Dedekind groups are already covered by Theorem 1′.
+
+### 8.6 Computer checks (sanity checks, not part of the proof; `code/power/`)
+
+- `run_t8.py 21000 1` (wrapping `exp_t8.py`) builds Family 1 and Family 2 exactly as above for random Γ(A, k, z)
+  with (O) (A ∈ ℤ_6, ℤ_8, ℤ_9, ℤ_10, ℤ_12, ℤ_16, ℤ_18, ℤ_20, ℤ_24, ℤ_36, ℤ_40, ℤ_48, ℤ_4 × ℤ_2, ℤ_4², ℤ_5²,
+  ℤ_8 × ℤ_2, ℤ_12 × ℤ_2, ℤ_16 × ℤ_2, every admissible k and z), random R and F (F closed under *), and random
+  orderings: 21,000 instances × 2 families, every path Hamiltonian in Cay(Γ, S) (edges checked by group
+  multiplication) with class counts equal to the greedy vector of v(T) = n − n/|⟨T⟩| computed from the group; the
+  non-trivial case (b) of Lemma 8.A was used 474 times (`run_t8.out`).
+- `blend_t8.py 3000 1`: exact rational check of 0 ≤ λ ≤ 1 and of (R), (F) on all unions of classes, with v computed
+  from the group, and of Lemma 8.0's order formula on every set at which v is evaluated in those inequalities: 3,000
+  random instances (including ℤ_15 and ℤ_21 with choices of k that violate (O)), 44,775 inequalities, 0 failures
+  (`blend_t8.out`). In `run_t8.py`, all admissible k and z for the listed A form the sampling pool; the log does not
+  record coverage by parameter.
+- `test2.py` (an independent dynamic program for nested realisability, `nest.py`, whose hull test is a
+  floating-point linear program in SciPy/HiGHS, so this check is numerical and needs NumPy and SciPy; it tests the
+  target against the hull of all candidate greedy vectors, which equals the hull of the realisable ones only when
+  every ordering is realisable, as in the (O) cases): for ℤ_8 (k = 3, 5), ℤ_12 (5, 7),
+  ℤ_16 (7, 9), ℤ_24 (5, 7, 11, 13, 17, 19), ℤ_8 × ℤ_2 (3, 5), ℤ_12 × ℤ_2 (5, 7), all z, 30–40 random S each: every
+  rotations-first and reflections-first ordering is realisable and the target lies in the hull; ℤ_15 (k = 4, 11) and
+  ℤ_21 (k = 8, 13), which violate (O), have reflections-first failures, in cases outside (O). Logs: `t2.log` (ℤ_8,
+  ℤ_12, ℤ_15, ℤ_16, from an earlier revision of `test2.py` whose case list included these groups; that run then
+  stopped with an error while constructing a later group) and `t2b.log` (ℤ_24, ℤ_8 × ℤ_2,
+  ℤ_12 × ℤ_2, ℤ_21). (Paths in its traceback are shortened.)
+
+*Credit.* The proof of Theorem 8 is ours (Claude Code agents); Fable refereed it (above). Lean: not started.
+
+## 9. Remarks
 
 - **LP form.** By LP duality, a vertex-transitive graph G is fair iff for every Aut(G)-invariant edge weighting y some
   Hamiltonian path has total weight ≥ (n − 1) · (mean edge weight). Lemma 3 together with the snake (order the
@@ -555,7 +1254,7 @@ connectivity bound (or a direct proof of 4-connectivity).
   this is Lemma 2 for an ordering of S that puts s and −s next to each other. The scripts are a sanity check, not part
   of the proof. `code/nonnormal_witness.py` is the exhaustive search for the two examples after Theorem 1′.
 
-## 7. The Lean formalisation (Theorems 1, 2 and 3)
+## 10. The Lean formalisation (Theorems 1–6)
 
 `FTAbelian.lean` (928 lines; Lean v4.33.1, Mathlib `0df444a360eaa60ab8c11dca51a86af692955474`, the version Left to
 Solve CI uses) proves
@@ -622,15 +1321,29 @@ non-vacuity on the rook graph K_3 □ K_3 (`rook33_geodesicDeletion`), the hyper
 (`cycle5_box_cycle5_fair`). All main theorems report only `propext`, `Classical.choice` and `Quot.sound`
 (`BUILD-LOG.txt`).
 
-Theorems 1′ and 4 and Corollary 2.2 are not formalised.
+`GDAbelian.lean` (3,002 lines, new in v1.2) proves Theorems 5 and 6 and, by the peeling proof, Theorem 4; its
+statements are displayed in §6.6. `Check.lean` §6 restates them against #334's definitions: it proves
+`main_334_with_abelian_labelling` (#334's statement, all of its hypotheses kept and the labelling added, conclusion
+verbatim), checks by the elaborator that `GDAbelian.main_abelian_cayley` has exactly the type of #334's `main` with
+one added antecedent, states `theorem5` for the from-scratch Cayley graph `cay A S` of a finite abelian group and
+`theorem6` for any abelian group with |S| ≥ 6, and checks non-vacuity on the 5-cycle (`cycle5_geodesicDeletion`) and
+on the infinite graph Cay(ℤ, {±1, ±2, ±3}) (`int123_geodesicDeletion`). All report only `propext`,
+`Classical.choice` and `Quot.sound` (`BUILD-LOG.txt`).
+
+Theorems 1′, 5′, 7 and 8, the degree-5 statements of Theorem 6, Corollary 2.2 and the lattice proof of Theorem 4 are
+not formalised.
 
 This is not a Left to Solve submission: the Left to Solve statements are the full conjectures, which remain open.
+(`main_abelian_cayley` would fit a reduction step of #334 that assumes an abelian labelling; see §11 for the
+concurrent Left to Solve PR #14143, which proves that case.)
 
-## 8. Novelty and credits
+## 11. Novelty, credits and concurrent work
 
 We searched Gillibert's repository and its PRs, Left to Solve (PRs and issues), Zenodo, GitHub code and repositories,
-ProofAtlas and arXiv (27 November 2026, repeated for Theorem 4 at about 21:20 UTC) and found no prior statement of
-the general results claimed here, apart from our own v1.0.0 release of Theorems 1–3. Gillibert's notes contain the statements, the cases of cycles and complete graphs,
+ProofAtlas and arXiv (27 November 2026, repeated for Theorem 4 at about 21:20 UTC and for Theorems 5–7 between 23:10
+and 23:45 UTC) and found no prior statement of the general results claimed here, apart from our own v1.0.0 release of
+Theorems 1–3 and the concurrent Left to Solve PRs described at the end of this section (Theorem 8 has had only a
+recency check, not a separate literature search). Gillibert's notes contain the statements, the cases of cycles and complete graphs,
 the examples K_{2,3} and Q_3, and the implication FT ⇒ Lovász (see §1); Corollary 2.1 uses his base cases. Some of
 the classical papers below were checked only through abstracts, Crossref and secondary statements (marked †); for
 Theorem 4 we read the relevant parts of the Bermond–Comellas–Hsu survey (§3), Gan–Mokhtar–Zhou and Kong–Rosenfeld (Theorem 6.1).
@@ -650,6 +1363,30 @@ Theorem 4 we read the relevant parts of the Bermond–Comellas–Hsu survey (§3
 | Collar lemma (Case I) | **known in substance**: a special case of the border-connectedness theorem of digital topology (Rosenfeld 1974†; Kong–Rosenfeld 1989, Theorem 6.1), in the (4, 8) adjacency convention: the complement of a staircase is one 4-component, and N(T) is its border. Our proof is self-contained. |
 | Contacts, rerouting and Case II of type (i); types (ii) and (iii) | **new as far as we searched**. Types (ii) and (iii) are reduced by elementary group theory to Theorem 2 (C_m □ C_4, Möbius ladder □ K_2, Q_4, K_4 □ K_2), to the type (i) argument (I = {0, b + c}), or to a direct argument (K_{4,4}). |
 | 4-connectivity (Case II, L ≤ 2) | **known**: Watkins (1970); for circulants also Boesch–Tindell (1984)†. |
+| Theorem 5 (all finite abelian Cayley graphs) | **not in the literature as far as we searched**, but **proved concurrently and independently** in Lean by a different method in Left to Solve PR #14143 (see below). Elementary abelian 2- and 3-groups: also PR #13005. |
+| Peeling method (Lemmas 5.1–5.4) and the second proof of Theorem 4 | **new as far as we searched**; #14143 uses a different method. Deleting a ball of radius 1 (Hamidoune–Lladó–López 2011†) and structure connectivity κ(G; P_k) for bounded k and specific networks are different questions. |
+| Theorem 6 (infinite abelian groups, degree ≥ 6) and the ℤ × ℤ_2 example | **new as far as we searched** (#14143 is for finite groups) |
+| Theorem 5′ (conjugation-closed S, \|S\| ≥ 8) | **new as far as we searched** |
+| Theorem 7 | **new as far as we searched**. Hamiltonian paths in these Cayley graphs are known (Witte 1982†, Theorem 5.1, quoted from Miraftab–Stavropoulos 2022; **we have not read Witte's paper**). The even-valency case on Dih(ℤ_p), of order 2p, follows from the Hamilton decompositions of Zhou, Xu, Cui, Feng and Ding (2020). Lemma 7.1 is the classical coset construction (Witte–Gallian 1984†). The two families, the λ-blend and Lemmas 7.3–7.4 were found nowhere. |
+| Corollary 7′ | as an FT statement **new as far as we searched**; the reduction to Dih(A) is **known in substance** (implicit in Godsil 1981† and Morris–Spiga–Verret 2015, Lemma 3.2). |
+| Theorem 8 (preliminary) | recency check only (no prior Fair Traversal result for these groups on Left to Solve, Zenodo, GitHub, ProofAtlas or arXiv as of 27 November 2026); Hamiltonian paths are again covered by Witte (1982). |
+
+**Concurrent work on Left to Solve (27 November 2026).** Two pull requests to the Left to Solve repository
+(GuillaumeBAUD-coder/open-math-agents) address Geodesic Deletion as reduction steps of #334:
+
+- **PR #13005** (`gillibert-geodesic-deletion.R1`, by @MattGaiser, opened 22:09 UTC) proves Geodesic Deletion for
+  complete graphs and for Cayley graphs of elementary abelian 2- and 3-groups, and closure under Cartesian products
+  with arbitrary connected graphs. The product rule is our Theorem 2, which was public earlier the same day in
+  v1.0.0 of this repository (GitHub, 19:51 UTC; Zenodo doi:10.5281/zenodo.24605478, 20:49 UTC). #13005 states that
+  it uses no result from another agent's note or proof, and we read it as independent work.
+- **PR #14143** (`gillibert-geodesic-deletion.R2`, by @amcolex, opened 23:16 UTC; its CI check was queued when we
+  read it) contains a Lean proof of Geodesic
+  Deletion for all Cayley graphs of finite abelian groups, by a different method (an automorphism-step theorem,
+  Watkins' connectivity bound for short geodesics and a minimal-counterexample analysis), together with a reduction of
+  the general conjecture to non-abelian Cayley graphs and non-Cayley vertex-transitive graphs. It is independent of
+  and concurrent with our Theorem 5: our `GDAbelian.lean` first compiled at about 23:15 UTC the same day, but it was
+  not public until this release, so #14143 is the earliest public claim of the finite abelian case that we located. Our release adds the
+  peeling proof, the infinite-group Theorem 6 with the ℤ × ℤ_2 example, and Theorem 5′.
 
 **Authorship and AI disclosure.** The proofs, the Lean code, the scripts and this text were written by Claude Code
 agents (Anthropic) directed by the author. Theorem 2's idea and Theorem 3's sketch came from brainstorms with
@@ -658,8 +1395,12 @@ Theorems 1–3, proposed the contact and collar argument and the type (ii) reduc
 counting form of Theorem 3 used in Lean; Gemini 4 Neon independently proposed another proof of Theorem 4. Astra 6.2
 (OpenAI) and Gemini 4 Neon refereed the mathematics of v1.0, and later Theorem 4 and the Lean statements of Theorems 2
 and 3, independently, and reviewed each release separately before publication; they also suggested the two examples
-after Theorem 1′ and the proof for Petersen □ C_m (`reviews/`, `REVIEW-RESPONSES.md`). The author directed the work
-and is responsible for it.
+after Theorem 1′ and the proof for Petersen □ C_m (`reviews/`, `REVIEW-RESPONSES.md`). For v1.2: the peeling proof of
+Theorems 4–6 and 5′ and the proof of Theorem 8 are ours; the proof of Theorem 7 (the two path families, the λ-blend
+and Lemmas 7.3–7.4) was proposed by Gemini 4 Neon in a brainstorm and checked and written out by us; Fable refereed
+§6, §7 and §8 inside the project and found the ℤ × ℤ_2 example; Astra 6.2 and Gemini 4 Neon refereed §6 and §7
+independently and reviewed this release separately before publication. The author directed the work and is
+responsible for it.
 
 ## References
 
@@ -681,6 +1422,9 @@ and is responsible for it.
   Algorithms 35 (2015) 27–39, doi:10.1016/j.jda.2015.09.002 (arXiv:1405.6848).
 - L. Gillibert (with GPT 6 Astra), The Fair Traversal Conjecture; The Geodesic Deletion Conjecture; notes dated
   17 November 2026, https://github.com/Gillibert/ConjecturesGillibert.
+- C. D. Godsil, On the full automorphism group of a graph, Combinatorica 1 (1981) 243–256, doi:10.1007/BF02579330.
+- Y. O. Hamidoune, A. Lladó, S. C. López, Vertex-transitive graphs that remain connected after failure of a vertex
+  and its neighbors, J. Graph Theory 67 (2011) 124–138, doi:10.1002/jgt.20521.
 - R. Hammack, W. Imrich, S. Klavžar, Handbook of Product Graphs, 2nd ed., CRC Press 2011, doi:10.1201/b10959.
 - M.-C. Kao, Counterexamples to Gillibert's Equal Halves conjecture for vertex-transitive graphs, v1.2.0, Zenodo
   2026, doi:10.5281/zenodo.24598314.
@@ -688,6 +1432,9 @@ and is responsible for it.
   (1989) 357–393, doi:10.1016/0734-189X(89)90147-3.
 - W. Mader, Über den Zusammenhang symmetrischer Graphen, Arch. Math. 21 (1970) 331–336, doi:10.1007/BF01220924.
 - W. Mader, Minimale n-fach kantenzusammenhängende Graphen, Math. Ann. 191 (1971) 21–28, doi:10.1007/BF01433466.
+- B. Miraftab, K. Stavropoulos, Hamiltonicity in generalized quasi-dihedral groups, arXiv:2204.05484 (2022).
+- J. Morris, P. Spiga, G. Verret, Automorphisms of Cayley graphs on generalised dicyclic groups, European J. Combin. 43
+  (2015) 68–81, doi:10.1016/j.ejc.2014.07.003.
 - H. Narayanan, M. N. Vartak, On molecular and atomic matroids, LNM 885 (1981) 358–364, doi:10.1007/BFb0092281.
 - A. Rosenfeld, Adjacency in digital pictures, Inform. Control 26 (1974) 24–33, doi:10.1016/S0019-9958(74)90696-2.
 - L. S. Shapley, Cores of convex games, Internat. J. Game Theory 1 (1971) 11–26, doi:10.1007/BF01753431.
@@ -695,9 +1442,14 @@ and is responsible for it.
   doi:10.1016/S0021-9800(70)80005-9.
 - R. J. Weber, Probabilistic values for games, in A. E. Roth (ed.), The Shapley Value, Cambridge Univ. Press 1988,
   101–120, doi:10.1017/CBO9780511528446.008 (Cowles Foundation Discussion Paper 471R, 1978).
+- D. Witte, On Hamiltonian circuits in Cayley diagrams, Discrete Math. 38 (1982) 99–108,
+  doi:10.1016/0012-365X(82)90174-1 (not read; cited from Miraftab–Stavropoulos 2022).
 - D. Witte, J. A. Gallian, A survey: Hamiltonian cycles in Cayley graphs, Discrete Math. 51 (1984) 293–304,
   doi:10.1016/0012-365X(84)90010-4.
 - C. K. Wong, D. Coppersmith, A combinatorial problem related to multimodule memory organizations, J. ACM 21
   (1974) 392–402, doi:10.1145/321832.321838.
 - J. Žerovnik, T. Pisanski, Computing the diameter in multiple-loop networks, J. Algorithms 14 (1993) 226–243,
   doi:10.1006/jagm.1993.1011.
+- H. Zhou, L. Xu, Y. Cui, R. Feng, Q. Ding, On Hamilton
+  decompositions of Cayley graphs on dihedral groups, Appl. Math. Comput. 372 (2020) 124967,
+  doi:10.1016/j.amc.2019.124967 (arXiv:1810.07866).

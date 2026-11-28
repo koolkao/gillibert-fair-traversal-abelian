@@ -1,17 +1,32 @@
-# Fair Traversal for abelian Cayley graphs, product theorems, and degree-4 Geodesic Deletion: partial results on Gillibert's vertex-transitive graph conjectures (partly Lean-checked)
+# Partial results on Gillibert's vertex-transitive graph conjectures: Fair Traversal and Geodesic Deletion for abelian Cayley graphs (partly Lean-checked)
 
 Partial results on two open conjectures of Luc Gillibert about vertex-transitive graphs, **Fair Traversal** and
 **Geodesic Deletion**. Both conjectures remain open. The mathematics is in [`NOTE.md`](NOTE.md).
 
-**Version 1.1.0** adds Lean proofs of Theorems 2 and 3, and Theorem 4 (Geodesic Deletion for every connected
-4-regular Cayley graph of a finite abelian group, paper proof).
+**Version 1.2.0** adds:
+- **Theorem 5 (Lean-checked):** Geodesic Deletion holds for every connected Cayley graph of a finite abelian group
+  with at least three vertices (all degrees), with a new peeling proof that also re-proves Theorem 4 in Lean; **Theorem 6** (finite generating sets
+  of size ≥ 6 in any abelian group, finite or infinite; Lean-checked) and **Theorem 5′** (any group with a conjugation-closed generating
+  set of size ≥ 8; paper);
+- **Theorem 7 (paper):** Fair Traversal for every connected Cayley graph of a generalized dihedral or generalized
+  dicyclic group (proof due to Gemini 4 Neon);
+- **Theorem 8 (preliminary, paper):** Fair Traversal for index-2 extensions by a power map τaτ⁻¹ = ka satisfying a
+  condition (O) on k, including every finite
+  group of order 2^a·p^b with a cyclic subgroup of index 2 (semidihedral, modular, dihedral and generalized
+  quaternion 2-groups among them). One independent referee (Fable) before the release review, in which Astra 6.2 and Gemini 4 Neon also checked
+  it (`REVIEW-RESPONSES.md`, round 7); treat it as less checked than the rest.
+
+Version 1.1.0 added Lean proofs of Theorems 2 and 3, and Theorem 4 (Geodesic Deletion in degree 4, paper proof).
+Versions: v1.0.0 doi:[10.5281/zenodo.24605478](https://doi.org/10.5281/zenodo.24605478), v1.1.0
+doi:[10.5281/zenodo.24612979](https://doi.org/10.5281/zenodo.24612979); all versions (concept DOI)
+doi:[10.5281/zenodo.24605477](https://doi.org/10.5281/zenodo.24605477).
 
 ## 1. The conjectures
 
 From Gillibert's notes (with GPT 6 Astra, dated 17 November 2026) in
 [github.com/Gillibert/ConjecturesGillibert](https://github.com/Gillibert/ConjecturesGillibert). The formal
 statements, also by Gillibert, are Left to Solve PRs #339 and #334 (GuillaumeBAUD-coder/open-math-agents; both
-opened by @Gillibert and merged on 27 November 2026). All graphs are finite, simple and undirected.
+opened by @Gillibert and merged on 27 November 2026). In the conjectures all graphs are finite, simple and undirected (Theorems 2 and 6 also allow infinite graphs).
 
 - **Fair Traversal.** Every finite connected vertex-transitive graph with at least two vertices has a nonempty finite
   multiset of Hamiltonian paths in which every edge occurs equally often: there are positive integers r, k and
@@ -38,10 +53,15 @@ For connected vertex-transitive graphs with at least 3 vertices it is the same a
 | **Corollary 2.1** | Geodesic Deletion holds for Hamming graphs, hypercubes, discrete tori, rook graphs and prisms over GD graphs. | Hamming graphs and hypercubes **checked** (`gdPlus_hamming`, `gdPlus_hypercube`); the general families of tori, rook graphs and prisms not stated in Lean (the instance K_3 □ K_3 is, in `Check.lean`) | §3 |
 | **Corollary 2.2** | A smallest vertex-transitive counterexample to Geodesic Deletion is Cartesian-prime. | — | §3 |
 | **Theorem 3** | If G_1 and G_2 are finite vertex-transitive graphs with at least two vertices that are fair, then G_1 □ G_2 is fair. | **checked** (new in v1.1): `FTProduct.ft_boxProd`; `Check.lean`: `theorem3`, `main_339_boxProd` | §4 |
-| **Theorem 4** | Every connected 4-regular Cayley graph of a finite abelian group has GD+, so satisfies Geodesic Deletion. | — | §5 (new in v1.1) |
+| **Theorem 4** | Every connected 4-regular Cayley graph of a finite abelian group has GD+, so satisfies Geodesic Deletion. | **checked** (new in v1.2, by the second proof of §6.3): `GDAbelian.gd_abelian_card_four` | §5 (v1.1), §6.3 |
+| **Theorem 5** | Every connected Cayley graph of a finite abelian group with at least 3 vertices has GD+, so satisfies Geodesic Deletion (all degrees). | **checked** (new in v1.2): `GDAbelian.main_abelian_cayley`; `Check.lean`: `main_334_with_abelian_labelling`, `theorem5` | §6 |
+| **Theorem 6** | GD+ for every connected Cayley graph Cay(A, S) of any abelian group A, finite or infinite, with S finite and \|S\| ≥ 6. Degree 5 needs finiteness (ℤ × ℤ_2 is the only exception). | degree ≥ 6 **checked**: `GDAbelian.gd_abelian_card_ge_six`; `Check.lean`: `theorem6`, `int123_geodesicDeletion`; the finite degree-5 case is `gd_abelian_card_ge_five`; the infinite degree-5 statements and the ℤ × ℤ_2 example are paper only | §6 |
+| **Theorem 5′** | GD+ for Cay(Γ, S), Γ any group, S closed under conjugation with \|S\| ≥ 8 (e.g. Cay(S_n, transpositions), n ≥ 5). | — | §6.5 |
+| **Theorem 7**, **Corollary 7′** | Fair Traversal for every connected Cayley graph of a generalized dihedral group Dih(A) or a generalized dicyclic group Dic(A, z), A finite abelian (all dihedral groups Dih(ℤ_m), of order 2m, and the dicyclic and generalized quaternion groups). | — | §7 |
+| **Theorem 8**, **Corollary 8′** (**preliminary**) | Fair Traversal for every connected Cayley graph of Γ = A ∪ Aτ, A finite abelian, with τaτ⁻¹ = ka, τ² = z, kz = z, k² ≡ 1 modulo the exponent of A and k ≡ ±1 modulo its odd part (condition (O)); so for every finite group of order 2^a·p^b with a cyclic subgroup of index 2. One independent referee (Fable) before the release review; checked again in that review. | — | §8 |
 
-The Lean theorems of Theorems 2 and 3 are stated with Gillibert's own Left to Solve definitions (#334 and #339),
-copied verbatim into `Check.lean`. `GDProduct.lean` also contains two #334-shaped versions of Theorem 2,
+The Lean theorems of Theorems 1–3, 5 and 6 are restated in `Check.lean` with Gillibert's own Left to Solve
+definitions (#334 and #339), copied verbatim. `GDProduct.lean` also contains two #334-shaped versions of Theorem 2,
 `geodesicDeletion_boxProd` and `gd_boxProd`; these are **corollaries with extra hypotheses** (finite vertex-transitive
 factors, and in `gd_boxProd` the conditional form of #334 for both factors), not the one-sided theorem.
 
@@ -52,6 +72,21 @@ far as we searched). The uniform vector x_s = (n − 1)/|S| satisfies x(T) ≤ v
 dual game; Lemma 4) it is a rational convex combination of greedy vectors. Averaging the corresponding snakes over
 all translations makes every edge equally used.
 
+**Proof idea for Theorem 5.** Delete the geodesic one end vertex at a time. If G minus the shorter geodesic is
+connected, deleting the end vertex x keeps it connected as long as the neighbours of x off the path lie in one
+component (Lemma 5.1). For two such neighbours s, t, the route s, s + t, t avoids the path unless s + t is one of
+the two path vertices at distance ≤ 2 from x, or t = −s; so it suffices that the graph of "unblocked" pairs on the
+d − 1 off-path neighbours is connected. Each neighbour has at most 3 blocked partners, which settles d ≥ 8 by
+counting; d = 5, 6, 7 are a short case analysis with one exception at d = 5 (S = {c, ±a, ±(a + c)}, handled
+directly; for infinite A it is a genuine counterexample, ℤ × ℤ_2). Degree 4 peels at a suitable end, and degrees 2–3
+are cycles, prisms and Möbius ladders.
+
+**Proof idea for Theorem 7.** Write Dih(A) = A ∪ Aτ and S = R ∪ Fτ. Two families of Hamiltonian paths
+(rotations first, and reflections first) realise the greedy vectors of two set functions, for every ordering; a
+blend λ of the two, chosen so that the rotation totals match, puts the uniform target in the anticore of the blended
+function (two inequality lemmas), and Weber's theorem and translation averaging finish as in Theorem 1. Theorem 8
+runs the same argument with side 1 carrying k·R, using "alternating snakes" through cyclic quotients.
+
 **Proof idea for Theorem 4.** A 4-regular abelian Cayley graph without involutions in S is ℤ²/Λ with the grid
 adjacency, for a lattice Λ with no nonzero vector of ℓ¹-norm ≤ 2. A geodesic lifts to a monotone staircase. If no
 translate of the staircase by Λ touches another one diagonally (a "contact"), the 8-neighbour collar of each translate
@@ -60,13 +95,25 @@ geodesic with at most 3 vertices (and the graph is 4-connected) or the circulant
 directly. Generating sets with involutions give C_m □ C_4, (Möbius ladder) □ K_2, another lattice graph, Q_4,
 K_4 □ K_2 or K_{4,4}, handled by Theorem 2 or directly.
 
-Known ingredients are credited in `NOTE.md` §8: Weber (1988) for Lemma 4 (also Edmonds 1970 and Shapley 1971, since v
+Known ingredients are credited in `NOTE.md` §11: Weber (1988) for Lemma 4 (also Edmonds 1970 and Shapley 1971, since v
 is submodular), Mader (1971) for Lemma 3 in substance, Bermond–Favaron–Maheo (1989), from which the 4-valent case of
 Theorem 1 already follows, and Esfahanian (1989), from which the hypercube case of Theorem 2 (dimension ≥ 4) follows.
 For Theorem 4: the lattice (L-shaped tile) model of 4-regular circulants (Wong–Coppersmith 1974; Fiol et al. 1987) and
 its distance formula (Žerovnik–Pisanski 1993), the border-connectedness theorem of digital topology (Rosenfeld 1974;
 Kong–Rosenfeld 1989), of which our collar lemma is a special case, and the connectivity bounds of Watkins (1970) and
-Boesch–Tindell (1984).
+Boesch–Tindell (1984). For Theorem 7: Hamiltonian paths in these Cayley graphs are known (Witte 1982, Theorem 5.1,
+which we cite from Miraftab–Stavropoulos 2022 and have **not read**), the even-valency case on Dih(ℤ_p) (order 2p) follows from the
+Hamilton decompositions of Zhou et al. (2020), and the reduction of dicyclic to dihedral Cayley graphs is implicit in
+Morris–Spiga–Verret (2015).
+
+**Concurrent work on Left to Solve.** Left to Solve PR #13005 (@MattGaiser, opened 27 November 2026, 22:09 UTC)
+proves Geodesic Deletion for complete graphs and for Cayley graphs of elementary abelian 2- and 3-groups, and a
+product rule; the product rule is our Theorem 2, public earlier the same day in v1.0.0 (GitHub 19:51 UTC, Zenodo
+20:49 UTC), and #13005 appears to be independent work. Left to Solve PR #14143 (@amcolex, opened 23:16 UTC; CI queued when we checked) gives a Lean
+proof of Geodesic Deletion for all finite abelian Cayley graphs by a different method, with a reduction of the
+general conjecture to the remaining cases. It is independent of and concurrent with our Theorem 5, whose Lean proof
+first compiled at about 23:15 UTC but was not public until this release; #14143 is the earliest public claim of that
+case that we located. Details in `NOTE.md` §11.
 
 ## 3. How to check
 
@@ -76,11 +123,11 @@ Requirements: [elan](https://github.com/leanprover/elan). The toolchain (Lean v4
 
 ```
 lake exe cache get   # downloads the compiled Mathlib (several GB)
-lake build           # builds FTAbelian.lean, GDProduct.lean, FTProduct.lean and Check.lean
+lake build           # builds FTAbelian.lean, GDProduct.lean, FTProduct.lean, GDAbelian.lean and Check.lean
 ```
 
 The build prints `#print axioms` for each main theorem; each must report only
-`[propext, Classical.choice, Quot.sound]`. `BUILD-LOG.txt` records a from-scratch build of the four modules and a
+`[propext, Classical.choice, Quot.sound]`. `BUILD-LOG.txt` records a from-scratch build of the four proof modules and `Check.lean`, and a
 scan for `sorry`, `admit`, `axiom`, `native_decide` and similar escape hatches (no active occurrence in any build
 target; the textual matches are inside comments).
 
@@ -99,6 +146,12 @@ exhaustive geodesic-deletion check (`geobig.c`) and a check of the type (i) lemm
 `sh code/deg4/run_small.sh` (Python 3.9 or later and a C compiler) reproduces the runs for n ≤ 60 and n ≤ 40 in a few
 minutes; the saved outputs also cover n ≤ 200 (90 graphs with more than 10^9 geodesics skipped) and n ≤ 64. No
 violation was found. These are sanity checks; the proof of Theorem 4 does not use them.
+
+For Theorem 7, `code/dihedral/` checks the two path families (`exp7.py`), the λ-blend inequalities in exact
+arithmetic (`exp6.py`) and the dicyclic edge-set identity (`exp8.py`); for Theorem 8, `code/power/` checks the
+families and the blend for random power-map extensions (`run_t8.py`, `blend_t8.py`) and nested realisability
+(`test1.py`, `test2.py`). The commands and outputs are listed in `NOTE.md` §7.6 and §8.6. All are sanity checks,
+not part of the proofs. (Run them from inside their directories.)
 
 ## 4. The Lean statements
 
@@ -140,7 +193,21 @@ violation was found. These are sanity checks; the proof of Theorem 4 does not us
 - **`FTProduct.lean`** (871 lines, new in v1.1) proves Theorem 3 as `FTProduct.ft_boxProd`: for finite
   vertex-transitive `G` and `H` with at least two vertices, `FTConcl G → FTConcl H → FTConcl (G □ H)`, where
   `FTConcl` is #339's conclusion word for word and `IsVertexTransitive` is #339's definition.
-- **`Check.lean`** restates the results without using the definitions of the three proof files. It copies #339's
+- **`GDAbelian.lean`** (3,002 lines, new in v1.2) proves Theorems 5 and 6 and re-proves Theorem 4:
+
+  ```lean
+  theorem GDAbelian.main_abelian_cayley :
+      ∀ {V : Type} [Fintype V] (G : SimpleGraph V),
+        G.Connected → IsVertexTransitive G → 3 ≤ Fintype.card V →
+        (∃ (A : Type) (_ : AddCommGroup A) (_ : DecidableEq A) (e : V ≃ A) (S : Finset A),
+          ∀ u v, G.Adj u v ↔ e v - e u ∈ S) →
+        ∀ (u v : V) (p : G.Walk u v), p.IsPath → p.length = G.dist u v →
+          (G.induce {x | x ∉ p.support}).Connected
+  ```
+
+  This is #334's `main` with one added antecedent, the abelian labelling; nothing else differs. `gd_abelian` is the
+  paper form, and `gd_abelian_card_ge_six` (degree ≥ 6) assumes no finiteness.
+- **`Check.lean`** restates the results without using the definitions of the four proof files. It copies #339's
   `IsVertexTransitive` and conclusion (`FairFamily`) and #334's conclusion (`GeodesicDeletion`) verbatim, checks by
   `Iff.rfl` that `GDPlus` and `FTConcl` are these definitions, and proves
   - `main_339_with_abelian_labelling`: #339's statement with all of its hypotheses kept and the labelling added;
@@ -150,11 +217,16 @@ violation was found. These are sanity checks; the proof of Theorem 4 does not us
   - `theorem2`: Theorem 2 with #334's conclusion, and `main_334_boxProd`, the corollary with extra hypotheses;
   - `theorem3`: Theorem 3 with #339's definitions and explicit binders, and `main_339_boxProd`: when G and H satisfy
     all hypotheses and the conclusion of #339, so does G □ H;
-  - non-vacuity: `rook33_geodesicDeletion` (K_3 □ K_3), the hypercubes, `cycle5_box_cycle5_fair` (C_5 □ C_5);
+  - `main_334_with_abelian_labelling` (new in v1.2): #334's statement with all of its hypotheses kept and the
+    labelling added; an elaborator check that `GDAbelian.main_abelian_cayley` has #334's type plus that one
+    antecedent; `theorem5` for `cay A S`; `theorem6` for any abelian group with |S| ≥ 6;
+  - non-vacuity: `rook33_geodesicDeletion` (K_3 □ K_3), the hypercubes, `cycle5_box_cycle5_fair` (C_5 □ C_5),
+    `cycle5_geodesicDeletion` (C_5) and `int123_geodesicDeletion` (the infinite graph Cay(ℤ, {±1, ±2, ±3}));
   - and it prints the axioms of every main theorem.
 
-**Not formalised:** Theorems 1′ and 4 and Corollary 2.2 (paper proofs in `NOTE.md`). This is not a Left to Solve
-submission, because the Left to Solve statements are the full conjectures.
+**Not formalised:** Theorems 1′, 5′, 7 and 8, the degree-5 statements of Theorem 6, Corollary 2.2, and the lattice
+proof of Theorem 4 (paper proofs in `NOTE.md`). This is not a Left to Solve submission, because the Left to Solve
+statements are the full conjectures.
 
 ## 5. What is new
 
@@ -163,20 +235,28 @@ New as far as we searched (Gillibert's repository and PRs, Left to Solve, Zenodo
 theorem and Lemma 3 is known in substance. In Theorem 4 the lattice model and its distance formula are standard and
 the collar lemma is a case of a known theorem of digital topology; the contact analysis is new as far as we searched.
 Gillibert's notes contain the cases of cycles and complete graphs. Several classical papers were checked through
-abstracts and secondary sources only; `NOTE.md` §8 marks them.
+abstracts and secondary sources only; `NOTE.md` §11 marks them.
+
+For v1.2 (searched again 27 November 2026, 23:10–23:45 UTC): Theorem 5 is not in the literature as far as we
+searched but was proved concurrently and independently in Left to Solve PR #14143 (above); the peeling method,
+Theorem 6 with the ℤ × ℤ_2 example, Theorem 5′ and Theorem 7 are new as far as we searched (Hamiltonian paths for
+the groups of Theorems 7 and 8 are known, Witte 1982, and the dicyclic-to-dihedral reduction is known in substance).
+Theorem 8 has had only a recency check.
 
 ## 6. Contents
 
 | File | What it is |
 |---|---|
-| `NOTE.md` | the mathematics (all five theorems with proofs), the Lean summary, novelty and credits |
+| `NOTE.md` | the mathematics (all theorems with proofs), the Lean summary, novelty, credits and concurrent work |
 | `FTAbelian.lean` | the Lean proof of Theorem 1 |
 | `GDProduct.lean` | the Lean proof of Theorem 2 and of Corollary 2.1 for Hamming graphs and hypercubes |
 | `FTProduct.lean` | the Lean proof of Theorem 3 |
+| `GDAbelian.lean` | the Lean proof of Theorems 4 (second proof), 5 and 6 (degree ≥ 6) |
 | `Check.lean` | the independent restatement and the axiom report |
 | `BUILD-LOG.txt` | a from-scratch build on the pinned toolchain |
 | `code/` | exact-arithmetic checks of Theorem 1's construction, and the search behind the non-normal examples (not needed for the proofs) |
 | `code/deg4/` | sanity checks of Theorem 4 (not needed for the proof) |
+| `code/dihedral/`, `code/power/` | sanity checks of Theorems 7 and 8 (not needed for the proofs) |
 | `REVIEW-RESPONSES.md`, `reviews/` | referee reviews of the mathematics and of this package before publication, and our responses |
 
 ## 7. Authorship, AI disclosure, license
@@ -186,14 +266,16 @@ abstracts and secondary sources only; `NOTE.md` §8 marks them.
   (Anthropic) directed by the author. Brainstorms with Gemini 4 Neon (Google) gave the idea of Theorem 2 and the sketch
   of Theorem 3; Fable (Anthropic) wrote out Theorem 3, suggested the Z_9 ⋊ Z_3 example and refereed the draft. For
   v1.1, Fable proposed the contact and collar argument of Theorem 4 and the counting form of Theorem 3 used in Lean,
-  and Gemini 4 Neon independently proposed another proof of Theorem 4.
-  Astra 6.2 (OpenAI) and Gemini 4 Neon refereed the mathematics (v1.0 and Theorem 4) independently, and reviewed
+  and Gemini 4 Neon independently proposed another proof of Theorem 4. For v1.2, the peeling proof of Theorems 4–6
+  and 5′ and the proof of Theorem 8 are ours; the proof of Theorem 7 was proposed by Gemini 4 Neon in a brainstorm
+  and checked and written out by us; Fable refereed Theorems 5–8 inside the project and found the ℤ × ℤ_2 example.
+  Astra 6.2 (OpenAI) and Gemini 4 Neon refereed the mathematics (v1.0, Theorem 4, and Theorems 5–7) independently, and reviewed
   each release separately before publication (`reviews/`); in those reviews they also supplied the two non-normal examples and the proof for
   Petersen □ C_m in `NOTE.md`. The author directed the work and is responsible for it.
 - **Credit:** the conjectures and their Lean statements are Luc Gillibert's.
 - **License:** Apache License 2.0 (`LICENSE`) for the code and text in this repository. The conjecture statements
   quoted in `NOTE.md`, and the definitions and statement text copied from the Left to Solve statements into
-  `FTAbelian.lean`, `GDProduct.lean`, `FTProduct.lean` and `Check.lean`, are Gillibert's and are reproduced for
+  `FTAbelian.lean`, `GDProduct.lean`, `FTProduct.lean`, `GDAbelian.lean` and `Check.lean`, are Gillibert's and are reproduced for
   reference only; they are not covered by this license.
 
 To cite, see `CITATION.cff`.
