@@ -56308,3 +56308,15 @@ Check exit=0 6.61 GB 46.37s
 FTGPB16c25 peaks at 8.21 GB (the others 5.69–7.31 GB): build these modules one at a time with at least 9 GB free.
 Check.lean rebuilt after review round 19 (docstrings only):
 Check exit=0 6.65 GB 109.65s
+
+=== part 8 (v1.15.0, 2026-11-28T23:31:38Z): FTGPUnifA, FTGPUnifB (new, hand-written, symbolic in b and s) and Check.lean built with `lake build` (compile gate, nice 5) on the v1.14.0 build products; peaks by tools/memgate.py measure (`lake env lean <file>`) ===
+FTGPUnifA exit=0 6.63 GB 34.8s (0 errors, 0 sorries)
+FTGPUnifB exit=0 6.62 GB 34.9s (0 errors, 0 sorries)
+Check exit=0 6.68 GB 41.20s (lake build Check, /usr/bin/time -l)
+#print axioms FTCheck.family_unifA, FTGPU.ft_unifA, FTCheck.family_unifB, FTGPU.ft_unifB: [propext, Classical.choice, Quot.sound]
+The peaks are the cost of importing FTGPFam (about 6 GB, see the v1.11.0 note); neither module uses `decide`.
+code/gp/gen3/unif/leanAB.py 6 4 (the Lean lists in Python, n <= 6, s <= 4): instances 70 all OK (leanAB_6_4.txt).
+After review round 21 (local macros, explicit import, docstrings) rebuilt with `lake build` (compile gate):
+FTGPUnifA exit=0 6.14 GB 35.69s
+FTGPUnifB exit=0 6.12 GB 31.06s
+Check exit=0 6.69 GB 45.01s; axioms of family_unifA, ft_unifA, family_unifB, ft_unifB: [propext, Classical.choice, Quot.sound]

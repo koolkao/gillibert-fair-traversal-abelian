@@ -1,7 +1,16 @@
 # Partial results on Gillibert's vertex-transitive graph conjectures: Fair Traversal and Geodesic Deletion for abelian Cayley graphs (partly Lean-checked)
 
-Ming-Chih Kao. Version 1.14.0, 28 November 2026 (v1.0.0 and v1.1.0: 27 November 2026; v1.2.0 to
-v1.13.0: 28 November 2026).
+Ming-Chih Kao. Version 1.15.0, 29 November 2026 (v1.0.0 and v1.1.0: 27 November 2026; v1.2.0 to
+v1.14.0: 28 November 2026).
+
+**New in v1.15.0:** **Theorem 9.12, cases (A) and (B), Lean-checked for every even b ≥ 4 and every s** (a ≡ b ± 1
+(mod 2b): a = (2s + 1)b ± 1; every k with bk ≡ ±a (mod m)): two new modules `FTGPUnifA.lean`, `FTGPUnifB.lean`
+(namespace `FTGPU`), written by hand and symbolic in both parameters (b = 2n + 4 and s; no `decide`), and
+`Check.lean` `family_unifA`, `family_unifB` with non-vacuity examples. The Hamiltonian paths are Fable's σ/τ paths of
+Theorems A and B (`reviews/gp-uniform-fable-proof-AB.md`) written in rim coordinates as nested blocks of zigzag
+bands; `code/gp/gen3/unif/leanAB.py` checks the same lists numerically. Consequences: the pair (a, b) = (15, 14), left
+to the computer in Theorem 9.11, and Theorem 9.9 for a = b ± 1 (all even b ≥ 4) are now Lean-checked. Cases (C) and
+(D) (a ≡ 1, 2b − 1 (mod 2b)) remain paper proofs with computer checks (§9.4).
 
 **New in v1.14.0:** **Theorem 9.12 (paper proof; was Remark 9.12, a computer check):** for every even b ≥ 4 and
 every odd a ≥ 3 with a ≡ ±1 (mod b) (the classes a ≡ 1, b − 1, b + 1, 2b − 1 (mod 2b)), the uniform row-plus-dominoes
@@ -194,7 +203,7 @@ Status of each result:
 | **Theorem 5′.** GD+ for Cay(Γ, S), Γ any group, S conjugation-closed with \|S\| ≥ 8 | paper only (§6.5) |
 | **Theorem 7** and **Corollary 7′.** Fair Traversal for every connected Cayley graph of a generalized dihedral or generalized dicyclic group | proved here (§7; proof due to Gemini 4 Neon); **Lean-checked in v1.3** for every Dih(A) and for Mathlib's dicyclic groups `QuaternionGroup n` (`FTDih.main_dih_cayley`, `main_dihedralGroup_cayley`, `main_quaternionGroup_cayley`; `Check.lean` §7); Dic(A, z) for every finite abelian A: **Lean-checked in v1.3.1** for the explicit model Γ(A, −1, z) of Theorem 8 (`Check.lean`: `main_339_with_dic_labelling`; §8.8) |
 | **Theorem 8** and **Corollary 8′.** Fair Traversal for index-2 extensions A ∪ Aτ with τaτ⁻¹ = ka (condition (O)); every group of order 2^a·p^b with a cyclic subgroup of index 2 | Theorem 8: **Lean-checked in v1.3.1** (`FTDih.main_pow_cayley`, `ft_pow`; `Check.lean` §8; §8.8) and proved here (§8; refereed by Fable, then by Astra 6.2 and Gemini 4 Neon in the v1.2 release review). Corollary 8′: Lean-checked for the explicit models Γ(ℤ_{2^n}, k, 0) of the semidihedral and modular groups; for abstract groups, paper only. The sharper form of §8.7 (new in v1.3): **preliminary**, paper only |
-| **Theorem 9.** Fair Traversal for the generalized Petersen graphs GP(m, k) with k² ≡ 1 (mod m) (all Cayley ones), with k² ≡ −1 (mod m) and m even, and for GP(10, 2) | case k² ≡ 1 (all Cayley GP graphs): **Lean-checked** (m even in v1.4.0, m odd in v1.5.0; `FTGP.ft_gp_cayley`); case k² ≡ −1 with m even: **Lean-checked in v1.6.0** (`FTGPN.ft_gp_neg_even`); `Check.lean` §9; §9.7. GP(10, 2): **Lean-checked in v1.7.0** (`FTGP102.ft_gp_10_2`); all of Theorem 9: `FTGP102.ft_gp_all`, `Check.lean`: `theorem9`. Propositions 9.4 and 9.5 (GP(k² + 1, k), k even, and GP((k² + 1)/2, k), k odd, in the open case; new in v1.5.1 and v1.5.2): 9.4 **Lean-checked in v1.10.0** (`FTGPF.ft_b1`), 9.5 **preliminary**, paper only, with computer checks; Proposition 9.6 (b = 2) **Lean-checked in v1.10.0** (`FTGPF.ft_b2_A`/`_B`); Propositions 9.7–9.10 and Theorem 9.9 for b ≤ 10: **Lean-checked in v1.11.0** (`family_b4` … `family_b10`, `prop9_6'`); Theorem 9.11 (b = 12, 14, 16): **Lean-checked** (b = 12, 14 in v1.12.0, b = 16 in v1.13.0; `family_b12`, `family_b14`, `family_b16`) except (a, b) = (15, 14), computer-checked; Theorem 9.12 (a ≡ ±1 mod b, every even b ≥ 4; new in v1.14.0, Remark 9.12 in v1.13.0): **paper proof** (refereed; block lists machine-checked for b ≤ 60; not Lean-checked); Theorem 9.9 for a = b ± 1, b ≥ 12 (via Proposition 9.5): paper only, except (11, 12), (13, 12), (13, 14), (15, 16), (17, 16) (Lean, Theorem 9.11) and (15, 14) (computer) (§9.4) |
+| **Theorem 9.** Fair Traversal for the generalized Petersen graphs GP(m, k) with k² ≡ 1 (mod m) (all Cayley ones), with k² ≡ −1 (mod m) and m even, and for GP(10, 2) | case k² ≡ 1 (all Cayley GP graphs): **Lean-checked** (m even in v1.4.0, m odd in v1.5.0; `FTGP.ft_gp_cayley`); case k² ≡ −1 with m even: **Lean-checked in v1.6.0** (`FTGPN.ft_gp_neg_even`); `Check.lean` §9; §9.7. GP(10, 2): **Lean-checked in v1.7.0** (`FTGP102.ft_gp_10_2`); all of Theorem 9: `FTGP102.ft_gp_all`, `Check.lean`: `theorem9`. Propositions 9.4 and 9.5 (GP(k² + 1, k), k even, and GP((k² + 1)/2, k), k odd, in the open case; new in v1.5.1 and v1.5.2): 9.4 **Lean-checked in v1.10.0** (`FTGPF.ft_b1`), 9.5 **preliminary**, paper only, with computer checks; Proposition 9.6 (b = 2) **Lean-checked in v1.10.0** (`FTGPF.ft_b2_A`/`_B`); Propositions 9.7–9.10 and Theorem 9.9 for b ≤ 10: **Lean-checked in v1.11.0** (`family_b4` … `family_b10`, `prop9_6'`); Theorem 9.11 (b = 12, 14, 16): **Lean-checked** (b = 12, 14 in v1.12.0, b = 16 in v1.13.0; `family_b12`, `family_b14`, `family_b16`; the pair (15, 14), computer-checked in v1.12.0–v1.14.0, is **Lean-checked in v1.15.0** as case (A) of Theorem 9.12); Theorem 9.12 (a ≡ ±1 mod b, every even b ≥ 4; new in v1.14.0, Remark 9.12 in v1.13.0): cases (A), (B) (a ≡ b ± 1 mod 2b) **Lean-checked in v1.15.0** for every even b (`family_unifA`, `family_unifB`), cases (C), (D) (a ≡ 1, 2b − 1 mod 2b) **paper proof** (refereed; block lists machine-checked for b ≤ 60); Theorem 9.9 for a = b ± 1: **Lean-checked in v1.15.0** for every even b ≥ 4 (cases (A), (B) with s = 0) (§9.4) |
 
 None of these settles either conjecture. Both remain open.
 
@@ -1540,7 +1549,8 @@ in the v1.4.0 and v1.5.0 release reviews (`REVIEW-RESPONSES.md` rounds 11 and 12
 so is k² ≡ −1 with m even (v1.6.0) and GP(10, 2) (v1.7.0): Theorem 9 is Lean-checked in full. In the open case,
 the Fair Traversal conclusions of Propositions 9.4 and 9.6 are Lean-checked as families since v1.10.0
 (`FTGPFam.lean`), those of Propositions 9.7–9.10 and Theorem 9.9 for b ≤ 10 since v1.11.0 (`FTGPB*.lean`); Proposition 9.5
-and the case a = b ± 1, b ≥ 12, of Theorem 9.9 remain preliminary and paper only.
+remains preliminary and paper only; the case a = b ± 1 of Theorem 9.9 is Lean-checked for every even b ≥ 4 since
+v1.15.0 (cases (A), (B) of Theorem 9.12 with s = 0, `family_unifA`, `family_unifB`).
 
 GP(m, k) (m ≥ 3, 1 ≤ k < m, k ≠ m/2) has outer vertices O_x and inner vertices I_x (x ∈ ℤ_m), outer rim edges
 O_xO_{x+1}, inner rim edges I_xI_{x+k} and spokes O_xI_x. GP(m, k) = GP(m, m − k) (the same edge set). To keep k for
@@ -1834,7 +1844,7 @@ bookkeeping); in every class the written walk was confirmed. The written proofs 
 7, 9 (m = 73, 89, 113, 145) and b = 10, a = 3, 7, 9 (m = 109, 149, 181); each of these is covered by the checker, and
 also by the Lean certificates for m < 150 or by Proposition 9.5 ((9, 8), (9, 10)). One referee per class; preliminary.
 
-**Theorem 9.9 (new in v1.9.0; Lean-checked for b ≤ 10 in v1.11.0: `Check.lean` `prop9_6'`, `family_b4`, `family_b6`, `family_b8`, `family_b10`; the cases a = b ± 1 with b ≥ 12 rest on Proposition 9.5, paper only).** Let k² ≡ −1 (mod m), m odd, and let m = a² + b² be the
+**Theorem 9.9 (new in v1.9.0; Lean-checked for b ≤ 10 in v1.11.0: `Check.lean` `prop9_6'`, `family_b4`, `family_b6`, `family_b8`, `family_b10`; the cases a = b ± 1 with b ≥ 12 rest on Proposition 9.5, paper only, and are Lean-checked since v1.15.0 by `family_unifA`, `family_unifB` (Theorem 9.12 (A), (B) with s = 0, a path with m − a spokes)).** Let k² ≡ −1 (mod m), m odd, and let m = a² + b² be the
 primitive representation attached to k (k ≡ ±a/b, b even, a odd). If b ≤ 10, or a = 1, or a = b ± 1, then Fair
 Traversal holds for GP(m, k).
 
@@ -1847,7 +1857,7 @@ a ≠ 1, b ± 1). The constructions suggest a uniform rule — the patch for a �
 grows by 2, with a common core v(−1, 3) — but we have no proof for general b from these rules. (Theorem 9.12, v1.14.0, gives
 other rules, uniform in b, for a⁻¹ ≡ ±1 (mod b), with a paper proof for every even b ≥ 4.)
 
-**Theorem 9.11 (new in v1.12.0, b = 16 added in v1.13.0; Lean-checked except (a, b) = (15, 14), which is computer-checked: `Check.lean` `family_b12`, `family_b14`, `family_b16`).** Let k² ≡ −1 (mod m), m odd,
+**Theorem 9.11 (new in v1.12.0, b = 16 added in v1.13.0; Lean-checked: `Check.lean` `family_b12`, `family_b14`, `family_b16`; the pair (a, b) = (15, 14), computer-checked until v1.14.0, is Lean-checked since v1.15.0 by `family_unifA`, case (A) of Theorem 9.12).** Let k² ≡ −1 (mod m), m odd,
 with attached representation m = a² + b², b ∈ {12, 14, 16}. Then Fair Traversal holds for GP(m, k).
 
 *Proof.* For each class c of a mod 2b (8 classes for b = 12, 12 for b = 14, 16 for b = 16) the crossing set is R = row 0 (rim
@@ -1859,7 +1869,8 @@ Hamiltonian path with at least (2m − 1)/3 spokes (`FTGPF.ft_b{b}c{c}`, generat
 and independently of the Lean files, `checkrules.py` rebuilds the path of each rule from scratch and checks the
 disjointness of R and the exact spoke count m − |R| (3 ≤ a ≤ 401); it does not compare that path with the Lean list. a = 1 is Proposition 9.4 (Lean). The one excluded value, (a, b) = (15, 14) (m = 421, the generated
 blocks of class 15 start at a = 43), is covered by its class rule, checked by `code/gp/gen3/checkrules.py`
-(computer only). ∎
+(computer only); since v1.15.0 it is Lean-checked as case (A), s = 0, of Theorem 9.12 (`family_unifA`,
+example GP(421, 29) in `Check.lean`). ∎
 
 **b = 16: computer check in v1.12.0, Lean proof in v1.13.0.** The v1.12.0 computer check is kept: for b = 16 and every class
 odd c of a mod 32, `anneal.c` finds a row-plus-dominoes rule (`rules_b16.txt`), and `checkrules.py`
@@ -1873,8 +1884,8 @@ found this way was stable on all tested a, including a < b. The annealing cost a
 shifts may move a domino slightly outside the initial window.
 
 **Theorem 9.12 (new in v1.14.0; in v1.13.0 Remark 9.12, a computer check). Paper proof, refereed (Astra 6.2: correct
-after fixes, all applied); the block lists of the proof are machine-checked for even b ≤ 60; not Lean-checked for
-general b.** Let b ≥ 4 be even and a ≥ 3 odd with a ≡ ±1 (mod b), i.e. a ≡ 1, b − 1, b + 1 or 2b − 1 (mod 2b)
+after fixes, all applied); the block lists of the proof are machine-checked for even b ≤ 60; cases (A) and (B)
+Lean-checked for every even b in v1.15.0, cases (C) and (D) not Lean-checked for general b.** Let b ≥ 4 be even and a ≥ 3 odd with a ≡ ±1 (mod b), i.e. a ≡ 1, b − 1, b + 1 or 2b − 1 (mod 2b)
 (equivalently a⁻¹ ≡ ±1 (mod b)). Let m = a² + b² and let k satisfy bk ≡ ±a (mod m) (so k² ≡ −1 and m is odd).
 Then GP(m, k) has a Hamiltonian path with m − a − 4n ≥ (2m − 1)/3 spokes, where n = 0 for a ≡ b ± 1, n = ⌊b/4⌋ for
 a ≡ 1 and n = ⌊(b − 2)/4⌋ for a ≡ 2b − 1 (mod 2b); so by §9.1 **Fair Traversal holds for GP(m, k)**.
@@ -1961,10 +1972,23 @@ cells. ∎
   Hamiltonian path with m − |R| ≥ (2m − 1)/3 spokes, for every even 4 ≤ b ≤ 40 and every a ≥ 3 of the class up to 401
   (1029 instances, `checkc1_4_40_401.txt`); (iii) `sweep.sh` evaluates the rules with the evaluator of `anneal.c`
   (one Hamiltonian path) for every even b ≤ 60, a ≤ 401 and every even 62 ≤ b ≤ 100, a ≤ 801. No failure.
-- **Lean-checked:** nothing specific to Theorem 9.12 for general b; a Lean proof needs a generator that is symbolic in
-  both b and s (the present one, `famdrv.py`, is symbolic in s for a fixed b). For b ≤ 16 the *conclusion* (Fair
-  Traversal) is Lean-checked by other routes (Theorem 9.9 for b ≤ 10, Theorem 9.11 for b = 12, 14, 16, with different
-  rules), except (a, b) = (15, 14), which is case (A) with s = 0 of Theorem 9.12 (paper proof) and computer-checked.
+- **Lean-checked (v1.15.0): cases (A) and (B) for every even b ≥ 4 and every s ≥ 0** — the Hamiltonian path, the
+  lower bound of m − a spokes (the paper gives exactly m − a) and the Fair Traversal conclusion (`FTGPU.ft_unifA`,
+  `FTGPU.ft_unifB`; `Check.lean` `family_unifA`, `family_unifB`: every a ≡ b ± 1 (mod 2b) and every k with
+  bk ≡ ±a (mod m); axioms propext, Classical.choice, Quot.sound). The modules are written by hand and are symbolic in
+  b = 2n + 4 and s (no `decide`; each builds in about 35 s). The path is the σ/τ path of Theorem A resp. B in rim
+  coordinates: the vertex of a cell is its rim position x ∈ [0, m), with q = 1 and R = [m − a, m). Then the two
+  cells of a direct σ-pair differ by ±Λ ≡ ±k modulo m, and a σ-pair through one inner R cell (band 0) takes two such
+  steps in the same direction; every τ-step is ±1 modulo m, or runs through the outer R run.
+  The path is a concatenation of zigzag bands (`zig`: 2c + 1 columns y, y + D, ascending; `zigD`, `zevD`: descending,
+  2c + 1 resp. 2c columns), band-0 double columns, the A′/B′ cells and the outer R run, nested two deep (bands inside
+  the chain pairs r = 2ρ + 2). Coverage is an interval case split with `omega`; the band index comes from
+  ρ = (y − y₀)/(2Λ) (`Nat.div_add_mod`). Steps are linear identities in ZMod m after rewriting every atom into two
+  basis atoms, using m = M + a ≡ 0, and k² ≡ −1 from Λ² + 1 = ((2s + 1)² + 1)·m. `code/gp/gen3/unif/leanAB.py`
+  checks the same lists numerically (length 2m, every vertex once, every step an edge, ≥ (2m − 1)/3 spokes).
+  Cases (C) and (D): not Lean-checked for general b (their paths add D-domino splices with blocks of period 4 in the
+  row index; the same method should apply). For b ≤ 16 their *conclusion* is Lean-checked by other routes (Theorem
+  9.9 for b ≤ 10, Theorem 9.11 for b = 12, 14, 16, with different rules).
 
 The rules were found by computer (the units by a parity ("staggering") calculus proposed by Fable, the ends by
 exhaustive search over a small window, `unif/ends.c`, then read off as formulas; `c1rules.py` generates them).
@@ -2109,7 +2133,8 @@ and the block index. `ft_of_ylist`/`ft_of_zlist` need only that the list has len
 identity modulo m, proved by `linear_combination`), and that it has at least (2m − 1)/3 side changes. The Lean
 text of the b = 2 section was generated by `code/gp/lean-gen/genb2.py` from the block description checked by
 `code/gp/lean-gen/b2x.py` (and b = 1 by hand; `b1y.py`).
-**Not formalised:** Proposition 9.5 as a family and the case a = b ± 1, b ≥ 12, of Theorem 9.9 (instances with m < 150
+**Not formalised:** Proposition 9.5 as a family (the case a = b ± 1 of Theorem 9.9 is Lean-checked since v1.15.0 by
+`family_unifA`, `family_unifB`, through Theorem 9.12 rather than Proposition 9.5; instances with m < 150
 are Lean-checked as certificates, `FTGPCert.lean`, v1.8.0); Propositions 9.7–9.10 and Theorem 9.9 for b ≤ 10 are
 Lean-checked in their Fair Traversal conclusion since v1.11.0 (`family_b4` … `family_b10`).
 
@@ -2238,7 +2263,11 @@ combines them into `family_b4` … `family_b10` (every a and every k with b·k �
 `code/gp/lean-gen/famdrv.py` from the rules of §9.4 (`infer.py`: blocks and polynomial fits, rechecked for s = 0..14;
 `genfam.py`: Lean text); the Lean kernel checks the generated proofs for all s.
 
-Theorems 1′ and 5′, Proposition 9.5 as a family and the case a = b ± 1, b ≥ 12, of Theorem 9.9 (Propositions 9.4 and 9.6 are Lean-checked since v1.10.0, Propositions 9.7–9.10 and Theorem 9.9 for b ≤ 10 since v1.11.0), the sharper form of Theorem 8 (§8.7), Corollary 8′ for abstract groups, the infinite degree-5 statements of Theorem 6,
+`FTGPUnifA.lean` and `FTGPUnifB.lean` (new in v1.15.0, written by hand, 418 and 492 lines) prove cases (A) and
+(B) of Theorem 9.12 for every even b ≥ 4 and every s (`FTGPU.ft_unifA`, `FTGPU.ft_unifB`), symbolic in both parameters;
+`Check.lean` `family_unifA`, `family_unifB` state them for every a ≡ b ± 1 (mod 2b) and every k with bk ≡ ±a (§9.4).
+
+Theorems 1′ and 5′, Proposition 9.5 as a family, cases (C) and (D) of Theorem 9.12 for general b (Propositions 9.4 and 9.6 are Lean-checked since v1.10.0, Propositions 9.7–9.10 and Theorem 9.9 for b ≤ 10 since v1.11.0, Theorem 9.9 for a = b ± 1 and every even b since v1.15.0), the sharper form of Theorem 8 (§8.7), Corollary 8′ for abstract groups, the infinite degree-5 statements of Theorem 6,
 Corollary 2.2 and the lattice proof of Theorem 4 are not formalised.
 
 This is not a Left to Solve submission: the Left to Solve statements are the full conjectures, which remain open.

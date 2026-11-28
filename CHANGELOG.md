@@ -2,7 +2,21 @@
 
 Zenodo concept DOI (all versions): [10.5281/zenodo.24605477](https://doi.org/10.5281/zenodo.24605477).
 
-## v1.14.0 (28 November 2026)
+## v1.15.0 (29 November 2026)
+
+- **Theorem 9.12 (A), (B) in Lean for every even b ≥ 4 and every s**: `FTGPUnifA.lean` (generic zigzag bands `zig`,
+  class (A): `FTGPU.ft_unifA`, k = Λ) and `FTGPUnifB.lean` (descending blocks `blkD`, `zigD`, `zevD`; class (B):
+  `FTGPU.ft_unifB`, k = −Λ), written by hand, symbolic in (n, s) with b = 2n + 4; `Check.lean`:
+  `family_unifA_core`, `family_unifA`, `family_unifB_core`, `family_unifB` (both signs bk ≡ ±a) and examples
+  GP(41, 9), GP(397, 63), GP(685, 37), GP(4121, 3918), GP(421, 29) ((a, b) = (15, 14), the former computer-checked
+  exception of Theorem 9.11), GP(25, 7), GP(137, 37), GP(593, 77), GP(2501, 2246), GP(365, 27). Theorem 9.9 for
+  a = b ± 1 is now Lean-checked for every even b ≥ 4 (b = 2: Proposition 9.6). Lean checks the path, at least m − a
+  spokes (exactly m − a on paper) and the Fair Traversal conclusion. Review round 21 (Astra 6.2, Gemini 4 Neon: both
+  OK after fixes, applied; `reviews/v1.15.0-{astra-6.2,gemini-4-neon}.md`). NOTE §9.4 ("Lean-checked"), status row, README.
+- `code/gp/gen3/unif/leanAB.py`: the Lean lists in Python, checked as Hamiltonian paths for n ≤ 6, s ≤ 4.
+- BUILD-LOG part 8. isNewVersionOf v1.14.0 (10.5281/zenodo.24637958).
+
+## v1.14.0 (28 November 2026), doi:10.5281/zenodo.24637958
 
 - **Theorem 9.12 (paper proof)**, replacing the computer-check status of Remark 9.12 of v1.13.0: Fair Traversal for
   GP(a² + b², k), bk ≡ ±a, for every even b ≥ 4 and every odd a ≥ 3 with a ≡ ±1 (mod b), via the uniform rules of

@@ -451,3 +451,22 @@ files inline; `reviews/v1.14.0-gemini-4-neon.md`): **OK after fixes**; it re-der
 | G5 | x is the rim position after deleting R₀ only; regular groups are per interior unit (n in C2, D0; n − 1 in C0, D2). | **Fixed.** |
 | G6 | "Exposition only" understates Astra's fixes. | **Fixed:** NOTE, README and the proof files list the fixes and say that the rules and paths are unchanged. |
 | G7 | Stale docstrings (`c1rules.py`, `fableAB.py`, `fableCD.py`). | **Fixed.** |
+
+## Round 21: Astra 6.2 and Gemini 4 Neon reviews of the v1.15.0 delta (before release)
+
+Astra 6.2 (read only, in the release clone; re-ran `leanAB.py 6 4` and compared the lists with `fableAB.py`:
+70/70) and Gemini 4 Neon (no tools, full delta inline): **both OK AFTER FIXES** (`reviews/v1.15.0-astra-6.2.md`,
+`reviews/v1.15.0-gemini-4-neon.md`). Neither found a problem in the Lean statements or proofs.
+
+| # | Finding | Response |
+|---|---|---|
+| A1 | Lean proves at least m − a spokes; Theorem 9.12 states exactly m − a. | **Fixed:** NOTE, README, CHANGELOG, CITATION, .zenodo say Lean checks the path, the lower bound and Fair Traversal. |
+| A2 | Stale "a = b ± 1, b ≥ 12 paper only" statements for Theorem 9.9; "every even b" without ≥ 4. | **Fixed** (NOTE §9.4 three places, README not-formalised list, module paragraph). |
+| A3 | Zenodo publication_date 28 Nov vs 29 Nov elsewhere. | **Fixed** (2026-11-29). |
+| A4 | "differs by k = ±Λ exactly" is false for representatives in [0, m). | **Fixed:** "±Λ ≡ ±k modulo m". |
+| A5 | `leanAB.py` passes vacuously under `python3 -O`. | **Fixed:** exits when `__debug__` is false. |
+| G1 | `seqbuild.sh` lists modules explicitly. | **Fixed:** FTGPUnifA, FTGPUnifB added before Check. |
+| G2 | `family_b14` docstring still calls (15, 14) computer-checked; implicit import. | **Fixed:** docstring points to `family_unifA` (signature unchanged); explicit `import FTGPUnifA`. |
+| G3 | `stpA`/`stpB` macros leak to importers. | **Fixed:** `local macro`. |
+| G4 | Letter n reused for column counts; build time. | **Fixed** (2c + 1, about 35 s). |
+| G5 | Advice for (C), (D). | Recorded for the next version (shared base module, period-4 super-band lemmas, leanCD.py first). |

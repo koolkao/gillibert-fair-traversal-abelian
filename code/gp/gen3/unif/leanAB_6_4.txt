@@ -1,0 +1,1 @@
+instances 70 all OK (A: b = 2n + 4, a = (2s + 1)b + 1; B: a = (2s + 1)b - 1)

@@ -3,6 +3,13 @@
 Partial results on two open conjectures of Luc Gillibert about vertex-transitive graphs, **Fair Traversal** and
 **Geodesic Deletion**. Both conjectures remain open. The mathematics is in [`NOTE.md`](NOTE.md).
 
+**Version 1.15.0** added:
+- **Theorem 9.12, cases (A) and (B), Lean-checked for every even b ≥ 4** (a ≡ b ± 1 (mod 2b), every k with
+  bk ≡ ±a): new modules `FTGPUnifA.lean`, `FTGPUnifB.lean`, symbolic in b and s (no `decide`), `Check.lean`
+  `family_unifA`, `family_unifB` with examples, including (a, b) = (15, 14) (computer-checked until v1.14.0); hence
+  also Theorem 9.9 for a = b ± 1, every even b ≥ 4. Lean checks the path, at least m − a spokes and Fair Traversal. Numerical check of the Lean lists: `code/gp/gen3/unif/leanAB.py`. Build: BUILD-LOG part 8. Cases (C),
+  (D) remain paper proofs.
+
 **Version 1.14.0** added:
 - **Theorem 9.12 (paper proof; Remark 9.12 of v1.13.0 was a computer check)**: for every even b ≥ 4 and every odd
   a ≥ 3 with a ≡ ±1 (mod b) (classes a ≡ 1, b ± 1, 2b − 1 (mod 2b)), the uniform row-plus-dominoes rule gives a
@@ -374,7 +381,7 @@ Requirements: [elan](https://github.com/leanprover/elan). The toolchain (Lean v4
 lake exe cache get   # downloads the compiled Mathlib (several GB)
 lake build           # builds FTAbelian.lean, GDProduct.lean, FTProduct.lean, GDAbelian.lean, FTDihedral.lean,
                      # FTPower.lean, FTGP.lean, FTGPNeg.lean, FTGP102.lean, FTGPCert.lean, FTGPFam.lean,
-                     # FTGPFamSteps.lean, the 24 generated FTGPB*.lean and Check.lean
+                     # FTGPFamSteps.lean, the generated FTGPB*.lean, FTGPUnifA.lean, FTGPUnifB.lean and Check.lean
                      # (or ./seqbuild.sh: the same, one module at a time, about 6–7.5 GB of memory each; use a machine with ≥ 16 GB)
 ```
 
@@ -567,7 +574,7 @@ both take seconds and need only the Python standard library (`NOTE.md` §9.5).
   - `theorem9_gp_10_2` and `theorem9` (new in v1.7.0): GP(10, 2), and Theorem 9 in full with #339's conclusion;
   - and it prints the axioms of every main theorem.
 
-**Not formalised:** Theorems 1′ and 5′, Proposition 9.5 and the case a = b ± 1, b ≥ 12, of Theorem 9.9 as families (the Fair Traversal conclusions of 9.4, 9.6 are Lean-checked since v1.10.0, of 9.7–9.10 and Theorem 9.9 for b ≤ 10 since v1.11.0: `Check.lean` `prop9_4`, `prop9_6''`, `family_b*`), the sharper form of Theorem 8, Corollary 8′ for abstract groups, the infinite degree-5 statements
+**Not formalised:** Theorems 1′ and 5′, Proposition 9.5 as a family (the case a = b ± 1 of Theorem 9.9 is Lean-checked since v1.15.0 for every even b ≥ 4: `family_unifA`, `family_unifB`; the Fair Traversal conclusions of 9.4, 9.6 are Lean-checked since v1.10.0, of 9.7–9.10 and Theorem 9.9 for b ≤ 10 since v1.11.0: `Check.lean` `prop9_4`, `prop9_6''`, `family_b*`), the sharper form of Theorem 8, Corollary 8′ for abstract groups, the infinite degree-5 statements
 of Theorem 6, Corollary 2.2, and the lattice proof of Theorem 4 (paper proofs in `NOTE.md`). This is not a Left to Solve submission, because the Left to Solve
 statements are the full conjectures.
 
