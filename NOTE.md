@@ -1,7 +1,11 @@
 # Partial results on Gillibert's vertex-transitive graph conjectures: Fair Traversal and Geodesic Deletion for abelian Cayley graphs (partly Lean-checked)
 
-Ming-Chih Kao (Stanford University). Version 1.5.1, 28 November 2026 (v1.0.0 and v1.1.0: 27 November 2026; v1.2.0 to
-v1.5.0: 28 November 2026).
+Ming-Chih Kao (Stanford University). Version 1.5.2, 28 November 2026 (v1.0.0 and v1.1.0: 27 November 2026; v1.2.0 to
+v1.5.1: 28 November 2026).
+
+**New in v1.5.2:** **Proposition 9.5** (preliminary, paper only; proof by Fable, refereed by Astra 6.2): an explicit
+alternating sequence, hence a Hamiltonian path through all spokes and Fair Traversal, for GP((k² + 1)/2, k), k odd ≥ 3
+(m = 5, 13, 25, 41, 61, 85, 113, …), a second infinite family in the open case. Lean files unchanged from v1.5.0.
 
 **New in v1.5.1:** **Proposition 9.4** (preliminary, paper only; construction due to Fable, refereed by Astra 6.2):
 Fair Traversal for the infinite family GP(k² + 1, k), k even ≥ 4, in the open case k² ≡ −1 with m odd. Also
@@ -69,7 +73,7 @@ Status of each result:
 | **Theorem 5′.** GD+ for Cay(Γ, S), Γ any group, S conjugation-closed with \|S\| ≥ 8 | paper only (§6.5) |
 | **Theorem 7** and **Corollary 7′.** Fair Traversal for every connected Cayley graph of a generalized dihedral or generalized dicyclic group | proved here (§7; proof due to Gemini 4 Neon); **Lean-checked in v1.3** for every Dih(A) and for Mathlib's dicyclic groups `QuaternionGroup n` (`FTDih.main_dih_cayley`, `main_dihedralGroup_cayley`, `main_quaternionGroup_cayley`; `Check.lean` §7); Dic(A, z) for every finite abelian A: **Lean-checked in v1.3.1** for the explicit model Γ(A, −1, z) of Theorem 8 (`Check.lean`: `main_339_with_dic_labelling`; §8.8) |
 | **Theorem 8** and **Corollary 8′.** Fair Traversal for index-2 extensions A ∪ Aτ with τaτ⁻¹ = ka (condition (O)); every group of order 2^a·p^b with a cyclic subgroup of index 2 | Theorem 8: **Lean-checked in v1.3.1** (`FTDih.main_pow_cayley`, `ft_pow`; `Check.lean` §8; §8.8) and proved here (§8; refereed by Fable, then by Astra 6.2 and Gemini 4 Neon in the v1.2 release review). Corollary 8′: Lean-checked for the explicit models Γ(ℤ_{2^n}, k, 0) of the semidihedral and modular groups; for abstract groups, paper only. The sharper form of §8.7 (new in v1.3): **preliminary**, paper only |
-| **Theorem 9.** Fair Traversal for the generalized Petersen graphs GP(m, k) with k² ≡ 1 (mod m) (all Cayley ones), with k² ≡ −1 (mod m) and m even, and for GP(10, 2) | case k² ≡ 1 (all Cayley GP graphs): **Lean-checked** (m even in v1.4.0, m odd in v1.5.0; `FTGP.ft_gp_cayley`; `Check.lean` §9; §9.7). Other cases (k² ≡ −1 with m even; GP(10, 2); and Proposition 9.4, GP(k² + 1, k) with k even, new in v1.5.1): **preliminary** (new in v1.3), paper only, with computer checks; one independent referee (Fable) before the release review (§9) |
+| **Theorem 9.** Fair Traversal for the generalized Petersen graphs GP(m, k) with k² ≡ 1 (mod m) (all Cayley ones), with k² ≡ −1 (mod m) and m even, and for GP(10, 2) | case k² ≡ 1 (all Cayley GP graphs): **Lean-checked** (m even in v1.4.0, m odd in v1.5.0; `FTGP.ft_gp_cayley`; `Check.lean` §9; §9.7). Other cases (k² ≡ −1 with m even; GP(10, 2); and Propositions 9.4 and 9.5, GP(k² + 1, k) with k even and GP((k² + 1)/2, k) with k odd, new in v1.5.1 and v1.5.2): **preliminary** (new in v1.3), paper only, with computer checks; one independent referee (Fable) before the release review (§9) |
 
 None of these settles either conjecture. Both remain open.
 
@@ -1432,7 +1436,7 @@ is elementary and does not use §§7–8.
 
 The remaining vertex-transitive case, k² ≡ −1 (mod m) with m odd (m = 5, 13, 17, 25, 29, …; every prime factor of
 m is then ≡ 1 mod 4), is **open** here, except for the nine graphs settled by computer in §9.4 and, since v1.5.1,
-the family GP(k² + 1, k), k even (Proposition 9.4, preliminary).
+the families GP(k² + 1, k), k even, and GP((k² + 1)/2, k), k odd (Propositions 9.4 and 9.5, preliminary).
 
 ### 9.1 Reduction to one number (k² ≡ ±1)
 
@@ -1557,6 +1561,33 @@ for every even k ≤ 200 (`gp_fable_family.out`); refereed by Astra 6.2 (read on
 checker; `reviews/gp-family-astra-6.2.md`): **CORRECT**, no prior result found for this family (Bannai 1978 and Alspach
 1983 give Hamiltonicity only). One referee so far; preliminary.
 
+**Proposition 9.5 (new in v1.5.2; preliminary, paper only).** Let k = 2s + 1 ≥ 3 be odd and m = (k² + 1)/2 =
+s² + (s + 1)² (so m is odd and k² ≡ −1 mod m). Then ℤ_m has an alternating sequence, so GP(m, k) has a Hamiltonian
+path through all m spokes, and by §9.1 **Fair Traversal holds for GP((k² + 1)/2, k), k odd, k ≥ 3** (m = 5, 13, 25,
+41, 61, 85, 113, …; this contains six of the nine computer-settled graphs above, among them the Petersen graph).
+
+*The sequence.* Signs e_0, …, e_{m−2}: R_0 = (+)^k; then for i = 1, …, s − 1, with cur the sign of R_{i−1} and
+a = −cur, the block A_{i−1} = (a, cur) repeated s − i times followed by the run R_i = (a)^(k+1−2i); finally one sign
+opposite to that of R_{s−1}. Put c_0 = 0 and c_{t+1} = c_t + e_t·k (t even), c_t + e_t (t odd). Examples:
+k = 5: +++++ −+ −−−− +; k = 7: +++++++ −+−+ −−−−−− +− ++++ −.
+
+*Proof (sketch; full text in `reviews/gp-family2-fable-proof.md`).* Lift to ℤ² with c = u + kv (k-steps move v, 1-steps
+move u) and rotate: p = u + v, q = v − u, so c = (s + 1)p + sq. After the first step the walk groups into (u, v)-pairs:
+equal-sign pairs move (p, q) by (±2, 0), opposite-sign pairs by (0, ±2). Hence the odd-time points, written
+((p − 1)/2, (q − 1)/2), trace the inward rectangular spiral of [0, s] × [0, s − 1] (run lengths s, s − 1, s, s − 2,
+s − 1, …), and the even-time points, written (p/2, q/2), trace (0, 0) followed by the inward spiral of [1, s] × [0, s];
+the two spirals have s(s + 1) and s² + s + 1 cells, so all m lifted points are distinct (p has the time's parity) and
+satisfy 0 ≤ p ≤ k, 0 ≤ q ≤ k − 1. Two points with equal c differ by Δ in the lattice
+Λ = {Δp ≡ Δq (mod 2), (s + 1)Δp + sΔq ≡ 0 (mod m)}, which has index 2m and the orthogonal basis (k, −1), (1, k) of
+norm k² + 1; the bounds give |Δ|² < 2(k² + 1), so Δ ∈ {0, ±(1, k), ±(k, −1)}; ±(1, k) violates |Δq| ≤ k − 1, and
+±(k, −1) would join the only point with p = 0, the origin, to (k, −1), which has q < 0. So Δ = 0. ∎
+
+*Status.* The sign rule was read off depth-first-search solutions (`code/gp/gp_family2_dfs.py`) by a Claude Code agent;
+the proof is by Fable (Anthropic) in a no-tools brainstorm (`reviews/gp-family2-fable-prompt.md`,
+`reviews/gp-family2-fable-proof.md`); `code/gp/gp_family2.py 401` checks the sequence for every odd k ≤ 401
+(`gp_family2.out`); refereed by Astra 6.2 (read only, by hand and by re-running the checker;
+`reviews/gp-family2-astra-6.2.md`): **CORRECT**, no prior result found. One referee so far; preliminary.
+
 ### 9.5 Computer checks (sanity checks, not part of the proof of Theorem 9; `code/gp/`)
 
 - `python3 gp_band.py 400` builds the band path of §9.2 for every 3 ≤ m < 400 and every 1 ≤ k < m with k² ≡ ±1
@@ -1571,6 +1602,8 @@ checker; `reviews/gp-family-astra-6.2.md`): **CORRECT**, no prior result found f
   (`gp_fable_family.out`).
 - `gp_band.py` was written for the project by a Claude Code agent from Fable's construction; `gp_odd.py` was written
   for v1.3; `gp_fable_family.py` for v1.5.1.
+- `python3 gp_family2.py 401` checks the alternating sequence of Proposition 9.5 for every odd 3 ≤ k ≤ 401
+  (`gp_family2.out`); `gp_family2_dfs.py` is the depth-first search whose solutions suggested the rule (v1.5.2).
 
 ### 9.6 Credits and remarks
 

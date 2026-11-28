@@ -2,7 +2,15 @@
 
 Zenodo concept DOI (all versions): [10.5281/zenodo.24605477](https://doi.org/10.5281/zenodo.24605477).
 
-## v1.5.1 (28 November 2026)
+## v1.5.2 (28 November 2026)
+
+- **Proposition 9.5 (new; preliminary, paper only):** Fair Traversal for GP((k² + 1)/2, k), k odd ≥ 3 (`NOTE.md` §9.4),
+  a second infinite family in the open case k² ≡ −1, m odd, by an explicit alternating sequence. Rule read off our DFS
+  (`code/gp/gp_family2_dfs.py`); proof by Fable (`reviews/gp-family2-fable-*.md`); `code/gp/gp_family2.py` (+ `.out`)
+  checks all odd k ≤ 401; refereed by Astra 6.2 (`reviews/gp-family2-astra-6.2.md`, CORRECT).
+- **Lean unchanged from v1.5.0; BUILD-LOG.txt is the v1.5.0 build.** isNewVersionOf v1.5.1 (10.5281/zenodo.24619860).
+
+## v1.5.1 (28 November 2026), doi:10.5281/zenodo.24619860
 
 - **Proposition 9.4 (new; preliminary, paper only):** Fair Traversal for GP(k² + 1, k), k even ≥ 4 (`NOTE.md` §9.4),
   an infinite family in the open case k² ≡ −1, m odd. Construction and proof by Fable (brainstorm,
