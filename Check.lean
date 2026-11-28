@@ -5,20 +5,21 @@ import GDAbelian
 import FTDihedral
 import FTPower
 import FTGP
+import FTGPNeg
 
 /-!
 # Independent check: Fair Traversal and Geodesic Deletion for Cayley graphs of finite abelian groups, and the
   product theorems
 
 This file restates, without using any definition from `FTAbelian.lean`, `GDProduct.lean`,
-`FTProduct.lean`, `GDAbelian.lean`, `FTDihedral.lean`, `FTPower.lean` or `FTGP.lean`, what the proofs establish (three
+`FTProduct.lean`, `GDAbelian.lean`, `FTDihedral.lean`, `FTPower.lean`, `FTGP.lean` or `FTGPNeg.lean`, what the proofs establish (three
 exceptions: the hypercube example in section 4 uses `GDProduct.hammingGraph`, `main_339_with_dih_labelling` in
 section 7 uses the group `FTDih.Dih A`, and section 8 uses the group `FTDih.Pw A k z`; these definitions are
 displayed there), and prints the axioms of every main theorem.
 Sections 1–3: Theorem 1 against statement #339. Section 4: Theorem 2 against statement #334.
 Section 5: Theorem 3 against statement #339. Section 6 (new in v1.2): Theorems 5 and 6 against statement #334.
 Section 7 (new in v1.3): Theorem 7 against statement #339. Section 8 (new in v1.3.1): Theorem 8 against
-statement #339. Section 9 (new in v1.4.0; extended in v1.5.0): Theorem 9 for k² ≡ 1 (mod m), against statement #339.
+statement #339. Section 9 (new in v1.4.0; extended in v1.5.0 and v1.6.0): Theorem 9 for k² ≡ 1 (mod m) and for k² ≡ −1 with m even, against statement #339.
 
 **The conjecture** (Luc Gillibert and GPT 6 Astra, "The Fair Traversal Conjecture", note dated
 17 November 2026, https://github.com/Gillibert/ConjecturesGillibert/blob/main/fair_traversal_conjecture.tex):
@@ -535,7 +536,8 @@ example : (⟨1, false⟩ : FTDih.Pw (ZMod 16) 7 0) ^ 16 = 1 ∧
 (`(x, false)` = outer vertex O_x, `(x, true)` = inner vertex I_x): outer rim O_x O_{x+1}, inner rim I_x I_{x+k},
 spokes O_x I_x. `gpGraph_eq` identifies it with `FTGP.gp` (FTGP.lean). Lean-checked: every m ≥ 3 with
 m ∣ k² − 1 (`theorem9_even`, `theorem9_odd`, `theorem9_cayley`), i.e. every Cayley generalized Petersen graph.
-NOT Lean-checked (paper only, NOTE.md §9): k² ≡ −1 with m even (m ≡ 2 mod 4), and GP(10, 2). The case k² ≡ −1
+k² ≡ −1 with m even (m ≡ 2 mod 4) is Lean-checked since v1.6.0 (`theorem9_neg_even`; not a Cayley graph).
+NOT Lean-checked (paper only, NOTE.md §9): GP(10, 2), and Propositions 9.4 and 9.5. The case k² ≡ −1
 with m odd is open. -/
 
 /-- GP(m, k) from scratch. -/
@@ -613,7 +615,7 @@ theorem gp_8_3_isVertexTransitive : IsVertexTransitive (gpGraph 8 3) :=
   gpGraph_isVertexTransitive 8 3 (by norm_num) (by norm_num)
 
 /-- Non-vacuity of the odd case (new in v1.5.0): the pentagonal prism GP(5, 1) (k ≡ 1, Lemma 8.A (a)) and
-GP(15, 4) (k ≢ ±1: d = gcd(5, 15) = 5, one square band and one hexagon band; Γ ≅ ℤ_3 × D_5, outside Theorem 8). -/
+GP(15, 4) (k ≢ ±1: d = gcd(5, 15) = 5, one square band and one hexagon band; Γ ≅ ℤ_3 × Dih(ℤ_5), outside Theorem 8). -/
 theorem gp_5_1_fair : FairFamily (gpGraph 5 1) := theorem9_odd 5 1 (by norm_num) (by decide) (by norm_num)
 
 theorem gp_15_4_fair : FairFamily (gpGraph 15 4) :=
@@ -621,6 +623,48 @@ theorem gp_15_4_fair : FairFamily (gpGraph 15 4) :=
 
 theorem gp_15_4_isVertexTransitive : IsVertexTransitive (gpGraph 15 4) :=
   gpGraph_isVertexTransitive 15 4 (by norm_num) (by norm_num)
+
+/-- **Theorem 9, case k² ≡ −1 (mod m), m even** (new in v1.6.0; not a Cayley graph), in the form of #339's
+conclusion. -/
+theorem theorem9_neg_even (m : ℕ) [NeZero m] (k : ℤ) (hm : 3 ≤ m) (he : Even m) (hk : (m : ℤ) ∣ k * k + 1) :
+    FairFamily (gpGraph m k) := by
+  rw [gpGraph_eq]; exact FTGPN.ft_gp_neg_even m k hm he hk
+
+/-- `FTGPN.ft_gp_neg_even` has exactly this type (checked by the elaborator). -/
+example : ∀ (m : ℕ) [NeZero m] (k : ℤ), 3 ≤ m → Even m → (m : ℤ) ∣ k * k + 1 →
+    ∃ (r k' : ℕ), 0 < r ∧ 0 < k' ∧
+      ∃ (a b : Fin r → ZMod m × Bool) (P : ∀ i, (FTGP.gp m k).Walk (a i) (b i)),
+        (∀ i, (P i).IsHamiltonian) ∧
+        ∀ e ∈ (FTGP.gp m k).edgeSet, (Finset.univ.filter fun i => e ∈ (P i).edges).card = k' :=
+  @FTGPN.ft_gp_neg_even
+
+/-- These graphs are in #339's class: for k² ≡ −1, the maps `(x, s) ↦ (c x + t, s xor p)` are automorphisms
+(`FTGPN.aut`) acting transitively. -/
+theorem gpGraph_isVertexTransitive_neg (m : ℕ) [NeZero m] (k : ℤ) (hm : 3 ≤ m) (hk : (m : ℤ) ∣ k * k + 1) :
+    IsVertexTransitive (gpGraph m k) := by
+  have hkk : (k : ZMod m) * k = -1 := by
+    have h := (ZMod.intCast_zmod_eq_zero_iff_dvd (k * k + 1) m).2 hk
+    push_cast at h; linear_combination h
+  rw [gpGraph_eq]
+  intro u v
+  refine ⟨FTGPN.aut hkk hm (v.1 - FTGPN.cf m k (xor u.2 v.2) false * u.1, xor u.2 v.2, false), ?_⟩
+  rw [FTGPN.aut_apply]
+  obtain ⟨x, s⟩ := u
+  obtain ⟨y, s'⟩ := v
+  simp only [FTGPN.act, Prod.mk.injEq]
+  constructor
+  · ring
+  · cases s <;> cases s' <;> rfl
+
+/-- Non-vacuity of the case k² ≡ −1, m even (new in v1.6.0): GP(10, 3) and GP(26, 5). -/
+theorem gp_10_3_fair : FairFamily (gpGraph 10 3) :=
+  theorem9_neg_even 10 3 (by norm_num) (by decide) (by norm_num)
+
+theorem gp_26_5_fair : FairFamily (gpGraph 26 5) :=
+  theorem9_neg_even 26 5 (by norm_num) (by decide) (by norm_num)
+
+theorem gp_10_3_isVertexTransitive : IsVertexTransitive (gpGraph 10 3) :=
+  gpGraph_isVertexTransitive_neg 10 3 (by norm_num) (by norm_num)
 
 end FTCheck
 
@@ -689,3 +733,9 @@ end FTCheck
 #print axioms FTCheck.gp_15_4_isVertexTransitive
 #print axioms FTGP.ft_gp_odd
 #print axioms FTGP.ft_gp_cayley
+#print axioms FTCheck.theorem9_neg_even
+#print axioms FTCheck.gpGraph_isVertexTransitive_neg
+#print axioms FTCheck.gp_10_3_fair
+#print axioms FTCheck.gp_26_5_fair
+#print axioms FTCheck.gp_10_3_isVertexTransitive
+#print axioms FTGPN.ft_gp_neg_even

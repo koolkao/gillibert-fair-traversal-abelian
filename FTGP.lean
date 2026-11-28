@@ -556,9 +556,10 @@ end FTGP
 /-!
 ## m odd, k² ≡ 1 (mod m): the band path of NOTE.md §9.2 (new in v1.5.0)
 
-With `a = 1 + k`, `d = 2B + 3` (odd, ≥ 3), `m = d p`, `a = d e`, `gcd(e, p) = 1`, `p` odd, write
-`EO r n = O_{r − n a}` and `EI r n = I_{r − n a}`. Rows `r ∈ [0, d)` and `n mod p` determine a vertex
-(`keyO`, `keyI`). The word `fullW B` (B square bands on rows {2b, 2b+1}, then one hexagon band on the
+Throughout this section k² ≡ 1 (mod m) (the section's `Fact`). With `a = 1 + k`, `d = 2B + 3` (odd, ≥ 3),
+`m = d p`, `a = d e`, `gcd(e, p) = 1`, `p` odd, write `EO r n = O_{r − n a}` and `EI r n = I_{r − n a}`. Rows
+`r ∈ [0, d)` and `n mod p` determine a vertex (`key_core`; used through `neO`, `neI`). The word `fullW m k p B`
+(B square bands on rows {2b, 2b+1}, then one hexagon band on the
 last three rows) is a Hamiltonian word from `1 = O_0` with `2p(B + 1)` spokes, and
 `3 · 2p(B + 1) ≥ 2m − 1`. With `ft_gp_of_word` this gives the #339 conclusion.
 -/
@@ -981,8 +982,8 @@ lemma fullW_S (p : ℕ) : ∀ B, ∀ x ∈ fullW m k p B, x ∈ Sg m k
 
 variable (m k)
 
-/-- **Band case.** `m = (2B + 3) p`, `1 + k = (2B + 3) e`, `gcd(e, p) = 1`, `p` odd: GP(m, k) satisfies the
-#339 conclusion. -/
+/-- **Band case.** Under the standing hypothesis k² ≡ 1 (mod m) (the section's `Fact`), and `m = (2B + 3) p`,
+`1 + k = (2B + 3) e`, `gcd(e, p) = 1`, `p` odd: GP(m, k) satisfies the #339 conclusion. -/
 theorem ft_gp_band (hm3 : 3 ≤ m) (B p : ℕ) (e : ℤ) (hm : (m : ℤ) = (2 * B + 3 : ℕ) * p)
     (he : 1 + k = (2 * B + 3 : ℕ) * e) (hcop : IsCoprime e (p : ℤ)) (hpo : Odd p) :
     ∃ (r k' : ℕ), 0 < r ∧ 0 < k' ∧

@@ -2,7 +2,21 @@
 
 Zenodo concept DOI (all versions): [10.5281/zenodo.24605477](https://doi.org/10.5281/zenodo.24605477).
 
-## v1.5.2 (28 November 2026)
+## v1.6.0 (28 November 2026)
+
+- **Theorem 9 is Lean-checked for k² ≡ −1 (mod m), m even** (`FTGPNeg.lean`, new, 879 lines, imports `FTGP.lean`):
+  `FTGPN.ft_gp_neg_even`. Not a Cayley graph: the proof symmetrises over the 4m automorphisms
+  (x, s) ↦ ((−1)^n k^p x + t, s xor p) (`aut`), counts orbits on edge kinds (`sum_E`, `weight`, `orbit_path`), and
+  balances the band path (m spokes) against the low path (1 spoke) with multiplicities 4p′ and 2p′ + 3 (`assemble2`).
+  Axioms: `propext`, `Classical.choice`, `Quot.sound`. Theorem 9 is now Lean-checked except for GP(10, 2).
+- `Check.lean` §9: `theorem9_neg_even`, an elaborator check, `gpGraph_isVertexTransitive_neg`, non-vacuity on
+  GP(10, 3) and GP(26, 5) (and vertex-transitivity of GP(10, 3)).
+- Deferred from v1.5.1: `FTGP.lean` docstrings (the standing hypothesis k² ≡ 1 of `ft_gp_band`; `key_core`, `neO`,
+  `neI`, `fullW m k p B`); `Check.lean` Dih(ℤ_5).
+- `NOTE.md` §9.7, status table, §9, §11; README, CITATION.cff, .zenodo.json (isNewVersionOf v1.5.2,
+  10.5281/zenodo.24620057); lakefile.toml; BUILD-LOG.txt.
+
+## v1.5.2 (28 November 2026), doi:10.5281/zenodo.24620057
 
 - **Proposition 9.5 (new; preliminary, paper only):** Fair Traversal for GP((k² + 1)/2, k), k odd ≥ 3 (`NOTE.md` §9.4),
   a second infinite family in the open case k² ≡ −1, m odd, by an explicit alternating sequence. Rule read off our DFS
