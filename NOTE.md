@@ -1,7 +1,11 @@
 # Partial results on Gillibert's vertex-transitive graph conjectures: Fair Traversal and Geodesic Deletion for abelian Cayley graphs (partly Lean-checked)
 
-Ming-Chih Kao (Stanford University). Version 1.6.0, 28 November 2026 (v1.0.0 and v1.1.0: 27 November 2026; v1.2.0 to
-v1.5.2: 28 November 2026).
+Ming-Chih Kao (Stanford University). Version 1.6.1, 28 November 2026 (v1.0.0 and v1.1.0: 27 November 2026; v1.2.0 to
+v1.6.0: 28 November 2026).
+
+**New in v1.6.1:** documentation corrections from the Astra 6.2 and Gemini 4 Neon reviews of v1.6.0 (`REVIEW-RESPONSES.md`
+round 13). No theorem changed; Lean files unchanged from v1.6.0 (three docstring corrections are deferred to the next
+Lean release).
 
 **New in v1.6.0:** Theorem 9 is now **Lean-checked also for k² ≡ −1 (mod m) with m even** (`FTGPNeg.lean`,
 `FTGPN.ft_gp_neg_even`; `Check.lean` §9: `theorem9_neg_even`, `gpGraph_isVertexTransitive_neg`; §9.7). These graphs are
@@ -79,7 +83,7 @@ Status of each result:
 | **Theorem 5′.** GD+ for Cay(Γ, S), Γ any group, S conjugation-closed with \|S\| ≥ 8 | paper only (§6.5) |
 | **Theorem 7** and **Corollary 7′.** Fair Traversal for every connected Cayley graph of a generalized dihedral or generalized dicyclic group | proved here (§7; proof due to Gemini 4 Neon); **Lean-checked in v1.3** for every Dih(A) and for Mathlib's dicyclic groups `QuaternionGroup n` (`FTDih.main_dih_cayley`, `main_dihedralGroup_cayley`, `main_quaternionGroup_cayley`; `Check.lean` §7); Dic(A, z) for every finite abelian A: **Lean-checked in v1.3.1** for the explicit model Γ(A, −1, z) of Theorem 8 (`Check.lean`: `main_339_with_dic_labelling`; §8.8) |
 | **Theorem 8** and **Corollary 8′.** Fair Traversal for index-2 extensions A ∪ Aτ with τaτ⁻¹ = ka (condition (O)); every group of order 2^a·p^b with a cyclic subgroup of index 2 | Theorem 8: **Lean-checked in v1.3.1** (`FTDih.main_pow_cayley`, `ft_pow`; `Check.lean` §8; §8.8) and proved here (§8; refereed by Fable, then by Astra 6.2 and Gemini 4 Neon in the v1.2 release review). Corollary 8′: Lean-checked for the explicit models Γ(ℤ_{2^n}, k, 0) of the semidihedral and modular groups; for abstract groups, paper only. The sharper form of §8.7 (new in v1.3): **preliminary**, paper only |
-| **Theorem 9.** Fair Traversal for the generalized Petersen graphs GP(m, k) with k² ≡ 1 (mod m) (all Cayley ones), with k² ≡ −1 (mod m) and m even, and for GP(10, 2) | case k² ≡ 1 (all Cayley GP graphs): **Lean-checked** (m even in v1.4.0, m odd in v1.5.0; `FTGP.ft_gp_cayley`); case k² ≡ −1 with m even: **Lean-checked in v1.6.0** (`FTGPN.ft_gp_neg_even`); `Check.lean` §9; §9.7. Other cases (GP(10, 2); and Propositions 9.4 and 9.5, GP(k² + 1, k) with k even and GP((k² + 1)/2, k) with k odd, new in v1.5.1 and v1.5.2): **preliminary** (new in v1.3), paper only, with computer checks; one independent referee (Fable) before the release review (§9) |
+| **Theorem 9.** Fair Traversal for the generalized Petersen graphs GP(m, k) with k² ≡ 1 (mod m) (all Cayley ones), with k² ≡ −1 (mod m) and m even, and for GP(10, 2) | case k² ≡ 1 (all Cayley GP graphs): **Lean-checked** (m even in v1.4.0, m odd in v1.5.0; `FTGP.ft_gp_cayley`); case k² ≡ −1 with m even: **Lean-checked in v1.6.0** (`FTGPN.ft_gp_neg_even`); `Check.lean` §9; §9.7. GP(10, 2): **preliminary** (new in v1.3), paper only (edge-transitivity); one independent referee (Fable) before the v1.4.0 release reviews (§9). Propositions 9.4 and 9.5 (GP(k² + 1, k), k even, and GP((k² + 1)/2, k), k odd, in the open case; new in v1.5.1 and v1.5.2): **preliminary**, paper only, with computer checks; one referee each (Astra 6.2) (§9.4) |
 
 None of these settles either conjecture. Both remain open.
 
@@ -1414,7 +1418,7 @@ only the explicit models are). The Lean proof was written by a Claude Code agent
 4,894-line file containing verbatim copies of `FTAbelian.lean` and of the Theorem 7 modules, which are replaced here
 by an import.
 
-## 9. Theorem 9 (partly preliminary): Fair Traversal for generalized Petersen graphs (new in v1.3; k² ≡ 1 Lean-checked: m even in v1.4.0, m odd in v1.5.0)
+## 9. Theorem 9: Fair Traversal for generalized Petersen graphs (new in v1.3; Lean-checked except GP(10, 2): k² ≡ 1 in v1.4.0/v1.5.0, k² ≡ −1 with m even in v1.6.0)
 
 **Status, stated plainly.** Paper proof (Claude Code agents) with computer checks. Before its first release (v1.3)
 one independent referee, Fable (Anthropic), in a fresh context and by hand, found Theorem 9 as stated **correct**, with
@@ -1621,7 +1625,7 @@ the proof is by Fable (Anthropic) in a no-tools brainstorm (`reviews/gp-family2-
   of spokes. We found no earlier statement of Theorem 9 (recency check: Left to Solve, GitHub, Zenodo, 28 November
   2026); no separate literature search was made.
 
-### 9.7 The Lean formalisation of Theorem 9 for k² ≡ 1 (m even: v1.4.0; m odd: v1.5.0)
+### 9.7 The Lean formalisation of Theorem 9 (k² ≡ 1: m even v1.4.0, m odd v1.5.0; k² ≡ −1, m even: v1.6.0)
 
 `FTGP.lean` (1,087 lines; it imports `FTPower.lean`) defines GP(m, k) as `gp m k : SimpleGraph (ZMod m × Bool)`
 (`(x, false)` = O_x, `(x, true)` = I_x; generated by O_x → O_{x+1}, I_x → I_{x+k}, O_x → I_x) and proves
@@ -1644,7 +1648,7 @@ The conclusion is #339's, word for word (with k' for the multiplicity). Route:
   fair multiset;
 - the all-spoke word: for m even, the second branch of Lemma 8.A (`FTDih.lemmaA`, an alternating sequence c_0, …, c_{m−1} of ℤ_m with
   steps ±k and ±1) gives the Hamiltonian path O_{c_0} I_{c_0} I_{c_1} O_{c_1} O_{c_2} … with m spokes (as in §9.4).
-  The band paths of §9.2 are not used for m even.
+  The band paths of §9.2 are not used for m even with k² ≡ 1.
 - m odd (v1.5.0, `ft_gp_odd`): let d = gcd(1 + k, m) (odd). If d = 1 then m ∣ k − 1, and the first branch of
   Lemma 8.A (k ≡ 1) gives the all-spoke path (`ft_gp_of_alt`). Otherwise d ≥ 3, d = 2B + 3, m = dp, 1 + k = de with
   gcd(e, p) = 1 and p odd, and `ft_gp_band` builds the band word of §9.2: B square bands on rows {2b, 2b + 1}, each
@@ -1679,7 +1683,7 @@ for a kind c ∈ {outer rim, inner rim, spoke}; `map_E` computes the image kind,
 f, e the number of g ∈ H with g·f = e is 2 if both are rim edges, 4 if both are spokes, and 0 otherwise (this is the
 orbit counting of §9.1, with |H| = 4m, 2m rim edges, m spokes). `orbit_path` sums this over the edges of a path, and
 `assemble2` turns two Hamiltonian paths with spoke counts s₁, s₂, rim counts r₁, r₂ and multiplicities A, B satisfying
-2(A r₁ + B r₂) = 4(A s₁ + B s₂) into a fair family (these parts use only k² ≡ −1). For m = 2p even, 1 + k = 2e with
+2(A r₁ + B r₂) = 4(A s₁ + B s₂) > 0 into a fair family (these parts use only k² ≡ −1). For m = 2p even, 1 + k = 2e with
 gcd(e, p) = 1, the paths are the square band of §9.2 on rows {0, 1} (`bandL`; m spokes, m − 1 rim edges) and the low
 path O_0 … O_{m−1} I_{m−1} I_{m−1+k} … (1 spoke, 2m − 2 rim edges), with A = 4p′, B = 2p′ + 3 (m = 2p′ + 2).
 `Check.lean` §9 restates it as `theorem9_neg_even : FairFamily (gpGraph m k)`, proves vertex-transitivity
@@ -1838,7 +1842,7 @@ Theorem 4 we read the relevant parts of the Bermond–Comellas–Hsu survey (§3
 | Theorem 7 | **new as far as we searched**. Hamiltonian paths in these Cayley graphs are known (Witte 1982, Theorem 5.1; read in full for v1.4.0). The even-valency case on Dih(ℤ_p), of order 2p, follows from the Hamilton decompositions of Zhou, Xu, Cui, Feng and Ding (2020). Lemma 7.1 is the classical coset construction (Witte–Gallian 1984†). The two families, the λ-blend and Lemmas 7.3–7.4 were found nowhere. |
 | Corollary 7′ | as an FT statement **new as far as we searched**; the reduction to Dih(A) is **known in substance** (implicit in Godsil 1981† and Morris–Spiga–Verret 2015, Lemma 3.2). |
 | Theorem 8 (Lean-checked in v1.3.1; sharper form preliminary) | recency check only (no prior Fair Traversal result for these groups on Left to Solve, Zenodo, GitHub, ProofAtlas or arXiv as of 27 November 2026); Hamiltonian paths are again covered by Witte (1982). The sharper form (§8.7, v1.3) is a reading of the same proof. |
-| Theorem 9 (v1.3; k² ≡ 1 Lean-checked in v1.4.0/v1.5.0, the rest preliminary) | recency check only (Left to Solve PRs, GitHub, Zenodo, 28 November 2026: no Fair Traversal result for generalized Petersen graphs). The vertex-transitive and Cayley classifications are Frucht–Graver–Watkins (1971) and Nedela–Škoviera (1995); Hamiltonicity is Alspach (1983)†. The reduction to a spoke count (§9.1) and the band paths with their spoke counts (§9.2) were found nowhere. |
+| Theorem 9 (v1.3; Lean-checked except GP(10, 2): k² ≡ 1 in v1.4.0/v1.5.0, k² ≡ −1 with m even in v1.6.0) | recency check only (Left to Solve PRs, GitHub, Zenodo, 28 November 2026: no Fair Traversal result for generalized Petersen graphs). The vertex-transitive and Cayley classifications are Frucht–Graver–Watkins (1971) and Nedela–Škoviera (1995); Hamiltonicity is Alspach (1983)†. The reduction to a spoke count (§9.1) and the band paths with their spoke counts (§9.2) were found nowhere. |
 
 **Concurrent work on Left to Solve (27 November 2026).** Two pull requests to the Left to Solve repository
 (GuillaumeBAUD-coder/open-math-agents) address Geodesic Deletion as reduction steps of #334:

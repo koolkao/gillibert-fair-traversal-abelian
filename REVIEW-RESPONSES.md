@@ -328,3 +328,20 @@ equal to §9.2's construction, `key_core` correct, and hygiene and build ok. No 
 | A8 | §9.4 claimed exhaustive non-existence of alternating sequences for four pairs, but the released `gp_odd.py` does not distinguish exhaustion from timeout and omits (53, 23). | **Fixed:** described as development searches outside the package, not claimed as checked; nothing depends on them. |
 | G10 | `ft_gp_even` duplicates `ft_gp_of_alt`; a mid-file `#print axioms` block; D_5 vs D_8 notation. | **Answered / fixed:** the duplication stays (v1.4.0 code unchanged for stability); D_5 → Dih(ℤ_5) in NOTE.md now, in `Check.lean` with the next Lean release. |
 | A7 | No version-specific v1.5.0 DOI in the tag. | **Answered:** minted after tagging (10.5281/zenodo.24619136), now listed. |
+
+## Round 13: Astra 6.2 and Gemini 4 Neon reviews of v1.6.0 (after its publication) → v1.6.1
+
+Reviewers, separately and read only: Astra 6.2 (on a clone; `reviews/prepub-v1.6.0-astra-6.2.md`) and Gemini 4 Neon
+(no tools, delta and FTGPNeg.lean inline; `reviews/prepub-v1.6.0-gemini-4-neon.md`). Prompt:
+`reviews/prepub-v1.6.0-review-prompt.md`. **Verdicts: both "OK after fixes (v1.6.1)".** Both found `ft_gp_neg_even` and
+`theorem9_neg_even` faithful to #339, the automorphisms and orbit counts (2 / 4 / 0) correct, the band and low paths
+and the multiplicities A = 4p′, B = 2p′ + 3 balancing, the gcd argument right, hygiene and the nine-module build ok.
+No blocker.
+
+| # | Finding | Response |
+|---|---|---|
+| A1, G8 | README results-table row for Theorem 9 still called k² ≡ −1, m even paper only in its first cell; NOTE §12 row "the rest preliminary"; FTGP.lean module docstring. | **Fixed** in README and NOTE; the `FTGP.lean` docstring is **deferred** to the next Lean release (Lean files unchanged in v1.6.1). |
+| A2, G6 | §9.7 and the FTGPNeg overview omit "> 0" in the balance condition of `assemble2` (A = B = 0 would satisfy the equality). | **Fixed** in NOTE §9.7; the FTGPNeg overview docstring is **deferred**. The Lean lemma has the hypothesis `hpos`. |
+| A7, G10 | NOTE §9 / §9.7 headings and the `Check.lean` §9 heading name only k² ≡ 1; "band paths not used for m even" needs "with k² ≡ 1"; NOTE status row credits Props 9.4, 9.5 to the v1.3 Fable referee; README "form" → "generate"; FTGPNeg missing from the README module and license lists. | **Fixed** (docs); the `Check.lean` heading is **deferred**. |
+| G9 | No README bullet for `FTGPNeg.lean`. | **Fixed.** |
+| G12 | The v1.5.0 paragraph of CITATION.cff/.zenodo.json reads as current; Check.lean "open" → "open in general". | **Fixed** (dated); the Check.lean wording is **deferred**. |

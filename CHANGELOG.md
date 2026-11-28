@@ -2,7 +2,20 @@
 
 Zenodo concept DOI (all versions): [10.5281/zenodo.24605477](https://doi.org/10.5281/zenodo.24605477).
 
-## v1.6.0 (28 November 2026)
+## v1.6.1 (28 November 2026)
+
+Documentation corrections from the Astra 6.2 and Gemini 4 Neon reviews of v1.6.0 (`reviews/prepub-v1.6.0-astra-6.2.md`,
+`reviews/prepub-v1.6.0-gemini-4-neon.md`; `REVIEW-RESPONSES.md` round 13). No theorem changed. **Lean unchanged from
+v1.6.0; BUILD-LOG.txt is the v1.6.0 build.**
+- README: the Theorem 9 row of the results table (no longer lists k² ≡ −1, m even as paper only); an `FTGPNeg.lean`
+  entry in the Lean-files list and the license list; "generate" for the group of §9.1.
+- NOTE: §9 and §9.7 headings, the status-table row (Propositions 9.4, 9.5 credited to their own referee, Astra 6.2),
+  "> 0" in the balance condition of `assemble2`, §12 row; CITATION.cff and .zenodo.json: the v1.5.0 paragraph dated;
+  isNewVersionOf v1.6.0 (10.5281/zenodo.24620987).
+- Deferred to the next Lean release: the `FTGP.lean` module docstring (still lists k² ≡ −1, m even as not covered), the
+  positivity condition in the `FTGPNeg.lean` overview, the `Check.lean` §9 heading ("open in general").
+
+## v1.6.0 (28 November 2026), doi:10.5281/zenodo.24620987
 
 - **Theorem 9 is Lean-checked for k² ≡ −1 (mod m), m even** (`FTGPNeg.lean`, new, 879 lines, imports `FTGP.lean`):
   `FTGPN.ft_gp_neg_even`. Not a Cayley graph: the proof symmetrises over the 4m automorphisms
