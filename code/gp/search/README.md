@@ -13,3 +13,7 @@ v1.8.3: the 16 pairs left uncertified in v1.8.0–v1.8.2 were found by the two-r
 m = a² + b², k = −a/b; `sweep1.sh m k a b` tries odd T and calls `emit.py`, which rebuilds the path (same rules as `ftpath.py`), checks it and
 writes the certificate). `fixed.c` tests one given crossing set. The C code only proposes configurations; every
 certificate is rebuilt and checked in Python and again by `../verify_certs.py`.
+
+v1.8.5: `ocaml/` holds the OCaml searches (`ocamlopt -O3 -o x x.ml`): `shiftsearch.ml` (row split in two, one piece
+shifted), `extrasearch.ml`, `rectsearch.ml`, `stairsearch.ml` (row 0 plus one small patch at every cell), `twopatch.ml`
+(two patches). They found the Proposition 9.8 patches; `../gp_family5.py` checks the resulting rules independently.

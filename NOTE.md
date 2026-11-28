@@ -1,7 +1,12 @@
 # Partial results on Gillibert's vertex-transitive graph conjectures: Fair Traversal and Geodesic Deletion for abelian Cayley graphs (partly Lean-checked)
 
-Ming-Chih Kao (Stanford University). Version 1.8.4, 28 November 2026 (v1.0.0 and v1.1.0: 27 November 2026; v1.2.0 to
-v1.8.3: 28 November 2026).
+Ming-Chih Kao (Stanford University). Version 1.8.5, 28 November 2026 (v1.0.0 and v1.1.0: 27 November 2026; v1.2.0 to
+v1.8.4: 28 November 2026).
+
+**New in v1.8.5:** **Proposition 9.8** (preliminary, paper only; proofs by Fable, each of four classes refereed by
+Astra 6.2): Fair Traversal for GP(a² + 36, −a/6), a odd, 3 ∤ a (m = 61, 85, 157, 205, …), the case b = 6, a fifth
+infinite family in the open case; row 0 of crossing cells plus, for a ≡ ±1 (mod 12), a domino or 2 × 2 patch. Lean
+files unchanged from v1.8.0.
 
 **New in v1.8.4:** **Proposition 9.7** (preliminary, paper only; proofs by Fable, each case refereed by Astra 6.2):
 Fair Traversal for GP(a² + 16, −a/4), a odd ≥ 5 (m = 41, 65, 97, 137, …), the case b = 4 of m = a² + b², a fourth
@@ -1485,8 +1490,8 @@ is elementary and does not use §§7–8.
 - for GP(10, 2) (the dodecahedron).
 
 The remaining vertex-transitive case, k² ≡ −1 (mod m) with m odd (m = 5, 13, 17, 25, 29, …; every prime factor of
-m is then ≡ 1 mod 4), is **open** here in general. Settled: the families GP(k² + 1, k), k even, GP((k² + 1)/2, k), k odd, GP(a² + 4, −a/2), a odd, and GP(a² + 16, −a/4), a odd (Propositions
-9.4–9.7, preliminary, paper only), and, by explicit certificates (§9.4; 47 graphs in v1.8.0, all 63 since v1.8.3), every graph with m < 400,
+m is then ≡ 1 mod 4), is **open** here in general. Settled: the families GP(k² + 1, k), k even, GP((k² + 1)/2, k), k odd, GP(a² + 4, −a/2), GP(a² + 16, −a/4) and GP(a² + 36, −a/6) (a odd; 3 ∤ a in the last) (Propositions
+9.4–9.8, preliminary, paper only), and, by explicit certificates (§9.4; 47 graphs in v1.8.0, all 63 since v1.8.3), every graph with m < 400,
 the 24 with m < 150 Lean-checked.
 
 ### 9.1 Reduction to one number (k² ≡ ±1)
@@ -1698,6 +1703,36 @@ needs a ≥ 13, so a = 5 (m = 41) is covered only by the checker (and by Proposi
 its §4 "everything else" means the turn cells other than p, q (errata to `gp-family4-fable-proof-B.md`). The written
 proofs need a ≥ 11 in (A) (a = 3 is Proposition 9.5), a ≥ 7 in (C) and a ≥ 9 in (D). No prior result found (Astra's
 search: Alspach 1983 gives Hamiltonicity only). One referee per case; preliminary.
+
+**Proposition 9.8 (new in v1.8.5; preliminary, paper only).** Let a ≥ 5 be odd with 3 ∤ a, m = a² + 36 and
+k ≡ −a/6 (mod m) (so k² ≡ −1; the case b = 6 of m = a² + b²). Then GP(m, k) has a Hamiltonian path with at least
+m − a − 4 ≥ (2m − 1)/3 spokes, so by §9.1 **Fair Traversal holds for GP(a² + 36, k)** (m = 61, 85, 157, 205, 325, …).
+(For a = 5, 7 this is also Proposition 9.5, (a, b) = (5, 6), (7, 6).)
+
+*Construction* (the crossing-set scheme of Proposition 9.7, now with a small "patch" of extra crossing cells). Write
+x(i, j) = i + jk (mod m) (torus coordinates: rim horizontal, inner cycle vertical) and R₀ = {m − a, …, m − 1} (row 0).
+- a ≡ 5 (mod 12): R = R₀, ends (p, q) = (x(−2, 4), x(1, 4)); m − a spokes.
+- a ≡ 7 (mod 12): R = R₀, ends (x(1, 0), x(−2, −1)); m − a spokes.
+- a ≡ 11 (mod 12): R = R₀ ∪ {x(0, 0), x(0, 1)} (a vertical domino), ends (x(−2, −1), x(−2, 3)); m − a − 2 spokes.
+- a ≡ 1 (mod 12): R = R₀ ∪ {x(−1, 7), x(0, 7), x(−1, 8), x(0, 8)} (a 2 × 2 square), ends (x(−2, 4), x(−1, 2));
+  m − a − 4 spokes.
+(3(m − a − 4) − (2m − 1) = a² − 3a + 25 > 0.) Without the patch the one-run scheme has no valid ends for a ≡ ±1
+(mod 12): some σ-bands then have even translation and close into 4-cycles; the patch flips their phase.
+
+*Proof (sketch; full texts in `reviews/gp-family5-fable-proof-{5,7,11,1}.md`).* As for Proposition 9.7, with a − 6 short
+columns (height a) and 6 tall columns (height a + 6) above row 0, the rim dropping six rows at each wrap, strips of two
+rows with a zigzag lemma linked into strands, and an explicit walk from O_p through the remaining rows (and the patch)
+that covers every turn cell before stopping at O_q. ∎
+
+*Status.* Rules found by our searches (OCaml searches over "row + patch" sets, `code/gp/search/ocaml/`); `code/gp/gp_family5.py
+5 401` checks all four cases for every admissible a ≤ 401 (`gp_family5.out`); proofs by Fable (no tools, one session per
+class, with the refereed (A) proof of Proposition 9.7 as template; prompts `reviews/gp-family5-fable-prompt-*.md`);
+each class refereed by Astra 6.2 (read only, by hand and by comparing the written walks with the checker for three
+values of a; `reviews/gp-family5-astra-6.2-*.md`): a ≡ 5, 7, 1 (mod 12) **CORRECT**; a ≡ 11 **CORRECT after fixes**
+(wording only: a sign in one excluded lattice vector, one "rim successor" that is a pair through a crossing run, the
+strip-type statements exclude the split strip A₀, and the last iteration of one loop uses the separately stated wrap;
+errata to `gp-family5-fable-proof-11.md`). The written proofs need a ≥ 17 (a ≡ 5) and a ≥ 19 (a ≡ 7); a = 5, 7 are
+covered by the checker and by Proposition 9.5. One referee per class; preliminary.
 
 **Certificates (new in v1.8.0).** For each GP(m, k) with k² ≡ −1, m odd and m < 400 (63 graphs, one k per graph up
 to k ↔ −k) we searched for a Hamiltonian path with at least (2m − 1)/3 spokes, using Propositions 9.4 and 9.5, the

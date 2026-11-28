@@ -2,7 +2,16 @@
 
 Zenodo concept DOI (all versions): [10.5281/zenodo.24605477](https://doi.org/10.5281/zenodo.24605477).
 
-## v1.8.4 (28 November 2026)
+## v1.8.5 (28 November 2026)
+
+- **Proposition 9.8 (new; preliminary, paper only):** Fair Traversal for GP(a² + 36, −a/6), a odd, 3 ∤ a (`NOTE.md`
+  §9.4), the case b = 6 of the open case: row 0 of crossing cells plus a domino (a ≡ 11 mod 12) or 2 × 2 square
+  (a ≡ 1 mod 12) patch, explicit ends; proofs by Fable (`reviews/gp-family5-fable-*.md`); `code/gp/gp_family5.py`
+  (+ `.out`) checks all admissible a ≤ 401; each class refereed by Astra 6.2 (`reviews/gp-family5-astra-6.2-*.md`:
+  three CORRECT, a ≡ 11 CORRECT after wording fixes, errata in NOTE §9.4). `code/gp/search/ocaml/`: the OCaml searches.
+- **Lean unchanged from v1.8.0; BUILD-LOG.txt is the v1.8.0 build.** isNewVersionOf v1.8.4 (10.5281/zenodo.24623785).
+
+## v1.8.4 (28 November 2026), doi:10.5281/zenodo.24623785
 
 - **Proposition 9.7 (new; preliminary, paper only):** Fair Traversal for GP(a² + 16, −a/4), a odd ≥ 5 (`NOTE.md` §9.4),
   a fourth infinite family in the open case k² ≡ −1, m odd (b = 4 in m = a² + b²). Crossing-set construction with
