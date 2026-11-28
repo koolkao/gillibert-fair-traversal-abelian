@@ -267,7 +267,7 @@ review of v1.3.1, which does not change them.
 Reviewer: Astra 6.2 (gpt-6.2-astra, read-only, reasoning effort high), on the v1.3.0 → v1.3.1 delta in a local clone
 (`reviews/prepub-v1.3.1-astra-6.2.md`). **Verdict: OK after fixes**; no soundness blocker. Items 1–3, 5, 7, 8 and 10
 were "ok" (statement faithful, (O) equivalent to the paper's congruence, `Pw` is Γ(A, k, z), hypotheses satisfiable,
-no escape hatch, fresh build verified against the hashes). A Gemini 4 Neon review of v1.3.1 was not run.
+no escape hatch, fresh build verified against the hashes). A Gemini 4 Neon review of v1.3.1 followed after its publication (round 10).
 
 | # | Finding | Response |
 |---|---|---|
@@ -278,4 +278,18 @@ no escape hatch, fresh build verified against the hashes). A Gemini 4 Neon revie
 | 9.11 | `.zenodo.json` `isNewVersionOf` pointed at v1.2.0. | **Fixed** (10.5281/zenodo.24614389, v1.3.0). |
 | 9.12 | "Reviewed each release" exceeds the archived reviews; "not public until this release" should name v1.2.0. | **Fixed** in README, NOTE.md, CITATION.cff and `.zenodo.json`: reviews dated to v1.0.0–v1.2.0, v1.3.0 (Fable only) and v1.3.1 (Astra). The v1.3.1 recency check is author-reported (Left to Solve PRs, GitHub, Zenodo, 28 Nov 2026). |
 | 9.13 | Precision: header "each conclusion" includes `pw_relations`; Lean Lemma A assumes q ∣ k² − 1; "Lemma 0"; "two displayed exceptions"; degree-5 blanket; band summary; 1,742-pair scope. | **Fixed** (all seven). |
+
+## Round 10: Gemini 4 Neon review of v1.3.1 (after its publication) → v1.3.2
+
+Reviewer: Gemini 4 Neon (gemini-4-neon-high, plan mode, no tools; the delta was attached inline because tool calls
+failed in its session: `reviews/prepub-v1.3.1-gemini-prompt.md`, report `reviews/prepub-v1.3.1-gemini-4-neon.md`).
+**Verdict: OK after fixes.** Items 1–3 ok (faithfulness incl. (O) and Dic(A, z), vacuity, hygiene; FTPower lines
+126–1189 were not attached and rest on the build log).
+
+| # | Finding | Response |
+|---|---|---|
+| 10.4 | The n ≥ 1 caveat and "defining relations" were missed inside the corollary section of `FTPower.lean`, and in `Check.lean` and NOTE.md §8.8. | **Fixed** (docstrings only; rebuilt). |
+| 10.5 | `.zenodo.json` description looked truncated. | **Answered:** an artifact of the excerpt; the file parses as JSON and the description is complete. |
+| 10.6 | v1.2.0 DOI missing from `related_identifiers`. | **Fixed:** v1.2.0 and v1.3.0 added as references; `isNewVersionOf` is v1.3.1 (10.5281/zenodo.24616286). |
+| 10.7 | README "Theorems 1–3, 5 and 6 are restated"; Corollary 8′ label; past tense of the v1.3.0 Dic(A, z) sentence; no end-to-end example in §8; review attribution. | **Fixed:** "Theorems 1–3 and 5–8"; "paper only, preliminary"; "remained paper only (Lean-checked in v1.3.1)"; new `sd16_complete_fair`; attribution updated. |
 

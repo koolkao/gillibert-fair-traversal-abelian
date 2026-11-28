@@ -1,7 +1,10 @@
 # Partial results on Gillibert's vertex-transitive graph conjectures: Fair Traversal and Geodesic Deletion for abelian Cayley graphs (partly Lean-checked)
 
-Ming-Chih Kao (Stanford University). Version 1.3.1, 28 November 2026 (v1.0.0 and v1.1.0: 27 November 2026; v1.2.0 and
+Ming-Chih Kao (Stanford University). Version 1.3.2, 28 November 2026 (v1.0.0 and v1.1.0: 27 November 2026; v1.2.0 and
 v1.3.0: 28 November 2026).
+
+**New in v1.3.2:** corrections only (wording inside `FTPower.lean`, the non-vacuity example `sd16_complete_fair` in
+`Check.lean` §8, metadata); no theorem changed.
 
 **New in v1.3.1:** Theorem 8 is now **Lean-checked** (`FTPower.lean`, restated in `Check.lean` §8 against #339) for
 every group Γ(A, k, z) satisfying (O), including explicit models of the semidihedral and modular 2-groups (§8.8); its
@@ -1324,7 +1327,7 @@ rest of Theorem 8.
 
 ### 8.8 The Lean formalisation of Theorem 8 (new in v1.3.1)
 
-`FTPower.lean` (1,524 lines; it imports `FTDihedral.lean`, and through it `FTAbelian.lean`) proves Theorem 8 for the
+`FTPower.lean` (1,527 lines; it imports `FTDihedral.lean`, and through it `FTAbelian.lean`) proves Theorem 8 for the
 explicit groups Γ(A, k, z):
 
 ```lean
@@ -1365,9 +1368,10 @@ Dih model and the greedy vectors are pulled back along `toD`.
 `Check.lean` §8 restates the results with #339's definitions: `main_339_with_pow_labelling`,
 `main_339_with_semidihedral_labelling` and `main_339_with_modular_labelling` (#339 with all of its hypotheses kept and
 the labelling added), an elaborator check that `FTDih.main_pow_cayley` has exactly the displayed type, the
-multiplication and inverse of `Pw A k z` displayed and checked by `rfl`, and the presentation of the model
-Γ(ℤ_16, 7, 0) of SD₃₂ (ρ of order 16, τ² = 1, τρτ⁻¹ = ρ⁷: the defining relations, checked by `decide`), and
-`main_339_with_dic_labelling` (Dic(A, z) = Γ(A, −1, z)). There is no end-to-end graph example in Lean for this section. All main theorems report only
+multiplication and inverse of `Pw A k z` displayed and checked by `rfl`, the defining relations of
+the model Γ(ℤ_16, 7, 0) of SD₃₂ (ρ of order 16, τ² = 1, τρτ⁻¹ = ρ⁷) checked by `decide`,
+`main_339_with_dic_labelling` (Dic(A, z) = Γ(A, −1, z)), and (new in v1.3.2) the end-to-end example
+`sd16_complete_fair`: the complete graph on the SD₁₆ model Γ(ℤ_8, 3, 0) is fair. All main theorems report only
 `propext`, `Classical.choice` and `Quot.sound` (`pw_relations` and `isVertexTransitive_of_pow_labelling`: `propext`
 and `Quot.sound`; `BUILD-LOG.txt`).
 
@@ -1616,7 +1620,7 @@ on the infinite graph Cay(ℤ, {±1, ±2, ±3}) (`int123_geodesicDeletion`). All
 `FTDihedral.lean` (2,677 lines, new in v1.3) proves Theorem 7 for every Dih(A) and Corollary 7′ for Mathlib's
 dicyclic groups; its statements and its `Check.lean` restatements are in §7.8.
 
-`FTPower.lean` (1,524 lines, new in v1.3.1) proves Theorem 8 for every Γ(A, k, z) with (O); its statements and its
+`FTPower.lean` (1,527 lines, new in v1.3.1) proves Theorem 8 for every Γ(A, k, z) with (O); its statements and its
 `Check.lean` restatements are in §8.8.
 
 Theorems 1′, 5′ and 9, the sharper form of Theorem 8 (§8.7), Corollary 8′ for abstract groups, the infinite degree-5 statements of Theorem 6,
@@ -1685,7 +1689,7 @@ Theorems 1–3, proposed the contact and collar argument and the type (ii) reduc
 counting form of Theorem 3 used in Lean; Gemini 4 Neon independently proposed another proof of Theorem 4. Astra 6.2
 (OpenAI) and Gemini 4 Neon refereed the mathematics of v1.0, and later Theorem 4 and the Lean statements of Theorems 2
 and 3, independently, and reviewed releases v1.0.0–v1.2.0 separately before publication (v1.3.0 was published after
-one referee, Fable, under our publish-early rule; v1.3.1 was reviewed by Astra 6.2, `reviews/prepub-v1.3.1-astra-6.2.md`); they also suggested the two examples
+one referee, Fable, under our publish-early rule; v1.3.1 was reviewed by Astra 6.2 and Gemini 4 Neon, `reviews/prepub-v1.3.1-*.md`); they also suggested the two examples
 after Theorem 1′ and the proof for Petersen □ C_m (`reviews/`, `REVIEW-RESPONSES.md`). For v1.2: the peeling proof of
 Theorems 4–6 and 5′ and the proof of Theorem 8 are ours; the proof of Theorem 7 (the two path families, the λ-blend
 and Lemmas 7.3–7.4) was proposed by Gemini 4 Neon in a brainstorm and checked and written out by us; Fable refereed

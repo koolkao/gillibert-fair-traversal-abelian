@@ -1441,9 +1441,10 @@ end FTDih
 -- ===== FTPowerExtra.lean =====
 
 /-!
-# Corollaries of Theorem 8: semidihedral and modular 2-groups
+# Corollaries of Theorem 8: the semidihedral and modular models
 
-`SD_{2^(n+3)} = Γ(Z_{2^(n+2)}, 2^(n+1) - 1, 0)` and `M_{2^(n+3)} = Γ(Z_{2^(n+2)}, 2^(n+1) + 1, 0)`
+For `n ≥ 1`, `SD_{2^(n+3)} = Γ(Z_{2^(n+2)}, 2^(n+1) - 1, 0)` and `M_{2^(n+3)} = Γ(Z_{2^(n+2)}, 2^(n+1) + 1, 0)`
+(for `n = 0` these models are `C₄ × C₂` and `D₈`)
 (ρ = `prot 1`, τ = `pref 0`: `ρ^(2^(n+2)) = 1`, `τ² = 1`, `τρτ⁻¹ = ρ^k`). (O) is automatic for
 2-groups (`O_of_two_group`). E.g. `n = 1`: SD₁₆ (k = 3) and M₁₆ (k = 5).
 -/
@@ -1452,9 +1453,9 @@ namespace FTDih
 
 instance neZero_two_pow (n : ℕ) : NeZero (2 ^ (n + 2)) := ⟨by positivity⟩
 
-/-- `k` for the semidihedral group of order `2^(n+3)` -/
+/-- `k` for the semidihedral group of order `2^(n+3)` (`n ≥ 1`) -/
 def kSD (n : ℕ) : ℤ := 2 ^ (n + 1) - 1
-/-- `k` for the modular group of order `2^(n+3)` -/
+/-- `k` for the modular group of order `2^(n+3)` (`n ≥ 1`) -/
 def kM (n : ℕ) : ℤ := 2 ^ (n + 1) + 1
 
 lemma kk_zmod (n : ℕ) (k : ℤ) (hk : ∃ c : ℤ, k * k = 1 + ((2 ^ (n + 2) : ℕ) : ℤ) * c)
@@ -1470,7 +1471,7 @@ lemma kk_SD (n : ℕ) (a : ZMod (2 ^ (n + 2))) : kSD n • kSD n • a = a :=
 lemma kk_M (n : ℕ) (a : ZMod (2 ^ (n + 2))) : kM n • kM n • a = a :=
   kk_zmod n _ ⟨2 ^ n + 1, by rw [kM]; push_cast; ring⟩ a
 
-/-- the presentation of `Γ(Z_{2^(n+2)}, k, 0)` -/
+/-- the defining relations `ρ^(2^(n+2)) = 1`, `τ² = 1`, `τ ρ τ⁻¹ = ρ^k` hold in `Γ(Z_{2^(n+2)}, k, 0)` -/
 lemma pw_relations (n : ℕ) (k : ℤ) [Fact (∀ a : ZMod (2 ^ (n + 2)), k • k • a = a)]
     [Fact (k • (0 : ZMod (2 ^ (n + 2))) = 0)] :
     (prot 1 : Pw (ZMod (2 ^ (n + 2))) k 0) ^ (2 ^ (n + 2)) = 1 ∧
@@ -1483,7 +1484,8 @@ lemma pw_relations (n : ℕ) (k : ℤ) [Fact (∀ a : ZMod (2 ^ (n + 2)), k • 
     rw [this]; rfl
   · rw [sq, pref_mul_pref]; simp; rfl
 
-/-- **Fair Traversal for every connected Cayley graph of the semidihedral group of order
+/-- **Fair Traversal for every connected Cayley graph of the model `Γ(Z_{2^(n+2)}, 2^(n+1) - 1, 0)`**, the semidihedral
+group of order `2^(n+3)` for `n ≥ 1` (`C₄ × C₂` for `n = 0`); stated for all `n`. Order
 `2^(n+3)`** (`n = 1`: SD₁₆). -/
 theorem main_semidihedral_cayley (n : ℕ) :
     ∀ {V : Type} [Fintype V] [DecidableEq V] (G : SimpleGraph V),
@@ -1500,7 +1502,8 @@ theorem main_semidihedral_cayley (n : ℕ) :
   exact main_pow_cayley G hc ⟨ZMod (2 ^ (n + 2)), inferInstance, inferInstance, inferInstance,
     kSD n, 0, kk_SD n, smul_zero _, O_of_two_group (n + 2) (ZMod.card _), e, S, hG⟩ hn
 
-/-- **Fair Traversal for every connected Cayley graph of the modular group of order `2^(n+3)`**
+/-- **Fair Traversal for every connected Cayley graph of the model `Γ(Z_{2^(n+2)}, 2^(n+1) + 1, 0)`**, the modular
+group of order `2^(n+3)` for `n ≥ 1` (`D₈` for `n = 0`); stated for all `n`.
 (`n = 1`: M₁₆). -/
 theorem main_modular_cayley (n : ℕ) :
     ∀ {V : Type} [Fintype V] [DecidableEq V] (G : SimpleGraph V),

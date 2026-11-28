@@ -2,7 +2,17 @@
 
 Zenodo concept DOI (all versions): [10.5281/zenodo.24605477](https://doi.org/10.5281/zenodo.24605477).
 
-## v1.3.1 (28 November 2026)
+## v1.3.2 (28 November 2026)
+
+Corrections from the Gemini 4 Neon review of v1.3.1 (`reviews/prepub-v1.3.1-gemini-4-neon.md`, `REVIEW-RESPONSES.md`
+round 10). No theorem changed.
+- `FTPower.lean`: the corollary section's docstrings say the semidihedral/modular models are those groups for n ≥ 1
+  (n = 0: C₄ × C₂ and D₈); `pw_relations` is described as checking the defining relations.
+- `Check.lean`: end-to-end non-vacuity example `sd16_complete_fair` (complete graph on the SD₁₆ model).
+- README, NOTE.md, CITATION.cff, .zenodo.json: v1.3.1 DOI, links to every earlier version, review history, small
+  wording fixes.
+
+## v1.3.1 (28 November 2026), doi:10.5281/zenodo.24616286
 
 - **Theorem 8 is Lean-checked** (`FTPower.lean`, 1,524 lines, imports `FTDihedral.lean`): Fair Traversal for every
   connected Cayley graph of every Γ(A, k, z) (A finite abelian, k² ≡ 1 on A, kz = z) under condition (O)

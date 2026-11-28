@@ -3,7 +3,12 @@
 Partial results on two open conjectures of Luc Gillibert about vertex-transitive graphs, **Fair Traversal** and
 **Geodesic Deletion**. Both conjectures remain open. The mathematics is in [`NOTE.md`](NOTE.md).
 
-**Version 1.3.1** adds:
+**Version 1.3.2** (corrections, no theorem changed): wording fixes from the Gemini 4 Neon review of v1.3.1 inside
+`FTPower.lean` (the semidihedral/modular models are those groups for n ≥ 1; `pw_relations` checks defining
+relations), an end-to-end non-vacuity example in `Check.lean` (`sd16_complete_fair`: the complete graph on the SD₁₆
+model), and metadata links to all earlier versions. See `CHANGELOG.md`.
+
+**Version 1.3.1** added:
 - **Theorem 8, now Lean-checked** (`FTPower.lean`): Fair Traversal for every connected Cayley graph of every group
   Γ(A, k, z) = A ∪ Aτ (A finite abelian, τaτ⁻¹ = ka, τ² = z, k² ≡ 1 modulo the exponent of A, kz = z) under condition
   (O), k ≡ ±1 modulo the odd part of the exponent; corollaries for explicit models of the semidihedral and modular
@@ -44,7 +49,8 @@ Version 1.1.0 added Lean proofs of Theorems 2 and 3, and Theorem 4 (Geodesic Del
 Versions: v1.0.0 doi:[10.5281/zenodo.24605478](https://doi.org/10.5281/zenodo.24605478), v1.1.0
 doi:[10.5281/zenodo.24612979](https://doi.org/10.5281/zenodo.24612979), v1.2.0
 doi:[10.5281/zenodo.24613935](https://doi.org/10.5281/zenodo.24613935), v1.3.0
-doi:[10.5281/zenodo.24614389](https://doi.org/10.5281/zenodo.24614389); all versions (concept DOI)
+doi:[10.5281/zenodo.24614389](https://doi.org/10.5281/zenodo.24614389), v1.3.1
+doi:[10.5281/zenodo.24616286](https://doi.org/10.5281/zenodo.24616286); all versions (concept DOI)
 doi:[10.5281/zenodo.24605477](https://doi.org/10.5281/zenodo.24605477).
 
 ## 1. The conjectures
@@ -84,7 +90,7 @@ independent checks so far, to be read as less certain.
 | Theorem 6 (GD+, any abelian group, \|S\| ≥ 6) | yes (finite degree 5 included; infinite degree-5 statements: paper) | yes | |
 | Theorem 5′ (GD+, conjugation-closed S, \|S\| ≥ 8) | | yes | |
 | Theorem 7 (FT, generalized dihedral) and Corollary 7′ (dicyclic) | **yes, new in v1.3** (Dic(A, z) for every A: v1.3.1, via Theorem 8 with k = −1) | yes | |
-| Theorem 8, Corollary 8′ (FT, power-map extensions) | **Theorem 8: yes, new in v1.3.1** (Corollary 8′: explicit semidihedral and modular models only) | yes | sharper form §8.7 and Corollary 8′ for abstract groups: **yes** |
+| Theorem 8, Corollary 8′ (FT, power-map extensions) | **Theorem 8: yes, new in v1.3.1** (Corollary 8′: explicit semidihedral and modular models only; for abstract groups paper only, preliminary) | yes | sharper form §8.7 and Corollary 8′ for abstract groups: **yes** |
 | Theorem 9 (FT, generalized Petersen graphs) | no (paper only) | yes | **yes, new in v1.3** |
 
 GD+ means: deleting the vertices of any geodesic (one-vertex geodesics included) leaves a connected, nonempty graph.
@@ -106,7 +112,7 @@ For connected vertex-transitive graphs with at least 3 vertices it is the same a
 | **Theorem 8**, **Corollary 8′** | Fair Traversal for every connected Cayley graph of Γ = A ∪ Aτ, A finite abelian, with τaτ⁻¹ = ka, τ² = z, kz = z, k² ≡ 1 modulo the exponent of A and k ≡ ±1 modulo its odd part (condition (O)); so for every finite group of order 2^a·p^b with a cyclic subgroup of index 2. Refereed by Fable, then by Astra 6.2 and Gemini 4 Neon in the v1.2 release review. **Sharper form** (v1.3, **preliminary**, paper): (O) only modulo the odd part of the exponent of A/⟨F − F⟩. | Theorem 8 **checked** (new in v1.3.1): `FTDih.main_pow_cayley`, `ft_pow`; corollaries `main_semidihedral_cayley`, `main_modular_cayley` (explicit models Γ(ℤ_{2^(n+2)}, 2^(n+1) ∓ 1, 0)); `Check.lean`: `main_339_with_pow_labelling`, `main_339_with_semidihedral_labelling`, `main_339_with_modular_labelling`. Not formalised: the sharper form, Corollary 8′ for abstract groups | §8 (sharper form: §8.7; Lean: §8.8) |
 | **Theorem 9** (**preliminary, paper only**, new in v1.3) | Fair Traversal for the generalized Petersen graphs GP(m, k) with k² ≡ 1 (mod m) (all Cayley GP graphs), with k² ≡ −1 (mod m) and m even, and for GP(10, 2). Open here: k² ≡ −1 with m odd, except nine graphs settled by computer (GP(5, 2), GP(13, 5), GP(17, 4), GP(25, 7), GP(29, 12), GP(37, 6), GP(41, 9), GP(61, 11), GP(85, 13)). One independent referee (Fable) before the release review. | — | §9 |
 
-The Lean theorems of Theorems 1–3, 5 and 6 are restated in `Check.lean` with Gillibert's own Left to Solve
+The Lean theorems of Theorems 1–3 and 5–8 (and Corollary 7′) are restated in `Check.lean` with Gillibert's own Left to Solve
 definitions (#334 and #339), copied verbatim. `GDProduct.lean` also contains two #334-shaped versions of Theorem 2,
 `geodesicDeletion_boxProd` and `gd_boxProd`; these are **corollaries with extra hypotheses** (finite vertex-transitive
 factors, and in `gd_boxProd` the conditional form of #334 for both factors), not the one-sided theorem.
@@ -284,7 +290,7 @@ both take seconds and need only the Python standard library (`NOTE.md` §9.5).
   the same with a labelling by Mathlib's `DihedralGroup n` or `QuaternionGroup n`. It imports `FTAbelian.lean` for
   Weber's lemma. The generalized dicyclic groups Dic(A, z) with A not cyclic are not covered by this file (they are
   by `FTPower.lean`, below).
-- **`FTPower.lean`** (1,524 lines, new in v1.3.1) proves Theorem 8 (`NOTE.md` §8.8):
+- **`FTPower.lean`** (1,527 lines, new in v1.3.1) proves Theorem 8 (`NOTE.md` §8.8):
 
   ```lean
   theorem FTDih.main_pow_cayley :
@@ -327,7 +333,7 @@ both take seconds and need only the Python standard library (`NOTE.md` §9.5).
     the complete graphs of D_3 and Q_8;
   - `main_339_with_pow_labelling`, `main_339_with_semidihedral_labelling` and `main_339_with_modular_labelling` (new
     in v1.3.1): #339's statement with all of its hypotheses kept and a labelling by `Pw A k z` (with (O)) or by the
-    semidihedral or modular model added, `main_339_with_dic_labelling` for Dic(A, z), an elaborator check of `FTDih.main_pow_cayley`'s type, the multiplication
+    semidihedral or modular model added, `main_339_with_dic_labelling` for Dic(A, z), non-vacuity on the complete graph of the SD₁₆ model (`sd16_complete_fair`, new in v1.3.2), an elaborator check of `FTDih.main_pow_cayley`'s type, the multiplication
     and inverse of `Pw A k z` checked by `rfl`, and the defining relations of the SD₃₂ model checked by `decide`;
   - and it prints the axioms of every main theorem.
 
@@ -386,7 +392,7 @@ PRs, GitHub, Zenodo; repeated for v1.3.1 on 28 November 2026); the vertex-transi
   and checked and written out by us; Fable refereed Theorems 5–8 inside the project and found the ℤ × ℤ_2 example.
   Astra 6.2 (OpenAI) and Gemini 4 Neon refereed the mathematics (v1.0, Theorem 4, and Theorems 5–7) independently, and reviewed
   releases v1.0.0–v1.2.0 separately before publication (`reviews/`; v1.3.0 had one referee, Fable; v1.3.1 was
-  reviewed by Astra 6.2); in those reviews they also supplied the two non-normal examples and the proof for
+  reviewed by Astra 6.2 and Gemini 4 Neon); in those reviews they also supplied the two non-normal examples and the proof for
   Petersen □ C_m in `NOTE.md`. For v1.3, the Lean proof of Theorem 7 was written by a Claude Code agent; Fable proposed
   the band construction of Theorem 9 and the sharper form of Theorem 8 in brainstorms and refereed Theorem 9; the rest
   of Theorem 9 is ours. For v1.3.1, the Lean proof of Theorem 8 was written by a Claude Code agent. The author directed

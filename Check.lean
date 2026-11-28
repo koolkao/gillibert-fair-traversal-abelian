@@ -492,6 +492,20 @@ theorem main_339_with_dic_labelling :
     by rw [neg_one_zsmul]; exact neg_eq_of_add_eq_zero_left hz,
     ⟨-1, Or.inr rfl, fun _ _ => rfl⟩, e, S, hG⟩ hn
 
+/-- Non-vacuity (end to end): the complete graph on the SD₁₆ model `Γ(ℤ/8, 3, 0)` (`n = 1`). -/
+instance fact_sd16_k : Fact (∀ a : ZMod (2 ^ (1 + 2)), FTDih.kSD 1 • FTDih.kSD 1 • a = a) :=
+  ⟨FTDih.kk_SD 1⟩
+
+instance fact_sd16_z : Fact (FTDih.kSD 1 • (0 : ZMod (2 ^ (1 + 2))) = 0) := ⟨smul_zero _⟩
+
+theorem sd16_complete_fair :
+    FairFamily (⊤ : SimpleGraph (FTDih.Pw (ZMod (2 ^ (1 + 2))) (FTDih.kSD 1) 0)) := by
+  refine FTDih.main_semidihedral_cayley 1 ⊤ SimpleGraph.connected_top
+    ⟨Equiv.refl _, Finset.univ.erase 1, fun u v => ?_⟩ ?_
+  · simp only [Finset.mem_erase, Finset.mem_univ, and_true, SimpleGraph.top_adj, ne_eq]
+    exact not_congr inv_mul_eq_one.symm
+  · rw [FTDih.card_pw, FTDih.card_dih, ZMod.card]; norm_num
+
 /-- Group axioms for the SD₃₂ model below (`7 · 7 = 49 ≡ 1 mod 16`). -/
 instance fact_sd32_k : Fact (∀ a : ZMod 16, (7 : ℤ) • (7 : ℤ) • a = a) :=
   ⟨fun a => by
@@ -501,7 +515,7 @@ instance fact_sd32_k : Fact (∀ a : ZMod 16, (7 : ℤ) • (7 : ℤ) • a = a)
 
 instance fact_sd32_z : Fact ((7 : ℤ) • (0 : ZMod 16) = 0) := ⟨smul_zero _⟩
 
-/-- The models satisfy the presentations: in `Γ(ℤ/16, 7, 0)` (SD₃₂), `ρ = ⟨1, 0⟩` has `ρ^16 = 1` and
+/-- The models satisfy the defining relations: in `Γ(ℤ/16, 7, 0)` (SD₃₂), `ρ = ⟨1, 0⟩` has `ρ^16 = 1` and
 `ρ^8 ≠ 1` (order 16), `τ = ⟨0, 1⟩` has `τ² = 1`, and `τ ρ τ⁻¹ = ρ^7`. -/
 example : (⟨1, false⟩ : FTDih.Pw (ZMod 16) 7 0) ^ 16 = 1 ∧
     (⟨1, false⟩ : FTDih.Pw (ZMod 16) 7 0) ^ 8 ≠ 1 ∧
@@ -560,6 +574,7 @@ end FTCheck
 #print axioms FTCheck.main_339_with_semidihedral_labelling
 #print axioms FTCheck.main_339_with_modular_labelling
 #print axioms FTCheck.main_339_with_dic_labelling
+#print axioms FTCheck.sd16_complete_fair
 #print axioms FTDih.main_pow_cayley
 #print axioms FTDih.ft_pow
 #print axioms FTDih.main_semidihedral_cayley
