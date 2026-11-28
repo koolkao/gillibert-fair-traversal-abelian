@@ -2,7 +2,19 @@
 
 Zenodo concept DOI (all versions): [10.5281/zenodo.24605477](https://doi.org/10.5281/zenodo.24605477).
 
-## v1.8.0 (28 November 2026)
+## v1.8.1 (28 November 2026)
+
+Corrections from the Astra 6.2 and Gemini 4 Neon reviews of v1.8.0 (`reviews/prepub-v1.8.0-*.md`; `REVIEW-RESPONSES.md`
+round 15). No theorem changed. **Lean unchanged from v1.8.0; BUILD-LOG.txt is the v1.8.0 build.**
+- `code/gp/verify_certs.py`: checks that each path is exactly the vertex set {O, I} × ℤ_m, `k_used ∈ {k, m − k}`, and
+  the census of pairs (the v1.8.0 version accepted malformed paths, e.g. indices ≥ m; all 47 certificates pass).
+- NOTE §9 and §9.4, README results table: stale "open except nine graphs" / "not settled" statements dated; line count
+  of `FTGP102.lean`; `code/gp/search/README.md`: script paths.
+- Deferred to the next Lean release: the `gp_17_4_fair` docstring (its "no all-spoke Hamiltonian path" clause is not
+  proved in the package) and the `FTGPCert.lean` header path (`code/gp/search/certify.py`).
+- isNewVersionOf v1.8.0 (10.5281/zenodo.24622612).
+
+## v1.8.0 (28 November 2026), doi:10.5281/zenodo.24622612
 
 - **Open case k² ≡ −1, m odd: Lean-checked certificates for all 24 graphs with m < 150** (`FTGPCert.lean`, new, imports
   `FTGPNeg.lean`): `FTGPC.ft_of_path` (any m ≥ 3 with k² ≡ −1: one Hamiltonian path with ≥ (2m − 1)/3 spokes + the

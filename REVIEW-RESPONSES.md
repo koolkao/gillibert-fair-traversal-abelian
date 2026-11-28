@@ -361,3 +361,19 @@ clauses, #339's conclusion), the perfect 1-factorization and the 60 paths correc
 | G2 | v1.6.0 paragraph of CITATION.cff/.zenodo.json in present tense. | **Fixed** (dated). |
 | G3 | README results table omits `theorem9_gp_10_2`. | **Fixed.** |
 | G4 | No `IsVertexTransitive (gpGraph 10 2)` in Check.lean. | **Answered:** not claimed; GP(10, 2) is vertex-transitive by Frucht–Graver–Watkins (cited). |
+
+## Round 15: Astra 6.2 and Gemini 4 Neon reviews of v1.8.0 → v1.8.1
+
+Reviewers, separately and read only: Astra 6.2 (on a clone; it re-enumerated the 63 pairs, re-checked all 47 paths
+against the exact vertex and edge sets, and matched the 24 Lean literals to the JSON; `reviews/prepub-v1.8.0-astra-6.2.md`)
+and Gemini 4 Neon (no tools, delta inline; `reviews/prepub-v1.8.0-gemini-4-neon.md`). **Verdicts: both "OK after fixes
+(v1.8.1)".** Both found `ft_of_path` sound (low path, balance with A = 2(m − 2), B = 3s + 1 − 2m, positivity),
+`count_sc` right, the certificates and `gp_5_2_fair` (via `gp_neg`) correct, the build clean.
+
+| # | Finding | Response |
+|---|---|---|
+| A1, G3 | `verify_certs.py` accepted malformed paths (no exact vertex-set check; e.g. index 7 in m = 5). | **Fixed:** exact vertex set, `k_used ∈ {k, m − k}`, census check; tested to reject the reported false positive; all 47 published certificates pass. The Lean certificates were never affected. |
+| A2 | NOTE §9 and README still called six now-certified graphs unsettled and kept the "nine graphs" account. | **Fixed** (dated / pointed to the table). |
+| G6 | The certificates paragraph sits between Proposition 9.5's proof and its Status. | **Answered:** kept (it follows the proposition it uses); the Status paragraph refers to Proposition 9.5 explicitly. |
+| A6 | `gp_17_4_fair` docstring claims no all-spoke Hamiltonian path exists (not proved here); the brainstorm's "endpoints are turn cells" is a restriction of its scheme. | **Deferred** (Lean docstring) to the next Lean release; noted in CHANGELOG. Astra's separate exhaustive check confirms the negative for m = 17. |
+| A7, G7, G8 | `FTGPCert.lean` header points to `code/gp/certify.py`; development path in `certify.py`; `FTGP102.lean` is 123 lines. | Line counts and `search/README.md` **fixed**; the Lean header is **deferred**. |
