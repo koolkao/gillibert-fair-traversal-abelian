@@ -2,7 +2,18 @@
 
 Zenodo concept DOI (all versions): [10.5281/zenodo.24605477](https://doi.org/10.5281/zenodo.24605477).
 
-## v1.7.0 (28 November 2026)
+## v1.7.1 (28 November 2026)
+
+Documentation corrections from the Astra 6.2 and Gemini 4 Neon reviews of v1.7.0 (`reviews/prepub-v1.7.0-astra-6.2.md`,
+`reviews/prepub-v1.7.0-gemini-4-neon.md`; `REVIEW-RESPONSES.md` round 14). No theorem changed. **Lean unchanged from
+v1.7.0; BUILD-LOG.txt is the v1.7.0 build.**
+- The `FTGP102.ft_gp_all` docstring says its three cases are "all vertex-transitive GP(m, k)"; correctly, all except the
+  open case k² ≡ −1 with m odd (e.g. GP(5, 2)). Recorded in NOTE and README; the docstring and the `Check.lean` §9
+  title will be fixed in the next Lean release.
+- NOTE §9.7 heading; README results table (`theorem9_gp_10_2`); CITATION.cff and .zenodo.json: the v1.6.0 paragraph
+  dated; isNewVersionOf v1.7.0 (10.5281/zenodo.24622208).
+
+## v1.7.0 (28 November 2026), doi:10.5281/zenodo.24622208
 
 - **Theorem 9 is Lean-checked in full.** New `FTGP102.lean` (imports `FTGPNeg.lean`): `FTGP102.ft_gp_10_2` for GP(10, 2)
   by a perfect 1-factorization (three Hamiltonian cycles `cyc0`–`cyc2`, 60 edge-deleted paths, every edge on 38),

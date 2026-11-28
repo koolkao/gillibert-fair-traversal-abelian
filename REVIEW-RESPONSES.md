@@ -345,3 +345,19 @@ No blocker.
 | A7, G10 | NOTE §9 / §9.7 headings and the `Check.lean` §9 heading name only k² ≡ 1; "band paths not used for m even" needs "with k² ≡ 1"; NOTE status row credits Props 9.4, 9.5 to the v1.3 Fable referee; README "form" → "generate"; FTGPNeg missing from the README module and license lists. | **Fixed** (docs); the `Check.lean` heading is **deferred**. |
 | G9 | No README bullet for `FTGPNeg.lean`. | **Fixed.** |
 | G12 | The v1.5.0 paragraph of CITATION.cff/.zenodo.json reads as current; Check.lean "open" → "open in general". | **Fixed** (dated); the Check.lean wording is **deferred**. |
+
+## Round 14: Astra 6.2 and Gemini 4 Neon reviews of v1.7.0 → v1.7.1
+
+Reviewers, separately and read only: Astra 6.2 (on a clone, with an independent re-derivation of the three cycles and
+the 60 paths; `reviews/prepub-v1.7.0-astra-6.2.md`) and Gemini 4 Neon (no tools, delta inline;
+`reviews/prepub-v1.7.0-gemini-4-neon.md`). **Verdicts: both "OK after fixes".** Both found `theorem9` faithful (all three
+clauses, #339's conclusion), the perfect 1-factorization and the 60 paths correct (each edge on 38), `step_adj`,
+`countL`, `gp_neg` and the ten-module build sound. No blocker.
+
+| # | Finding | Response |
+|---|---|---|
+| A1, G1 | The `ft_gp_all` docstring says the three cases are "all vertex-transitive GP(m, k)"; GP(5, 2) is a counterexample (k² ≡ −1, m odd). | **Acknowledged; deferred** (Lean files unchanged in v1.7.1): stated correctly in NOTE and README now; docstring fixed in the next Lean release. The Lean statement is correct. |
+| A7 | `Check.lean` §9 title and NOTE §9.7 heading lag. | NOTE **fixed**; `Check.lean` title **deferred**. |
+| G2 | v1.6.0 paragraph of CITATION.cff/.zenodo.json in present tense. | **Fixed** (dated). |
+| G3 | README results table omits `theorem9_gp_10_2`. | **Fixed.** |
+| G4 | No `IsVertexTransitive (gpGraph 10 2)` in Check.lean. | **Answered:** not claimed; GP(10, 2) is vertex-transitive by Frucht–Graver–Watkins (cited). |
