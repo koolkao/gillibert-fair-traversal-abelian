@@ -3,6 +3,13 @@
 Partial results on two open conjectures of Luc Gillibert about vertex-transitive graphs, **Fair Traversal** and
 **Geodesic Deletion**. Both conjectures remain open. The mathematics is in [`NOTE.md`](NOTE.md).
 
+**Version 1.13.0** added:
+- **Theorem 9.11 for b = 16, Lean-checked for every odd a** (open case k² ≡ −1, m odd, m = a² + 256): `Check.lean`
+  `family_b16` (both signs 16k ≡ ±a), 16 new generated modules `FTGPB16c*.lean` (peak 5.7–8.2 GB each, built one at a time; BUILD-LOG part 7).
+- **Remark 9.12 (computer check, not a proof)**: rules uniform in b for the classes a ≡ 1, b ± 1, 2b − 1 (mod 2b),
+  checked for every even b with 4 ≤ b ≤ 100 and every a ≥ 3 in these classes up to a ≤ 401 (b ≤ 60) resp. 801
+  (62 ≤ b ≤ 100) (`code/gp/gen3/unif/`).
+
 **Version 1.12.1** (review round 18): status lines, Theorem 9.11 proof wording, `family_b14` docstring, hardened
 `checkrules.py`. Only a docstring changed in `Check.lean` (rebuilt, BUILD-LOG part 6).
 

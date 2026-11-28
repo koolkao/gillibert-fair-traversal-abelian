@@ -56285,3 +56285,26 @@ Check exit=0 6.46 GB 40.73s
 
 === part 6 (v1.12.1, 2026-11-28T19:08:55Z): Check.lean rebuilt after a docstring change (family_b14) ===
 Check exit=0 6.45 GB 91.67s
+
+=== part 7 (v1.13.0, 2026-11-28T21:41:00Z): FTGPB16c* built sequentially with `lake build <module>` (compile gate, nice 15), on the v1.12.1 build products; peak memory by /usr/bin/time -l ===
+FTGPB16c1 exit=0 7.12 GB 116.43s
+FTGPB16c3 exit=0 6.81 GB 83.84s
+FTGPB16c5 exit=0 6.04 GB 91.65s
+FTGPB16c7 exit=0 6.46 GB 143.11s
+FTGPB16c9 exit=0 5.69 GB 174.80s
+FTGPB16c11 exit=0 6.63 GB 125.94s
+FTGPB16c13 exit=0 6.03 GB 167.38s
+FTGPB16c15 exit=0 6.36 GB 263.87s
+FTGPB16c17 exit=0 6.29 GB 126.18s
+FTGPB16c19 exit=0 6.65 GB 104.86s
+FTGPB16c21 exit=0 7.20 GB 134.95s
+FTGPB16c23 exit=0 7.31 GB 324.07s
+FTGPB16c25 exit=0 8.21 GB 202.29s
+FTGPB16c27 exit=0 6.36 GB 85.40s
+FTGPB16c29 exit=0 6.56 GB 97.61s
+FTGPB16c31 exit=0 6.57 GB 119.34s
+Check exit=0 6.61 GB 46.37s
+#print axioms FTCheck.family_b16: [propext, Classical.choice, Quot.sound]
+FTGPB16c25 peaks at 8.21 GB (the others 5.69–7.31 GB): build these modules one at a time with at least 9 GB free.
+Check.lean rebuilt after review round 19 (docstrings only):
+Check exit=0 6.65 GB 109.65s

@@ -415,3 +415,21 @@ the per-class shifts cover every admissible a, and the build reports only the st
 | A5 | Provenance: the driver rechecks 12 values from the shift; the b = 4 modules lack heartbeat options. | **Fixed** (CHANGELOG). |
 | G (minor) | A `family_b2` wrapper and argument-style uniformity. | **Deferred.** |
 
+
+## Round 19: Astra 6.2 and Gemini 4 Neon reviews of the v1.13.0 delta (before release)
+
+Astra 6.2 (read-only with the clone; re-ran `checkc1.py 4 24 201` and `checkrules.py 16 200`, both exit 0;
+`reviews/v1.13.0-astra-6.2.md`) and Gemini 4 Neon (no tools, delta inline; `reviews/v1.13.0-gemini-4-neon.md`),
+independently. **Verdicts: both "OK after fixes"**, applied before release. Both: `family_b16_core`/`family_b16` have
+the right hypotheses, the split covers every odd a (a = 1 via `prop9_4`, class 1 from a = 33), the conclusion is
+#339's `FairFamily`, no `sorry`, standard axioms; `checkc1.py` is independent of the search.
+
+| # | Finding | Response |
+|---|---|---|
+| A1, G1 | Status row: (15, 16), (17, 16) of Theorem 9.9 (a = b ± 1) are now Lean-checked via `family_b16`. | **Fixed.** |
+| A2 | The proof of Theorem 9.11 said `checkrules.py` identifies the Lean list with the rule; it does not compare them. | **Fixed:** the proof now says the Lean conclusion does not depend on how the list was obtained, and that `checkrules.py` independently rebuilds the rule's path (disjointness, exact spoke count). |
+| A3, G3 | Remark 9.12 "every even b ≤ 100" omits b ≥ 4 and the finite a-ranges. | **Fixed** in NOTE (header, status row, Remark), README, CITATION.cff, .zenodo.json: even 4 ≤ b ≤ 100, a ≥ 3, a ≤ 401 (b ≤ 60) resp. 801. |
+| A4, G2 | `family_b16` docstring lacks "every odd a"; the examples' docstring says "canonical k < m/2" but GP(265, 182) is the other sign. | **Fixed** (docstrings only; `Check.lean` rebuilt, BUILD-LOG part 7). |
+| G4 | Remark 9.12 blurs what the two checks verify. | **Fixed:** (i) `checkc1.py` (independent builder: Hamiltonian path, disjoint R, spokes) for 4 ≤ b ≤ 40; (ii) `sweep.sh` (anneal.c's evaluator) for 4 ≤ b ≤ 100. |
+| A3, G5 | `c1rules.py` docstring said b ≥ 12. | **Fixed** (checked for 4 ≤ b ≤ 100). |
+| A5 | `checkc1.py` with an odd B1 would test odd b. | **Fixed:** starts at the first even b ≥ B1. |

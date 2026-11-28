@@ -2,7 +2,20 @@
 
 Zenodo concept DOI (all versions): [10.5281/zenodo.24605477](https://doi.org/10.5281/zenodo.24605477).
 
-## v1.12.1 (28 November 2026)
+## v1.13.0 (28 November 2026)
+
+- **Theorem 9.11 extended to b = 16 (Lean)**: 16 generated modules `FTGPB16c{1,3,5,…,31}.lean` (`FTGPF.ft_b16c{c}`)
+  from `rules_b16.txt` by `famrun.sh`/`mkmods.py`; `Check.lean`: `family_b16_core`, `family_b16` (both signs, every odd
+  a, no exclusion; a = 1 via Proposition 9.4), examples GP(265, 83), GP(281, 53), GP(265, 182). BUILD-LOG part 7.
+- **Remark 9.12 (computer)**: uniform rules for a ≡ 1, b − 1, b + 1, 2b − 1 (mod 2b); `code/gp/gen3/unif/`
+  (`c1rules.py`, `checkc1.py` with output `checkc1_4_40_401.txt`, `ends.c`, `sweep.sh` with outputs
+  `sweep_4_60_401.txt`, `sweep_62_100_801.txt`).
+- Review round 19 before release (`reviews/v1.13.0-{astra-6.2,gemini-4-neon}.md`, both "OK after fixes", all applied;
+  `REVIEW-RESPONSES.md`): status row ((15, 16), (17, 16) Lean), proof of Theorem 9.11 on what `checkrules.py` checks,
+  scope of Remark 9.12 (even 4 ≤ b ≤ 100, a ≤ 401 resp. 801), `family_b16` docstrings, `checkc1.py` start parity.
+- isNewVersionOf v1.12.1 (10.5281/zenodo.24634962).
+
+## v1.12.1 (28 November 2026), doi:10.5281/zenodo.24634962
 
 - Review round 18 (`reviews/v1.12.0-gemini-4-neon.md`, "OK after fixes"; Astra 6.2 round in v1.12.0): status row of
   Theorem 9 qualified ((15, 14) computer-checked; a = b ± 1 now Lean-checked for b = 12, 14 via Theorem 9.11);
