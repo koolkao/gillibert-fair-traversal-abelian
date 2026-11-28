@@ -54193,3 +54193,2066 @@ FTGPB10c13      peak 7.10 GB  wall 26 s  rc 0 errors 0 sorries 0
 FTGPB10c17      peak 7.05 GB  wall 28 s  rc 0 errors 0 sorries 0
 FTGPB10c19      peak 7.06 GB  wall 32 s  rc 0 errors 0 sorries 0
 Check           peak 6.71 GB  wall 12 s  rc 0 errors 0 sorries 0
+
+## Part 4 (v1.11.1): lake build Check after the round-17 changes to Check.lean (no other Lean file changed)
+gate: busy=2/14 waited=0s freeGB=24 at 2026-11-28T17:41:26Z
+⚠ [8706/8743] Replayed FTAbelian
+warning: FTAbelian.lean:191:28: This simp argument is unused:
+  union_comm
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [h3, ← insert_eq]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: FTAbelian.lean:191:40: This simp argument is unused:
+  ← insert_eq
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [h3, union_comm]
+
+Note: Simp arguments with `←` have the additional effect of removing the other direction from the simp set, even if the simp argument itself is unused. If the hint above does not work, try replacing `←` with `-` to only get that effect and silence this warning.
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: FTAbelian.lean:192:14: This simp argument is unused:
+  Pi.single_apply
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [hk, hx.1 k (by simp [ha, hk])]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: FTAbelian.lean:233:8: automatically included section variable(s) unused in theorem `FTAbelian.verts_nil`:
+  [DecidableEq A]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [DecidableEq A] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: FTAbelian.lean:234:8: automatically included section variable(s) unused in theorem `FTAbelian.verts_cons`:
+  [DecidableEq A]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [DecidableEq A] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: FTAbelian.lean:236:0: automatically included section variable(s) unused in theorem `FTAbelian.verts_add`:
+  [DecidableEq A]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [DecidableEq A] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: FTAbelian.lean:246:0: automatically included section variable(s) unused in theorem `FTAbelian.verts_append`:
+  [DecidableEq A]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [DecidableEq A] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: FTAbelian.lean:255:0: automatically included section variable(s) unused in theorem `FTAbelian.rev_cons`:
+  [DecidableEq A]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [DecidableEq A] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: FTAbelian.lean:372:0: automatically included section variable(s) unused in theorem `FTAbelian.neg_mem_of`:
+  [Fintype A]
+  [DecidableEq A]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype A] [DecidableEq A] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: FTAbelian.lean:378:0: automatically included section variable(s) unused in theorem `FTAbelian.zero_not_mem_of`:
+  [Fintype A]
+  [DecidableEq A]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype A] [DecidableEq A] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: FTAbelian.lean:395:0: automatically included section variable(s) unused in theorem `FTAbelian.walkOf_support`:
+  [Fintype A]
+  [DecidableEq A]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype A] [DecidableEq A] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: FTAbelian.lean:401:0: automatically included section variable(s) unused in theorem `FTAbelian.walkOf_edges`:
+  [Fintype A]
+  [DecidableEq A]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype A] [DecidableEq A] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: FTAbelian.lean:407:0: automatically included section variable(s) unused in theorem `FTAbelian.ind_sym2`:
+  [Fintype A]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype A] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: FTAbelian.lean:465:0: automatically included section variable(s) unused in theorem `FTAbelian.card_of_list`:
+  [Fintype A]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype A] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: FTAbelian.lean:625:56: This simp argument is unused:
+  eq_comm
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [AddSubgroup.closure_empty, AddSubgroup.mem_bot]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: FTAbelian.lean:642:43: This simp argument is unused:
+  AddSubgroup.card_bot
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [vfun, AddSubgroup.closure_empty]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: FTAbelian.lean:823:0: automatically included section variable(s) unused in theorem `FTAbelian.closure_eq_top_of_connected`:
+  [Fintype A]
+  [DecidableEq A]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype A] [DecidableEq A] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+info: FTAbelian.lean:927:0: 'FTAbelian.main_abelian_cayley' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: FTAbelian.lean:928:0: 'FTAbelian.isVertexTransitive_of_labelling' depends on axioms: [propext, Classical.choice, Quot.sound]
+⚠ [8707/8743] Replayed GDProduct
+warning: GDProduct.lean:544:12: This simp argument is unused:
+  Walk.cons_isPath_iff
+
+Hint: Omit it from the simp argument list.
+  [apply] simp at hpath
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+info: GDProduct.lean:572:0: 'GDProduct.gdPlus_boxProd' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: GDProduct.lean:573:0: 'GDProduct.geodesicDeletion_boxProd' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: GDProduct.lean:574:0: 'GDProduct.gd_boxProd' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: GDProduct.lean:575:0: 'GDProduct.gdPlus_hamming' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: GDProduct.lean:576:0: 'GDProduct.gdPlus_hypercube' depends on axioms: [propext, Classical.choice, Quot.sound]
+⚠ [8708/8743] Replayed FTProduct
+warning: FTProduct.lean:369:0: automatically included section variable(s) unused in theorem `FTProduct.IsHamList.ne_nil`:
+  [DecidableEq V]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [DecidableEq V] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: FTProduct.lean:452:17: `List.head?_eq_head` has been deprecated: Use `List.head?_eq_some_head` instead
+warning: FTProduct.lean:490:0: automatically included section variable(s) unused in theorem `FTProduct.card_edges_le`:
+  [DecidableEq V]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [DecidableEq V] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: FTProduct.lean:500:51: Variable name `hn₁` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hn₁
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: FTProduct.lean:527:0: automatically included section variable(s) unused in theorem `FTProduct.mem_ledges_map_swap`:
+  [DecidableEq V₁]
+  [DecidableEq V₂]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [DecidableEq V₁] [DecidableEq V₂] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: FTProduct.lean:542:0: automatically included section variable(s) unused in theorem `FTProduct.mixed_ham`:
+  [Fintype ι₁]
+  [Fintype ι₂]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype ι₁] [Fintype ι₂] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: FTProduct.lean:614:0: automatically included section variable(s) unused in theorem `FTProduct.aut_symm`:
+  [Fintype V]
+  [DecidableEq V]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype V] [DecidableEq V] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: FTProduct.lean:665:0: automatically included section variable(s) unused in theorem `FTProduct.balancedFam_ham`:
+  [Fintype V]
+  [DecidableEq V]
+  [Fintype ι]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype V] [DecidableEq V] [Fintype ι] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: FTProduct.lean:706:41: `List.head?_eq_head` has been deprecated: Use `List.head?_eq_some_head` instead
+warning: FTProduct.lean:720:44: `List.getLast?_eq_getLast` has been deprecated: Use `List.getLast?_eq_some_getLast` instead
+warning: FTProduct.lean:739:8: `SimpleGraph.Walk.support_eq_cons` has been deprecated: Use `SimpleGraph.Walk.cons_tail_support` instead
+
+Note: The updated constant has a different type:
+  ∀ {V : Type u} {G : SimpleGraph V} {u v : V} (p : G.Walk u v), u :: p.support.tail = p.support
+instead of
+  ∀ {V : Type u} {G : SimpleGraph V} {u v : V} (p : G.Walk u v), p.support = u :: p.support.tail
+warning: FTProduct.lean:734:0: automatically included section variable(s) unused in theorem `FTProduct.mem_edges_iff_ledges`:
+  [DecidableEq V]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [DecidableEq V] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: FTProduct.lean:741:0: automatically included section variable(s) unused in theorem `FTProduct.support_ofSupport`:
+  [DecidableEq V]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [DecidableEq V] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: FTProduct.lean:762:0: automatically included section variable(s) unused in theorem `FTProduct.toLists`:
+  [Fintype V]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype V] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: FTProduct.lean:780:0: automatically included section variable(s) unused in theorem `FTProduct.ofLists`:
+  [Fintype V]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype V] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+info: FTProduct.lean:871:0: 'FTProduct.ft_boxProd' depends on axioms: [propext, Classical.choice, Quot.sound]
+⚠ [8709/8743] Replayed GDAbelian
+warning: GDAbelian.lean:297:0: automatically included section variable(s) unused in theorem `GDAbelian.neg_mem_of`:
+  [DecidableEq A]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [DecidableEq A] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: GDAbelian.lean:303:0: automatically included section variable(s) unused in theorem `GDAbelian.zero_notMem_of`:
+  [DecidableEq A]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [DecidableEq A] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: GDAbelian.lean:349:0: automatically included section variable(s) unused in theorem `GDAbelian.gf_of_geodesic`:
+  [DecidableEq A]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [DecidableEq A] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: GDAbelian.lean:536:15: Variable name `hS0` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hS0
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: GDAbelian.lean:770:0: automatically included section variable(s) unused in theorem `GDAbelian.dist_add_right`:
+  [DecidableEq A]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [DecidableEq A] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: GDAbelian.lean:836:0: automatically included section variable(s) unused in theorem `GDAbelian.notMem_of_two_le_dist`:
+  [DecidableEq A]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [DecidableEq A] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: GDAbelian.lean:836:29: Variable name `hc` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hc
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: GDAbelian.lean:881:0: automatically included section variable(s) unused in theorem `GDAbelian.cfgα`:
+  hyS
+  hzg
+  hyz
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit hyS hzg hyz in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: GDAbelian.lean:905:0: automatically included section variable(s) unused in theorem `GDAbelian.cfgβ`:
+  hS0
+  hr
+  hyS
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit hS0 hr hyS in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: GDAbelian.lean:948:0: automatically included section variable(s) unused in theorem `GDAbelian.cfgγ`:
+  hyg
+  hxz
+  hyz
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit hyg hxz hyz in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: GDAbelian.lean:1106:0: automatically included section variable(s) unused in theorem `GDAbelian.card_le_three_of_cover`:
+  [AddCommGroup A]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [AddCommGroup A] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: GDAbelian.lean:1117:0: automatically included section variable(s) unused in theorem `GDAbelian.excl_side`:
+  [DecidableEq A]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [DecidableEq A] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: GDAbelian.lean:1160:0: automatically included section variable(s) unused in theorem `GDAbelian.pairA4`:
+  [DecidableEq A]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [DecidableEq A] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: GDAbelian.lean:1253:0: automatically included section variable(s) unused in theorem `GDAbelian.pairB1B2_4`:
+  [DecidableEq A]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [DecidableEq A] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: GDAbelian.lean:1275:0: automatically included section variable(s) unused in theorem `GDAbelian.pairB2B2_4`:
+  [DecidableEq A]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [DecidableEq A] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: GDAbelian.lean:1302:0: automatically included section variable(s) unused in theorem `GDAbelian.pairB_3`:
+  [DecidableEq A]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [DecidableEq A] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: GDAbelian.lean:1349:13: Variable name `hS0` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hS0
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: GDAbelian.lean:1349:33: Variable name `hsym` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hsym
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: GDAbelian.lean:1830:0: automatically included section variable(s) unused in theorem `GDAbelian.chain_av`:
+  [DecidableEq A]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [DecidableEq A] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: GDAbelian.lean:1858:5: Variable name `hk1` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hk1
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: GDAbelian.lean:2045:85: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+warning: GDAbelian.lean:2056:70: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+warning: GDAbelian.lean:2068:74: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+warning: GDAbelian.lean:2088:70: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+warning: GDAbelian.lean:2092:76: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+warning: GDAbelian.lean:2105:85: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+warning: GDAbelian.lean:2126:68: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+warning: GDAbelian.lean:2129:95: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+warning: GDAbelian.lean:1943:72: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: GDAbelian.lean:2032:74: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: GDAbelian.lean:2045:85: Unused tactic linter: `abel` does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: GDAbelian.lean:2056:70: Unused tactic linter: `abel` does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: GDAbelian.lean:2068:74: Unused tactic linter: `abel` does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: GDAbelian.lean:2088:70: Unused tactic linter: `abel` does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: GDAbelian.lean:2092:76: Unused tactic linter: `abel` does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: GDAbelian.lean:2105:85: Unused tactic linter: `abel` does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: GDAbelian.lean:2126:68: Unused tactic linter: `abel` does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: GDAbelian.lean:2129:95: Unused tactic linter: `abel` does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+info: GDAbelian.lean:2997:0: 'GDAbelian.main_abelian_cayley_ge_eight' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: GDAbelian.lean:2998:0: 'GDAbelian.gd_abelian_card_ge_eight' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: GDAbelian.lean:2999:0: 'GDAbelian.main_abelian_cayley_ge_six' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: GDAbelian.lean:3000:0: 'GDAbelian.main_abelian_cayley_ge_five' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: GDAbelian.lean:3001:0: 'GDAbelian.main_abelian_cayley_ge_four' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: GDAbelian.lean:3002:0: 'GDAbelian.main_abelian_cayley' depends on axioms: [propext, Classical.choice, Quot.sound]
+⚠ [8710/8743] Replayed FTDihedral
+warning: FTDihedral.lean:92:8: automatically included section variable(s) unused in theorem `FTDih.rot_r`:
+  [AddCommGroup A]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [AddCommGroup A] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: FTDihedral.lean:93:8: automatically included section variable(s) unused in theorem `FTDih.rot_s`:
+  [AddCommGroup A]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [AddCommGroup A] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: FTDihedral.lean:94:8: automatically included section variable(s) unused in theorem `FTDih.ref_r`:
+  [AddCommGroup A]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [AddCommGroup A] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: FTDihedral.lean:95:8: automatically included section variable(s) unused in theorem `FTDih.ref_s`:
+  [AddCommGroup A]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [AddCommGroup A] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: FTDihedral.lean:106:0: automatically included section variable(s) unused in theorem `FTDih.rot_injective`:
+  [AddCommGroup A]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [AddCommGroup A] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: FTDihedral.lean:108:0: automatically included section variable(s) unused in theorem `FTDih.ref_injective`:
+  [AddCommGroup A]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [AddCommGroup A] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: FTDihedral.lean:110:0: automatically included section variable(s) unused in theorem `FTDih.rot_ne_ref`:
+  [AddCommGroup A]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [AddCommGroup A] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: FTDihedral.lean:111:0: automatically included section variable(s) unused in theorem `FTDih.eq_rot_or_ref`:
+  [AddCommGroup A]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [AddCommGroup A] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: FTDihedral.lean:125:0: automatically included section variable(s) unused in theorem `FTDih.card_dih`:
+  [AddCommGroup A]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [AddCommGroup A] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: FTDihedral.lean:140:8: automatically included section variable(s) unused in theorem `FTDih.verts_nil`:
+  [DecidableEq Γ]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [DecidableEq Γ] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: FTDihedral.lean:141:8: automatically included section variable(s) unused in theorem `FTDih.verts_cons`:
+  [DecidableEq Γ]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [DecidableEq Γ] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: FTDihedral.lean:143:0: automatically included section variable(s) unused in theorem `FTDih.verts_mul`:
+  [DecidableEq Γ]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [DecidableEq Γ] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: FTDihedral.lean:151:0: automatically included section variable(s) unused in theorem `FTDih.verts_append`:
+  [DecidableEq Γ]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [DecidableEq Γ] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: FTDihedral.lean:157:0: automatically included section variable(s) unused in theorem `FTDih.length_verts`:
+  [DecidableEq Γ]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [DecidableEq Γ] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: FTDihedral.lean:162:0: automatically included section variable(s) unused in theorem `FTDih.mem_verts_self`:
+  [DecidableEq Γ]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [DecidableEq Γ] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: FTDihedral.lean:168:0: automatically included section variable(s) unused in theorem `FTDih.rev_cons`:
+  [DecidableEq Γ]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [DecidableEq Γ] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: FTDihedral.lean:170:0: automatically included section variable(s) unused in theorem `FTDih.prod_rev`:
+  [DecidableEq Γ]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [DecidableEq Γ] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: FTDihedral.lean:182:0: automatically included section variable(s) unused in theorem `FTDih.mem_rev`:
+  [DecidableEq Γ]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [DecidableEq Γ] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: FTDihedral.lean:222:0: automatically included section variable(s) unused in theorem `FTDih.inv_mem_of`:
+  [Fintype Γ]
+  [DecidableEq Γ]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype Γ] [DecidableEq Γ] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: FTDihedral.lean:228:0: automatically included section variable(s) unused in theorem `FTDih.one_not_mem_of`:
+  [Fintype Γ]
+  [DecidableEq Γ]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype Γ] [DecidableEq Γ] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: FTDihedral.lean:245:0: automatically included section variable(s) unused in theorem `FTDih.walkOf_support`:
+  [Fintype Γ]
+  [DecidableEq Γ]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype Γ] [DecidableEq Γ] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: FTDihedral.lean:251:0: automatically included section variable(s) unused in theorem `FTDih.walkOf_edges`:
+  [Fintype Γ]
+  [DecidableEq Γ]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype Γ] [DecidableEq Γ] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: FTDihedral.lean:404:0: automatically included section variable(s) unused in theorem `FTDih.all_of_connected`:
+  [Fintype Γ]
+  [DecidableEq Γ]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype Γ] [DecidableEq Γ] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: FTDihedral.lean:488:0: automatically included section variable(s) unused in theorem `FTDih.prod_dsnk`:
+  [DecidableEq Γ]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [DecidableEq Γ] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: FTDihedral.lean:512:0: automatically included section variable(s) unused in theorem `FTDih.mem_dsnk`:
+  [Group Γ]
+  [DecidableEq Γ]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Group Γ] [DecidableEq Γ] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: FTDihedral.lean:540:4: Unused tactic linter: `beta_reduce` does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: FTDihedral.lean:586:0: automatically included section variable(s) unused in theorem `FTDih.mem_map_mul`:
+  [DecidableEq Γ]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [DecidableEq Γ] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: FTDihedral.lean:594:0: automatically included section variable(s) unused in theorem `FTDih.prod_mem_verts`:
+  [DecidableEq Γ]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [DecidableEq Γ] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: FTDihedral.lean:606:0: automatically included section variable(s) unused in theorem `FTDih.zq_mem`:
+  [DecidableEq A]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [DecidableEq A] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: FTDihedral.lean:626:0: automatically included section variable(s) unused in theorem `FTDih.zq_inj`:
+  [Fintype A]
+  [DecidableEq A]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype A] [DecidableEq A] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: FTDihedral.lean:637:0: automatically included section variable(s) unused in theorem `FTDih.xp_rot_mul`:
+  [Fintype A]
+  [DecidableEq A]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype A] [DecidableEq A] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: FTDihedral.lean:729:8: automatically included section variable(s) unused in theorem `FTDih.xp_rot`:
+  [Fintype A]
+  [DecidableEq A]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype A] [DecidableEq A] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: FTDihedral.lean:732:8: automatically included section variable(s) unused in theorem `FTDih.xp_ref`:
+  [Fintype A]
+  [DecidableEq A]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype A] [DecidableEq A] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: FTDihedral.lean:740:0: automatically included section variable(s) unused in theorem `FTDih.hasRef_insert_rot`:
+  [AddCommGroup A]
+  [Fintype A]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [AddCommGroup A] [Fintype A] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: FTDihedral.lean:743:0: automatically included section variable(s) unused in theorem `FTDih.hasRef_insert_ref`:
+  [AddCommGroup A]
+  [Fintype A]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [AddCommGroup A] [Fintype A] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: FTDihedral.lean:746:0: automatically included section variable(s) unused in theorem `FTDih.hasRef_of_mem`:
+  [AddCommGroup A]
+  [Fintype A]
+  [DecidableEq A]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [AddCommGroup A] [Fintype A] [DecidableEq A] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: FTDihedral.lean:751:19: `Set.mem_setOf_eq` has been deprecated: Use `Set.mem_ofPred_eq` instead
+warning: FTDihedral.lean:756:0: automatically included section variable(s) unused in theorem `FTDih.genS_insert_rot`:
+  [Fintype A]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype A] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: FTDihedral.lean:769:0: automatically included section variable(s) unused in theorem `FTDih.KT_empty`:
+  [Fintype A]
+  [DecidableEq A]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype A] [DecidableEq A] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: FTDihedral.lean:779:28: `Set.mem_setOf_eq` has been deprecated: Use `Set.mem_ofPred_eq` instead
+warning: FTDihedral.lean:796:0: automatically included section variable(s) unused in theorem `FTDih.KT_insert_ref`:
+  [Fintype A]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype A] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: FTDihedral.lean:844:0: automatically included section variable(s) unused in theorem `FTDih.len_of_xp`:
+  [DecidableEq A]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [DecidableEq A] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: FTDihedral.lean:896:20: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: FTDihedral.lean:903:0: automatically included section variable(s) unused in theorem `FTDih.pc_single`:
+  [Fintype A]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype A] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: FTDihedral.lean:971:20: Variable name `a` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _a
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: FTDihedral.lean:971:46: Variable name `hf` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hf
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: FTDihedral.lean:1031:2: `push_neg` has been deprecated. Prefer using `push Not` instead.
+If you'd rather continue using `push_neg` in your project, you can implement it as follows:
+```
+open Lean.Parser.Tactic in
+macro "push_neg" cfg:optConfig loc:(location)? : tactic =>
+  `(tactic| push $cfg:optConfig Not $[$loc]?)
+```
+warning: FTDihedral.lean:1168:18: `push_neg` has been deprecated. Prefer using `push Not` instead.
+If you'd rather continue using `push_neg` in your project, you can implement it as follows:
+```
+open Lean.Parser.Tactic in
+macro "push_neg" cfg:optConfig loc:(location)? : tactic =>
+  `(tactic| push $cfg:optConfig Not $[$loc]?)
+```
+warning: FTDihedral.lean:1175:2: `push_neg` has been deprecated. Prefer using `push Not` instead.
+If you'd rather continue using `push_neg` in your project, you can implement it as follows:
+```
+open Lean.Parser.Tactic in
+macro "push_neg" cfg:optConfig loc:(location)? : tactic =>
+  `(tactic| push $cfg:optConfig Not $[$loc]?)
+```
+warning: FTDihedral.lean:1177:18: `push_neg` has been deprecated. Prefer using `push Not` instead.
+If you'd rather continue using `push_neg` in your project, you can implement it as follows:
+```
+open Lean.Parser.Tactic in
+macro "push_neg" cfg:optConfig loc:(location)? : tactic =>
+  `(tactic| push $cfg:optConfig Not $[$loc]?)
+```
+warning: FTDihedral.lean:1246:0: automatically included section variable(s) unused in theorem `FTDih.sup_zmult_add`:
+  [Fintype A]
+  [DecidableEq A]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype A] [DecidableEq A] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: FTDihedral.lean:1259:0: automatically included section variable(s) unused in theorem `FTDih.prod_mem`:
+  [Fintype A]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype A] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: FTDihedral.lean:1434:0: automatically included section variable(s) unused in theorem `FTDih.union_insert_eq`:
+  [AddCommGroup A]
+  [Fintype A]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [AddCommGroup A] [Fintype A] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: FTDihedral.lean:1530:0: automatically included section variable(s) unused in theorem `FTDih.lR_spec`:
+  [AddCommGroup A]
+  [Fintype A]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [AddCommGroup A] [Fintype A] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: FTDihedral.lean:1535:0: automatically included section variable(s) unused in theorem `FTDih.lF_spec`:
+  [AddCommGroup A]
+  [Fintype A]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [AddCommGroup A] [Fintype A] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: FTDihedral.lean:1540:0: automatically included section variable(s) unused in theorem `FTDih.mem_lRF`:
+  [AddCommGroup A]
+  [Fintype A]
+  [DecidableEq A]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [AddCommGroup A] [Fintype A] [DecidableEq A] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: FTDihedral.lean:1544:0: automatically included section variable(s) unused in theorem `FTDih.hasRef_lR`:
+  [AddCommGroup A]
+  [Fintype A]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [AddCommGroup A] [Fintype A] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: FTDihedral.lean:1578:6: This simp argument is unused:
+  Finset.notMem_empty
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [Finset.mem_union, Finset.mem_insert, Finset.empty_union, List.mem_toFinset, false_or]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: FTDihedral.lean:1578:27: This simp argument is unused:
+  false_or
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [Finset.mem_union, Finset.mem_insert, Finset.empty_union, List.mem_toFinset, Finset.notMem_empty]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: FTDihedral.lean:1635:0: automatically included section variable(s) unused in theorem `FTDih.genS_mono`:
+  [Fintype A]
+  [DecidableEq A]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype A] [DecidableEq A] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: FTDihedral.lean:1647:0: automatically included section variable(s) unused in theorem `FTDih.cl_pos`:
+  [DecidableEq A]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [DecidableEq A] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: FTDihedral.lean:1656:0: automatically included section variable(s) unused in theorem `FTDih.natcard_A`:
+  [AddCommGroup A]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [AddCommGroup A] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: FTDihedral.lean:1658:0: automatically included section variable(s) unused in theorem `FTDih.card_le_m`:
+  [DecidableEq A]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [DecidableEq A] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: FTDihedral.lean:1666:0: automatically included section variable(s) unused in theorem `FTDih.vD_rot`:
+  [DecidableEq A]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [DecidableEq A] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: FTDihedral.lean:1683:28: `Set.mem_setOf_eq` has been deprecated: Use `Set.mem_ofPred_eq` instead
+warning: FTDihedral.lean:1690:28: `Set.mem_setOf_eq` has been deprecated: Use `Set.mem_ofPred_eq` instead
+warning: FTDihedral.lean:1697:28: `Set.mem_setOf_eq` has been deprecated: Use `Set.mem_ofPred_eq` instead
+warning: FTDihedral.lean:1700:28: `Set.mem_setOf_eq` has been deprecated: Use `Set.mem_ofPred_eq` instead
+warning: FTDihedral.lean:1680:0: automatically included section variable(s) unused in theorem `FTDih.KT_union`:
+  [Fintype A]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype A] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: FTDihedral.lean:1757:28: `Set.mem_setOf_eq` has been deprecated: Use `Set.mem_ofPred_eq` instead
+warning: FTDihedral.lean:1761:28: `Set.mem_setOf_eq` has been deprecated: Use `Set.mem_ofPred_eq` instead
+warning: FTDihedral.lean:1753:0: automatically included section variable(s) unused in theorem `FTDih.KT_single_ref`:
+  [Fintype A]
+  [DecidableEq A]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype A] [DecidableEq A] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: FTDihedral.lean:1798:0: automatically included section variable(s) unused in theorem `FTDih.Rs_rot`:
+  [AddCommGroup A]
+  [Fintype A]
+  [DecidableEq A]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [AddCommGroup A] [Fintype A] [DecidableEq A] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: FTDihedral.lean:1798:46: Variable name `x` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _x
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: FTDihedral.lean:1799:0: automatically included section variable(s) unused in theorem `FTDih.Fs_ref`:
+  [AddCommGroup A]
+  [Fintype A]
+  [DecidableEq A]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [AddCommGroup A] [Fintype A] [DecidableEq A] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: FTDihedral.lean:1799:45: Variable name `x` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _x
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: FTDihedral.lean:1800:0: automatically included section variable(s) unused in theorem `FTDih.Rs_sub`:
+  [AddCommGroup A]
+  [Fintype A]
+  [DecidableEq A]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [AddCommGroup A] [Fintype A] [DecidableEq A] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: FTDihedral.lean:1801:0: automatically included section variable(s) unused in theorem `FTDih.Fs_sub`:
+  [AddCommGroup A]
+  [Fintype A]
+  [DecidableEq A]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [AddCommGroup A] [Fintype A] [DecidableEq A] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: FTDihedral.lean:1803:0: automatically included section variable(s) unused in theorem `FTDih.Fs_union_Rs`:
+  [AddCommGroup A]
+  [Fintype A]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [AddCommGroup A] [Fintype A] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: FTDihedral.lean:1828:0: automatically included section variable(s) unused in theorem `FTDih.pr_nonneg`:
+  [AddCommGroup A]
+  [Fintype A]
+  [DecidableEq A]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [AddCommGroup A] [Fintype A] [DecidableEq A] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: FTDihedral.lean:1834:0: automatically included section variable(s) unused in theorem `FTDih.cl_S`:
+  [DecidableEq A]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [DecidableEq A] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: FTDihedral.lean:2285:0: automatically included section variable(s) unused in theorem `FTDih.lR_eq`:
+  [AddCommGroup A]
+  [Fintype A]
+  [DecidableEq A]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [AddCommGroup A] [Fintype A] [DecidableEq A] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: FTDihedral.lean:2288:0: automatically included section variable(s) unused in theorem `FTDih.lF_eq`:
+  [AddCommGroup A]
+  [Fintype A]
+  [DecidableEq A]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [AddCommGroup A] [Fintype A] [DecidableEq A] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: FTDihedral.lean:2291:0: automatically included section variable(s) unused in theorem `FTDih.toFinset_lR`:
+  [AddCommGroup A]
+  [Fintype A]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [AddCommGroup A] [Fintype A] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: FTDihedral.lean:2296:0: automatically included section variable(s) unused in theorem `FTDih.toFinset_lF`:
+  [AddCommGroup A]
+  [Fintype A]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [AddCommGroup A] [Fintype A] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: FTDihedral.lean:2353:4: `push_neg` has been deprecated. Prefer using `push Not` instead.
+If you'd rather continue using `push_neg` in your project, you can implement it as follows:
+```
+open Lean.Parser.Tactic in
+macro "push_neg" cfg:optConfig loc:(location)? : tactic =>
+  `(tactic| push $cfg:optConfig Not $[$loc]?)
+```
+info: FTDihedral.lean:2490:0: 'FTDih.main_dih_cayley' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: FTDihedral.lean:2491:0: 'FTDih.isVertexTransitive_of_group_labelling' depends on axioms: [propext, Quot.sound]
+warning: FTDihedral.lean:2532:69: This simp argument is unused:
+  Bool.false_xor
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [mk_mul_mk, toDG, sg_false, sg_true, Bool.xor_false, Bool.xor_true, Bool.true_xor, Bool.not_false,
+    Bool.not_true, DihedralGroup.r_mul_r, DihedralGroup.r_mul_sr, DihedralGroup.sr_mul_r, DihedralGroup.sr_mul_sr]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: FTDihedral.lean:2533:23: This simp argument is unused:
+  Bool.true_xor
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [mk_mul_mk, toDG, sg_false, sg_true, Bool.xor_false, Bool.false_xor, Bool.xor_true, Bool.not_false,
+    Bool.not_true, DihedralGroup.r_mul_r, DihedralGroup.r_mul_sr, DihedralGroup.sr_mul_r, DihedralGroup.sr_mul_sr]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+info: FTDihedral.lean:2676:0: 'FTDih.main_dihedralGroup_cayley' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: FTDihedral.lean:2677:0: 'FTDih.main_quaternionGroup_cayley' depends on axioms: [propext, Classical.choice, Quot.sound]
+⚠ [8711/8743] Replayed FTPower
+warning: FTPower.lean:89:0: automatically included section variable(s) unused in theorem `FTDih.kz`:
+  hk
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit hk in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: FTPower.lean:129:8: automatically included section variable(s) unused in theorem `FTDih.prot_r`:
+  [AddCommGroup A]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [AddCommGroup A] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: FTPower.lean:131:8: automatically included section variable(s) unused in theorem `FTDih.prot_s`:
+  [AddCommGroup A]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [AddCommGroup A] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: FTPower.lean:133:8: automatically included section variable(s) unused in theorem `FTDih.pref_r`:
+  [AddCommGroup A]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [AddCommGroup A] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: FTPower.lean:135:8: automatically included section variable(s) unused in theorem `FTDih.pref_s`:
+  [AddCommGroup A]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [AddCommGroup A] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: FTPower.lean:137:0: automatically included section variable(s) unused in theorem `FTDih.prot_mul_prot`:
+  hk
+  hz
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit hk hz in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: FTPower.lean:139:0: automatically included section variable(s) unused in theorem `FTDih.prot_mul_pref`:
+  hk
+  hz
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit hk hz in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: FTPower.lean:141:0: automatically included section variable(s) unused in theorem `FTDih.pref_mul_prot`:
+  hk
+  hz
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit hk hz in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: FTPower.lean:143:0: automatically included section variable(s) unused in theorem `FTDih.pref_mul_pref`:
+  hk
+  hz
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit hk hz in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: FTPower.lean:145:0: automatically included section variable(s) unused in theorem `FTDih.prot_inv`:
+  hk
+  hz
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit hk hz in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: FTPower.lean:146:0: automatically included section variable(s) unused in theorem `FTDih.pref_inv`:
+  hk
+  hz
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit hk hz in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: FTPower.lean:148:0: automatically included section variable(s) unused in theorem `FTDih.prot_injective`:
+  [AddCommGroup A]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [AddCommGroup A] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: FTPower.lean:151:0: automatically included section variable(s) unused in theorem `FTDih.peq_rot_or_ref`:
+  [AddCommGroup A]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [AddCommGroup A] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: FTPower.lean:186:8: automatically included section variable(s) unused in theorem `FTDih.toD_r`:
+  [AddCommGroup A]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [AddCommGroup A] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: FTPower.lean:188:8: automatically included section variable(s) unused in theorem `FTDih.toD_s`:
+  [AddCommGroup A]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [AddCommGroup A] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: FTPower.lean:190:8: automatically included section variable(s) unused in theorem `FTDih.toD_prot`:
+  [AddCommGroup A]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [AddCommGroup A] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: FTPower.lean:192:8: automatically included section variable(s) unused in theorem `FTDih.toD_pref`:
+  [AddCommGroup A]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [AddCommGroup A] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: FTPower.lean:194:8: automatically included section variable(s) unused in theorem `FTDih.toD_symm_rot`:
+  [AddCommGroup A]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [AddCommGroup A] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: FTPower.lean:196:8: automatically included section variable(s) unused in theorem `FTDih.toD_symm_ref`:
+  [AddCommGroup A]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [AddCommGroup A] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: FTPower.lean:208:0: automatically included section variable(s) unused in theorem `FTDih.card_pw`:
+  [AddCommGroup A]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [AddCommGroup A] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: FTPower.lean:251:4: Unused tactic linter: `beta_reduce` does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: FTPower.lean:476:20: `push_neg` has been deprecated. Prefer using `push Not` instead.
+If you'd rather continue using `push_neg` in your project, you can implement it as follows:
+```
+open Lean.Parser.Tactic in
+macro "push_neg" cfg:optConfig loc:(location)? : tactic =>
+  `(tactic| push $cfg:optConfig Not $[$loc]?)
+```
+warning: FTPower.lean:481:20: `push_neg` has been deprecated. Prefer using `push Not` instead.
+If you'd rather continue using `push_neg` in your project, you can implement it as follows:
+```
+open Lean.Parser.Tactic in
+macro "push_neg" cfg:optConfig loc:(location)? : tactic =>
+  `(tactic| push $cfg:optConfig Not $[$loc]?)
+```
+warning: FTPower.lean:513:79: Unused tactic linter: `push_cast` does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: FTPower.lean:604:4: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+warning: FTPower.lean:679:8: automatically included section variable(s) unused in theorem `FTDih.toD_mk`:
+  [AddCommGroup A]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [AddCommGroup A] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: FTPower.lean:724:0: automatically included section variable(s) unused in theorem `FTDih.single_toD`:
+  [AddCommGroup A]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [AddCommGroup A] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: FTPower.lean:772:0: automatically included section variable(s) unused in theorem `FTDih.peq_rot`:
+  [Fact (∀ (a : A), k • k • a = a)]
+  [Fact (k • z = z)]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fact (∀ (a : A), k • k • a = a)] [Fact (k • z = z)] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: FTPower.lean:778:0: automatically included section variable(s) unused in theorem `FTDih.peq_ref`:
+  [Fact (∀ (a : A), k • k • a = a)]
+  [Fact (k • z = z)]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fact (∀ (a : A), k • k • a = a)] [Fact (k • z = z)] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: FTPower.lean:1027:0: automatically included section variable(s) unused in theorem `FTDih.mem_SD`:
+  [AddCommGroup A]
+  [DecidableEq A]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [AddCommGroup A] [DecidableEq A] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: FTPower.lean:1126:0: automatically included section variable(s) unused in theorem `FTDih.lR_specP`:
+  [Fact (∀ (a : A), k • k • a = a)]
+  [Fact (k • z = z)]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fact (∀ (a : A), k • k • a = a)] [Fact (k • z = z)] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: FTPower.lean:1128:0: automatically included section variable(s) unused in theorem `FTDih.lF_specP`:
+  [Fact (∀ (a : A), k • k • a = a)]
+  [Fact (k • z = z)]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fact (∀ (a : A), k • k • a = a)] [Fact (k • z = z)] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: FTPower.lean:1148:6: This simp argument is unused:
+  Finset.notMem_empty
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [Finset.mem_union, Finset.mem_insert, Finset.empty_union, List.mem_toFinset, false_or]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: FTPower.lean:1148:27: This simp argument is unused:
+  false_or
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [Finset.mem_union, Finset.mem_insert, Finset.empty_union, List.mem_toFinset, Finset.notMem_empty]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: FTPower.lean:1301:4: `push_neg` has been deprecated. Prefer using `push Not` instead.
+If you'd rather continue using `push_neg` in your project, you can implement it as follows:
+```
+open Lean.Parser.Tactic in
+macro "push_neg" cfg:optConfig loc:(location)? : tactic =>
+  `(tactic| push $cfg:optConfig Not $[$loc]?)
+```
+warning: FTPower.lean:1423:2: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+warning: FTPower.lean:1424:2: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+warning: FTPower.lean:1432:2: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+warning: FTPower.lean:1433:2: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+info: FTPower.lean:1438:0: 'FTDih.main_pow_cayley' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: FTPower.lean:1439:0: 'FTDih.isVertexTransitive_of_pow_labelling' depends on axioms: [propext, Quot.sound]
+info: FTPower.lean:1525:0: 'FTDih.main_semidihedral_cayley' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: FTPower.lean:1526:0: 'FTDih.main_modular_cayley' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: FTPower.lean:1527:0: 'FTDih.pw_relations' depends on axioms: [propext, Quot.sound]
+⚠ [8712/8743] Replayed FTGP
+warning: FTGP.lean:68:0: automatically included section variable(s) unused in theorem `FTGP.ksmul`:
+  [NeZero m]
+  [Fact (∀ (a : ZMod m), k • k • a = a)]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [NeZero m] [Fact (∀ (a : ZMod m), k • k • a = a)] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: FTGP.lean:74:0: automatically included section variable(s) unused in theorem `FTGP.τ_inv`:
+  [NeZero m]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [NeZero m] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: FTGP.lean:77:0: automatically included section variable(s) unused in theorem `FTGP.ρ_inv`:
+  [NeZero m]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [NeZero m] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: FTGP.lean:80:0: automatically included section variable(s) unused in theorem `FTGP.one_ne_neg_one`:
+  [NeZero m]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [NeZero m] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: FTGP.lean:90:0: automatically included section variable(s) unused in theorem `FTGP.one_ne_zero'`:
+  [NeZero m]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [NeZero m] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: FTGP.lean:94:0: automatically included section variable(s) unused in theorem `FTGP.ρ_ne_τ`:
+  [NeZero m]
+  [Fact (∀ (a : ZMod m), k • k • a = a)]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [NeZero m] [Fact (∀ (a : ZMod m), k • k • a = a)] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: FTGP.lean:105:0: automatically included section variable(s) unused in theorem `FTGP.mem_Sg`:
+  [NeZero m]
+  [Fact (∀ (a : ZMod m), k • k • a = a)]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [NeZero m] [Fact (∀ (a : ZMod m), k • k • a = a)] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: FTGP.lean:108:0: automatically included section variable(s) unused in theorem `FTGP.pw_ext_iff`:
+  [NeZero m]
+  [Fact (∀ (a : ZMod m), k • k • a = a)]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [NeZero m] [Fact (∀ (a : ZMod m), k • k • a = a)] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: FTGP.lean:114:16: This simp argument is unused:
+  pw_ext_iff
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [mem_Sg, prot, pref]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: FTGP.lean:117:16: This simp argument is unused:
+  pw_ext_iff
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [mem_Sg, prot, pref]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: FTGP.lean:119:0: automatically included section variable(s) unused in theorem `FTGP.lab_oo`:
+  [NeZero m]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [NeZero m] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: FTGP.lean:123:0: automatically included section variable(s) unused in theorem `FTGP.lab_ft`:
+  [NeZero m]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [NeZero m] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: FTGP.lean:127:0: automatically included section variable(s) unused in theorem `FTGP.lab_tf`:
+  [NeZero m]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [NeZero m] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: FTGP.lean:133:0: automatically included section variable(s) unused in theorem `FTGP.lab_tt`:
+  [NeZero m]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [NeZero m] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: FTGP.lean:201:12: This simp argument is unused:
+  List.count_cons
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [hab, hac, hbc, hab.symm, hac.symm, hbc.symm, ih]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: FTGP.lean:211:0: automatically included section variable(s) unused in theorem `FTGP.card_Γ`:
+  [Fact (∀ (a : ZMod m), k • k • a = a)]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fact (∀ (a : ZMod m), k • k • a = a)] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: FTGP.lean:223:0: automatically included section variable(s) unused in theorem `FTGP.mem_Sg'`:
+  [NeZero m]
+  [Fact (∀ (a : ZMod m), k • k • a = a)]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [NeZero m] [Fact (∀ (a : ZMod m), k • k • a = a)] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: FTGP.lean:244:31: This simp argument is unused:
+  if_pos rfl
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [pc, gam, τ_inv]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: FTGP.lean:251:0: automatically included section variable(s) unused in theorem `FTGP.verts_rep`:
+  [NeZero m]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [NeZero m] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: FTGP.lean:263:0: automatically included section variable(s) unused in theorem `FTGP.natCast_inj_lt`:
+  [NeZero m]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [NeZero m] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: FTGP.lean:345:20: This simp argument is unused:
+  inv_inv
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [gam, if_neg (ρ_ne_τ m k), if_neg (ρinv_ne_τ m k)]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: FTGP.lean:351:27: This simp argument is unused:
+  if_pos rfl
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [gam, τ_inv]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: FTGP.lean:413:0: automatically included section variable(s) unused in theorem `FTGP.gv_mul_τ`:
+  [NeZero m]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [NeZero m] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: FTGP.lean:417:30: This simp argument is unused:
+  ksmul
+
+Hint: Omit it from the simp argument list.
+  [apply] simp
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: FTGP.lean:453:0: automatically included section variable(s) unused in theorem `FTGP.mem_bl`:
+  [NeZero m]
+  [Fact (∀ (a : ZMod m), k • k • a = a)]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [NeZero m] [Fact (∀ (a : ZMod m), k • k • a = a)] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: FTGP.lean:455:34: This simp argument is unused:
+  List.mem_singleton
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [bl, List.mem_cons, List.not_mem_nil, or_false] at h
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: FTGP.lean:465:0: automatically included section variable(s) unused in theorem `FTGP.gv_r`:
+  [NeZero m]
+  [Fact (∀ (a : ZMod m), k • k • a = a)]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [NeZero m] [Fact (∀ (a : ZMod m), k • k • a = a)] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: FTGP.lean:466:0: automatically included section variable(s) unused in theorem `FTGP.hv_r`:
+  [NeZero m]
+  [Fact (∀ (a : ZMod m), k • k • a = a)]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [NeZero m] [Fact (∀ (a : ZMod m), k • k • a = a)] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: FTGP.lean:467:0: automatically included section variable(s) unused in theorem `FTGP.gv_ne_hv`:
+  [NeZero m]
+  [Fact (∀ (a : ZMod m), k • k • a = a)]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [NeZero m] [Fact (∀ (a : ZMod m), k • k • a = a)] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: FTGP.lean:471:0: automatically included section variable(s) unused in theorem `FTGP.eq_of_r`:
+  [NeZero m]
+  [Fact (∀ (a : ZMod m), k • k • a = a)]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [NeZero m] [Fact (∀ (a : ZMod m), k • k • a = a)] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: FTGP.lean:514:14: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+warning: FTGP.lean:514:4: Unused tactic linter: `all_goals omega` does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: FTGP.lean:516:0: automatically included section variable(s) unused in theorem `FTGP.length_aw`:
+  [NeZero m]
+  [Fact (∀ (a : ZMod m), k • k • a = a)]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [NeZero m] [Fact (∀ (a : ZMod m), k • k • a = a)] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: FTGP.lean:529:2: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+info: FTGP.lean:551:0: 'FTGP.ft_gp_of_word' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: FTGP.lean:552:0: 'FTGP.adj_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: FTGP.lean:553:0: 'FTGP.lowWord_ham' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: FTGP.lean:554:0: 'FTGP.ft_gp_even' depends on axioms: [propext, Classical.choice, Quot.sound]
+warning: FTGP.lean:581:0: automatically included section variable(s) unused in theorem `FTGP.EO_eq`:
+  [NeZero m]
+  [Fact (∀ (a : ZMod m), k • k • a = a)]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [NeZero m] [Fact (∀ (a : ZMod m), k • k • a = a)] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: FTGP.lean:583:0: automatically included section variable(s) unused in theorem `FTGP.EI_eq`:
+  [NeZero m]
+  [Fact (∀ (a : ZMod m), k • k • a = a)]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [NeZero m] [Fact (∀ (a : ZMod m), k • k • a = a)] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: FTGP.lean:586:0: automatically included section variable(s) unused in theorem `FTGP.EO_ne_EI`:
+  [NeZero m]
+  [Fact (∀ (a : ZMod m), k • k • a = a)]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [NeZero m] [Fact (∀ (a : ZMod m), k • k • a = a)] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: FTGP.lean:589:0: automatically included section variable(s) unused in theorem `FTGP.EO_τ`:
+  [NeZero m]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [NeZero m] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: FTGP.lean:591:0: automatically included section variable(s) unused in theorem `FTGP.EI_τ`:
+  [NeZero m]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [NeZero m] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: FTGP.lean:597:0: automatically included section variable(s) unused in theorem `FTGP.EO_ρ`:
+  [NeZero m]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [NeZero m] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: FTGP.lean:604:0: automatically included section variable(s) unused in theorem `FTGP.key_core`:
+  [NeZero m]
+  [Fact (∀ (a : ZMod m), k • k • a = a)]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [NeZero m] [Fact (∀ (a : ZMod m), k • k • a = a)] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: FTGP.lean:667:0: automatically included section variable(s) unused in theorem `FTGP.EO_period`:
+  [NeZero m]
+  [Fact (∀ (a : ZMod m), k • k • a = a)]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [NeZero m] [Fact (∀ (a : ZMod m), k • k • a = a)] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: FTGP.lean:713:60: This simp argument is unused:
+  List.append_assoc
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [sqW, sqL, List.cons_append, List.nil_append, verts_cons, EO_τ, EI_ρi, EI_τ, EO_ρi] at ih ⊢
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: FTGP.lean:720:27: This simp argument is unused:
+  List.cons_append
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [hexW, hexL, List.nil_append, List.append_nil, verts_cons, verts_nil, EO_τ, EI_ρi, EI_τ, EO_ρi,
+    List.cons.injEq, true_and, and_true]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: FTGP.lean:720:45: This simp argument is unused:
+  List.nil_append
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [hexW, hexL, List.cons_append, List.append_nil, verts_cons, verts_nil, EO_τ, EI_ρi, EI_τ, EO_ρi,
+    List.cons.injEq, true_and, and_true]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: FTGP.lean:922:0: automatically included section variable(s) unused in theorem `FTGP.sqL_length`:
+  [NeZero m]
+  [Fact (∀ (a : ZMod m), k • k • a = a)]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [NeZero m] [Fact (∀ (a : ZMod m), k • k • a = a)] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: FTGP.lean:926:0: automatically included section variable(s) unused in theorem `FTGP.hexL_length`:
+  [NeZero m]
+  [Fact (∀ (a : ZMod m), k • k • a = a)]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [NeZero m] [Fact (∀ (a : ZMod m), k • k • a = a)] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: FTGP.lean:936:23: This simp argument is unused:
+  List.count_cons
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [sqW, ρ_ne_τ, ρinv_ne_τ]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: FTGP.lean:939:10: This simp argument is unused:
+  List.count_cons
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [ρ_ne_τ, ρinv_ne_τ]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: FTGP.lean:939:27: This simp argument is unused:
+  ρ_ne_τ
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [List.count_cons, ρinv_ne_τ]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: FTGP.lean:943:24: This simp argument is unused:
+  List.count_cons
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [hexW, ρ_ne_τ, ρinv_ne_τ]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: FTGP.lean:943:41: This simp argument is unused:
+  ρ_ne_τ
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [hexW, List.count_cons, ρinv_ne_τ]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: FTGP.lean:946:10: This simp argument is unused:
+  List.count_cons
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [ρ_ne_τ, ρinv_ne_τ]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: FTGP.lean:946:27: This simp argument is unused:
+  ρ_ne_τ
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [List.count_cons, ρinv_ne_τ]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: FTGP.lean:954:55: This simp argument is unused:
+  List.mem_singleton
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [sqW, List.mem_cons, List.not_mem_nil, or_false] at hx
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: FTGP.lean:965:56: This simp argument is unused:
+  List.mem_singleton
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [hexW, List.mem_cons, List.not_mem_nil, or_false] at hx
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: FTGP.lean:1036:2: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+info: FTGP.lean:1085:0: 'FTGP.ft_gp_band' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: FTGP.lean:1086:0: 'FTGP.ft_gp_odd' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: FTGP.lean:1087:0: 'FTGP.ft_gp_cayley' depends on axioms: [propext, Classical.choice, Quot.sound]
+⚠ [8713/8743] Replayed FTGPNeg
+warning: FTGPNeg.lean:59:0: automatically included section variable(s) unused in theorem `FTGPN.s_eq`:
+  [NeZero m]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [NeZero m] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: FTGPNeg.lean:62:0: automatically included section variable(s) unused in theorem `FTGPN.s_eq'`:
+  [NeZero m]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [NeZero m] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: FTGPNeg.lean:83:79: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+warning: FTGPNeg.lean:83:104: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+warning: FTGPNeg.lean:83:135: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+warning: FTGPNeg.lean:86:103: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+warning: FTGPNeg.lean:86:134: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+warning: FTGPNeg.lean:88:80: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+warning: FTGPNeg.lean:90:80: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+warning: FTGPNeg.lean:92:81: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+warning: FTGPNeg.lean:94:81: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+warning: FTGPNeg.lean:70:76: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: FTGPNeg.lean:74:76: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: FTGPNeg.lean:78:76: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: FTGPNeg.lean:86:34: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: FTGPNeg.lean:83:79: Unused tactic linter: `linear_combination -h2` does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: FTGPNeg.lean:83:104: Unused tactic linter: `linear_combination (-2) * h2` does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: FTGPNeg.lean:83:135: Unused tactic linter: `linear_combination 2 * h2` does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: FTGPNeg.lean:86:103: Unused tactic linter: `linear_combination (-2) * h2` does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: FTGPNeg.lean:86:134: Unused tactic linter: `linear_combination 2 * h2` does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: FTGPNeg.lean:88:80: Unused tactic linter: `ring` does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: FTGPNeg.lean:90:80: Unused tactic linter: `ring` does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: FTGPNeg.lean:92:81: Unused tactic linter: `ring` does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: FTGPNeg.lean:94:81: Unused tactic linter: `ring` does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: FTGPNeg.lean:111:0: automatically included section variable(s) unused in theorem `FTGPN.twok_ne`:
+  [NeZero m]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [NeZero m] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: FTGPNeg.lean:118:0: automatically included section variable(s) unused in theorem `FTGPN.k_ne`:
+  [NeZero m]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [NeZero m] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: FTGPNeg.lean:134:81: This simp argument is unused:
+  true_and
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [E, Sym2.eq_iff, Prod.mk.injEq, and_true] at h
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: FTGPNeg.lean:184:0: automatically included section variable(s) unused in theorem `FTGPN.cf_inv`:
+  [NeZero m]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [NeZero m] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: FTGPNeg.lean:406:4: Variable name `u` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _u
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: FTGPNeg.lean:461:0: automatically included section variable(s) unused in theorem `FTGPN.adjOO`:
+  hk0
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit hk0 in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: FTGPNeg.lean:467:0: automatically included section variable(s) unused in theorem `FTGPN.adjII`:
+  hm
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit hm in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: FTGPNeg.lean:480:22: This simp argument is unused:
+  List.cons_append
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [bandL, List.nil_append, List.append_nil, List.isChain_cons_cons, List.isChain_singleton, and_true]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: FTGPNeg.lean:480:40: This simp argument is unused:
+  List.nil_append
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [bandL, List.cons_append, List.append_nil, List.isChain_cons_cons, List.isChain_singleton, and_true]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: FTGPNeg.lean:484:40: This simp argument is unused:
+  EOn
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [EIn]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: FTGPNeg.lean:491:42: This simp argument is unused:
+  EOn
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [EIn]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: FTGPNeg.lean:493:47: This simp argument is unused:
+  EIn
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [EOn]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: FTGPNeg.lean:484:50: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: FTGPNeg.lean:484:64: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: FTGPNeg.lean:491:52: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: FTGPNeg.lean:491:66: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: FTGPNeg.lean:493:52: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: FTGPNeg.lean:493:66: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: FTGPNeg.lean:497:25: This simp argument is unused:
+  List.isChain_nil
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [iL]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: FTGPNeg.lean:498:25: This simp argument is unused:
+  List.isChain_singleton
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [iL]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: FTGPNeg.lean:690:0: automatically included section variable(s) unused in theorem `FTGPN.iL_nodup`:
+  [NeZero m]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [NeZero m] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: FTGPNeg.lean:707:27: This simp argument is unused:
+  Sym2.eq_iff
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [E] at hx
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: FTGPNeg.lean:712:27: This simp argument is unused:
+  Sym2.eq_iff
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [E] at hx
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: FTGPNeg.lean:726:22: This simp argument is unused:
+  List.cons_append
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [bandL, List.nil_append, List.append_nil, eds, EOn, EIn]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: FTGPNeg.lean:726:40: This simp argument is unused:
+  List.nil_append
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [bandL, List.cons_append, List.append_nil, eds, EOn, EIn]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: FTGPNeg.lean:727:10: This simp argument is unused:
+  List.countP_cons
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [spk_OI, spk_IO, spk_II]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+info: FTGPNeg.lean:879:0: 'FTGPN.ft_gp_neg_even' depends on axioms: [propext, Classical.choice, Quot.sound]
+⚠ [8714/8743] Replayed FTGP102
+warning: FTGP102.lean:92:46: This simp argument is unused:
+  not_and
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [h, reduceCtorEq, false_and, and_false, or_false, false_or, true_and, and_true, Bool.false_eq_true,
+    ne_eq, Prod.mk.injEq]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+info: FTGP102.lean:122:0: 'FTGP102.ft_gp_10_2' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: FTGP102.lean:123:0: 'FTGP102.ft_gp_all' depends on axioms: [propext, Classical.choice, Quot.sound]
+⚠ [8715/8743] Replayed FTGPCert
+warning: FTGPCert.lean:77:22: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+warning: FTGPCert.lean:85:23: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: FTGPCert.lean:77:22: Unused tactic linter: `omega` does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: FTGPCert.lean:89:54: Variable name `h` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _h
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+info: FTGPCert.lean:482:0: 'FTGPC.ft_of_path' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: FTGPCert.lean:483:0: 'FTGPC.ft_gp_5_3' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: FTGPCert.lean:484:0: 'FTGPC.ft_gp_13_5' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: FTGPCert.lean:485:0: 'FTGPC.ft_gp_17_4' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: FTGPCert.lean:486:0: 'FTGPC.ft_gp_25_7' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: FTGPCert.lean:487:0: 'FTGPC.ft_gp_29_12' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: FTGPCert.lean:488:0: 'FTGPC.ft_gp_37_6' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: FTGPCert.lean:489:0: 'FTGPC.ft_gp_41_9' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: FTGPCert.lean:490:0: 'FTGPC.ft_gp_53_23' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: FTGPCert.lean:491:0: 'FTGPC.ft_gp_61_11' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: FTGPCert.lean:492:0: 'FTGPC.ft_gp_65_8' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: FTGPCert.lean:493:0: 'FTGPC.ft_gp_65_18' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: FTGPCert.lean:494:0: 'FTGPC.ft_gp_73_27' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: FTGPCert.lean:495:0: 'FTGPC.ft_gp_85_13' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: FTGPCert.lean:496:0: 'FTGPC.ft_gp_85_38' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: FTGPCert.lean:497:0: 'FTGPC.ft_gp_89_34' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: FTGPCert.lean:498:0: 'FTGPC.ft_gp_97_75' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: FTGPCert.lean:499:0: 'FTGPC.ft_gp_101_10' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: FTGPCert.lean:500:0: 'FTGPC.ft_gp_109_33' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: FTGPCert.lean:501:0: 'FTGPC.ft_gp_113_15' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: FTGPCert.lean:502:0: 'FTGPC.ft_gp_125_57' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: FTGPCert.lean:503:0: 'FTGPC.ft_gp_137_37' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: FTGPCert.lean:504:0: 'FTGPC.ft_gp_145_12' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: FTGPCert.lean:505:0: 'FTGPC.ft_gp_145_17' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: FTGPCert.lean:506:0: 'FTGPC.ft_gp_149_44' depends on axioms: [propext, Classical.choice, Quot.sound]
+⚠ [8716/8743] Replayed FTGPFam
+warning: FTGPFam.lean:122:0: automatically included section variable(s) unused in theorem `FTGPF.sc_map`:
+  [NeZero m]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [NeZero m] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: FTGPFam.lean:140:0: automatically included section variable(s) unused in theorem `FTGPF.eOO`:
+  [NeZero m]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [NeZero m] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: FTGPFam.lean:142:0: automatically included section variable(s) unused in theorem `FTGPF.eII`:
+  [NeZero m]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [NeZero m] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: FTGPFam.lean:144:0: automatically included section variable(s) unused in theorem `FTGPF.eOI`:
+  [NeZero m]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [NeZero m] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: FTGPFam.lean:146:0: automatically included section variable(s) unused in theorem `FTGPF.eIO`:
+  [NeZero m]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [NeZero m] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: FTGPFam.lean:184:0: automatically included section variable(s) unused in theorem `FTGPF.sc_mapZ`:
+  [NeZero m]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [NeZero m] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+⚠ [8719/8743] Replayed FTGPB4c3
+warning: FTGPB4c3.lean:34:13: Variable name `s` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _s
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+⚠ [8725/8743] Replayed FTGPB6c11
+warning: FTGPB6c11.lean:22:14: Variable name `s` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _s
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+⚠ [8729/8743] Replayed FTGPB8c7
+warning: FTGPB8c7.lean:37:13: Variable name `s` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _s
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+⚠ [8736/8743] Replayed FTGPB10c7
+warning: FTGPB10c7.lean:28:14: Variable name `s` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _s
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+⚠ [8737/8743] Replayed FTGPB10c9
+warning: FTGPB10c9.lean:43:14: Variable name `s` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _s
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+⚠ [8740/8743] Replayed FTGPB10c17
+warning: FTGPB10c17.lean:37:15: Variable name `s` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _s
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+⚠ [8741/8743] Replayed FTGPB10c19
+warning: FTGPB10c19.lean:22:15: Variable name `s` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _s
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+⚠ [8742/8743] Built Check (8.1s)
+warning: Check.lean:520:76: This simp argument is unused:
+  neg_one_zsmul
+
+Hint: Omit it from the simp argument list.
+  [apply] simp
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: Check.lean:628:2: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+info: Check.lean:1101:0: 'FTCheck.main_339_with_abelian_labelling' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Check.lean:1102:0: 'FTCheck.isVertexTransitive_of_hasAbelianLabelling' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Check.lean:1103:0: 'FTCheck.theorem1' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Check.lean:1104:0: 'FTCheck.cycle5_fair' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Check.lean:1105:0: 'FTAbelian.main_abelian_cayley' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Check.lean:1106:0: 'FTAbelian.fair_traversal_cayley' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Check.lean:1107:0: 'FTAbelian.weber' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Check.lean:1108:0: 'FTCheck.theorem2' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Check.lean:1109:0: 'FTCheck.main_334_boxProd' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Check.lean:1110:0: 'FTCheck.rook33_geodesicDeletion' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Check.lean:1111:0: 'FTCheck.theorem3' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Check.lean:1112:0: 'FTCheck.main_339_boxProd' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Check.lean:1113:0: 'FTCheck.cycle5_box_cycle5_fair' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Check.lean:1114:0: 'GDProduct.gdPlus_boxProd' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Check.lean:1115:0: 'GDProduct.geodesicDeletion_boxProd' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Check.lean:1116:0: 'GDProduct.gd_boxProd' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Check.lean:1117:0: 'GDProduct.gdPlus_hamming' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Check.lean:1118:0: 'GDProduct.gdPlus_hypercube' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Check.lean:1119:0: 'FTProduct.ft_boxProd' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Check.lean:1120:0: 'FTCheck.main_334_with_abelian_labelling' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Check.lean:1121:0: 'FTCheck.theorem5' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Check.lean:1122:0: 'FTCheck.theorem6' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Check.lean:1123:0: 'FTCheck.cycle5_geodesicDeletion' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Check.lean:1124:0: 'FTCheck.int123_geodesicDeletion' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Check.lean:1125:0: 'GDAbelian.main_abelian_cayley' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Check.lean:1126:0: 'GDAbelian.gd_abelian' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Check.lean:1127:0: 'GDAbelian.gd_abelian_card_ge_six' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Check.lean:1128:0: 'GDAbelian.gd_abelian_card_four' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Check.lean:1129:0: 'FTCheck.main_339_with_dihedralGroup_labelling' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Check.lean:1130:0: 'FTCheck.main_339_with_quaternionGroup_labelling' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Check.lean:1131:0: 'FTCheck.dihedral3_complete_fair' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Check.lean:1132:0: 'FTCheck.quaternion8_complete_fair' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Check.lean:1133:0: 'FTCheck.main_339_with_dih_labelling' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Check.lean:1134:0: 'FTCheck.isVertexTransitive_of_group_labelling' depends on axioms: [propext, Quot.sound]
+info: Check.lean:1135:0: 'FTDih.main_dih_cayley' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Check.lean:1136:0: 'FTDih.main_dihedralGroup_cayley' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Check.lean:1137:0: 'FTDih.main_quaternionGroup_cayley' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Check.lean:1138:0: 'FTDih.ft_dih' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Check.lean:1139:0: 'FTCheck.main_339_with_pow_labelling' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Check.lean:1140:0: 'FTCheck.main_339_with_semidihedral_labelling' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Check.lean:1141:0: 'FTCheck.main_339_with_modular_labelling' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Check.lean:1142:0: 'FTCheck.main_339_with_dic_labelling' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Check.lean:1143:0: 'FTCheck.sd16_complete_fair' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Check.lean:1144:0: 'FTDih.main_pow_cayley' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Check.lean:1145:0: 'FTDih.ft_pow' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Check.lean:1146:0: 'FTDih.main_semidihedral_cayley' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Check.lean:1147:0: 'FTDih.main_modular_cayley' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Check.lean:1148:0: 'FTDih.pw_relations' depends on axioms: [propext, Quot.sound]
+info: Check.lean:1149:0: 'FTDih.isVertexTransitive_of_pow_labelling' depends on axioms: [propext, Quot.sound]
+info: Check.lean:1150:0: 'FTCheck.gpGraph_eq' depends on axioms: [propext, Quot.sound]
+info: Check.lean:1151:0: 'FTCheck.theorem9_even' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Check.lean:1152:0: 'FTCheck.gpGraph_isVertexTransitive' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Check.lean:1153:0: 'FTCheck.gp_4_1_fair' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Check.lean:1154:0: 'FTCheck.gp_8_3_fair' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Check.lean:1155:0: 'FTCheck.gp_8_3_isVertexTransitive' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Check.lean:1156:0: 'FTGP.ft_gp_even' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Check.lean:1157:0: 'FTCheck.theorem9_odd' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Check.lean:1158:0: 'FTCheck.theorem9_cayley' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Check.lean:1159:0: 'FTCheck.gp_5_1_fair' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Check.lean:1160:0: 'FTCheck.gp_15_4_fair' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Check.lean:1161:0: 'FTCheck.gp_15_4_isVertexTransitive' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Check.lean:1162:0: 'FTGP.ft_gp_odd' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Check.lean:1163:0: 'FTGP.ft_gp_cayley' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Check.lean:1164:0: 'FTCheck.theorem9_neg_even' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Check.lean:1165:0: 'FTCheck.gpGraph_isVertexTransitive_neg' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Check.lean:1166:0: 'FTCheck.gp_10_3_fair' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Check.lean:1167:0: 'FTCheck.gp_26_5_fair' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Check.lean:1168:0: 'FTCheck.gp_10_3_isVertexTransitive' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Check.lean:1169:0: 'FTGPN.ft_gp_neg_even' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Check.lean:1170:0: 'FTCheck.theorem9_gp_10_2' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Check.lean:1171:0: 'FTCheck.theorem9' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Check.lean:1172:0: 'FTGP102.ft_gp_10_2' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Check.lean:1173:0: 'FTGP102.ft_gp_all' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Check.lean:1174:0: 'FTCheck.gp_17_4_fair' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Check.lean:1175:0: 'FTCheck.gp_5_2_fair' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Check.lean:1176:0: 'FTGPC.ft_of_path' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Check.lean:1177:0: 'FTCheck.prop9_4' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Check.lean:1178:0: 'FTCheck.prop9_6' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Check.lean:1179:0: 'FTGPF.ft_b1' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Check.lean:1180:0: 'FTGPF.ft_b2_A' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Check.lean:1181:0: 'FTGPF.ft_b2_B' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Check.lean:1182:0: 'FTCheck.prop9_6'' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Check.lean:1183:0: 'FTCheck.family_b4' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Check.lean:1184:0: 'FTCheck.family_b6' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Check.lean:1185:0: 'FTCheck.family_b8' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Check.lean:1186:0: 'FTCheck.family_b10' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Check.lean:1187:0: 'FTCheck.prop9_6''' depends on axioms: [propext, Classical.choice, Quot.sound]
+Build completed successfully (8743 jobs).
+exit 0

@@ -2,7 +2,18 @@
 
 Zenodo concept DOI (all versions): [10.5281/zenodo.24605477](https://doi.org/10.5281/zenodo.24605477).
 
-## v1.11.0 (28 November 2026)
+## v1.11.1 (28 November 2026)
+
+- Review round 17 (`reviews/v1.11.0-{astra-6.2,gemini-4-neon}.md`; both "OK after fixes"): `Check.lean`: `family_b4` …
+  `family_b10` now take b·k ≡ ±a (the old statements are `family_b*_core`), new `prop9_6''` (2k ≡ ±a), examples
+  GP(25, 7), GP(61, 11), GP(73, 27), GP(109, 33), GP(53, 23). Wording: the Fair Traversal conclusions of Propositions
+  9.7–9.10 are Lean-checked (exact spoke counts by computer); stale status lines in NOTE §9, §9.4, §11 and README;
+  README build summary and memory figures (6.0–7.3 GB). Provenance: `famdrv.py` rechecks 12 consecutive parameter values
+  from the chosen shift (the 0..14 loop is `infer.py`'s own diagnostic); the four b = 4 modules were generated before
+  `patchgen.py` existed and carry no heartbeat options. BUILD-LOG.txt part 4: `Check.lean` rebuild, exit 0.
+  isNewVersionOf v1.11.0 (10.5281/zenodo.24633344).
+
+## v1.11.0 (28 November 2026), doi:10.5281/zenodo.24633344
 
 - **Lean: Theorem 9.9 for b ≤ 10.** 24 generated modules `FTGPB{b}c{c}.lean` (b = 4, 6, 8, 10; one per class of a
   mod 2b; `FTGPF.ft_b{b}c{c}`), helper `FTGPFamSteps.lean`; `Check.lean`: `gp_cast`, `prop9_6'` (every k ≡ −a/2),

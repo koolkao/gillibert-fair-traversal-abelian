@@ -799,7 +799,7 @@ and a = 1 of Theorem 9.9 that are outside b ≤ 10 (Proposition 9.5 is paper onl
 
 /-- **b = 4 in Lean** (new in v1.11.0): for every odd a, m = a² + 16 and every k with
 4k ≡ −a (mod m), GP(m, k) has Fair Traversal (classes of a mod 8: `FTGPF.ft_b4c*`). -/
-theorem family_b4 (m : ℕ) [NeZero m] (a : ℕ) (k : ℤ) (hodd : a % 2 = 1)  (hm : m = a ^ 2 + 16)
+theorem family_b4_core (m : ℕ) [NeZero m] (a : ℕ) (k : ℤ) (hodd : a % 2 = 1)  (hm : m = a ^ 2 + 16)
     (hk : (m : ℤ) ∣ 4 * k + a) : FairFamily (gpGraph m k) := by
   rw [gpGraph_eq]
   have hk' : ((4 * k + a : ℤ) : ZMod m) = 0 := (ZMod.intCast_zmod_eq_zero_iff_dvd _ _).2 hk
@@ -845,7 +845,7 @@ theorem family_b4 (m : ℕ) [NeZero m] (a : ℕ) (k : ℤ) (hodd : a % 2 = 1)  (
 
 /-- **b = 6 in Lean** (new in v1.11.0): for every odd a with 3 ∤ a, m = a² + 36 and every k with
 6k ≡ −a (mod m), GP(m, k) has Fair Traversal (classes of a mod 12: `FTGPF.ft_b6c*`). -/
-theorem family_b6 (m : ℕ) [NeZero m] (a : ℕ) (k : ℤ) (hodd : a % 2 = 1) (h3 : a % 3 ≠ 0) (hm : m = a ^ 2 + 36)
+theorem family_b6_core (m : ℕ) [NeZero m] (a : ℕ) (k : ℤ) (hodd : a % 2 = 1) (h3 : a % 3 ≠ 0) (hm : m = a ^ 2 + 36)
     (hk : (m : ℤ) ∣ 6 * k + a) : FairFamily (gpGraph m k) := by
   rw [gpGraph_eq]
   have hk' : ((6 * k + a : ℤ) : ZMod m) = 0 := (ZMod.intCast_zmod_eq_zero_iff_dvd _ _).2 hk
@@ -891,7 +891,7 @@ theorem family_b6 (m : ℕ) [NeZero m] (a : ℕ) (k : ℤ) (hodd : a % 2 = 1) (h
 
 /-- **b = 8 in Lean** (new in v1.11.0): for every odd a, m = a² + 64 and every k with
 8k ≡ −a (mod m), GP(m, k) has Fair Traversal (classes of a mod 16: `FTGPF.ft_b8c*`). -/
-theorem family_b8 (m : ℕ) [NeZero m] (a : ℕ) (k : ℤ) (hodd : a % 2 = 1)  (hm : m = a ^ 2 + 64)
+theorem family_b8_core (m : ℕ) [NeZero m] (a : ℕ) (k : ℤ) (hodd : a % 2 = 1)  (hm : m = a ^ 2 + 64)
     (hk : (m : ℤ) ∣ 8 * k + a) : FairFamily (gpGraph m k) := by
   rw [gpGraph_eq]
   have hk' : ((8 * k + a : ℤ) : ZMod m) = 0 := (ZMod.intCast_zmod_eq_zero_iff_dvd _ _).2 hk
@@ -965,7 +965,7 @@ theorem family_b8 (m : ℕ) [NeZero m] (a : ℕ) (k : ℤ) (hodd : a % 2 = 1)  (
 
 /-- **b = 10 in Lean** (new in v1.11.0): for every odd a with 5 ∤ a, m = a² + 100 and every k with
 10k ≡ −a (mod m), GP(m, k) has Fair Traversal (classes of a mod 20: `FTGPF.ft_b10c*`). -/
-theorem family_b10 (m : ℕ) [NeZero m] (a : ℕ) (k : ℤ) (hodd : a % 2 = 1) (h5 : a % 5 ≠ 0) (hm : m = a ^ 2 + 100)
+theorem family_b10_core (m : ℕ) [NeZero m] (a : ℕ) (k : ℤ) (hodd : a % 2 = 1) (h5 : a % 5 ≠ 0) (hm : m = a ^ 2 + 100)
     (hk : (m : ℤ) ∣ 10 * k + a) : FairFamily (gpGraph m k) := by
   rw [gpGraph_eq]
   have hk' : ((10 * k + a : ℤ) : ZMod m) = 0 := (ZMod.intCast_zmod_eq_zero_iff_dvd _ _).2 hk
@@ -1036,6 +1036,63 @@ theorem family_b10 (m : ℕ) [NeZero m] (a : ℕ) (k : ℤ) (hodd : a % 2 = 1) (
       linear_combination (360*(s : ZMod m)^2 + 684*(s : ZMod m) + 415) * hk' + (-9 * (k : ZMod m) + (-18*(s : ZMod m) - 18)) * h0
     rw [gp_cast m k _ hkm]
     exact FTGPF.ft_b10c19 s (by rw [hm]; ring)
+
+/-- **Proposition 9.6, both signs** (v1.11.1): 2k ≡ ±a (mod m). -/
+theorem prop9_6'' (m : ℕ) [NeZero m] (a : ℕ) (k : ℤ) (ha : 5 ≤ a) (hodd : Odd a) (hm : m = a ^ 2 + 4)
+    (hk : (m : ℤ) ∣ 2 * k + a ∨ (m : ℤ) ∣ 2 * k - a) : FairFamily (gpGraph m k) := by
+  rcases hk with hk | hk
+  · exact prop9_6' m a k ha hodd hm hk
+  · have h := prop9_6' m a (-k) ha hodd hm (by
+      rw [show (2 : ℤ) * -k + a = -(2 * k - a) by ring]; exact (dvd_neg).2 hk)
+    rw [gpGraph_eq] at h ⊢
+    rwa [FTGP102.gp_neg m k (-k) (by push_cast; ring)] at h
+
+/-- **b = 4, both signs** (v1.11.1): Fair Traversal for GP(a² + 16, k) whenever 4k ≡ ±a (mod m). -/
+theorem family_b4 (m : ℕ) [NeZero m] (a : ℕ) (k : ℤ) (hodd : a % 2 = 1) (hm : m = a ^ 2 + 16)
+    (hk : (m : ℤ) ∣ 4 * k + a ∨ (m : ℤ) ∣ 4 * k - a) : FairFamily (gpGraph m k) := by
+  rcases hk with hk | hk
+  · exact family_b4_core m a k hodd hm hk
+  · have h := family_b4_core m a (-k) hodd hm (by
+      rw [show (4 : ℤ) * -k + a = -(4 * k - a) by ring]; exact (dvd_neg).2 hk)
+    rw [gpGraph_eq] at h ⊢
+    rwa [FTGP102.gp_neg m k (-k) (by push_cast; ring)] at h
+
+/-- **b = 6, both signs** (v1.11.1): Fair Traversal for GP(a² + 36, k) whenever 6k ≡ ±a (mod m). -/
+theorem family_b6 (m : ℕ) [NeZero m] (a : ℕ) (k : ℤ) (hodd : a % 2 = 1) (h3 : a % 3 ≠ 0) (hm : m = a ^ 2 + 36)
+    (hk : (m : ℤ) ∣ 6 * k + a ∨ (m : ℤ) ∣ 6 * k - a) : FairFamily (gpGraph m k) := by
+  rcases hk with hk | hk
+  · exact family_b6_core m a k hodd h3 hm hk
+  · have h := family_b6_core m a (-k) hodd h3 hm (by
+      rw [show (6 : ℤ) * -k + a = -(6 * k - a) by ring]; exact (dvd_neg).2 hk)
+    rw [gpGraph_eq] at h ⊢
+    rwa [FTGP102.gp_neg m k (-k) (by push_cast; ring)] at h
+
+/-- **b = 8, both signs** (v1.11.1): Fair Traversal for GP(a² + 64, k) whenever 8k ≡ ±a (mod m). -/
+theorem family_b8 (m : ℕ) [NeZero m] (a : ℕ) (k : ℤ) (hodd : a % 2 = 1) (hm : m = a ^ 2 + 64)
+    (hk : (m : ℤ) ∣ 8 * k + a ∨ (m : ℤ) ∣ 8 * k - a) : FairFamily (gpGraph m k) := by
+  rcases hk with hk | hk
+  · exact family_b8_core m a k hodd hm hk
+  · have h := family_b8_core m a (-k) hodd hm (by
+      rw [show (8 : ℤ) * -k + a = -(8 * k - a) by ring]; exact (dvd_neg).2 hk)
+    rw [gpGraph_eq] at h ⊢
+    rwa [FTGP102.gp_neg m k (-k) (by push_cast; ring)] at h
+
+/-- **b = 10, both signs** (v1.11.1): Fair Traversal for GP(a² + 100, k) whenever 10k ≡ ±a (mod m). -/
+theorem family_b10 (m : ℕ) [NeZero m] (a : ℕ) (k : ℤ) (hodd : a % 2 = 1) (h5 : a % 5 ≠ 0) (hm : m = a ^ 2 + 100)
+    (hk : (m : ℤ) ∣ 10 * k + a ∨ (m : ℤ) ∣ 10 * k - a) : FairFamily (gpGraph m k) := by
+  rcases hk with hk | hk
+  · exact family_b10_core m a k hodd h5 hm hk
+  · have h := family_b10_core m a (-k) hodd h5 hm (by
+      rw [show (10 : ℤ) * -k + a = -(10 * k - a) by ring]; exact (dvd_neg).2 hk)
+    rw [gpGraph_eq] at h ⊢
+    rwa [FTGP102.gp_neg m k (-k) (by push_cast; ring)] at h
+
+/-- non-vacuity of the wrappers (review round 17), with the canonical representatives 1 ≤ k < m/2 where possible. -/
+example : FairFamily (gpGraph 25 7) := family_b4 25 3 7 (by norm_num) (by norm_num) (Or.inr (by norm_num))
+example : FairFamily (gpGraph 61 11) := family_b6 61 5 11 (by norm_num) (by norm_num) (by norm_num) (Or.inr (by norm_num))
+example : FairFamily (gpGraph 73 27) := family_b8 73 3 27 (by norm_num) (by norm_num) (Or.inl (by norm_num))
+example : FairFamily (gpGraph 109 33) := family_b10 109 3 33 (by norm_num) (by norm_num) (by norm_num) (Or.inr (by norm_num))
+example : FairFamily (gpGraph 53 23) := prop9_6'' 53 7 23 (by norm_num) ⟨3, rfl⟩ rfl (Or.inl (by norm_num))
 
 end FTCheck
 
@@ -1127,3 +1184,4 @@ end FTCheck
 #print axioms FTCheck.family_b6
 #print axioms FTCheck.family_b8
 #print axioms FTCheck.family_b10
+#print axioms FTCheck.prop9_6''

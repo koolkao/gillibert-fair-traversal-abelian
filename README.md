@@ -3,14 +3,19 @@
 Partial results on two open conjectures of Luc Gillibert about vertex-transitive graphs, **Fair Traversal** and
 **Geodesic Deletion**. Both conjectures remain open. The mathematics is in [`NOTE.md`](NOTE.md).
 
+**Version 1.11.1** (review round 17): `family_b*` and `prop9_6''` accept b·k ≡ ±a (mod m); five non-vacuity
+examples; wording (Fair Traversal conclusions are Lean-checked; exact spoke counts by computer); build/memory notes.
+Only `Check.lean` changed among the Lean files (rebuilt: BUILD-LOG.txt part 4).
+
 **Version 1.11.0** added:
 - **Theorem 9.9 Lean-checked for b ≤ 10** (open case k² ≡ −1, m odd; m = a² + b²): `Check.lean` `family_b4`,
   `family_b6`, `family_b8`, `family_b10` (Fair Traversal for every odd a, with 3 ∤ a resp. 5 ∤ a for b = 6, 10, and
-  every k with b·k ≡ −a mod m) and `prop9_6'` (b = 2, every k ≡ −a/2). So Propositions 9.7–9.10 are Lean-checked as
+  every k with b·k ≡ −a mod m) and `prop9_6'` (b = 2, every k ≡ −a/2). So the Fair Traversal conclusions of Propositions 9.7–9.10 are Lean-checked as
   families. 24 generated modules `FTGPB{b}c{c}.lean`, one per class of a mod 2b, produced by an automatic pipeline
   (`code/gp/lean-gen/`: block inference from the computed paths, then a Lean generator). Also a GP(53, 23) example.
-  Build: `./seqbuild.sh` (one Lean process at a time; each module needs about 6 GB). BUILD-LOG.txt: from-scratch
-  sequential build of all 37 modules.
+  Build: `./seqbuild.sh` (one Lean process at a time; modules peak at 6.0–7.3 GB). BUILD-LOG.txt: sequential
+  from-scratch build of the 36 proof modules, then `Check.lean` rebuilt after two fixes (part 2), and per-module peak
+  memory (part 3).
 
 **Version 1.10.1** (corrections, no theorem or Lean file changed): fixes from the Astra 6.2 review of v1.10.0
 (scope of the Lean-checked families: the Fair Traversal conclusion, via at least (2m − 1)/3 spokes; stale status lines;
@@ -342,7 +347,7 @@ lake exe cache get   # downloads the compiled Mathlib (several GB)
 lake build           # builds FTAbelian.lean, GDProduct.lean, FTProduct.lean, GDAbelian.lean, FTDihedral.lean,
                      # FTPower.lean, FTGP.lean, FTGPNeg.lean, FTGP102.lean, FTGPCert.lean, FTGPFam.lean,
                      # FTGPFamSteps.lean, the 24 generated FTGPB*.lean and Check.lean
-                     # (or ./seqbuild.sh: the same, one module at a time, to stay within ~6 GB of memory)
+                     # (or ./seqbuild.sh: the same, one module at a time, about 6–7.5 GB of memory each; use a machine with ≥ 16 GB)
 ```
 
 **Building note (v1.11.0):** modules peak at ≈ 6–7.5 GB of memory (6.0–7.3 GB measured), mostly from importing `FTGPFam` (the import alone
@@ -534,7 +539,7 @@ both take seconds and need only the Python standard library (`NOTE.md` §9.5).
   - `theorem9_gp_10_2` and `theorem9` (new in v1.7.0): GP(10, 2), and Theorem 9 in full with #339's conclusion;
   - and it prints the axioms of every main theorem.
 
-**Not formalised:** Theorems 1′ and 5′, Propositions 9.5 and 9.7–9.10 and Theorem 9.9 as families (9.4 and 9.6 are Lean-checked since v1.10.0: `Check.lean` `prop9_4`, `prop9_6`), the sharper form of Theorem 8, Corollary 8′ for abstract groups, the infinite degree-5 statements
+**Not formalised:** Theorems 1′ and 5′, Proposition 9.5 and the case a = b ± 1, b ≥ 12, of Theorem 9.9 as families (the Fair Traversal conclusions of 9.4, 9.6 are Lean-checked since v1.10.0, of 9.7–9.10 and Theorem 9.9 for b ≤ 10 since v1.11.0: `Check.lean` `prop9_4`, `prop9_6''`, `family_b*`), the sharper form of Theorem 8, Corollary 8′ for abstract groups, the infinite degree-5 statements
 of Theorem 6, Corollary 2.2, and the lattice proof of Theorem 4 (paper proofs in `NOTE.md`). This is not a Left to Solve submission, because the Left to Solve
 statements are the full conjectures.
 

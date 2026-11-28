@@ -1,12 +1,18 @@
 # Partial results on Gillibert's vertex-transitive graph conjectures: Fair Traversal and Geodesic Deletion for abelian Cayley graphs (partly Lean-checked)
 
-Ming-Chih Kao. Version 1.11.0, 28 November 2026 (v1.0.0 and v1.1.0: 27 November 2026; v1.2.0 to
-v1.10.1: 28 November 2026).
+Ming-Chih Kao. Version 1.11.1, 28 November 2026 (v1.0.0 and v1.1.0: 27 November 2026; v1.2.0 to
+v1.11.0: 28 November 2026).
+
+**New in v1.11.1** (review round 17): `family_b4` … `family_b10` and the new `prop9_6''` accept both signs, b·k ≡ ±a
+(mod m) (via `FTGP102.gp_neg`), so the canonical representatives are covered directly; non-vacuity examples GP(25, 7),
+GP(61, 11), GP(73, 27), GP(109, 33), GP(53, 23); wording: Lean checks the Fair Traversal conclusions of the propositions
+(the exact spoke counts are checked by computer); stale status lines; README build and memory notes. Only `Check.lean`
+changed among the Lean files.
 
 **New in v1.11.0:** **Theorem 9.9 is Lean-checked for b ≤ 10** (the even member b of m = a² + b²): `Check.lean`
 `family_b4`, `family_b6`, `family_b8`, `family_b10` state Fair Traversal (#339's conclusion) for GP(m, k), m = a² + b²,
 for **every** odd a (3 ∤ a for b = 6, 5 ∤ a for b = 10) and every k with b·k ≡ −a (mod m) (k ↦ −k gives the same
-graph); `prop9_6'` does the same for b = 2, a ≥ 5. Propositions 9.7–9.10 are thereby Lean-checked as families, for
+graph); `prop9_6'` does the same for b = 2, a ≥ 5. The Fair Traversal conclusions of Propositions 9.7–9.10 are thereby Lean-checked as families (via paths with at least (2m − 1)/3 spokes; the exact spoke counts and the identification of the generated lists with the crossing-set construction are checked by computer), for
 all a in every class, including the small a that their paper proofs exclude. The 24 classes of a modulo 2b are 24
 generated modules `FTGPB{b}c{c}.lean`: the Hamiltonian path of the row-and-patch rule of §9.4 is computed for six
 values of a in the class, split automatically into fixed and repeated blocks whose entries are polynomials in the class
@@ -1502,8 +1508,9 @@ seven minor or cosmetic issues, all fixed below (`reviews/ftgp-r1-fable.md`; its
 published in v1.3, labelled preliminary, to give it a dated public record; Astra 6.2 and Gemini 4 Neon then reviewed §9
 in the v1.4.0 and v1.5.0 release reviews (`REVIEW-RESPONSES.md` rounds 11 and 12). **Lean:** the case k² ≡ 1 (mod m) is formalised (§9.7; m even in v1.4.0, m odd in v1.5.0), and
 so is k² ≡ −1 with m even (v1.6.0) and GP(10, 2) (v1.7.0): Theorem 9 is Lean-checked in full. In the open case,
-Propositions 9.4 and 9.6 are Lean-checked as families since v1.10.0 (`FTGPFam.lean`); Propositions 9.5 and 9.7–9.10
-and Theorem 9.9 remain preliminary and paper only.
+the Fair Traversal conclusions of Propositions 9.4 and 9.6 are Lean-checked as families since v1.10.0
+(`FTGPFam.lean`), those of Propositions 9.7–9.10 and Theorem 9.9 for b ≤ 10 since v1.11.0 (`FTGPB*.lean`); Proposition 9.5
+and the case a = b ± 1, b ≥ 12, of Theorem 9.9 remain preliminary and paper only.
 
 GP(m, k) (m ≥ 3, 1 ≤ k < m, k ≠ m/2) has outer vertices O_x and inner vertices I_x (x ∈ ℤ_m), outer rim edges
 O_xO_{x+1}, inner rim edges I_xI_{x+k} and spokes O_xI_x. GP(m, k) = GP(m, m − k) (the same edge set). To keep k for
@@ -1524,7 +1531,7 @@ is elementary and does not use §§7–8.
 
 The remaining vertex-transitive case, k² ≡ −1 (mod m) with m odd (m = 5, 13, 17, 25, 29, …; every prime factor of
 m is then ≡ 1 mod 4), is **open** here in general. Settled: the families GP(k² + 1, k), k even, GP((k² + 1)/2, k), k odd, GP(a² + b², −a/b) for b = 2, 4, 6, 8, 10 (Propositions
-9.4–9.10 and Theorem 9.9; Propositions 9.4 and 9.6 Lean-checked since v1.10.0, the others preliminary, paper only), and, by explicit certificates (§9.4; 47 graphs in v1.8.0, all 63 since v1.8.3), every graph with m < 400,
+9.4–9.10 and Theorem 9.9; their Fair Traversal conclusions Lean-checked for Propositions 9.4, 9.6 (v1.10.0) and 9.7–9.10, Theorem 9.9 for b ≤ 10 (v1.11.0); Proposition 9.5 preliminary, paper only), and, by explicit certificates (§9.4; 47 graphs in v1.8.0, all 63 since v1.8.3), every graph with m < 400,
 the 24 with m < 150 Lean-checked.
 
 ### 9.1 Reduction to one number (k² ≡ ±1)
@@ -1698,7 +1705,7 @@ no-tools brainstorm (`reviews/gp-family3-fable-prompt.md`, `reviews/gp-family3-f
 re-running the checker, including the endpoints; `reviews/gp-family3-astra-6.2.md`): **CORRECT after fixes** (two
 wording corrections, recorded as errata), no prior result found. One referee so far; preliminary.
 
-**Proposition 9.7 (new in v1.8.4; preliminary, paper only).** Let a ≥ 5 be odd, m = a² + 16 and k ≡ −a/4 (mod m)
+**Proposition 9.7 (new in v1.8.4; its Fair Traversal conclusion Lean-checked for every a in v1.11.0, `Check.lean` `family_b*`).** Let a ≥ 5 be odd, m = a² + 16 and k ≡ −a/4 (mod m)
 (so 16k² ≡ a² ≡ −16, k² ≡ −1; the case b = 4 of m = a² + b²). Then GP(m, k) has a Hamiltonian path with m − a spokes,
 and m − a ≥ (2m − 1)/3 (3(m − a) − (2m − 1) = a² − 3a + 17 > 0), so by §9.1 **Fair Traversal holds for GP(a² + 16, k),
 a odd ≥ 5** (m = 41, 65, 97, 137, 185, 241, 305, …). Together with Proposition 9.5 ((a, b) = (3, 4) and (5, 4)) this
@@ -1737,7 +1744,7 @@ its §4 "everything else" means the turn cells other than p, q (errata to `gp-fa
 proofs need a ≥ 11 in (A) (a = 3 is Proposition 9.5), a ≥ 7 in (C) and a ≥ 9 in (D). No prior result found (Astra's
 search: Alspach 1983 gives Hamiltonicity only). One referee per case; preliminary.
 
-**Proposition 9.8 (new in v1.8.5; preliminary, paper only).** Let a ≥ 5 be odd with 3 ∤ a, m = a² + 36 and
+**Proposition 9.8 (new in v1.8.5; its Fair Traversal conclusion Lean-checked for every a in v1.11.0, `Check.lean` `family_b*`).** Let a ≥ 5 be odd with 3 ∤ a, m = a² + 36 and
 k ≡ −a/6 (mod m) (so k² ≡ −1; the case b = 6 of m = a² + b²). Then GP(m, k) has a Hamiltonian path with at least
 m − a − 4 ≥ (2m − 1)/3 spokes, so by §9.1 **Fair Traversal holds for GP(a² + 36, k)** (m = 61, 85, 157, 205, 325, …).
 (For a = 5, 7 this is also Proposition 9.5, (a, b) = (5, 6), (7, 6).)
@@ -1767,7 +1774,7 @@ strip-type statements exclude the split strip A₀, and the last iteration of on
 errata to `gp-family5-fable-proof-11.md`). The written proofs need a ≥ 17 (a ≡ 5) and a ≥ 19 (a ≡ 7); a = 5, 7 are
 covered by the checker and by Proposition 9.5. One referee per class; preliminary.
 
-**Propositions 9.9 and 9.10 (new in v1.9.0; preliminary, paper only): b = 8 and b = 10.** Let b ∈ {8, 10}, a odd with
+**Propositions 9.9 and 9.10 (new in v1.9.0; their Fair Traversal conclusions Lean-checked for every a in v1.11.0, `Check.lean` `family_b8`, `family_b10`): b = 8 and b = 10.** Let b ∈ {8, 10}, a odd with
 gcd(a, b) = 1, m = a² + b², k ≡ −a/b (mod m), x(i, j) = i + jk, R₀ = {m − a, …, m − 1} (row 0) and
 v(i, j) = {x(i, j), x(i, j + 1)} (a vertical domino). With R = R₀ ∪ (patch) and ends (p, q) as follows (by a mod 2b), the
 crossing-set edge set of Proposition 9.7 is a single Hamiltonian path of GP(m, k) with m − |R| ≥ (2m − 1)/3 spokes, so
@@ -1947,8 +1954,9 @@ and the block index. `ft_of_ylist`/`ft_of_zlist` need only that the list has len
 identity modulo m, proved by `linear_combination`), and that it has at least (2m − 1)/3 side changes. The Lean
 text of the b = 2 section was generated by `code/gp/lean-gen/genb2.py` from the block description checked by
 `code/gp/lean-gen/b2x.py` (and b = 1 by hand; `b1y.py`).
-**Not formalised:** Proposition 9.5 as a family, Propositions 9.7–9.10 and Theorem 9.9 (instances with m < 150 are
-Lean-checked as certificates, `FTGPCert.lean`, v1.8.0).
+**Not formalised:** Proposition 9.5 as a family and the case a = b ± 1, b ≥ 12, of Theorem 9.9 (instances with m < 150
+are Lean-checked as certificates, `FTGPCert.lean`, v1.8.0); Propositions 9.7–9.10 and Theorem 9.9 for b ≤ 10 are
+Lean-checked in their Fair Traversal conclusion since v1.11.0 (`family_b4` … `family_b10`).
 
 ## 10. Remarks
 

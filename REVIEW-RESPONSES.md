@@ -397,3 +397,21 @@ satisfiable for every parameter, and the non-vacuity examples real. Astra re-ran
 | G8.1 | Note that a = 1, 3 are covered elsewhere. | **Fixed** (Proposition 9.6). |
 | G8.2 | Theorem 9.9 vs Proposition 9.9 numbering. | **Answered:** kept (theorem and proposition counters are separate in §9.4); no change to avoid breaking citations. |
 
+## Round 17: Astra 6.2 and Gemini 4 Neon reviews of v1.11.0 → v1.11.1
+
+Astra 6.2 (read-only with the clone; expanded the committed block lists at s = 0, 1, 2 in all 24 classes and matched
+them to the crossing-rule paths; `reviews/v1.11.0-astra-6.2.md`) and Gemini 4 Neon (no tools, delta inline;
+`reviews/v1.11.0-gemini-4-neon.md`). **Verdicts: both "OK after fixes (v1.11.1)".** No soundness blocker: the generator
+is outside the trusted base (every generated proof goes through `ft_of_zlist`), the class splits, the a = 1 case and
+the per-class shifts cover every admissible a, and the build reports only the standard axioms.
+
+| # | Finding | Response |
+|---|---|---|
+| G1a | Only b·k ≡ −a is accepted; canonical graphs such as GP(25, 7) (4·7 ≡ +3) are not directly instantiable. | **Fixed:** `family_b*` take b·k ≡ ±a (via `FTGP102.gp_neg`); `prop9_6''` for b = 2. |
+| A1, G5a | "Propositions 9.7–9.10 are Lean-checked" overstates: the propositions also give exact spoke counts. | **Fixed:** "their Fair Traversal conclusions are Lean-checked"; exact counts by computer. |
+| A1 | Stale status lines (NOTE §9, §9.4, §11; README). | **Fixed.** |
+| A3 | Non-vacuity examples for the wrappers. | **Fixed:** GP(25, 7), GP(61, 11), GP(73, 27), GP(109, 33), GP(53, 23). |
+| A4 | README implies one uninterrupted build of 37 targets; "within ~6 GB" too low. | **Fixed** (parts 1–4 of BUILD-LOG; 6.0–7.3 GB). |
+| A5 | Provenance: the driver rechecks 12 values from the shift; the b = 4 modules lack heartbeat options. | **Fixed** (CHANGELOG). |
+| G (minor) | A `family_b2` wrapper and argument-style uniformity. | **Deferred.** |
+
