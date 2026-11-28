@@ -1,7 +1,12 @@
 # Partial results on Gillibert's vertex-transitive graph conjectures: Fair Traversal and Geodesic Deletion for abelian Cayley graphs (partly Lean-checked)
 
-Ming-Chih Kao (Stanford University). Version 1.8.2, 28 November 2026 (v1.0.0 and v1.1.0: 27 November 2026; v1.2.0 to
-v1.8.1: 28 November 2026).
+Ming-Chih Kao (Stanford University). Version 1.8.3, 28 November 2026 (v1.0.0 and v1.1.0: 27 November 2026; v1.2.0 to
+v1.8.2: 28 November 2026).
+
+**New in v1.8.3:** the computer-certified table for the open case k² ≡ −1, m odd, is now **complete for m < 400**:
+all 63 graphs have a certificate (the 16 left open in v1.8.0–v1.8.2 by a two-rim-run scheme, §9.4), so Fair Traversal
+holds for every vertex-transitive GP(m, k) with m < 400 (computer-certified; Lean-checked for m < 150). Citations of
+Mader (1971), Esfahanian (1989) and Chen–Quimpo (1981) checked against the papers (§12). Lean files unchanged from v1.8.0.
 
 **New in v1.8.2:** **Proposition 9.6** (preliminary, paper only; proof by Fable, refereed by Astra 6.2): Fair Traversal
 for GP(a² + 4, −a/2), a odd ≥ 5 (m = 29, 53, 85, 125, …), a third infinite family in the open case k² ≡ −1, m odd
@@ -224,7 +229,7 @@ Let x_s = (n − 1)/|S| for every s ∈ S. Then x(T) := Σ_{s ∈ T} x_s ≤ v(T
 |T|/|S| ≤ |T|/(|T| + 1) ≤ (h − 1)/h and x(T) ≤ (n − 1)(h − 1)/h ≤ n(h − 1)/h = v(T). This includes T = ∅. ∎
 
 *Credit.* In substance Lemma 3 is known. It says the constant edge vector lies in the spanning-tree polytope
-("uniform density"). Every connected vertex-transitive graph has edge connectivity equal to its degree (Mader 1971),
+("uniform density"). Every connected vertex-transitive graph has edge connectivity equal to its degree (Mader 1971, Satz 6, p. 28),
 and a short counting step then gives uniform density. The edge-transitive case is Narayanan–Vartak (1981). Our
 counting proof is self-contained. Since Hamiltonian paths are spanning trees, uniform density is necessary for
 fairness; for vertex-transitive graphs it always holds, so this condition alone can never yield a counterexample.
@@ -356,7 +361,7 @@ geodesic is a path or a vertex), and inducting, Geodesic Deletion holds for:
 - rook graphs K_p □ K_q with pq ≥ 3;
 - prisms H □ K_2 over connected vertex-transitive H with |H| ≥ 3 satisfying Geodesic Deletion.
 
-*Credit.* The hypercube case Q_d, d ≥ 4, also follows from Esfahanian (1989): Q_d minus at most 2d − 3 vertices is
+*Credit.* The hypercube case Q_d, d ≥ 4, also follows from Esfahanian (1989, Theorem 1, p. 1588, stated for d ≥ 3): Q_d minus at most 2d − 3 vertices is
 connected unless some vertex loses all its neighbours, a geodesic has at most d + 1 ≤ 2d − 3 vertices, and since
 Q_d is bipartite a vertex off a geodesic has at most 2 neighbours on it. (d ≤ 3 is a finite check.)
 
@@ -373,7 +378,7 @@ Geodesic Deletion by Corollary 2.1. ∎
 
 **Remark (a trivial range).** If diam(G) + 1 < κ(G), Geodesic Deletion holds, since a geodesic has at most
 diam(G) + 1 vertices. A connected vertex-transitive graph of degree d ≥ 2 has κ ≥ 2(d + 1)/3 (Watkins 1970; Mader
-1970), so Geodesic Deletion holds whenever diam(G) < (2d − 1)/3. Example: every Johnson graph J(n, k) with more than
+1970, who proves κ ≥ 2⌊d/3⌋ + 2 for d > 3, as restated in Mader 1971, §0), so Geodesic Deletion holds whenever diam(G) < (2d − 1)/3. Example: every Johnson graph J(n, k) with more than
 3 vertices. Take 1 ≤ k ≤ n − k; then diam = k and κ = k(n − k) (Watkins 1970, edge-transitive case). For k = 1,
 n ≥ 4 gives k + 1 = 2 < n − 1; for k ≥ 2, k + 1 < 2k ≤ k(n − k).
 
@@ -1476,8 +1481,8 @@ is elementary and does not use §§7–8.
 
 The remaining vertex-transitive case, k² ≡ −1 (mod m) with m odd (m = 5, 13, 17, 25, 29, …; every prime factor of
 m is then ≡ 1 mod 4), is **open** here in general. Settled: the families GP(k² + 1, k), k even, GP((k² + 1)/2, k), k odd, and GP(a² + 4, −a/2), a odd (Propositions
-9.4–9.6, preliminary, paper only), and, by explicit certificates (§9.4, v1.8.0), 47 of the 63 graphs with m < 400,
-including all 24 with m < 150 (those Lean-checked).
+9.4–9.6, preliminary, paper only), and, by explicit certificates (§9.4; 47 graphs in v1.8.0, all 63 since v1.8.3), every graph with m < 400,
+the 24 with m < 150 Lean-checked.
 
 ### 9.1 Reduction to one number (k² ≡ ±1)
 
@@ -1657,7 +1662,12 @@ cells, all other cells spoke cells, forced inner matching; it works for many but
 m = 97 = 9² + 4² or 157 = 11² + 6²), and randomised depth-first search. **47 of the 63 graphs are certified**
 (`code/gp/gp_open_certs_lt400.md`, paths in `gp_open_certs_lt400.json`, re-checked by `verify_certs.py`; searches in
 `code/gp/search/`: `certify.py`, and `deep.py` for GP(97, 22)), including
-every graph with m < 157; **the 16 others are not certified by our searches** and nothing is claimed for them. By §9.1
+every graph with m < 157; the 16 others were left uncertified in v1.8.0–v1.8.2. **v1.8.3: all 16 are certified** by a
+*two-rim-run* scheme (two outer runs of crossing cells, of lengths r₁ + r₂ = T, all other cells spoke cells, inner and
+outer pairings forced as in the one-run scheme, two ends; `code/gp/search/multirun.c` enumerates T, the split, the
+position of the second run and the ends; `search/emit.py` rebuilds and checks each path; method `rim2run` in the
+table, with `runs` and `ends` recorded). So **all 63 graphs with m < 400 are certified**, with spoke counts between
+152 and 370 against the bound ⌈(2m − 1)/3⌉ (e.g. GP(353, 42) = (17, 8): runs of 40 and 57 cells, 256 ≥ 235 spokes). By §9.1
 each certificate gives Fair Traversal. **For m < 150 all 24 certificates are Lean-checked** (`FTGPCert.lean`,
 506 lines): `FTGPC.ft_of_path` turns one such path (adjacency by a Boolean test `stepB`, spokes counted as side changes
 `sc`, `count_sc`) into the #339 conclusion by `FTGPN.assemble2`, mixing it with the one-spoke low path with
@@ -1908,17 +1918,18 @@ Theorems 1–3 and the concurrent Left to Solve PRs described at the end of this
 recency check, not a separate literature search). Gillibert's notes contain the statements, the cases of cycles and complete graphs,
 the examples K_{2,3} and Q_3, and the implication FT ⇒ Lovász (see §1); Corollary 2.1 uses his base cases. Some of
 the classical papers below were checked only through abstracts, Crossref and secondary statements (marked †); for
-Theorem 4 we read the relevant parts of the Bermond–Comellas–Hsu survey (§3), Gan–Mokhtar–Zhou and Kong–Rosenfeld (Theorem 6.1).
+Theorem 4 we read the relevant parts of the Bermond–Comellas–Hsu survey (§3), Gan–Mokhtar–Zhou and Kong–Rosenfeld (Theorem 6.1). In v1.8.3 we read Mader (1971), Esfahanian (1989) and
+Chen–Quimpo (1981) in full (previously secondary) and made the pointers below precise.
 
 | Claim | Verdict |
 |---|---|
 | Theorem 1 | **new as far as we searched**. The 4-valent case follows from Bermond–Favaron–Maheo (1989)†; edge-transitive cases are trivial. The new step (as far as we searched) is Lemma 2 (the coset snake realises every greedy vector, after pairing each generator with its inverse), combined with Weber/Edmonds. |
 | Theorem 1′ | **new as far as we searched** |
 | Lemma 1 | standard (averaging over a regular group) |
-| Lemma 2 | **new as far as we searched**. The coset snake itself is the classical inductive construction of Hamiltonian paths in connected Cayley graphs of abelian groups (see the survey of Witte and Gallian 1984†); tracking its generator counts is new as far as we searched. |
-| Lemma 3 | **known in substance**: Mader (1971)† plus counting; Narayanan–Vartak (1981)† for edge-transitive graphs |
+| Lemma 2 | **new as far as we searched**. The coset snake itself is the classical inductive construction of Hamiltonian paths in connected Cayley graphs of abelian groups (see the survey of Witte and Gallian 1984†); tracking its generator counts is new as far as we searched. Chen–Quimpo (1981, Theorems 4–5) characterise the abelian Cayley graphs with a Hamiltonian path between every two vertices (exactly those that are neither cycles nor bipartite); this says nothing about generator counts, so it does not give fairness. |
+| Lemma 3 | **known in substance**: Mader (1971, Satz 6: a connected vertex-transitive d-regular graph has edge connectivity d) plus counting; Narayanan–Vartak (1981)† for edge-transitive graphs |
 | Lemma 4 | **known**: Weber (1988), Theorem 14, applied to the dual game (we read the 1978 discussion paper); also Edmonds (1970)† and Shapley (1971)† since v is submodular; Derks (1992)† |
-| Theorem 2 and Corollaries 2.1, 2.2 | **new as far as we searched**. Hypercubes Q_d, d ≥ 4, follow from Esfahanian (1989)†. Product-graph facts: Hammack–Imrich–Klavžar (2011)†. |
+| Theorem 2 and Corollaries 2.1, 2.2 | **new as far as we searched**. Hypercubes Q_d, d ≥ 4, follow from Esfahanian (1989, Theorem 1). Product-graph facts: Hammack–Imrich–Klavžar (2011)†. |
 | Theorem 3 | **new as far as we searched**. The product snake is folklore; mixing two automorphism-averaged snakes is new as far as we searched. |
 | Theorem 4 | **new as far as we searched**. No statement on deleting a geodesic (or any long path) from a 4-regular circulant or grid torus was found; fault-tolerance and restricted-connectivity results for circulants (Bermond–Comellas–Hsu 1995 survey, §3) delete a bounded number of vertices, while every C_n(a, b) has geodesics with at least about √(n/2) vertices (the diameter is at least that, by counting a ball), and C_n(1, 2) has geodesics with about n/4. The tori C_m □ C_n were already covered by Theorem 2. |
 | Lattice model of type (i) | **known, standard**: 4-regular circulants as ℤ²/Λ with the grid adjacency (the L-shaped tile model of double-loop networks: Wong–Coppersmith 1974†, Fiol–Yebra–Alegre–Valero 1987†, as described in the Bermond–Comellas–Hsu survey); the distance formula d(0, πv) = min_λ ‖v − λ‖₁ is eq. (17) of Gan–Mokhtar–Zhou (2015), attributed there to Žerovnik–Pisanski (1993)†. Monotone lifts of geodesics are implicit in minimum distance diagrams. |
@@ -1978,6 +1989,8 @@ For v1.3.1: the Lean proof of Theorem 8 (`FTPower.lean`) was written by a Claude
   Ser. B 46 (1989) 142–153, doi:10.1016/0095-8956(89)90040-3.
 - F. Boesch, R. Tindell, Circulants and their connectivities, J. Graph Theory 8 (1984) 487–499,
   doi:10.1002/jgt.3190080406.
+- C. C. Chen, N. F. Quimpo, On strongly hamiltonian abelian group graphs, in: Combinatorial Mathematics VIII, Lecture
+  Notes in Math. 884, Springer (1981) 23–34, doi:10.1007/BFb0091805.
 - J. Derks, A short proof of the inclusion of the core in the Weber set, Internat. J. Game Theory 21 (1992) 149–150,
   doi:10.1007/BF01245457.
 - J. Edmonds, Submodular functions, matroids, and certain polyhedra (1970), reprinted in LNCS 2570 (2003) 11–26,

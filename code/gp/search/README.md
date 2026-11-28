@@ -7,3 +7,9 @@ independently by `../verify_certs.py` and, for m < 150, in Lean (`FTGPCert.lean`
 
 Note: `certify.py` reads the Proposition 9.5 rule from the development path `../fam2/fam2_rule.py`; in this repository
 the same rule is `../gp_family2.py`. GP(97, 22) was found by `deep.py` (k_used = 75).
+
+v1.8.3: the 16 pairs left uncertified in v1.8.0–v1.8.2 were found by the two-rim-run search `multirun.c`
+(`cc -O2 -o multirun multirun.c`; `./multirun a b T [v]` lists configurations with two rim runs of total length T, for
+m = a² + b², k = −a/b; `sweep1.sh m k a b` tries odd T and calls `emit.py`, which rebuilds the path (same rules as `ftpath.py`), checks it and
+writes the certificate). `fixed.c` tests one given crossing set. The C code only proposes configurations; every
+certificate is rebuilt and checked in Python and again by `../verify_certs.py`.

@@ -2,7 +2,17 @@
 
 Zenodo concept DOI (all versions): [10.5281/zenodo.24605477](https://doi.org/10.5281/zenodo.24605477).
 
-## v1.8.2 (28 November 2026)
+## v1.8.3 (28 November 2026)
+
+- **Computer-certified table complete for m < 400:** `code/gp/gp_open_certs_lt400.{json,md}` now certifies all 63
+  graphs of the open case k² ≡ −1, m odd (the 16 listed as not certified in v1.8.0–v1.8.2 by method `rim2run`: two
+  outer runs of crossing cells; `runs` and `ends` recorded). `python3 code/gp/verify_certs.py` → OK 63 certificates,
+  0 not certified. New search scripts `code/gp/search/{multirun.c, fixed.c, ftpath.py, emit.py, sweep1.sh}`.
+- `NOTE.md` §9, §9.4, §12; README; citations of Mader (1971, Satz 6, p. 28), Esfahanian (1989, Theorem 1, p. 1588)
+  and Chen–Quimpo (1981) checked against the papers (previously secondary); Chen–Quimpo added to the references.
+- **Lean unchanged from v1.8.0; BUILD-LOG.txt is the v1.8.0 build.** isNewVersionOf v1.8.2 (10.5281/zenodo.24622867).
+
+## v1.8.2 (28 November 2026), doi:10.5281/zenodo.24622867
 
 - **Proposition 9.6 (new; preliminary, paper only):** Fair Traversal for GP(a² + 4, −a/2), a odd ≥ 5 (`NOTE.md` §9.4),
   a third infinite family in the open case k² ≡ −1, m odd. One-rim-run construction with explicit ends (from our

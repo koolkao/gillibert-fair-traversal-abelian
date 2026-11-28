@@ -2,7 +2,8 @@
 
 One pair (m, k) per graph (2 ≤ k < m/2; GP(m, k) = GP(m, m − k)). A certificate is a Hamiltonian path of GP(m, k_used)
 (k_used ∈ {k, m − k}, the same graph) with s ≥ (2m − 1)/3 spokes; by NOTE.md §9.1 this gives Fair Traversal.
-Paths are in `gp_open_certs_lt400.json` and are re-checked by `python3 verify_certs.py`. Lean-checked (FTGPCert.lean): m < 150.
+Paths are in `gp_open_certs_lt400.json` and are re-checked by `python3 verify_certs.py`. Lean-checked (FTGPCert.lean): m < 150. Method `rim2run` (v1.8.3): two rim runs of crossing cells
+(JSON fields `runs` = [start, length] and `ends`), found by `search/multirun.c` and rebuilt and checked by `search/emit.py`.
 
 | m | k | method | spokes | needed | Lean |
 |---|---|---|---|---|---|
@@ -30,16 +31,16 @@ Paths are in `gp_open_certs_lt400.json` and are re-checked by `python3 verify_ce
 | 145 | 12 | prop9.4 | 131 | 97 | yes |
 | 145 | 17 | prop9.5 | 145 | 97 | yes |
 | 149 | 44 | rimrun | 142 | 99 | yes |
-| 157 | 28 | **not certified** | | 105 | |
-| 169 | 70 | **not certified** | | 113 | |
+| 157 | 28 | rim2run | 144 | 105 |  |
+| 169 | 70 | rim2run | 144 | 113 |  |
 | 173 | 80 | rimrun | 160 | 115 |  |
 | 181 | 19 | prop9.5 | 181 | 121 |  |
 | 185 | 43 | rimrun | 172 | 123 |  |
 | 185 | 68 | rimrun | 174 | 123 |  |
-| 193 | 81 | **not certified** | | 129 | |
+| 193 | 81 | rim2run | 166 | 129 |  |
 | 197 | 14 | prop9.4 | 181 | 131 |  |
-| 205 | 32 | **not certified** | | 137 | |
-| 205 | 73 | **not certified** | | 137 | |
+| 205 | 32 | rim2run | 152 | 137 |  |
+| 205 | 73 | rim2run | 178 | 137 |  |
 | 221 | 21 | prop9.5 | 221 | 147 |  |
 | 221 | 47 | rimrun | 216 | 147 |  |
 | 229 | 107 | rimrun | 214 | 153 |  |
@@ -47,27 +48,28 @@ Paths are in `gp_open_certs_lt400.json` and are re-checked by `python3 verify_ce
 | 241 | 64 | rimrun | 226 | 161 |  |
 | 257 | 16 | prop9.4 | 239 | 171 |  |
 | 265 | 23 | prop9.5 | 265 | 177 |  |
-| 265 | 83 | **not certified** | | 177 | |
+| 265 | 83 | rim2run | 234 | 177 |  |
 | 269 | 82 | rimrun | 256 | 179 |  |
-| 277 | 60 | **not certified** | | 185 | |
-| 281 | 53 | **not certified** | | 187 | |
-| 289 | 38 | **not certified** | | 193 | |
+| 277 | 60 | rim2run | 242 | 185 |  |
+| 281 | 53 | rim2run | 248 | 187 |  |
+| 289 | 38 | rim2run | 232 | 193 |  |
 | 293 | 138 | rimrun | 276 | 195 |  |
-| 305 | 72 | **not certified** | | 203 | |
-| 305 | 133 | **not certified** | | 203 | |
+| 305 | 72 | rim2run | 288 | 203 |  |
+| 305 | 133 | rim2run | 266 | 203 |  |
 | 313 | 25 | prop9.5 | 313 | 209 |  |
 | 317 | 114 | rimrun | 306 | 211 |  |
 | 325 | 18 | prop9.4 | 305 | 217 |  |
 | 325 | 57 | rimrun | 308 | 217 |  |
-| 337 | 148 | **not certified** | | 225 | |
+| 337 | 148 | rim2run | 300 | 225 |  |
 | 349 | 136 | rimrun | 344 | 233 |  |
-| 353 | 42 | **not certified** | | 235 | |
+| 353 | 42 | rim2run | 256 | 235 |  |
 | 365 | 27 | prop9.5 | 365 | 243 |  |
 | 365 | 173 | rimrun | 346 | 243 |  |
-| 373 | 104 | **not certified** | | 249 | |
-| 377 | 70 | **not certified** | | 251 | |
+| 373 | 104 | rim2run | 334 | 249 |  |
+| 377 | 70 | rim2run | 334 | 251 |  |
 | 377 | 99 | rimrun | 358 | 251 |  |
-| 389 | 115 | **not certified** | | 259 | |
+| 389 | 115 | rim2run | 370 | 259 |  |
 | 397 | 63 | rimrun | 378 | 265 |  |
 
-Certified: 47 of 63 pairs. Not certified by our searches as of v1.8.0 (nothing is claimed for them): (157,28), (169,70), (193,81), (205,32), (205,73), (265,83), (277,60), (281,53), (289,38), (305,72), (305,133), (337,148), (353,42), (373,104), (377,70), (389,115).
+Certified: all 63 of 63 pairs (v1.8.3; the 16 pairs left open in v1.8.0–v1.8.2 are certified by method rim2run).
+With Theorem 9 for the other cases, Fair Traversal therefore holds for every vertex-transitive GP(m, k) with m < 400 (the open case computer-certified, and Lean-checked for m < 150).
