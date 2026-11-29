@@ -1,0 +1,157 @@
+b=14 cl=11 e=-2 s=1 top=b-2 E=-3,-15;-2,-14
+b=14 cl=15 e=-2 s=1 top=b-2 E=-2,-1;1,0
+b=14 cl=17 e=0 s=0 top=b-1 E=-3,-1;0,-1
+b=14 cl=19 e=-2 s=1 top=b-2 E=-3,-15;-2,-14
+b=14 cl=3 e=-1 s=1 top=b-2 E=-2,14;-1,-1
+b=14 cl=1 e=0 s=0 top=b-1 E=-3,-1;2,-1
+b=14 cl=23 e=-1 s=1 top=b-2 E=-3,-1;-2,14
+b=14 cl=5 e=0 s=0 top=b-1 E=-3,7;0,7
+b=14 cl=25 e=0 s=0 top=b-1 E=-3,-1;2,-1
+b=14 cl=27 e=-1 s=1 top=b-2 E=-3,-1;-2,14
+b=14 cl=9 e=0 s=0 top=b-1 E=-3,-1;2,-1
+b=16 cl=3 e=-1 s=1 top=b-1 E=-3,-1;-2,17
+b=16 cl=1 e=0 s=0 top=b-1 E=-3,1;2,0
+b=16 cl=13 e=-2 s=1 top=b-4 E=-3,-19;-2,-18
+b=14 cl=13 e=1 s=2 top=b-5 E=-2,10;3,2
+b=16 cl=17 e=-2 s=1 top=b-1 E=-2,-1;1,0
+b=16 cl=19 e=0 s=0 top=b-1 E=-3,1;-2,-1
+b=16 cl=21 e=-2 s=3 top=b-2 E=-2,14;3,13
+b=16 cl=5 NOFAM
+b=16 cl=7 NOFAM
+b=16 cl=27 e=-2 s=1 top=b-4 E=0,14;1,12
+b=16 cl=9 NOFAM
+b=16 cl=23 NOFAM
+b=16 cl=11 NOFAM
+b=16 cl=31 e=-1 s=3 top=b-2 E=-2,15;-1,1
+b=16 cl=25 NOFAM
+b=16 cl=29 e=0 s=2 top=b-3 E=-3,12;0,13
+b=16 cl=15 e=1 s=2 top=b-3 E=0,14;3,2
+b=18 cl=1 e=0 s=0 top=b-1 E=-3,-1;2,-1
+b=18 cl=19 e=-2 s=1 top=b-2 E=-2,-1;1,0
+b=18 cl=7 e=-1 s=1 top=b-2 E=-3,-1;-2,18
+b=18 cl=23 e=-2 s=1 top=b-2 E=-3,-19;-2,-18
+b=18 cl=5 e=0 s=0 top=b-1 E=-3,7;0,7
+b=18 cl=29 e=0 s=0 top=b-1 E=-3,7;0,7
+b=18 cl=13 e=0 s=0 top=b-1 E=-3,-1;2,-1
+b=18 cl=31 e=-1 s=1 top=b-2 E=-3,-1;-2,18
+b=18 cl=35 e=-1 s=1 top=b-2 E=-3,-1;-2,18
+b=18 cl=25 NOFAM
+b=20 cl=3 e=-1 s=1 top=b-1 E=-3,-1;0,21
+b=18 cl=11 NOFAM
+b=20 cl=1 e=0 s=0 top=b-1 E=-3,1;2,0
+b=20 cl=17 e=-2 s=1 top=b-4 E=-3,-23;-2,-22
+b=18 cl=17 e=1 s=2 top=b-5 E=-2,14;3,2
+b=20 cl=21 e=-2 s=1 top=b-1 E=-2,-1;1,0
+b=20 cl=23 e=0 s=0 top=b-1 E=-3,1;-2,-1
+b=20 cl=7 NOFAM
+b=20 cl=9 NOFAM
+b=20 cl=27 NOFAM
+b=20 cl=11 NOFAM
+b=20 cl=29 NOFAM
+b=20 cl=13 NOFAM
+b=20 cl=31 NOFAM
+b=20 cl=37 e=0 s=0 top=b-5 E=-2,20;-1,17
+b=20 cl=19 e=1 s=2 top=b-3 E=0,18;3,2
+b=20 cl=39 e=-1 s=3 top=b-2 E=-2,19;-1,1
+b=20 cl=33 NOFAM
+b=22 cl=3 e=-1 s=1 top=b-2 E=-3,-1;-2,22
+b=22 cl=1 e=0 s=0 top=b-1 E=-3,-1;2,-1
+b=22 cl=7 e=-1 s=1 top=b-2 E=-2,22;-1,-1
+b=22 cl=19 e=-2 s=1 top=b-2 E=-3,-23;-2,-22
+b=22 cl=5 e=0 s=0 top=b-1 E=-3,7;0,7
+b=22 cl=23 e=-2 s=1 top=b-2 E=-2,-1;1,0
+b=22 cl=25 e=0 s=0 top=b-1 E=-3,-1;0,-1
+b=22 cl=27 e=-2 s=1 top=b-2 E=-3,-23;-2,-22
+b=22 cl=9 e=0 s=0 top=b-1 E=-3,7;2,7
+b=22 cl=13 e=0 s=0 top=b-1 E=-3,-1;0,-1
+b=22 cl=31 e=-1 s=1 top=b-2 E=-3,-1;-2,22
+b=22 cl=17 e=0 s=0 top=b-1 E=-3,23;0,23
+b=22 cl=37 e=0 s=0 top=b-1 E=-3,-1;2,-1
+b=22 cl=29 NOFAM
+b=22 cl=39 e=-1 s=1 top=b-2 E=-3,-1;-2,22
+b=22 cl=43 e=-1 s=1 top=b-2 E=-3,-1;-2,22
+b=22 cl=35 NOFAM
+b=22 cl=15 NOFAM
+b=22 cl=41 e=0 s=0 top=b-1 E=-3,-1;0,-1
+b=24 cl=1 e=0 s=0 top=b-1 E=-3,1;2,0
+b=22 cl=21 e=1 s=2 top=b-5 E=-2,18;3,2
+b=24 cl=5 NOFAM
+b=24 cl=7 NOFAM
+b=24 cl=11 NOFAM
+b=24 cl=25 e=-2 s=1 top=b-1 E=-2,-1;1,0
+b=24 cl=13 NOFAM
+b=24 cl=29 e=-2 s=3 top=b-2 E=-2,22;3,21
+b=24 cl=19 NOFAM
+b=24 cl=17 NOFAM
+b=24 cl=31 NOFAM
+b=24 cl=43 e=-1 s=3 top=b-2 E=-3,2;-2,22
+b=24 cl=35 NOFAM
+b=24 cl=37 NOFAM
+b=24 cl=47 e=-1 s=3 top=b-2 E=-2,23;-1,1
+b=24 cl=23 e=1 s=2 top=b-3 E=0,22;3,2
+b=24 cl=41 NOFAM
+b=26 cl=3 e=-1 s=1 top=b-2 E=-2,26;-1,-1
+b=26 cl=1 e=0 s=0 top=b-1 E=-3,-1;2,-1
+b=26 cl=5 e=0 s=0 top=b-1 E=-3,7;0,7
+b=26 cl=11 e=-1 s=1 top=b-2 E=-3,-1;-2,26
+b=26 cl=15 e=-1 s=1 top=b-2 E=-2,26;-1,-1
+b=26 cl=23 e=-2 s=1 top=b-2 E=-3,-27;-2,-26
+b=26 cl=9 e=0 s=0 top=b-1 E=-3,-1;2,-1
+b=26 cl=27 e=-2 s=1 top=b-2 E=-2,-1;1,0
+b=26 cl=17 e=0 s=0 top=b-1 E=-3,-1;2,-1
+b=26 cl=31 e=-2 s=1 top=b-2 E=-3,-27;-2,-26
+b=26 cl=29 e=0 s=0 top=b-1 E=-3,-1;0,-1
+b=26 cl=21 e=0 s=0 top=b-1 E=-3,-1;2,-1
+b=26 cl=7 NOFAM
+b=26 cl=35 e=-1 s=1 top=b-2 E=-3,-1;-2,26
+b=26 cl=43 e=-1 s=1 top=b-2 E=-2,26;-1,-1
+b=26 cl=37 e=0 s=0 top=b-1 E=-3,-1;2,-1
+b=26 cl=33 NOFAM
+b=26 cl=41 e=0 s=0 top=b-1 E=-3,7;0,7
+b=26 cl=19 NOFAM
+b=26 cl=47 e=-1 s=1 top=b-2 E=-3,-1;-2,26
+b=26 cl=45 e=0 s=0 top=b-1 E=-3,-1;0,-1
+b=26 cl=25 e=1 s=2 top=b-5 E=-2,22;3,2
+b=26 cl=51 e=-1 s=1 top=b-2 E=-3,-1;-2,26
+b=26 cl=49 e=0 s=0 top=b-1 E=-3,-1;2,-1
+b=28 cl=3 e=-1 s=1 top=b-1 E=-3,-1;-2,29
+b=28 cl=1 e=0 s=0 top=b-1 E=-3,1;2,0
+b=28 cl=5 NOFAM
+b=28 cl=9 NOFAM
+b=28 cl=11 NOFAM
+b=28 cl=13 NOFAM
+b=28 cl=25 e=-2 s=1 top=b-4 E=-3,-31;-2,-30
+b=28 cl=29 e=-2 s=1 top=b-1 E=-2,-1;1,0
+b=28 cl=15 NOFAM
+b=28 cl=17 NOFAM
+b=28 cl=33 e=-2 s=3 top=b-2 E=-2,26;3,25
+b=28 cl=31 e=0 s=0 top=b-1 E=-3,1;-2,-1
+b=28 cl=37 NOFAM
+b=28 cl=39 NOFAM
+b=28 cl=41 NOFAM
+b=28 cl=19 NOFAM
+b=28 cl=23 NOFAM
+b=28 cl=27 e=1 s=2 top=b-3 E=0,26;3,2
+b=28 cl=43 NOFAM
+b=28 cl=45 NOFAM
+b=28 cl=51 e=-1 s=3 top=b-2 E=-3,2;-2,26
+b=28 cl=47 NOFAM
+b=28 cl=53 e=0 s=2 top=b-3 E=-3,24;0,25
+b=28 cl=55 e=-1 s=3 top=b-2 E=-2,27;-1,1
+b=30 cl=7 e=-1 s=1 top=b-2 E=-3,-1;-2,30
+b=30 cl=11 e=-1 s=1 top=b-2 E=-2,30;-1,-1
+b=30 cl=1 e=0 s=0 top=b-1 E=-3,-1;2,-1
+b=30 cl=31 e=-2 s=1 top=b-2 E=-2,-1;1,0
+b=30 cl=19 e=-1 s=1 top=b-2 E=-3,-1;-2,30
+b=30 cl=17 e=0 s=0 top=b-1 E=-3,-1;0,-1
+b=30 cl=13 e=0 s=0 top=b-1 E=-3,-1;0,-1
+b=30 cl=41 e=0 s=0 top=b-1 E=-3,7;0,7
+b=30 cl=43 e=-1 s=1 top=b-2 E=-3,-1;-2,30
+b=30 cl=47 e=-1 s=1 top=b-2 E=-3,-1;-2,30
+b=30 cl=37 NOFAM
+b=30 cl=49 e=0 s=0 top=b-1 E=-3,-1;2,-1
+b=30 cl=59 e=-1 s=1 top=b-2 E=-3,-1;-2,30
+b=30 cl=53 e=0 s=0 top=b-1 E=-3,-1;0,-1
+b=30 cl=23 NOFAM
+b=30 cl=29 e=1 s=2 top=b-5 E=-2,26;3,2
+SCANDONE

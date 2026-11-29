@@ -493,3 +493,33 @@ or proofs.
 | G5 | The (C), (D) block separates `family_unifB` from its examples. | **Fixed:** moved after the (A), (B) examples. |
 | G6 | Add one wrapper for all of Theorem 9.12. | **Done:** `family_unif` (b ≥ 4 even, a ≥ 3, a ≡ ±1 (mod b), bk ≡ ±a), dispatching on a mod 2b, with one example per class. |
 | G7 | Optional: `let` for repeated tails in `GCt_chain`/`GDt_chain`; `all_goals try stp*`. | Not changed (style only; the build is stable). |
+
+## Round 23: Astra 6.2 and Gemini 4 Neon reviews of the v1.17.0 delta (before release)
+
+Astra 6.2 (read only, in the release clone; re-ran `checkrules.py 18 101`: 33/33, expanded `FTGPB18c7.lean` at
+s = 0, 1, 2 against the class-7 rule, and ran `astra_eft_refcheck.check` over the full range: 54 E, 54 F, 27 T1,
+18 T2 matches) and Gemini 4 Neon (no tools, the doc diff and `Check.lean` inline): **both READY AFTER FIXES**
+(`reviews/v1.17.0-astra-6.2.md`, `reviews/v1.17.0-gemini-4-neon.md`). Neither found a problem in the Lean statements
+or proofs (no `sorry`, no new axiom; all 17 new examples have the stated modulus and sign). In the same round the
+domino families (J), (K), Conjecture 9.14 in the reviewed draft, received a paper proof (Fable 5.2, refereed by Astra
+6.2: CORRECT AFTER FIXES) and are now Theorem 9.14 (paper proof, not Lean-checked).
+
+| # | Finding | Response |
+|---|---|---|
+| A1 | The listed ends need a sign choice: with bk ≡ +a (e.g. (11, 8), k = 117) the E ends give no Hamiltonian path. | **Fixed:** Theorems 9.13 and 9.14 use x(i, j) = i + jk₀ with k₀ ∈ {k, −k}, bk₀ ≡ −a (NOTE, CHANGELOG); the Lean conclusions already cover both signs. |
+| A2 | Conjecture 9.14 (J) fails at b = 2 ((5, 2): the end (−3, 5) lies in R₀); the a = 3 exception of (K) is missing from the summaries. | **Fixed:** b ≥ 8 (now Theorem 9.14) and the (K) exception a = 3, b ≡ 8 (mod 12) in NOTE, README, CHANGELOG, CITATION, .zenodo. |
+| A3 | Summaries overstate what Lean proves for Theorem 9.13; README should say E, F need even b. | **Fixed:** "its Fair Traversal conclusion Lean-checked (a path with ≥ (2m − 1)/3 spokes); the exact count m − a and the row rule are the paper's" in the NOTE header, status row, §11, README, CHANGELOG, CITATION, .zenodo; README says b even. |
+| A4 | Abstracts say 19 of 20 classes for b = 22; "a ≤ 401" should be 3 ≤ a ≤ 401 (the checker skips a = 1; the b = 20, c = 1 rule fails there). | **Fixed:** all 20 classes of b = 22 (182 instances) in CITATION and .zenodo; "3 ≤ a ≤ 401" with the a = 1 remark (Proposition 9.4) in NOTE and CHANGELOG. |
+| A5 | The proof outline gives the T1 order for T2. | **Fixed:** separate clauses (T1: X, F, defect, B_{b−2}, band 0, loops; T2: B_h, band 0, B_{b−2}, defect, F, X, loops), following §6 of the proof. |
+| A6 | `protoE.py` does not compare with the rule path; the prototypes should fail loudly; the refcheck default runs a subset. | **Fixed:** `protoE.py` now compares with the independently built rule path (`dec.py`, `gen2/ftpath.py`) for b ≤ 40; all three exit 1 on a mismatch; re-run: E 60/60 compared, F 60, T 75, 0 bad. `astra_eft_refcheck.py full` runs the whole range (54/54/27/18, all equal); NOTE says the default is a sample. |
+| A7 | Scope of the scans: `empty.out` is even 6 ≤ b ≤ 40 with ends in |i| ≤ 3, |j| ≤ b + 4; "few when 4 | b" should be counts. | **Fixed:** NOTE ("finds within that window exactly"; 74 of 84 classes for b ≡ 2 (mod 4), 34 of 72 for 4 | b, two values per class) and `run18/README.md`. |
+| A8 | `run18/README.md` says run from `run18`, but `merge.py` works from `gen3`; class 7 uses `found3_b18_a7.txt`; module headers of classes 7, 25, 31 should credit `anneal3.c`. | **Fixed:** README gives the working directories and the class-7 replacement step; the three module headers are corrected separately (generated-header text only). |
+| A9 | README build instructions say 6–7.5 GB per module; `FTGPB18c25` needs 9.16 GB. | **Fixed:** "about 6–9.2 GB of memory each, FTGPB18c25 9.16 GB". |
+| G1 | CITATION and .zenodo say 19 of 20 classes of b = 22. | **Fixed** (as A4). |
+| G2 | Conjecture 9.14 has no lower bound on b; (J) fails at b = 2. | **Fixed** (as A2: b ≥ 8). |
+| G3 | The a = 3 exception of (K) is missing from the summaries. | **Fixed** (as A2). |
+| G4 | `.zenodo.json` replaces the v1.15.0 DOI instead of appending. | Kept: as in v1.16.0 and earlier releases, `isNewVersionOf` names only the immediate predecessor (v1.16.0, 10.5281/zenodo.24639933); all versions are linked through the concept DOI 10.5281/zenodo.24605477. |
+| G5 | Distinguish what Lean checks from the paper for Theorem 9.13 in the summaries. | **Fixed** (as A3). |
+| G6 | Redundant `(hb : 4 ≤ b)` next to `(hb8 : 8 ≤ b)` in `family_unifE`. | Kept: style; harmless (no Lean file changed after the build). |
+| G7 | Stale memory estimate in the README build instructions. | **Fixed** (as A9). |
+| G8 | Theorem 9.13 and Conjecture 9.14 do not state the domain of a; s undefined in (K); the two "sides" of the interpretation overlap and 3a ≡ −3 has three branches; "(T2) is false for b = 6" can be misread. | **Fixed:** "a ≥ 1 odd in one of the classes (so a ≥ 3)"; (K) a = 2sb + 3; the interpretation lists the classes a ≡ b ± 1, b ± 3 and the (T1), (T2) classes (T2 as one solution of 3a ≡ −3); "the (T2) rule fails for b = 6 (Fair Traversal holds there by Theorem 9.9)". |

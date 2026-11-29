@@ -56332,3 +56332,28 @@ code/gp/gen3/unif/leanCD.py 6 4 (the Lean lists in Python, n <= 6, s <= 4): inst
 After review round 22 (R₀ wording, D2 outline, unused lemmas removed, CD block moved after the A/B examples, new
 `family_unif` with four examples) rebuilt with `lake build FTGPUnifG FTGPUnifC FTGPUnifD Check` (compile gate):
 exit 0; axioms of family_unif, family_unifCD, ft_unifC0, ft_unifC2, ft_unifD0, ft_unifD2: [propext, Classical.choice, Quot.sound]
+
+=== part 10 (v1.17.0, 2026-11-29T03:16:50Z): the 12 generated modules FTGPB18c{1,5,7,11,13,17,19,23,25,29,31,35} (b = 18), FTGPUnifE, FTGPUnifF, FTGPUnifT (new, hand-written, symbolic in the b-parameter and s) and Check.lean built with `lake build` (compile gate, nice 5, one module at a time) on the v1.16.0 build products; peaks by tools/memgate.py measure ===
+FTGPB18c7 exit=0 7.80 GB 333.10s (first build; rule annealed with a = 7 in the instance set)
+FTGPB18c1 exit=0 7.00 GB 253.96s
+FTGPB18c5 exit=0 6.76 GB 110.25s
+FTGPB18c11 exit=0 8.33 GB 201.28s
+FTGPB18c13 exit=0 7.96 GB 186.89s
+FTGPB18c17 exit=0 6.87 GB 84.19s
+FTGPB18c19 exit=0 6.69 GB 247.31s
+FTGPB18c23 exit=0 7.67 GB 216.79s
+FTGPB18c25 exit=0 9.16 GB 160.47s
+FTGPB18c29 exit=0 7.70 GB 160.18s
+FTGPB18c31 exit=0 7.32 GB 184.42s
+FTGPB18c35 exit=0 7.56 GB 242.45s
+FTGPB18c25 peaks at 9.16 GB (the others 6.69–8.33 GB): build these modules one at a time with at least 10 GB free.
+FTGPUnifE exit=0 6.50 GB 87s (0 errors, 0 sorries)
+FTGPUnifF exit=0 6.72 GB 133s (0 errors, 0 sorries)
+FTGPUnifT exit=0 7.67 GB 207s (0 errors, 0 sorries)
+Check exit=0 6.45 GB 92s
+#print axioms FTCheck.family_b18, family_unifE2_core, family_unifE4_core, family_unifE, family_unifF, family_unifT1, family_unifT2: [propext, Classical.choice, Quot.sound]
+None of FTGPUnifE/F/T uses `decide`.
+code/gp/gen3/checkrules.py 18 401 (b = 18 rules, independent of Lean): 12 classes, 133 instances, 0 failures (run18/check18.out, check18b.out).
+code/gp/gen3/gencheck3.py: its output began with a stray line `written` (printed on import by lean-gen/genb2.py through
+gencheck.py), which had to be deleted by hand before the text went into Check.lean; the import now runs with stdout
+redirected, so the output is Lean text only.

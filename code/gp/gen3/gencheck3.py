@@ -1,7 +1,9 @@
 """Check.lean theorems family_b{b}_core / family_b{b} (both signs) for the gen3 classes, from famdrv outputs.
 usage: gencheck3.py VERSION b1,b2,... famdrv-out files..."""
 import sys, math, sympy as sp
-sys.path.insert(0,'../lean-gen'); import gencheck
+sys.path.insert(0,'../lean-gen')
+import contextlib, io
+with contextlib.redirect_stdout(io.StringIO()): import gencheck  # genb2 prints a stray 'written' line on import (v1.17.0 fix)
 ver=sys.argv[1]; bs=[int(x) for x in sys.argv[2].split(',')]; M=gencheck.meta(sys.argv[3:])
 out=[]
 for b in bs:

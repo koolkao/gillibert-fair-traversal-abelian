@@ -1,7 +1,26 @@
 # Partial results on Gillibert's vertex-transitive graph conjectures: Fair Traversal and Geodesic Deletion for abelian Cayley graphs (partly Lean-checked)
 
-Ming-Chih Kao. Version 1.16.0, 29 November 2026 (v1.0.0 and v1.1.0: 27 November 2026; v1.2.0 to
-v1.14.0: 28 November 2026; v1.15.0: 29 November 2026).
+Ming-Chih Kao. Version 1.17.0, 29 November 2026 (v1.0.0 and v1.1.0: 27 November 2026; v1.2.0 to
+v1.14.0: 28 November 2026; v1.15.0 and v1.16.0: 29 November 2026).
+
+**New in v1.17.0:** **Theorem 9.11 now covers b = 18, Lean-checked for every odd a with 3 ∤ a** (all 12 classes of a
+mod 36, no excluded value; every k with 18k ≡ ±a (mod m)): 12 new generated modules `FTGPB18c{1,5,7,…,35}.lean`
+from the rules `code/gp/gen3/rules_b18.txt`, `Check.lean` `family_b18_core`, `family_b18` with examples GP(373, 269),
+GP(949, 684), GP(1285, 498). The classes 7, 25, 31, which the earlier anneals could not solve, were found with a new
+*unit* ansatz (`code/gp/gen3/run18/anneal3.c`: pairs of dominoes of the shape of the units of Theorem 9.12).
+**Theorem 9.13 (new; paper proof, and its Fair Traversal conclusion Lean-checked):** for four further families with
+b even, the row alone (no dominoes) gives a Hamiltonian path with m − a spokes, hence Fair Traversal: (E) a ≡ b + 3 and
+(F) a ≡ b − 3 (mod 2b), 3 ∤ b, b ≥ 8; (T1) b ≡ 2 (mod 6), b ≥ 8, a ≡ (b + 1)/3 (mod 2b); (T2) b ≡ 0 (mod 6), b ≥ 18,
+c = (b − 3)/3 coprime to b, a ≡ c (mod 2b) (the (T2) rule fails for b = 6). Proof by Fable 5.2, refereed by Astra 6.2
+(correct after five fixes, applied; `reviews/gp-uniform-*-EFT.md`). Lean: three new hand-written modules
+`FTGPUnifE.lean`, `FTGPUnifF.lean`, `FTGPUnifT.lean`, symbolic in the b-parameter and s (no `decide`), and
+`Check.lean` `family_unifE`, `family_unifF`, `family_unifT1`, `family_unifT2` (both signs) with examples; Lean checks a
+Hamiltonian path with at least (2m − 1)/3 spokes and Fair Traversal, while the exact spoke count m − a and the
+identification of the Lean path with the row rule are the paper's (and checked numerically). **Theorem 9.14 (new; paper
+proof, not Lean-checked):** two uniform domino families, (J) a ≡ 2b − 3 and (K) a ≡ 3 (mod 2b), every even b ≥ 8 with
+3 ∤ b (in (K) except a = 3 when b ≡ 8 (mod 12)); proof by Fable 5.2, refereed by Astra 6.2 (correct after five fixes,
+applied; `reviews/gp-uniform-*-JK.md`). Computer only (no proof): rules for 15 of the 16 classes of b = 20 and all 20
+classes of b = 22 (§9.4).
 
 **New in v1.16.0:** **the Fair Traversal conclusion of Theorem 9.12 is now Lean-checked for all four classes: cases (C) and (D) for every even b ≥ 4 and every s**
 (a ≡ 1 (mod 2b): a = 2sb + 1, s ≥ 1; a ≡ 2b − 1 (mod 2b): a = 2(s + 1)b − 1, s ≥ 0; every k with bk ≡ ±a (mod m)):
@@ -214,7 +233,7 @@ Status of each result:
 | **Theorem 5′.** GD+ for Cay(Γ, S), Γ any group, S conjugation-closed with \|S\| ≥ 8 | paper only (§6.5) |
 | **Theorem 7** and **Corollary 7′.** Fair Traversal for every connected Cayley graph of a generalized dihedral or generalized dicyclic group | proved here (§7; proof due to Gemini 4 Neon); **Lean-checked in v1.3** for every Dih(A) and for Mathlib's dicyclic groups `QuaternionGroup n` (`FTDih.main_dih_cayley`, `main_dihedralGroup_cayley`, `main_quaternionGroup_cayley`; `Check.lean` §7); Dic(A, z) for every finite abelian A: **Lean-checked in v1.3.1** for the explicit model Γ(A, −1, z) of Theorem 8 (`Check.lean`: `main_339_with_dic_labelling`; §8.8) |
 | **Theorem 8** and **Corollary 8′.** Fair Traversal for index-2 extensions A ∪ Aτ with τaτ⁻¹ = ka (condition (O)); every group of order 2^a·p^b with a cyclic subgroup of index 2 | Theorem 8: **Lean-checked in v1.3.1** (`FTDih.main_pow_cayley`, `ft_pow`; `Check.lean` §8; §8.8) and proved here (§8; refereed by Fable, then by Astra 6.2 and Gemini 4 Neon in the v1.2 release review). Corollary 8′: Lean-checked for the explicit models Γ(ℤ_{2^n}, k, 0) of the semidihedral and modular groups; for abstract groups, paper only. The sharper form of §8.7 (new in v1.3): **preliminary**, paper only |
-| **Theorem 9.** Fair Traversal for the generalized Petersen graphs GP(m, k) with k² ≡ 1 (mod m) (all Cayley ones), with k² ≡ −1 (mod m) and m even, and for GP(10, 2) | case k² ≡ 1 (all Cayley GP graphs): **Lean-checked** (m even in v1.4.0, m odd in v1.5.0; `FTGP.ft_gp_cayley`); case k² ≡ −1 with m even: **Lean-checked in v1.6.0** (`FTGPN.ft_gp_neg_even`); `Check.lean` §9; §9.7. GP(10, 2): **Lean-checked in v1.7.0** (`FTGP102.ft_gp_10_2`); all of Theorem 9: `FTGP102.ft_gp_all`, `Check.lean`: `theorem9`. Propositions 9.4 and 9.5 (GP(k² + 1, k), k even, and GP((k² + 1)/2, k), k odd, in the open case; new in v1.5.1 and v1.5.2): 9.4 **Lean-checked in v1.10.0** (`FTGPF.ft_b1`), 9.5 **preliminary**, paper only, with computer checks; Proposition 9.6 (b = 2) **Lean-checked in v1.10.0** (`FTGPF.ft_b2_A`/`_B`); Propositions 9.7–9.10 and Theorem 9.9 for b ≤ 10: **Lean-checked in v1.11.0** (`family_b4` … `family_b10`, `prop9_6'`); Theorem 9.11 (b = 12, 14, 16): **Lean-checked** (b = 12, 14 in v1.12.0, b = 16 in v1.13.0; `family_b12`, `family_b14`, `family_b16`; the pair (15, 14), computer-checked in v1.12.0–v1.14.0, is **Lean-checked in v1.15.0** as case (A) of Theorem 9.12); Theorem 9.12 (a ≡ ±1 mod b, every even b ≥ 4; new in v1.14.0, Remark 9.12 in v1.13.0): cases (A), (B) (a ≡ b ± 1 mod 2b) **Lean-checked in v1.15.0** for every even b (`family_unifA`, `family_unifB`), cases (C), (D) (a ≡ 1, 2b − 1 mod 2b) **Lean-checked in v1.16.0** for every even b (`family_unifCD`); Theorem 9.9 for a = b ± 1: **Lean-checked in v1.15.0** for every even b ≥ 4 (cases (A), (B) with s = 0) (§9.4) |
+| **Theorem 9.** Fair Traversal for the generalized Petersen graphs GP(m, k) with k² ≡ 1 (mod m) (all Cayley ones), with k² ≡ −1 (mod m) and m even, and for GP(10, 2) | case k² ≡ 1 (all Cayley GP graphs): **Lean-checked** (m even in v1.4.0, m odd in v1.5.0; `FTGP.ft_gp_cayley`); case k² ≡ −1 with m even: **Lean-checked in v1.6.0** (`FTGPN.ft_gp_neg_even`); `Check.lean` §9; §9.7. GP(10, 2): **Lean-checked in v1.7.0** (`FTGP102.ft_gp_10_2`); all of Theorem 9: `FTGP102.ft_gp_all`, `Check.lean`: `theorem9`. Propositions 9.4 and 9.5 (GP(k² + 1, k), k even, and GP((k² + 1)/2, k), k odd, in the open case; new in v1.5.1 and v1.5.2): 9.4 **Lean-checked in v1.10.0** (`FTGPF.ft_b1`), 9.5 **preliminary**, paper only, with computer checks; Proposition 9.6 (b = 2) **Lean-checked in v1.10.0** (`FTGPF.ft_b2_A`/`_B`); Propositions 9.7–9.10 and Theorem 9.9 for b ≤ 10: **Lean-checked in v1.11.0** (`family_b4` … `family_b10`, `prop9_6'`); Theorem 9.11 (b = 12, 14, 16, 18): **Lean-checked** (b = 12, 14 in v1.12.0, b = 16 in v1.13.0, b = 18 in v1.17.0; `family_b12`, `family_b14`, `family_b16`, `family_b18`; the pair (15, 14), computer-checked in v1.12.0–v1.14.0, is **Lean-checked in v1.15.0** as case (A) of Theorem 9.12); Theorem 9.12 (a ≡ ±1 mod b, every even b ≥ 4; new in v1.14.0, Remark 9.12 in v1.13.0): cases (A), (B) (a ≡ b ± 1 mod 2b) **Lean-checked in v1.15.0** for every even b (`family_unifA`, `family_unifB`), cases (C), (D) (a ≡ 1, 2b − 1 mod 2b) **Lean-checked in v1.16.0** for every even b (`family_unifCD`); Theorem 9.13 (row-only rules for a ≡ b ± 3 (mod 2b), 3 ∤ b, and two classes a ≡ (b + 1)/3, (b − 3)/3 (mod 2b); new in v1.17.0): paper proof (refereed); its Fair Traversal conclusion **Lean-checked in v1.17.0** (`family_unifE`, `family_unifF`, `family_unifT1`, `family_unifT2`; Lean checks a path with at least (2m − 1)/3 spokes, the exact count m − a and the row rule are the paper's); Theorem 9.14 (domino families a ≡ 2b − 3, 3 (mod 2b), b ≥ 8, 3 ∤ b; new in v1.17.0): **paper proof** (refereed), not Lean-checked; Theorem 9.9 for a = b ± 1: **Lean-checked in v1.15.0** for every even b ≥ 4 (cases (A), (B) with s = 0) (§9.4) |
 
 None of these settles either conjecture. Both remain open.
 
@@ -1868,17 +1887,17 @@ a ≠ 1, b ± 1). The constructions suggest a uniform rule — the patch for a �
 grows by 2, with a common core v(−1, 3) — but we have no proof for general b from these rules. (Theorem 9.12, v1.14.0, gives
 other rules, uniform in b, for a⁻¹ ≡ ±1 (mod b), with a paper proof for every even b ≥ 4.)
 
-**Theorem 9.11 (new in v1.12.0, b = 16 added in v1.13.0; Lean-checked: `Check.lean` `family_b12`, `family_b14`, `family_b16`; the pair (a, b) = (15, 14), computer-checked until v1.14.0, is Lean-checked since v1.15.0 by `family_unifA`, case (A) of Theorem 9.12).** Let k² ≡ −1 (mod m), m odd,
-with attached representation m = a² + b², b ∈ {12, 14, 16}. Then Fair Traversal holds for GP(m, k).
+**Theorem 9.11 (new in v1.12.0, b = 16 added in v1.13.0, b = 18 in v1.17.0; Lean-checked: `Check.lean` `family_b12`, `family_b14`, `family_b16`, `family_b18`; the pair (a, b) = (15, 14), computer-checked until v1.14.0, is Lean-checked since v1.15.0 by `family_unifA`, case (A) of Theorem 9.12).** Let k² ≡ −1 (mod m), m odd,
+with attached representation m = a² + b², b ∈ {12, 14, 16, 18}. Then Fair Traversal holds for GP(m, k).
 
-*Proof.* For each class c of a mod 2b (8 classes for b = 12, 12 for b = 14, 16 for b = 16) the crossing set is R = row 0 (rim
+*Proof.* For each class c of a mod 2b (8 classes for b = 12, 12 for b = 14, 16 for b = 16, 12 for b = 18) the crossing set is R = row 0 (rim
 positions m − a, …, m − 1) plus the vertical dominoes v(i, j) = {x(i, j), x(i, j + 1)}, x(i, j) = i + j·k, listed in
-`code/gp/gen3/rules_b12.txt`, `rules_b14.txt` and `rules_b16.txt` (at most five dominoes for b = 12, seven for b = 14, eight for b = 16; ends p, q also listed); spokes m − |R| ≥
+`code/gp/gen3/rules_b12.txt`, `rules_b14.txt`, `rules_b16.txt` and `rules_b18.txt` (at most five dominoes for b = 12, seven for b = 14, eight for b = 16, nine for b = 18; ends p, q also listed); spokes m − |R| ≥
 (2m − 1)/3. Lean checks, for every a in the class, that the generated parametrised vertex list (the path of the rule) is a
 Hamiltonian path with at least (2m − 1)/3 spokes (`FTGPF.ft_b{b}c{c}`, generated by `code/gp/lean-gen/famdrv.py` with
 `GEN3=1`), and §9.1 gives Fair Traversal; the Lean conclusion does not depend on how the list was obtained. Separately,
 and independently of the Lean files, `checkrules.py` rebuilds the path of each rule from scratch and checks the
-disjointness of R and the exact spoke count m − |R| (3 ≤ a ≤ 401); it does not compare that path with the Lean list. a = 1 is Proposition 9.4 (Lean). The one excluded value, (a, b) = (15, 14) (m = 421, the generated
+disjointness of R and the exact spoke count m − |R| (3 ≤ a ≤ 401; for b = 18: 12 classes, 133 instances, 0 failures, `run18/check18.out`); it does not compare that path with the Lean list. a = 1 is Proposition 9.4 (Lean). The one excluded value, (a, b) = (15, 14) (m = 421, the generated
 blocks of class 15 start at a = 43), is covered by its class rule, checked by `code/gp/gen3/checkrules.py`
 (computer only); since v1.15.0 it is Lean-checked as case (A), s = 0, of Theorem 9.12 (`family_unifA`,
 example GP(421, 29) in `Check.lean`). ∎
@@ -1893,6 +1912,21 @@ a0, a0 + 2b, a0 + 4b (same torus coordinates); moves add, remove or shift a domi
 |j| ≤ b + 4, or move an end, keeping ends valid; a hit is a configuration with cost 0 on all three values. Every rule
 found this way was stable on all tested a, including a < b. The annealing cost also adds 0.05 per domino, and local
 shifts may move a domino slightly outside the initial window.
+
+**b = 18 (v1.17.0) and the unit ansatz.** The classes 7, 25, 31 of b = 18, which the anneals of v1.12–v1.16 could
+not solve, were found by `code/gp/gen3/run18/anneal3.c`, which may insert, besides
+single dominoes, a *unit* U(e, t) = {v(e, t), v(−1 − e, t + 1)} or its mirror {v(−1 − e, t), v(e, t + 1)}, e ∈ {0, 1, 2}
+(the shape of the (C)/(D) units of Theorem 9.12); `units2dom.py` writes the units as dominoes. For class 7 the first
+rule failed the Lean generator at shift 0 (a negative block-count coefficient); a rule annealed with a = 7 in the
+instance set (`found3_b18_a7.txt`) passes. The 12 modules `FTGPB18c*.lean` build with peaks of 6.69–9.16 GB
+(`FTGPB18c25`) in 84–333 s each (BUILD-LOG part 10).
+
+**b = 20, 22: computer only (no Lean, no proof).** The same searches give rules for 15 of the 16 classes of a mod 40
+coprime to 20 (new by units: 9, 37; missing: 31) and for all 20 classes mod 44 coprime to 22 (new: 3, 5, 7, 9,
+13, 31, 39; b = 22: 182 instances, 0 failures), each checked by `checkrules.py` for every 3 ≤ a ≤ 401 of the class (a = 1 is Proposition 9.4; the checker skips it, and the b = 20, c = 1 rule fails there) (`code/gp/gen3/rules_b20.txt`,
+`rules_b22.txt`, `check_all.out`). The b = 22 classes 39 and 13 come from a units-every-4 ansatz (`unif/famfirst.sh`): class 39: D = {v(−1, t), v(0, t + 1):
+t = 1, 5, …, 17}, ends (−3, −1), (−2, 22); class 13: D = {v(0, t), v(−1, t + 1): t = 0, 4, …, 20}, ends (−3, −1), (0, −1).
+A scan of all classes for b = 14..30 (`run18/pat/famscan.txt`) shows this ansatz fits 74 of 84 classes when b ≡ 2 (mod 4) and 34 of 72 when 4 | b (two tested values of a per class).
 
 **Theorem 9.12 (new in v1.14.0; in v1.13.0 Remark 9.12, a computer check). Paper proof, refereed (Astra 6.2: correct
 after fixes, all applied); the block lists of the proof are machine-checked for even b ≤ 60; cases (A) and (B)
@@ -2022,7 +2056,113 @@ cells. ∎
 The rules were found by computer (the units by a parity ("staggering") calculus proposed by Fable, the ends by
 exhaustive search over a small window, `unif/ends.c`, then read off as formulas; `c1rules.py` generates them).
 Uniform rules for the other classes are open: there the parity calculus does not predict the number of dominoes that
-the search needs.
+the search needs (but see Theorem 9.13, row-only rules for four more families, and Theorem 9.14, two domino families).
+
+**Theorem 9.13 (new in v1.17.0). Paper proof, refereed (Astra 6.2: correct after fixes, all applied), and
+Lean-checked (a Hamiltonian path with at least (2m − 1)/3 spokes, and Fair Traversal; the exact count m − a and the
+identification with the row rule are the paper's).** Let b ≥ 8 be even, a ≥ 1 odd in one of the classes below (so
+a ≥ 3), m = a² + b² and bk ≡ ±a (mod m). Coordinates are x(i, j) = i + jk₀ with k₀ ∈ {k, −k} the representative with
+bk₀ ≡ −a (mod m) (with the other sign the listed ends do not work, e.g. (a, b) = (11, 8), k = 117; GP(m, k) = GP(m, −k)).
+In each of the following four cases the row alone, R = R₀ = row 0 (no dominoes, D = ∅), with the listed ends
+gives a Hamiltonian path of GP(m, k) with m − a ≥ (2m − 1)/3 spokes, so **Fair Traversal holds for GP(m, k)**:
+
+- (E) 3 ∤ b, a ≡ b + 3 (mod 2b): ends (−2, b − 1), (−1, 1);
+- (F) 3 ∤ b, a ≡ b − 3 (mod 2b) (a = b − 3 included): ends (−2, 2), (−1, 1);
+- (T1) b ≡ 2 (mod 6), a ≡ c = (b + 1)/3 (mod 2b): ends (−2, b − c), (−1, c);
+- (T2) b ≡ 0 (mod 6), b ≥ 18, c = (b − 3)/3 coprime to b (equivalently b ≡ 0, 6 (mod 18)), a ≡ c (mod 2b):
+  ends (−2, b − c − 1), (−1, c + 1).
+
+The (T2) rule **fails for b = 6** (Astra 6.2: b = 6, a = 13, m = 205, k = 32, the σ/τ structure has a separate 38-cycle;
+also for a = 25, 37; Fair Traversal itself holds there by Theorem 9.9). As in Theorem 9.12 only bk ≡ −a needs a proof (GP(m, k) ≅ GP(m, −k)), and
+3(m − a) − (2m − 1) = a² − 3a + b² + 1 > 0.
+
+*Interpretation.* A scan of every class of a mod 2b coprime to b, for every even 6 ≤ b ≤ 40, asking whether D = ∅
+admits two ends in the window |i| ≤ 3, |j| ≤ b + 4 that make the σ/τ structure one path for three values of the class
+(`code/gp/gen3/run18/empty1.sh`, `empty.out`), finds within that window exactly: the classes a ≡ b ± 1 (mod 2b)
+(Theorem 9.12 (A), (B)) and a ≡ b ± 3 (mod 2b) (3 ∤ b; (E), (F)); the class of (T1), a ≡ (b + 1)/3 (mod 2b) (so
+3a ≡ 1, a⁻¹ ≡ 3 (mod b)), and that of (T2), a ≡ (b − 3)/3 (mod 2b), b ≥ 18 (one of the solutions of 3a ≡ −3 (mod b));
+and three sporadic classes, b = 8 (a ≡ 13), b = 10 (a ≡ 3), b = 14 (a ≡ 23).
+
+*Proof (outline; the full text with the referee's errata applied is `reviews/gp-uniform-fable-proof-EFT.md`).* Write
+a = wb + γ, 0 < γ < b (w = 2s + 1, γ = 3 in (E); w = 2s and γ = b − 3, (b + 1)/3, (b − 3)/3 in (F), (T1), (T2)), and
+use the fundamental domain 𝔇 of Theorem 9.12 (it works also for a < b); write a row j as (v, r), j = vb + r. The rows
+form chains, one per residue r mod b, and n(r) ∈ [1, b], the position of chain r in rim order, satisfies n(r)γ ≡ r
+(mod b). **Lemma 1 (parity, closed form):** a non-R cell (i, (v, r)) has rim position of parity
+ε ≡ i + v + w·n(r) + ⌊n(r)γ/b⌋ (mod 2) (a chain's length is congruent to its number of long rows, and the rows
+r < γ that add a long row are exactly the wraps of 0, γ, 2γ, … mod b). With the two ends, a paired cell points right
+(its τ-partner is its rim successor) iff π = ε + [region I] is even, and in every rule π ≡ i + v + r + off(r) with off
+constant on blocks of rows bounded at even r: off(r) = [r ≥ 2] (E), 0 (F), [γ < r < 2γ] (T1), [h ≤ r < 2h] (T2,
+b = 3h), each with exactly one *defect* cell, (−1, b − 1), (−1, 2), (−1, 2γ − 1), (−1, 2h), that points right against
+the formula. Hence **every band is zigzag** (one right-pointing cell per column) except for the one defect column,
+and band 0 (the jump pairs across R₀) is zigzag as well. A sweep of a zigzag band of odd width leaves it on the other
+row, of even width on the same row, so the walk from one end is **forced**: a fixed sequence of band chains (E: band
+0, the defect column, the chains F_v of r = 0, then G_2, …, G_{b−2}; F: band 0, U, the defect column, F, H, then K_{b−6},
+…, K_2; T1: X, F, the defect column, B_{b−2}, band 0, then loops of three band chains; T2: B_h, band 0, B_{b−2}, the
+defect column, F, X, then loops of three band chains), whose lengths add up to
+m − a, ending at the other end. ∎ The proof (no tools) is by Fable 5.2 (Anthropic) (prompt
+`reviews/gp-uniform-fable-prompt-EFT.md`), with a vertex list (§6 of the proof) parametrised in b and s.
+
+*Referee.* Astra 6.2 (`reviews/gp-uniform-astra-6.2-EFT.md`): **CORRECT AFTER FIXES**, five errata, applied as
+**[Erratum k]** in the proof file: (1) (T2) needs b ≥ 18 (the b = 6 counterexample above; the proof had left b = 6
+open); (2) the pointing criterion holds for paired cells only and must exclude the ends and the defect column; (3) the
+band count has an exception at r = 0 (the chain F_v = B_0^v has w, not w + 1, width-a bands; row 1 belongs to band 0);
+(4) the terminal chain of each rule omits column −1 of v = 0 (the defect block), length 2Λ − 2, and the full-chain exit
+applies before it only; (5) the second region test of (T2) needs h ∤ r. The rules, paths and the §6 lists are
+unchanged. Astra's own script (`code/gp/gen3/unif/astra_eft_refcheck.py`) rebuilds σ and τ from scratch and compares
+the path vertex by vertex with the §6 lists for every admissible 8 ≤ b ≤ 60 with s = 0, 1, 2 (E 54, F 54, T1 27,
+T2 18 cases, all equal; `python3 astra_eft_refcheck.py full`; the default run is a sample), and the three hand traces
+of the proof. One referee; preliminary as a paper proof.
+
+*Computer checks before the proof.* Every admissible even b ≤ 100 and every a ≤ 601 of each class, by the evaluator of
+`anneal.c` (one Hamiltonian path): 0 failures (E, F: `run18/sweep3.sh`, `sweep3_4_100_601.txt`; T1, T2:
+`run18/sweepr.sh`, `jobsGH.txt`, `sweepGH_601.txt`). Python prototypes of the Lean vertex lists (`code/gp/gen3/unif/protoE.py`,
+`protoF.py`, `protoT.py`) check them as Hamiltonian paths and, for b ≤ 40 (E, F) resp. b ≤ 60 (T), s ≤ 4, as equal
+(vertex by vertex, up to reversal) to the rule's σ/τ path rebuilt independently by `gen2/ftpath.py` (E 60, F 60,
+T 75 instances, 0 mismatches; each script exits nonzero on a mismatch).
+
+- **Lean-checked (v1.17.0), every b and every s of each family.** `FTGPUnifE.lean`: `FTGPU.ft_unifE2` (b = 6n + 8),
+  `ft_unifE4` (b = 6n + 10), a = (2s + 1)b + 3; `FTGPUnifF.lean`: `ft_unifF2`, `ft_unifF4` (b = 6β + 8, 6β + 10),
+  a = (2s + 1)b − 3, combined in `ft_unifF_core`; `FTGPUnifT.lean`: `ft_unifT1` (b = 6β + 8, a = 2sb + (b + 1)/3),
+  `ft_unifT2a` (b = 18j + 18), `ft_unifT2b` (b = 18j + 24), a = 2sb + (b − 3)/3. `Check.lean`: `family_unifE_core`,
+  `family_unifE`, `family_unifF_core`, `family_unifF`, `family_unifT1_core`, `family_unifT1`, `family_unifT2_core`,
+  `family_unifT2` (every a of the class and every k with bk ≡ ±a (mod m)), with non-vacuity examples (e.g. GP(185, 68),
+  GP(89, 55), GP(73, 27), GP(349, 213)). Written by hand, symbolic in the b-parameter and s, no `decide`; the method
+  and the bands (`zig`, `zigD`, `zevD`, `zup`, `zevA`, `zerD`, `colC`) are those of Theorem 9.12; axioms propext,
+  Classical.choice, Quot.sound. Builds: 6.50 GB / 87 s (E), 6.72 GB / 133 s (F), 7.67 GB / 207 s (T), `Check` 6.45 GB /
+  92 s (BUILD-LOG part 10).
+
+**Theorem 9.14 (new in v1.17.0). Paper proof, refereed (Astra 6.2: correct after fixes, all applied); not
+Lean-checked.** Let b ≥ 8 be even with 3 ∤ b, a ≥ 1 odd, m = a² + b², bk ≡ ±a (mod m), with coordinates
+x(i, j) = i + jk₀, bk₀ ≡ −a (mod m), as in Theorem 9.13. Let R = R₀ ∪ U, U the cells of the dominoes D.
+
+- (J) a ≡ 2b − 3 (mod 2b): D = {v(0, t), v(−1, t + 1): t ≡ 2 (mod 4), 2 ≤ t ≤ b − 3} (the (C) units of Theorem 9.12),
+  ends (−3, 5), (0, 5) if b ≡ 2 (mod 4) and (−2, −1), (1, 0) if 4 | b;
+- (K) a ≡ 3 (mod 2b), i.e. a = 2sb + 3: D = {v(−1, t), v(0, t + 1): t ≡ 1 (mod 4), 1 ≤ t ≤ b − 3}, ends (−2, b),
+  (−1, −1) if b ≡ 2 (mod 4), (−2, b + 1), (−1, −1) if b ≡ 4 (mod 12) and (−3, −1), (0, b + 1) if b ≡ 8 (mod 12), where
+  s ≥ 1 is needed (for a = 3 the end (−3, −1) lies in the last domino, so these ends cannot work).
+
+Then R with these ends gives a Hamiltonian path of GP(m, k) with m − |R| = m − a − 4|T| ≥ (2m − 1)/3 spokes (T the set
+of t), so **Fair Traversal holds for GP(m, k)** in every case except (K) with a = 3 and b ≡ 8 (mod 12), which this rule does not cover.
+
+*Proof (outline; full text with the referee's errata: `reviews/gp-uniform-fable-proof-JK.md`).* The method of Theorem
+9.13: Lemma 1 for the rim parity, plus a Lemma T for τ in the presence of domino runs and ends (with the referee's added
+hypothesis that no end is a rim neighbour of a crossing run); the dominoes add σ-*quads* in columns −b and −1; every
+band is zigzag apart from listed defect columns; regular band chains are linked by the three domino bridges, and the
+walk visits explicit block lists, separately for K2, K4, K8 (b ≡ 2 (mod 4), 4, 8 (mod 12)) and J0, J2 (4 | b,
+b ≡ 2 (mod 4)), each split by b mod 12; the counts give m − a − |U|. The case a = 3 of (K) (w = 0) was outlined by Fable
+and completed by the referee with explicit single-band column ranges (Erratum 4). Proof by Fable 5.2 (Anthropic), no tools
+(prompt `reviews/gp-uniform-fable-prompt-JK.md`). Referee: Astra 6.2 (`reviews/gp-uniform-astra-6.2-JK.md`), **CORRECT
+AFTER FIXES**: (1) Lemma T needs the hypothesis that no end is a rim neighbour of a maximal crossing run; (2) the parity
+tables omit the end values (now listed); (3) exceptions to two linking rules (K2 at r = b − 6; J2's split quad Q′(2) and
+truncated B_4); (4) the a = 3 case of (K), completed; (5) scope and counting statements (|U| = 2|D| = 4|T|). Astra
+built σ and τ directly and compared 103 paths (J 54, K 49, every residue of b mod 12, all 13 admissible (K) cases with
+a = 3) vertex by vertex with the expanded block lists: all Hamiltonian, 1,922,198 vertex positions matched. One referee;
+preliminary.
+
+*Computer check (before the proof).* The evaluator of `anneal.c` (one Hamiltonian path), every such b ≤ 100 and every
+a ≤ 601 of the class: 0 failures apart from a = 3 in (K), b ≡ 8 (mod 12) (`run18/sweepU.sh`, `pat/sweepU2_601.txt`;
+`run18/sweepK.sh`, `pat/sweepK_601.txt`, `pat/sweepK8_601.txt`). For b = 2 the (J) rule is meaningless (for (a, b) =
+(5, 2) the end (−3, 5) lies in R₀), hence b ≥ 8.
 
 **Certificates (new in v1.8.0).** For each GP(m, k) with k² ≡ −1, m odd and m < 400 (63 graphs, one k per graph up
 to k ↔ −k) we searched for a Hamiltonian path with at least (2m − 1)/3 spokes, using Propositions 9.4 and 9.5, the
@@ -2301,7 +2441,16 @@ prove cases (C) and (D) of Theorem 9.12 for every even b ≥ 4 and every s (`FTG
 `ft_unifD0`, `ft_unifD2`), symbolic in both parameters; `Check.lean` `family_unifCD` states them for every a ≥ 3 with
 a ≡ 1 or 2b − 1 (mod 2b) and every k with bk ≡ ±a (§9.4).
 
-Theorems 1′ and 5′, Proposition 9.5 as a family (Propositions 9.4 and 9.6 are Lean-checked since v1.10.0, Propositions 9.7–9.10 and Theorem 9.9 for b ≤ 10 since v1.11.0, Theorem 9.9 for a = b ± 1 and every even b since v1.15.0, the Fair Traversal conclusion of Theorem 9.12 for all four classes since v1.16.0), the sharper form of Theorem 8 (§8.7), Corollary 8′ for abstract groups, the infinite degree-5 statements of Theorem 6,
+The generated modules `FTGPB12c*`, `FTGPB14c*` (v1.12.0), `FTGPB16c*` (v1.13.0) and `FTGPB18c*` (12 modules, new in
+v1.17.0) prove Theorem 9.11 class by class by the same pipeline (`code/gp/lean-gen/famdrv.py` with `GEN3=1`);
+`Check.lean` combines them into `family_b12` … `family_b18` (both signs, generated by `code/gp/gen3/gencheck3.py`).
+
+`FTGPUnifE.lean`, `FTGPUnifF.lean` and `FTGPUnifT.lean` (new in v1.17.0, written by hand, 809, 911 and 1,579 lines)
+prove the Fair Traversal conclusion of Theorem 9.13 (a Hamiltonian path with at least (2m − 1)/3 spokes; `FTGPU.ft_unifE2`, `ft_unifE4`, `ft_unifF2`, `ft_unifF4`, `ft_unifT1`, `ft_unifT2a`, `ft_unifT2b`),
+symbolic in the b-parameter and s; `Check.lean` `family_unifE`, `family_unifF`, `family_unifT1`, `family_unifT2` state
+them for every a of the class and every k with bk ≡ ±a (§9.4).
+
+Theorems 1′ and 5′, Proposition 9.5 as a family (Propositions 9.4 and 9.6 are Lean-checked since v1.10.0, Propositions 9.7–9.10 and Theorem 9.9 for b ≤ 10 since v1.11.0, Theorem 9.9 for a = b ± 1 and every even b since v1.15.0, the Fair Traversal conclusion of Theorem 9.12 for all four classes since v1.16.0, of Theorem 9.13 since v1.17.0), Theorem 9.14 (paper proof), the sharper form of Theorem 8 (§8.7), Corollary 8′ for abstract groups, the infinite degree-5 statements of Theorem 6,
 Corollary 2.2 and the lattice proof of Theorem 4 are not formalised.
 
 This is not a Left to Solve submission: the Left to Solve statements are the full conjectures, which remain open.

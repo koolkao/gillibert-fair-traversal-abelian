@@ -1,0 +1,141 @@
+b=22 class=25 n=14 bad=0
+b=26 class=29 n=12 bad=0
+b=20 class=23 n=15 bad=0
+b=16 class=19 n=19 bad=0
+b=14 class=17 n=21 bad=0
+b=22 class=19 n=14 bad=0
+b=26 class=23 n=12 bad=0
+b=10 class=13 n=30 bad=0
+b=20 class=17 n=15 bad=0
+b=28 class=31 n=11 bad=0
+b=16 class=13 n=19 bad=0
+b=8 class=11 n=37 bad=0
+b=32 class=35 n=9 bad=0
+b=14 class=11 n=22 bad=0
+b=38 class=41 n=8 bad=0
+b=34 class=37 n=9 bad=0
+b=32 class=29 n=9 bad=0
+b=28 class=25 n=11 bad=0
+b=40 class=43 n=7 bad=0
+b=38 class=35 n=8 bad=0
+b=44 class=47 n=7 bad=0
+b=34 class=31 n=9 bad=0
+b=46 class=49 n=7 bad=0
+b=50 class=53 n=6 bad=0
+b=40 class=37 n=8 bad=0
+b=44 class=41 n=7 bad=0
+b=52 class=55 n=6 bad=0
+b=10 class=7 n=30 bad=0
+b=46 class=43 n=7 bad=0
+b=50 class=47 n=6 bad=0
+b=56 class=59 n=5 bad=0
+b=58 class=61 n=5 bad=0
+b=62 class=65 n=5 bad=0
+b=68 class=71 n=4 bad=0
+b=64 class=67 n=5 bad=0
+b=52 class=49 n=6 bad=0
+b=56 class=53 n=5 bad=0
+b=58 class=55 n=5 bad=0
+b=68 class=65 n=4 bad=0
+b=70 class=73 n=4 bad=0
+b=64 class=61 n=5 bad=0
+b=62 class=59 n=5 bad=0
+b=74 class=77 n=4 bad=0
+b=4 class=7 n=75 bad=0
+b=76 class=79 n=4 bad=0
+  FAIL b=4 a=9 cost=1
+  FAIL b=4 a=17 cost=1
+b=86 class=89 n=3 bad=0
+b=82 class=85 n=4 bad=0
+  FAIL b=4 a=25 cost=1
+b=70 class=67 n=4 bad=0
+b=80 class=83 n=4 bad=0
+  FAIL b=4 a=33 cost=1
+b=8 class=5 n=38 bad=0
+b=74 class=71 n=4 bad=0
+  FAIL b=4 a=41 cost=1
+  FAIL b=4 a=49 cost=1
+b=86 class=83 n=4 bad=0
+b=76 class=73 n=4 bad=0
+b=82 class=79 n=4 bad=0
+  FAIL b=4 a=57 cost=1
+b=88 class=91 n=3 bad=0
+b=94 class=97 n=3 bad=0
+b=92 class=95 n=3 bad=0
+  FAIL b=4 a=65 cost=1
+b=80 class=77 n=4 bad=0
+  FAIL b=4 a=73 cost=1
+b=100 class=103 n=3 bad=0
+b=98 class=101 n=3 bad=0
+  FAIL b=4 a=81 cost=1
+b=94 class=91 n=3 bad=0
+b=88 class=85 n=3 bad=0
+  FAIL b=4 a=89 cost=1
+b=92 class=89 n=3 bad=0
+  FAIL b=4 a=97 cost=1
+  FAIL b=4 a=105 cost=1
+b=98 class=95 n=3 bad=0
+  FAIL b=4 a=113 cost=1
+b=100 class=97 n=3 bad=0
+  FAIL b=4 a=121 cost=1
+  FAIL b=4 a=129 cost=1
+  FAIL b=4 a=137 cost=1
+  FAIL b=4 a=145 cost=1
+  FAIL b=4 a=153 cost=1
+  FAIL b=4 a=161 cost=1
+  FAIL b=4 a=169 cost=1
+  FAIL b=4 a=177 cost=1
+  FAIL b=4 a=185 cost=1
+  FAIL b=4 a=193 cost=1
+  FAIL b=4 a=201 cost=1
+  FAIL b=4 a=209 cost=1
+  FAIL b=4 a=217 cost=1
+  FAIL b=4 a=225 cost=1
+  FAIL b=4 a=233 cost=1
+  FAIL b=4 a=241 cost=1
+  FAIL b=4 a=249 cost=1
+  FAIL b=4 a=257 cost=1
+  FAIL b=4 a=265 cost=1
+  FAIL b=4 a=273 cost=1
+  FAIL b=4 a=281 cost=1
+  FAIL b=4 a=289 cost=1
+  FAIL b=4 a=297 cost=1
+  FAIL b=4 a=305 cost=1
+  FAIL b=4 a=313 cost=1
+  FAIL b=4 a=321 cost=1
+  FAIL b=4 a=329 cost=1
+  FAIL b=4 a=337 cost=1
+  FAIL b=4 a=345 cost=1
+  FAIL b=4 a=353 cost=1
+  FAIL b=4 a=361 cost=1
+  FAIL b=4 a=369 cost=1
+  FAIL b=4 a=377 cost=1
+  FAIL b=4 a=385 cost=1
+  FAIL b=4 a=393 cost=1
+  FAIL b=4 a=401 cost=1
+  FAIL b=4 a=409 cost=1
+  FAIL b=4 a=417 cost=1
+  FAIL b=4 a=425 cost=1
+  FAIL b=4 a=433 cost=1
+  FAIL b=4 a=441 cost=1
+  FAIL b=4 a=449 cost=1
+  FAIL b=4 a=457 cost=1
+  FAIL b=4 a=465 cost=1
+  FAIL b=4 a=473 cost=1
+  FAIL b=4 a=481 cost=1
+  FAIL b=4 a=489 cost=1
+  FAIL b=4 a=497 cost=1
+  FAIL b=4 a=505 cost=1
+  FAIL b=4 a=513 cost=1
+  FAIL b=4 a=521 cost=1
+  FAIL b=4 a=529 cost=1
+  FAIL b=4 a=537 cost=1
+  FAIL b=4 a=545 cost=1
+  FAIL b=4 a=553 cost=1
+  FAIL b=4 a=561 cost=1
+  FAIL b=4 a=569 cost=1
+  FAIL b=4 a=577 cost=1
+  FAIL b=4 a=585 cost=1
+  FAIL b=4 a=593 cost=1
+  FAIL b=4 a=601 cost=1
+b=4 class=1 n=75 bad=75

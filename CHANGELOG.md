@@ -2,7 +2,47 @@
 
 Zenodo concept DOI (all versions): [10.5281/zenodo.24605477](https://doi.org/10.5281/zenodo.24605477).
 
-## v1.16.0 (29 November 2026)
+## v1.17.0 (29 November 2026)
+
+- **Theorem 9.11 for b = 18 in Lean, every odd a with 3 ∤ a** (all 12 classes of a mod 36, no exclusions): 12 generated
+  modules `FTGPB18c{1,5,7,11,13,17,19,23,25,29,31,35}.lean`, `Check.lean` `family_b18_core`, `family_b18` (both signs)
+  and examples GP(373, 269) (a = 7), GP(949, 684), GP(1285, 498). Rules `code/gp/gen3/rules_b18.txt`; the classes 7, 25,
+  31, which the v1.12–v1.16 anneals could not solve, were found with a new *unit* ansatz (`code/gp/gen3/run18/anneal3.c`:
+  a unit is U(e, t) = {v(e, t), v(−1 − e, t + 1)} or its mirror {v(−1 − e, t), v(e, t + 1)}, e ∈ {0, 1, 2}, the shape of
+  the (C)/(D) units of Theorem 9.12). Class 7 uses a rule annealed with a = 7 in the instance set (the first rule failed
+  the Lean generator at shift 0: a negative block-count coefficient). `checkrules.py 18 401`: 12 classes, 133
+  instances, 0 failures. Builds 6.69–9.16 GB (c25), 84–333 s per module.
+- **Theorem 9.13 (new; paper proof, Fair Traversal conclusion Lean-checked)**: row-only rules (D = ∅) for four more families, b even:
+  (E) a ≡ b + 3 (mod 2b), 3 ∤ b, b ≥ 8, ends (−2, b − 1), (−1, 1); (F) a ≡ b − 3 (mod 2b), 3 ∤ b, b ≥ 8 (incl.
+  a = b − 3), ends (−2, 2), (−1, 1); (T1) b ≡ 2 (mod 6), b ≥ 8, a ≡ c = (b + 1)/3 (mod 2b), ends (−2, b − c), (−1, c);
+  (T2) b ≡ 0 (mod 6), b ≥ 18, c = (b − 3)/3 coprime to b, a ≡ c (mod 2b), ends (−2, b − c − 1), (−1, c + 1) (the (T2) rule fails for
+  b = 6: b = 6, a = 13, m = 205, k = 32 has a separate 38-cycle). Proof by Fable 5.2 (closed parity formula, Lemma 1;
+  all bands zigzag with one defect column; the path is forced), refereed by Astra 6.2: CORRECT AFTER FIXES, five
+  errata applied (`reviews/gp-uniform-fable-proof-EFT.md`, `gp-uniform-fable-prompt-EFT.md`,
+  `gp-uniform-astra-6.2-EFT.md`; Astra's script `code/gp/gen3/unif/astra_eft_refcheck.py`: path = §6 lists for every
+  admissible 8 ≤ b ≤ 60, s ≤ 2). Lean: `FTGPUnifE.lean` (`FTGPU.ft_unifE2`, `ft_unifE4`), `FTGPUnifF.lean`
+  (`ft_unifF2`, `ft_unifF4`, `ft_unifF_core`), `FTGPUnifT.lean` (`ft_unifT1`, `ft_unifT2a`, `ft_unifT2b`), hand-written,
+  symbolic in (b-parameter, s), no `decide`; `Check.lean` `family_unifE`, `family_unifF`, `family_unifT1`,
+  `family_unifT2` (with `_core` forms, both signs) and examples; Lean checks a Hamiltonian path with at least (2m − 1)/3
+  spokes and Fair Traversal, the exact count m − a and the identification with the row rule are the paper's. Coordinates
+  use k₀ ∈ {k, −k} with bk₀ ≡ −a (mod m). Computer checks before the proof: every admissible
+  b ≤ 100, a ≤ 601, 0 failures (`run18/sweep3.sh`, `sweepr.sh`); Python prototypes `code/gp/gen3/unif/protoE.py`,
+  `protoF.py`, `protoT.py` (with helpers `ext.py`, `dec.py`; each compares with the independently built rule path and
+  exits nonzero on a mismatch).
+- **Theorem 9.14 (new; paper proof, not Lean-checked)**: domino families (J) a ≡ 2b − 3 and (K) a ≡ 3 (mod 2b), every
+  even b ≥ 8 with 3 ∤ b, except a = 3 in (K) when b ≡ 8 (mod 12). Proof by Fable 5.2, refereed by Astra 6.2: CORRECT
+  AFTER FIXES, five errata applied, including the case a = 3 of (K) (`reviews/gp-uniform-fable-proof-JK.md`,
+  `gp-uniform-fable-prompt-JK.md`, `gp-uniform-astra-6.2-JK.md`; copies in `code/gp/gen3/unif/`); Astra's check: 103
+  paths, all 13 admissible a = 3 cases, 1,922,198 vertex positions matched. Computer check before the proof: every
+  b ≤ 100, a ≤ 601 (`run18/sweepU.sh`, `sweepK.sh`).
+- Computer only: b = 20, 15 of 16 classes (new by units: 9, 37; missing: 31); b = 22, all 20 classes (new: 3, 5, 7, 9, 13, 31, 39;
+  182 instances 3 ≤ a ≤ 401, 0 failures); `rules_b20.txt`, `rules_b22.txt`, `check_all.out`.
+- `code/gp/gen3/run18/` (searches, sweeps, outputs, README); `gencheck3.py` no longer prints a stray `written` line.
+- NOTE: header, status row, §9.4 (Theorem 9.11 for b = 18, b = 20, 22 remarks, Theorem 9.13, Theorem 9.14), §11;
+  README. Review round 23 (Astra 6.2, Gemini 4 Neon: both ready after fixes, applied;
+  `reviews/v1.17.0-{astra-6.2,gemini-4-neon}.md`, `REVIEW-RESPONSES.md`). BUILD-LOG part 10; `seqbuild.sh`, lakefile. isNewVersionOf v1.16.0 (10.5281/zenodo.24639933).
+
+## v1.16.0 (29 November 2026), doi:10.5281/zenodo.24639933
 
 - **Theorem 9.12 (C), (D) in Lean for every even b ≥ 4 and every s**, so the Fair Traversal conclusion of Theorem 9.12
   is now Lean-checked for all four classes (path with at least (2m − 1)/3 spokes; the exact count is the paper's):

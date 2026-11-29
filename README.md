@@ -3,6 +3,31 @@
 Partial results on two open conjectures of Luc Gillibert about vertex-transitive graphs, **Fair Traversal** and
 **Geodesic Deletion**. Both conjectures remain open. The mathematics is in [`NOTE.md`](NOTE.md).
 
+**Version 1.17.0** added:
+- **Theorem 9.11 for b = 18, Lean-checked for every odd a with 3 ∤ a** (all 12 classes of a mod 36; open case
+  k² ≡ −1, m odd, m = a² + 324): `Check.lean` `family_b18` (both signs 18k ≡ ±a), 12 new generated modules
+  `FTGPB18c*.lean` (peak 6.7–9.2 GB each, built one at a time; BUILD-LOG part 10), rules `code/gp/gen3/rules_b18.txt`;
+  the classes 7, 25, 31 come from a new *unit* search (`code/gp/gen3/run18/anneal3.c`). Theorem 9.11 now covers
+  b = 12, 14, 16, 18.
+- **Theorem 9.13 (new; paper proof, Fair Traversal conclusion Lean-checked)**: row-only rules (no dominoes) give a
+  Hamiltonian path with m − a spokes, hence Fair Traversal, for (E) a ≡ b + 3, (F) a ≡ b − 3 (mod 2b), b even, 3 ∤ b,
+  b ≥ 8; (T1) b ≡ 2 (mod 6), b ≥ 8, a ≡ (b + 1)/3; (T2) b ≡ 0 (mod 6), b ≥ 18, (b − 3)/3 coprime to b,
+  a ≡ (b − 3)/3 (mod 2b) (the (T2) rule fails for b = 6).
+  Proof by Fable 5.2 (`reviews/gp-uniform-fable-proof-EFT.md`), refereed by Astra 6.2 (correct after five fixes,
+  applied; `reviews/gp-uniform-astra-6.2-EFT.md`). Lean: new hand-written modules `FTGPUnifE.lean`, `FTGPUnifF.lean`,
+  `FTGPUnifT.lean`, symbolic in b and s (no `decide`), `Check.lean` `family_unifE`, `family_unifF`, `family_unifT1`,
+  `family_unifT2` (both signs) with examples. Lean checks a Hamiltonian path with at least (2m − 1)/3 spokes and Fair
+  Traversal; the exact count m − a and the identification with the row rule are the paper's (checked numerically by
+  the prototypes `code/gp/gen3/unif/protoE.py`, `protoF.py`, `protoT.py`).
+- **Theorem 9.14 (new; paper proof, not Lean-checked)**: two uniform domino families, (J) a ≡ 2b − 3 and (K) a ≡ 3
+  (mod 2b), for every even b ≥ 8 with 3 ∤ b, except a = 3 in (K) when b ≡ 8 (mod 12). Proof by Fable 5.2
+  (`reviews/gp-uniform-fable-proof-JK.md`), refereed by Astra 6.2 (correct after five fixes, applied, including the
+  case a = 3 of (K); `reviews/gp-uniform-astra-6.2-JK.md`); computer check for every b ≤ 100, a ≤ 601
+  (`code/gp/gen3/run18/`).
+- **Computer only (not proved):** rules for 15 of 16 classes of b = 20 and all 20 classes of b = 22 (`rules_b20.txt`,
+  `rules_b22.txt`).
+- Review round 23 (Astra 6.2, Gemini 4 Neon: both ready after fixes, applied; `reviews/v1.17.0-*.md`).
+
 **Version 1.16.0** added:
 - **Theorem 9.12 (its Fair Traversal conclusion) Lean-checked for all four classes: cases (C) and (D) for every even b ≥ 4** (a ≡ 1 or 2b − 1 (mod 2b), a ≥ 3,
   every k with bk ≡ ±a): new modules `FTGPUnifG.lean` (shared blocks), `FTGPUnifC.lean`, `FTGPUnifD.lean`, written
@@ -389,8 +414,8 @@ Requirements: [elan](https://github.com/leanprover/elan). The toolchain (Lean v4
 lake exe cache get   # downloads the compiled Mathlib (several GB)
 lake build           # builds FTAbelian.lean, GDProduct.lean, FTProduct.lean, GDAbelian.lean, FTDihedral.lean,
                      # FTPower.lean, FTGP.lean, FTGPNeg.lean, FTGP102.lean, FTGPCert.lean, FTGPFam.lean,
-                     # FTGPFamSteps.lean, the generated FTGPB*.lean, FTGPUnifA/B/G/C/D.lean and Check.lean
-                     # (or ./seqbuild.sh: the same, one module at a time, about 6–7.5 GB of memory each; use a machine with ≥ 16 GB)
+                     # FTGPFamSteps.lean, the generated FTGPB*.lean, FTGPUnifA/B/G/C/D/E/F/T.lean and Check.lean
+                     # (or ./seqbuild.sh: the same, one module at a time, about 6–9.2 GB of memory each, FTGPB18c25 9.16 GB; use a machine with ≥ 16 GB)
 ```
 
 **Building note (v1.11.0):** modules peak at ≈ 6–7.5 GB of memory (6.0–7.3 GB measured), mostly from importing `FTGPFam` (the import alone
@@ -582,7 +607,7 @@ both take seconds and need only the Python standard library (`NOTE.md` §9.5).
   - `theorem9_gp_10_2` and `theorem9` (new in v1.7.0): GP(10, 2), and Theorem 9 in full with #339's conclusion;
   - and it prints the axioms of every main theorem.
 
-**Not formalised:** Theorems 1′ and 5′, Proposition 9.5 as a family (the case a = b ± 1 of Theorem 9.9 is Lean-checked since v1.15.0 for every even b ≥ 4: `family_unifA`, `family_unifB`; the Fair Traversal conclusion of all of Theorem 9.12 since v1.16.0: `family_unifA`, `family_unifB`, `family_unifCD`, combined in `family_unif`; the Fair Traversal conclusions of 9.4, 9.6 are Lean-checked since v1.10.0, of 9.7–9.10 and Theorem 9.9 for b ≤ 10 since v1.11.0: `Check.lean` `prop9_4`, `prop9_6''`, `family_b*`), the sharper form of Theorem 8, Corollary 8′ for abstract groups, the infinite degree-5 statements
+**Not formalised:** Theorems 1′ and 5′, Proposition 9.5 as a family (the case a = b ± 1 of Theorem 9.9 is Lean-checked since v1.15.0 for every even b ≥ 4: `family_unifA`, `family_unifB`; the Fair Traversal conclusion of all of Theorem 9.12 since v1.16.0: `family_unifA`, `family_unifB`, `family_unifCD`, combined in `family_unif`; Theorem 9.13 since v1.17.0: `family_unifE`, `family_unifF`, `family_unifT1`, `family_unifT2`; the Fair Traversal conclusions of 9.4, 9.6 are Lean-checked since v1.10.0, of 9.7–9.10 and Theorem 9.9 for b ≤ 10 since v1.11.0: `Check.lean` `prop9_4`, `prop9_6''`, `family_b*`), the sharper form of Theorem 8, Corollary 8′ for abstract groups, the infinite degree-5 statements
 of Theorem 6, Corollary 2.2, and the lattice proof of Theorem 4 (paper proofs in `NOTE.md`). This is not a Left to Solve submission, because the Left to Solve
 statements are the full conjectures.
 
