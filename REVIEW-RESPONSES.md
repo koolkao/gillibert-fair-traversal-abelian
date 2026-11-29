@@ -470,3 +470,26 @@ Astra 6.2 (read only, in the release clone; re-ran `leanAB.py 6 4` and compared 
 | G3 | `stpA`/`stpB` macros leak to importers. | **Fixed:** `local macro`. |
 | G4 | Letter n reused for column counts; build time. | **Fixed** (2c + 1, about 35 s). |
 | G5 | Advice for (C), (D). | Recorded for the next version (shared base module, period-4 super-band lemmas, leanCD.py first). |
+
+## Round 22: Astra 6.2 and Gemini 4 Neon reviews of the v1.16.0 delta (before release)
+
+Astra 6.2 (read only, in the release clone; re-ran `leanCD.py 6 4`: 126/126, and compared the ordered spoke
+positions of the Lean lists with the paper blocks of `fableCD.py`: all 126 match, including the exact spoke count)
+and Gemini 4 Neon (no tools, the three new modules, `leanCD.py` and the doc diff inline): **both OK AFTER FIXES**
+(`reviews/v1.16.0-astra-6.2.md`, `reviews/v1.16.0-gemini-4-neon.md`). Neither found a problem in the Lean statements
+or proofs.
+
+| # | Finding | Response |
+|---|---|---|
+| A1 | "Theorem 9.12 Lean-checked in full" overstates: Lean proves ≥ (2m − 1)/3 spokes, the paper states exactly m − a − 4n. | **Fixed:** NOTE (header, theorem heading, not-formalised list), README, CHANGELOG, CITATION, .zenodo and the `Check.lean` docstring now say the *Fair Traversal conclusion* is Lean-checked for all four classes, with the exact count the paper's. |
+| A2 | Module headers call [M, m) "R"; in the paper R also contains the D cells. | **Fixed:** "R₀ = [M, m), the outer run; the D cells of R are handled inside the blocks and end pieces" (`FTGPUnifC/D.lean`, NOTE). |
+| A3 | k ≡ Λ / −Λ holds for the representative with bk ≡ −a. | **Fixed** (NOTE: the other sign via `gp_neg`). |
+| A4 | Present-tense "(C), (D) remain paper proofs" in the v1.15.0 and v1.14.0 history. | **Fixed:** dated ("at v1.15.0 …"; "at v1.14.0 not Lean-checked …") in NOTE, README, CITATION, .zenodo. |
+| A5 | D2 outline omits the 2-cell and 1-cell connectors. | **Fixed** (`FTGPUnifD.lean` header, NOTE). |
+| G1 | README attributes all of Theorem 9.12 to `family_unifCD`. | **Fixed:** `family_unifA`, `family_unifB`, `family_unifCD`, combined in `family_unif`. |
+| G2 | `zig`, `zigD`, `zevD` are from `FTGPUnifA/B`, not `FTGPUnifG`. | **Fixed** (NOTE). |
+| G3 | Example docstring mixes the paper's s and the Lean s. | **Fixed:** the examples give a explicitly (a = 2·2·10 + 1, a = 2·2·4 − 1). |
+| G4 | Unused `scN_lit`, `c2_aL`; alias `zevD_mem'`. | **Fixed:** removed (`zevD_mem` used directly). |
+| G5 | The (C), (D) block separates `family_unifB` from its examples. | **Fixed:** moved after the (A), (B) examples. |
+| G6 | Add one wrapper for all of Theorem 9.12. | **Done:** `family_unif` (b ≥ 4 even, a ≥ 3, a ≡ ±1 (mod b), bk ≡ ±a), dispatching on a mod 2b, with one example per class. |
+| G7 | Optional: `let` for repeated tails in `GCt_chain`/`GDt_chain`; `all_goals try stp*`. | Not changed (style only; the build is stable). |

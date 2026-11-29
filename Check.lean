@@ -71,6 +71,8 @@ import FTGPB16c29
 import FTGPB16c31
 import FTGPUnifA
 import FTGPUnifB
+import FTGPUnifC
+import FTGPUnifD
 
 /-!
 # Independent check: Fair Traversal and Geodesic Deletion for Cayley graphs of finite abelian groups, and the
@@ -1571,6 +1573,188 @@ example : FairFamily (gpGraph 4121 3918) := family_unifA 4121 61 20 3918 (by nor
 example : FairFamily (gpGraph 421 29) := family_unifA 421 15 14 29 (by norm_num) (by norm_num) (by norm_num)
   (by norm_num) (Or.inl (by norm_num))
 
+/-- **Theorem 9.12 (C) in Lean, b ≡ 0 (mod 4)** (new in v1.16.0): b = 4n + 4, a = 2(s + 1)b + 1, bk ≡ −a (mod m)
+(`FTGPU.ft_unifC0`; k ≡ Λ = b + 2(s + 1)a). -/
+theorem family_unifC0_core (m : ℕ) [NeZero m] (n s : ℕ) (k : ℤ) (hm : m = (2 * (s + 1) * (4 * n + 4) + 1) ^ 2 +
+    (4 * n + 4) ^ 2) (hk : (m : ℤ) ∣ (4 * n + 4 : ℕ) * k + (2 * (s + 1) * (4 * n + 4) + 1 : ℕ)) :
+    FairFamily (gpGraph m k) := by
+  rw [gpGraph_eq]
+  have hk' : ((((4 * n + 4 : ℕ) : ℤ) * k + ((2 * (s + 1) * (4 * n + 4) + 1 : ℕ) : ℤ) : ℤ) : ZMod m) = 0 :=
+    (ZMod.intCast_zmod_eq_zero_iff_dvd _ _).2 hk
+  have h0 : (((2 * (s + 1) * (4 * n + 4) + 1) ^ 2 + (4 * n + 4) ^ 2 : ℕ) : ZMod m) = 0 := by
+    rw [← hm]; exact ZMod.natCast_self m
+  have hkm : ((k : ℤ) : ZMod m) = (((FTGPU.LC0 n s : ℕ) : ℤ) : ZMod m) := by
+    simp only [FTGPU.LC0, FTGPU.aC0, FTGPU.bC0]
+    push_cast at hk' h0 ⊢
+    linear_combination (-((4 * (n : ZMod m) + 4) + 2 * ((s : ZMod m) + 1) * (2 * ((s : ZMod m) + 1) *
+      (4 * (n : ZMod m) + 4) + 1)) - 2 * ((s : ZMod m) + 1)) * hk' + ((k : ZMod m) + 2 * ((s : ZMod m) + 1)) * h0
+  rw [gp_cast m k _ hkm]
+  exact FTGPU.ft_unifC0 n s (by rw [hm]; simp only [FTGPU.mC0, FTGPU.aC0, FTGPU.bC0])
+
+/-- **Theorem 9.12 (C) in Lean, b ≡ 2 (mod 4)** (new in v1.16.0): b = 4n + 6, a = 2(s + 1)b + 1, bk ≡ −a (mod m)
+(`FTGPU.ft_unifC2`; k ≡ Λ = b + 2(s + 1)a). -/
+theorem family_unifC2_core (m : ℕ) [NeZero m] (n s : ℕ) (k : ℤ) (hm : m = (2 * (s + 1) * (4 * n + 6) + 1) ^ 2 +
+    (4 * n + 6) ^ 2) (hk : (m : ℤ) ∣ (4 * n + 6 : ℕ) * k + (2 * (s + 1) * (4 * n + 6) + 1 : ℕ)) :
+    FairFamily (gpGraph m k) := by
+  rw [gpGraph_eq]
+  have hk' : ((((4 * n + 6 : ℕ) : ℤ) * k + ((2 * (s + 1) * (4 * n + 6) + 1 : ℕ) : ℤ) : ℤ) : ZMod m) = 0 :=
+    (ZMod.intCast_zmod_eq_zero_iff_dvd _ _).2 hk
+  have h0 : (((2 * (s + 1) * (4 * n + 6) + 1) ^ 2 + (4 * n + 6) ^ 2 : ℕ) : ZMod m) = 0 := by
+    rw [← hm]; exact ZMod.natCast_self m
+  have hkm : ((k : ℤ) : ZMod m) = (((FTGPU.LC2 n s : ℕ) : ℤ) : ZMod m) := by
+    simp only [FTGPU.LC2, FTGPU.aC2, FTGPU.bC2]
+    push_cast at hk' h0 ⊢
+    linear_combination (-((4 * (n : ZMod m) + 6) + 2 * ((s : ZMod m) + 1) * (2 * ((s : ZMod m) + 1) *
+      (4 * (n : ZMod m) + 6) + 1)) - 2 * ((s : ZMod m) + 1)) * hk' + ((k : ZMod m) + 2 * ((s : ZMod m) + 1)) * h0
+  rw [gp_cast m k _ hkm]
+  exact FTGPU.ft_unifC2 n s (by rw [hm]; simp only [FTGPU.mC2, FTGPU.aC2, FTGPU.bC2])
+
+/-- **Theorem 9.12 (D) in Lean, b ≡ 0 (mod 4)** (new in v1.16.0): b = 4n + 4, a = 2(s + 1)b − 1, bk ≡ −a (mod m)
+(`FTGPU.ft_unifD0`; k ≡ −Λ, Λ = b + 2(s + 1)a). Here a is written 8(s + 1)n + 8s + 7. -/
+theorem family_unifD0_core (m : ℕ) [NeZero m] (n s : ℕ) (k : ℤ) (hm : m = (8 * (s + 1) * n + 8 * s + 7) ^ 2 +
+    (4 * n + 4) ^ 2) (hk : (m : ℤ) ∣ (4 * n + 4 : ℕ) * k + (8 * (s + 1) * n + 8 * s + 7 : ℕ)) :
+    FairFamily (gpGraph m k) := by
+  rw [gpGraph_eq]
+  have hk' : ((((4 * n + 4 : ℕ) : ℤ) * k + ((8 * (s + 1) * n + 8 * s + 7 : ℕ) : ℤ) : ℤ) : ZMod m) = 0 :=
+    (ZMod.intCast_zmod_eq_zero_iff_dvd _ _).2 hk
+  have h0 : (((8 * (s + 1) * n + 8 * s + 7) ^ 2 + (4 * n + 4) ^ 2 : ℕ) : ZMod m) = 0 := by
+    rw [← hm]; exact ZMod.natCast_self m
+  have hkm : ((k : ℤ) : ZMod m) = ((-((FTGPU.LD0 n s : ℕ) : ℤ) : ℤ) : ZMod m) := by
+    simp only [FTGPU.LD0, FTGPU.aD0, FTGPU.XD0, FTGPU.bD0]
+    push_cast at hk' h0 ⊢
+    linear_combination (2 * ((s : ZMod m) + 1) - ((4 * (n : ZMod m) + 4) + 2 * ((s : ZMod m) + 1) *
+      (8 * ((s : ZMod m) + 1) * (n : ZMod m) + 8 * (s : ZMod m) + 7))) * hk' +
+      ((k : ZMod m) + 2 * ((s : ZMod m) + 1)) * h0
+  rw [gp_cast m k _ hkm]
+  exact FTGPU.ft_unifD0 n s (by rw [hm]; simp only [FTGPU.mD0, FTGPU.aD0, FTGPU.XD0, FTGPU.bD0]; ring)
+
+/-- **Theorem 9.12 (D) in Lean, b ≡ 2 (mod 4)** (new in v1.16.0): b = 4n + 6, a = 2(s + 1)b − 1, bk ≡ −a (mod m)
+(`FTGPU.ft_unifD2`; k ≡ −Λ). Here a is written 8(s + 1)n + 12s + 11. -/
+theorem family_unifD2_core (m : ℕ) [NeZero m] (n s : ℕ) (k : ℤ) (hm : m = (8 * (s + 1) * n + 12 * s + 11) ^ 2 +
+    (4 * n + 6) ^ 2) (hk : (m : ℤ) ∣ (4 * n + 6 : ℕ) * k + (8 * (s + 1) * n + 12 * s + 11 : ℕ)) :
+    FairFamily (gpGraph m k) := by
+  rw [gpGraph_eq]
+  have hk' : ((((4 * n + 6 : ℕ) : ℤ) * k + ((8 * (s + 1) * n + 12 * s + 11 : ℕ) : ℤ) : ℤ) : ZMod m) = 0 :=
+    (ZMod.intCast_zmod_eq_zero_iff_dvd _ _).2 hk
+  have h0 : (((8 * (s + 1) * n + 12 * s + 11) ^ 2 + (4 * n + 6) ^ 2 : ℕ) : ZMod m) = 0 := by
+    rw [← hm]; exact ZMod.natCast_self m
+  have hkm : ((k : ℤ) : ZMod m) = ((-((FTGPU.LD2 n s : ℕ) : ℤ) : ℤ) : ZMod m) := by
+    simp only [FTGPU.LD2, FTGPU.aD2, FTGPU.XD2, FTGPU.bD2]
+    push_cast at hk' h0 ⊢
+    linear_combination (2 * ((s : ZMod m) + 1) - ((4 * (n : ZMod m) + 6) + 2 * ((s : ZMod m) + 1) *
+      (8 * ((s : ZMod m) + 1) * (n : ZMod m) + 12 * (s : ZMod m) + 11))) * hk' +
+      ((k : ZMod m) + 2 * ((s : ZMod m) + 1)) * h0
+  rw [gp_cast m k _ hkm]
+  exact FTGPU.ft_unifD2 n s (by rw [hm]; simp only [FTGPU.mD2, FTGPU.aD2, FTGPU.XD2, FTGPU.bD2]; ring)
+
+/-- **Theorem 9.12 (C), (D) in Lean, one sign** (new in v1.16.0): for every even b ≥ 4, every a ≥ 3 with
+a ≡ 1 or a ≡ 2b − 1 (mod 2b), m = a² + b² and every k with bk ≡ −a (mod m), GP(m, k) has Fair Traversal. -/
+theorem family_unifCD_core (m : ℕ) [NeZero m] (a b : ℕ) (k : ℤ) (hb : 4 ≤ b) (hbe : b % 2 = 0) (ha3 : 3 ≤ a)
+    (ha : a % (2 * b) = 1 ∨ a % (2 * b) = 2 * b - 1) (hm : m = a ^ 2 + b ^ 2) (hk : (m : ℤ) ∣ b * k + a) :
+    FairFamily (gpGraph m k) := by
+  have hdm := Nat.div_add_mod a (2 * b)
+  generalize a / (2 * b) = q at hdm
+  rcases (by omega : b % 4 = 0 ∨ b % 4 = 2) with h4 | h4
+  · obtain ⟨n, rfl⟩ : ∃ n, b = 4 * n + 4 := ⟨(b - 4) / 4, by omega⟩
+    rcases ha with ha | ha
+    · have hq : 1 ≤ q := by
+        rcases Nat.eq_zero_or_pos q with rfl | h
+        · omega
+        · exact h
+      obtain ⟨s, rfl⟩ : ∃ s, q = s + 1 := ⟨q - 1, by omega⟩
+      obtain rfl : a = 2 * (s + 1) * (4 * n + 4) + 1 := by
+        rw [ha] at hdm; rw [← hdm]; ring
+      exact family_unifC0_core m n s k hm (by exact_mod_cast hk)
+    · obtain rfl : a = 8 * (q + 1) * n + 8 * q + 7 := by
+        rw [ha] at hdm
+        have : 2 * (4 * n + 4) - 1 = 8 * n + 7 := by omega
+        rw [this] at hdm; rw [← hdm]; ring
+      exact family_unifD0_core m n q k hm (by exact_mod_cast hk)
+  · obtain ⟨n, rfl⟩ : ∃ n, b = 4 * n + 6 := ⟨(b - 6) / 4, by omega⟩
+    rcases ha with ha | ha
+    · have hq : 1 ≤ q := by
+        rcases Nat.eq_zero_or_pos q with rfl | h
+        · omega
+        · exact h
+      obtain ⟨s, rfl⟩ : ∃ s, q = s + 1 := ⟨q - 1, by omega⟩
+      obtain rfl : a = 2 * (s + 1) * (4 * n + 6) + 1 := by
+        rw [ha] at hdm; rw [← hdm]; ring
+      exact family_unifC2_core m n s k hm (by exact_mod_cast hk)
+    · obtain rfl : a = 8 * (q + 1) * n + 12 * q + 11 := by
+        rw [ha] at hdm
+        have : 2 * (4 * n + 6) - 1 = 8 * n + 11 := by omega
+        rw [this] at hdm; rw [← hdm]; ring
+      exact family_unifD2_core m n q k hm (by exact_mod_cast hk)
+
+/-- **Theorem 9.12 (C), (D), both signs** (v1.16.0): Fair Traversal for GP(a² + b², k) whenever b ≥ 4 is even,
+a ≥ 3, a ≡ 1 or 2b − 1 (mod 2b) and bk ≡ ±a (mod m). With `family_unifA`, `family_unifB` (combined in
+`family_unif`) this is the Fair Traversal conclusion of Theorem 9.12 for all four classes. -/
+theorem family_unifCD (m : ℕ) [NeZero m] (a b : ℕ) (k : ℤ) (hb : 4 ≤ b) (hbe : b % 2 = 0) (ha3 : 3 ≤ a)
+    (ha : a % (2 * b) = 1 ∨ a % (2 * b) = 2 * b - 1) (hm : m = a ^ 2 + b ^ 2)
+    (hk : (m : ℤ) ∣ b * k + a ∨ (m : ℤ) ∣ b * k - a) : FairFamily (gpGraph m k) := by
+  rcases hk with hk | hk
+  · exact family_unifCD_core m a b k hb hbe ha3 ha hm hk
+  · have h := family_unifCD_core m a b (-k) hb hbe ha3 ha hm (by
+      rw [show (b : ℤ) * -k + a = -(b * k - a) by ring]; exact (dvd_neg).2 hk)
+    rw [gpGraph_eq] at h ⊢
+    rwa [FTGP102.gp_neg m k (-k) (by push_cast; ring)] at h
+
+/-- non-vacuity of the Theorem 9.12 (C), (D) wrapper (v1.16.0). (C): b = 4, a = 9 (GP(97, 22), b ≡ 0 mod 4);
+b = 6, a = 13 (GP(205, 32), b ≡ 2 mod 4); b = 8, a = 17 with the other sign (GP(353, 311)); b = 10, a = 41
+(a = 2·2·10 + 1, GP(1781, 174)). (D): b = 4, a = 7 (GP(65, 47)); b = 6, a = 11 (GP(157, 129)); b = 8, a = 15 with the
+other sign (GP(289, 38)); b = 4, a = 15 = 2·2·4 − 1 (GP(241, 177)). -/
+example : FairFamily (gpGraph 97 22) := family_unifCD 97 9 4 22 (by norm_num) (by norm_num) (by norm_num)
+  (Or.inl (by norm_num)) (by norm_num) (Or.inl (by norm_num))
+example : FairFamily (gpGraph 205 32) := family_unifCD 205 13 6 32 (by norm_num) (by norm_num) (by norm_num)
+  (Or.inl (by norm_num)) (by norm_num) (Or.inl (by norm_num))
+example : FairFamily (gpGraph 353 311) := family_unifCD 353 17 8 311 (by norm_num) (by norm_num) (by norm_num)
+  (Or.inl (by norm_num)) (by norm_num) (Or.inr (by norm_num))
+example : FairFamily (gpGraph 1781 174) := family_unifCD 1781 41 10 174 (by norm_num) (by norm_num) (by norm_num)
+  (Or.inl (by norm_num)) (by norm_num) (Or.inl (by norm_num))
+example : FairFamily (gpGraph 65 47) := family_unifCD 65 7 4 47 (by norm_num) (by norm_num) (by norm_num)
+  (Or.inr (by norm_num)) (by norm_num) (Or.inl (by norm_num))
+example : FairFamily (gpGraph 157 129) := family_unifCD 157 11 6 129 (by norm_num) (by norm_num) (by norm_num)
+  (Or.inr (by norm_num)) (by norm_num) (Or.inl (by norm_num))
+example : FairFamily (gpGraph 289 38) := family_unifCD 289 15 8 38 (by norm_num) (by norm_num) (by norm_num)
+  (Or.inr (by norm_num)) (by norm_num) (Or.inr (by norm_num))
+example : FairFamily (gpGraph 241 177) := family_unifCD 241 15 4 177 (by norm_num) (by norm_num) (by norm_num)
+  (Or.inr (by norm_num)) (by norm_num) (Or.inl (by norm_num))
+
+/-- **Theorem 9.12 in Lean, all four classes** (v1.16.0): Fair Traversal for GP(a² + b², k) whenever b ≥ 4 is
+even, a ≥ 3, a ≡ ±1 (mod b) and bk ≡ ±a (mod m) (the classes a ≡ b + 1, b − 1, 1, 2b − 1 (mod 2b) are
+`family_unifA`, `family_unifB`, `family_unifCD`). -/
+theorem family_unif (m : ℕ) [NeZero m] (a b : ℕ) (k : ℤ) (hb : 4 ≤ b) (hbe : b % 2 = 0) (ha3 : 3 ≤ a)
+    (ha : a % b = 1 ∨ a % b = b - 1) (hm : m = a ^ 2 + b ^ 2)
+    (hk : (m : ℤ) ∣ b * k + a ∨ (m : ℤ) ∣ b * k - a) : FairFamily (gpGraph m k) := by
+  have h2 : a % (2 * b) % b = a % b := Nat.mod_mod_of_dvd a (dvd_mul_left b 2)
+  have hdm := Nat.div_add_mod (a % (2 * b)) b
+  have hq : a % (2 * b) / b < 2 :=
+    Nat.div_lt_of_lt_mul (by have := Nat.mod_lt a (show 0 < 2 * b by omega); linarith)
+  rw [h2] at hdm
+  generalize a % (2 * b) / b = q at hdm hq
+  have hr : a % (2 * b) = a % b ∨ a % (2 * b) = b + a % b := by
+    rcases (by omega : q = 0 ∨ q = 1) with rfl | rfl
+    · left; simp only [mul_zero, zero_add] at hdm; exact hdm.symm
+    · right; simp only [mul_one] at hdm; exact hdm.symm
+  rcases ha with ha | ha
+  · rcases hr with h | h
+    · exact family_unifCD m a b k hb hbe ha3 (Or.inl (by omega)) hm hk
+    · exact family_unifA m a b k hb hbe (by omega) hm hk
+  · rcases hr with h | h
+    · exact family_unifB m a b k hb hbe (by omega) hm hk
+    · exact family_unifCD m a b k hb hbe ha3 (Or.inr (by omega)) hm hk
+
+/-- non-vacuity of `family_unif`, one example per class: (A) GP(41, 9), (B) GP(25, 7), (C) GP(97, 22),
+(D) GP(65, 47). -/
+example : FairFamily (gpGraph 41 9) := family_unif 41 5 4 9 (by norm_num) (by norm_num) (by norm_num)
+  (Or.inl (by norm_num)) (by norm_num) (Or.inl (by norm_num))
+example : FairFamily (gpGraph 25 7) := family_unif 25 3 4 7 (by norm_num) (by norm_num) (by norm_num)
+  (Or.inr (by norm_num)) (by norm_num) (Or.inr (by norm_num))
+example : FairFamily (gpGraph 97 22) := family_unif 97 9 4 22 (by norm_num) (by norm_num) (by norm_num)
+  (Or.inl (by norm_num)) (by norm_num) (Or.inl (by norm_num))
+example : FairFamily (gpGraph 65 47) := family_unif 65 7 4 47 (by norm_num) (by norm_num) (by norm_num)
+  (Or.inr (by norm_num)) (by norm_num) (Or.inl (by norm_num))
+
 /-- non-vacuity of the b = 12, 14 wrappers (v1.12.0). -/
 example : FairFamily (gpGraph 169 70) := family_b12 169 5 70 (by norm_num) (by norm_num) (by norm_num) (Or.inl (by norm_num))
 example : FairFamily (gpGraph 205 73) := family_b14 205 3 73 (by norm_num) (by norm_num) (by norm_num) (by norm_num) (Or.inl (by norm_num))
@@ -1680,3 +1864,9 @@ end FTCheck
 #print axioms FTGPU.ft_unifA
 #print axioms FTCheck.family_unifB
 #print axioms FTGPU.ft_unifB
+#print axioms FTCheck.family_unifCD
+#print axioms FTCheck.family_unif
+#print axioms FTGPU.ft_unifC0
+#print axioms FTGPU.ft_unifC2
+#print axioms FTGPU.ft_unifD0
+#print axioms FTGPU.ft_unifD2

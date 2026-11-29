@@ -56320,3 +56320,15 @@ After review round 21 (local macros, explicit import, docstrings) rebuilt with `
 FTGPUnifA exit=0 6.14 GB 35.69s
 FTGPUnifB exit=0 6.12 GB 31.06s
 Check exit=0 6.69 GB 45.01s; axioms of family_unifA, ft_unifA, family_unifB, ft_unifB: [propext, Classical.choice, Quot.sound]
+
+=== part 9 (v1.16.0, 2026-11-29T00:59:45Z): FTGPUnifG, FTGPUnifC, FTGPUnifD (new, hand-written, symbolic in b and s) and Check.lean built with `lake build` (compile gate, nice 5) on the v1.15.0 build products; peaks by tools/memgate.py measure (`lake env lean <file>`) ===
+FTGPUnifG exit=0 6.55 GB 36.0s (0 errors, 0 sorries)
+FTGPUnifC exit=0 6.78 GB 90.5s (0 errors, 0 sorries)
+FTGPUnifD exit=0 6.76 GB 69.5s (0 errors, 0 sorries)
+Check exit=0 7.22 GB 49.2s (0 errors, 0 sorries)
+#print axioms FTCheck.family_unifCD, FTGPU.ft_unifC0, FTGPU.ft_unifC2, FTGPU.ft_unifD0, FTGPU.ft_unifD2: [propext, Classical.choice, Quot.sound]
+The peaks are the cost of importing FTGPFam (about 6 GB, see the v1.11.0 note); none of the new modules uses `decide`.
+code/gp/gen3/unif/leanCD.py 6 4 (the Lean lists in Python, n <= 6, s <= 4): instances 126 all OK (leanCD_6_4.txt).
+After review round 22 (R₀ wording, D2 outline, unused lemmas removed, CD block moved after the A/B examples, new
+`family_unif` with four examples) rebuilt with `lake build FTGPUnifG FTGPUnifC FTGPUnifD Check` (compile gate):
+exit 0; axioms of family_unif, family_unifCD, ft_unifC0, ft_unifC2, ft_unifD0, ft_unifD2: [propext, Classical.choice, Quot.sound]

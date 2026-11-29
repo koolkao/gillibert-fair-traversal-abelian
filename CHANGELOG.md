@@ -2,7 +2,24 @@
 
 Zenodo concept DOI (all versions): [10.5281/zenodo.24605477](https://doi.org/10.5281/zenodo.24605477).
 
-## v1.15.0 (29 November 2026)
+## v1.16.0 (29 November 2026)
+
+- **Theorem 9.12 (C), (D) in Lean for every even b ≥ 4 and every s**, so the Fair Traversal conclusion of Theorem 9.12
+  is now Lean-checked for all four classes (path with at least (2m − 1)/3 spokes; the exact count is the paper's):
+  `FTGPUnifG.lean` (shared blocks: bands `zup`, `zevA`, `zerD`; band-0 double columns `colC`, `colE`; the 4-chain
+  blocks `GCt`, `GDt` carrying the D-domino splices; block lists `rep`, `repD`), `FTGPUnifC.lean` (`FTGPU.ft_unifC0`,
+  `ft_unifC2`: a = 2(s + 1)b + 1, k = Λ, b = 4n + 4 resp. 4n + 6) and `FTGPUnifD.lean` (`ft_unifD0`, `ft_unifD2`:
+  a = 2(s + 1)b − 1, k = −Λ), written by hand, symbolic in (n, s), no `decide`; `Check.lean`: `family_unifC0_core`,
+  `family_unifC2_core`, `family_unifD0_core`, `family_unifD2_core`, `family_unifCD_core`, `family_unifCD` (both signs
+  bk ≡ ±a; a ≥ 3, a ≡ 1 or 2b − 1 (mod 2b)), `family_unif` (all four classes: a ≥ 3, a ≡ ±1 (mod b)) and examples GP(97, 22), GP(205, 32), GP(353, 311), GP(1781, 174),
+  GP(65, 47), GP(157, 129), GP(289, 38), GP(241, 177). NOTE §9.4 ("Lean-checked (v1.16.0)"), status row, module
+  paragraph, not-formalised list; README.
+- `code/gp/gen3/unif/leanCD.py`: the Lean lists in Python, checked as Hamiltonian paths for n ≤ 6, s ≤ 4 (126
+  instances, `leanCD_6_4.txt`).
+- Review round 22 (Astra 6.2, Gemini 4 Neon: both OK after fixes, applied; `reviews/v1.16.0-{astra-6.2,gemini-4-neon}.md`).
+- BUILD-LOG part 9; `seqbuild.sh`, lakefile. isNewVersionOf v1.15.0 (10.5281/zenodo.24638827).
+
+## v1.15.0 (29 November 2026), doi:10.5281/zenodo.24638827
 
 - **Theorem 9.12 (A), (B) in Lean for every even b ≥ 4 and every s**: `FTGPUnifA.lean` (generic zigzag bands `zig`,
   class (A): `FTGPU.ft_unifA`, k = Λ) and `FTGPUnifB.lean` (descending blocks `blkD`, `zigD`, `zevD`; class (B):
