@@ -2,7 +2,38 @@
 
 Zenodo concept DOI (all versions): [10.5281/zenodo.24605477](https://doi.org/10.5281/zenodo.24605477).
 
-## v1.17.0 (29 November 2026)
+## v1.18.0 (29 November 2026)
+
+- **Theorem 9.14 (J) in Lean for every even b ≥ 8 with 3 ∤ b and every s** (a = (2s + 2)b − 3, i.e. every
+  a ≡ 2b − 3 (mod 2b); D = {v(0, t), v(−1, t + 1): t ≡ 2 (mod 4), 2 ≤ t ≤ b − 3}, ends by b mod 4): `FTGPUnifJ.lean`
+  (generic lemmas: glue, descending block lists, rim runs `jkRunA`/`jkRunD`; hand-written) and one module per class of
+  b mod 12, `FTGPUnifJ8.lean` (b = 12n + 8), `FTGPUnifJ10.lean` (12n + 10), `FTGPUnifJ14.lean` (12n + 14),
+  `FTGPUnifJ16.lean` (12n + 16), with `FTGPU.ft_unifJ8`, `ft_unifJ10`, `ft_unifJ14`, `ft_unifJ16`; symbolic in (n, s), no
+  `decide`. Generated from block descriptions of the rule path (`code/gp/gen3/unif/leanJK/`: `gen.py`, `mkJ.py`,
+  `specJ.py`, `dsl.py`, `rule.py`, `specK.py`, `mkK.py`, `mkcheck.py`, `mkcheckK.py`, `inv.py`, README; `python3 specJ.py`: the specs equal the rule path for every admissible
+  b ≤ 60, s ≤ 4, 90 instances) and simplified by hand in a few proof terms. `Check.lean` `family_unifJ8_core` …
+  `family_unifJ16_core`, `family_unifJ_core`, `family_unifJ` (both signs) and examples GP(233, 144), GP(389, 274),
+  GP(821, 526), GP(1097, 341); axioms propext, Classical.choice, Quot.sound. Lean checks a Hamiltonian path with at
+  least (2m − 1)/3 spokes and Fair Traversal; the exact spoke count is the paper's. Builds 5.90–8.36 GB, 16–97 s per
+  module, `Check` 7.03 GB / 44 s; a single-file version peaked at 11.9 GB, hence the split into four modules.
+- **Theorem 9.14 (K) in Lean for every a ≡ 3 (mod 2b) with a > 3** (a = 2(s + 1)b + 3; b even, b ≥ 8, 3 ∤ b):
+  `FTGPUnifK8.lean`, `FTGPUnifK10.lean`, `FTGPUnifK14.lean`, `FTGPUnifK16.lean` (each importing `FTGPUnifJ`;
+  `FTGPU.ft_unifK8`, `ft_unifK10`, `ft_unifK14`, `ft_unifK16`), same pipeline (`specK.py`, `mkK.py`; `python3 specK.py
+  K<r> <r>`: 72 instances, b ≤ 60, 0 mismatches). `Check.lean` `family_unifK8_core` … `family_unifK16_core`,
+  `family_unifK_core`, `family_unifK` (both signs; b even, 3 ∤ b, 8 ≤ b, a % 2b = 3, 3 < a) with four examples; axioms
+  standard. Builds 7.89–8.40 GB, 47–74 s per module, `Check` 7.14 GB / 32 s. **a = 3 is not in Lean**: for b ≡ 8 (mod 12) the
+  prescribed ends fail (not a counterexample: GP(73, 27) is `family_unifT1`); for the other residues the paper proof
+  covers it and the specs match the rule path at a = 3 (s = 0 in a = 2sb + 3 of `specK.py`, not the Lean s), but the
+  generated atoms then have negative coefficients (restart point: a separate a = 3 module, `mkK.py` passing `ao = 1`).
+- Headline: **Theorem 9.14 Lean-checked ((J) all a; (K) all a > 3)**.
+- **Fair Traversal work in this repository is winding down after this release.** NOTE §9.4 now ends with "Open cases
+  and next steps": b = 20 class 31 has no rule; b ≥ 20 is not in Lean except through Proposition 9.4 (a = 1) and the uniform families; b = 24 is a
+  partial search, unchecked (`anneal3` hits for 14 of 16 classes, `code/gp/gen3/run18/found3_b24.txt`, new; not
+  checked by `checkrules.py`); (K) at a = 3 in Lean.
+- NOTE: header, status row, Theorem 9.14 (heading and the (J), (K) Lean bullets), §9.4 open cases, §11; README; `run18/README.md`. Review round 24 (Astra 6.2, Gemini 4 Neon: both ready after fixes,
+  applied; `reviews/v1.18.0-{astra-6.2,gemini-4-neon}.md`, `REVIEW-RESPONSES.md`). BUILD-LOG part 11; `seqbuild.sh`, lakefile. isNewVersionOf v1.17.0 (10.5281/zenodo.24641895).
+
+## v1.17.0 (29 November 2026), doi:10.5281/zenodo.24641895
 
 - **Theorem 9.11 for b = 18 in Lean, every odd a with 3 ∤ a** (all 12 classes of a mod 36, no exclusions): 12 generated
   modules `FTGPB18c{1,5,7,11,13,17,19,23,25,29,31,35}.lean`, `Check.lean` `family_b18_core`, `family_b18` (both signs)

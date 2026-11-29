@@ -88,6 +88,14 @@ import FTGPB18c35
 import FTGPUnifE
 import FTGPUnifF
 import FTGPUnifT
+import FTGPUnifJ8
+import FTGPUnifJ10
+import FTGPUnifJ14
+import FTGPUnifJ16
+import FTGPUnifK8
+import FTGPUnifK10
+import FTGPUnifK14
+import FTGPUnifK16
 
 /-!
 # Independent check: Fair Traversal and Geodesic Deletion for Cayley graphs of finite abelian groups, and the
@@ -2212,3 +2220,254 @@ end FTCheck
 
 #print axioms FTCheck.family_unifT1
 #print axioms FTCheck.family_unifT2
+
+/-!
+# Family (J) against the #339 statement (new in v1.18.0)
+
+b even, 3 ∤ b, b ≥ 8, a ≡ 2b − 3 (mod 2b), m = a² + b², bk ≡ ±a (mod m): GP(m, k) has Fair Traversal
+(`FTGPU.ft_unifJ8`, `ft_unifJ10`, `ft_unifJ14`, `ft_unifJ16` for b ≡ 8, 10, 2, 4 (mod 12)).
+-/
+
+namespace FTCheck
+open SimpleGraph
+
+/-- **Family (J), b = 12n + 8**: a = (2s + 2)b − 3, bk ≡ −a (mod m) (`FTGPU.ft_unifJ8`). -/
+theorem family_unifJ8_core (m : ℕ) [NeZero m] (n s : ℕ) (k : ℤ)
+    (hm : m = (2 * s * (12 * n + 8) + 24 * n + 13) ^ 2 + (12 * n + 8) ^ 2)
+    (hk : (m : ℤ) ∣ (12 * n + 8 : ℕ) * k + ((2 * s * (12 * n + 8) + 24 * n + 13 : ℕ) : ℤ)) : FairFamily (gpGraph m k) := by
+  rw [gpGraph_eq]
+  have hk' : ((((12 * n + 8 : ℕ) : ℤ) * k + (((2 * s * (12 * n + 8) + 24 * n + 13 : ℕ) : ℤ)) : ℤ) : ZMod m) = 0 :=
+    (ZMod.intCast_zmod_eq_zero_iff_dvd _ _).2 hk
+  have h0 : (((2 * s * (12 * n + 8) + 24 * n + 13) ^ 2 + (12 * n + 8) ^ 2 : ℕ) : ZMod m) = 0 := by
+    rw [← hm]; exact ZMod.natCast_self m
+  have hkm : ((k : ℤ) : ZMod m) = (((FTGPU.kJ8 n s : ℕ) : ℤ) : ZMod m) := by
+    simp only [FTGPU.kJ8, FTGPU.KJ8, FTGPU.NJ8, FTGPU.hJ8, FTGPU.LJ8, FTGPU.aJ8, FTGPU.GpJ8, FTGPU.ApJ8]
+    push_cast at hk' h0 ⊢
+    linear_combination (-9216*(n : ZMod m)^3*(s : ZMod m)^3 - 26112*(n : ZMod m)^3*(s : ZMod m)^2 - 26880*(n : ZMod m)^3*(s : ZMod m) - 9600*(n : ZMod m)^3 - 18048*(n : ZMod m)^2*(s : ZMod m)^3 - 47552*(n : ZMod m)^2*(s : ZMod m)^2 - 45856*(n : ZMod m)^2*(s : ZMod m) - 15280*(n : ZMod m)^2 - 11776*(n : ZMod m)*(s : ZMod m)^3 - 28688*(n : ZMod m)*(s : ZMod m)^2 - 25952*(n : ZMod m)*(s : ZMod m) - 8100*(n : ZMod m) - 2560*(s : ZMod m)^3 - 5728*(s : ZMod m)^2 - 4878*(s : ZMod m) - 1427) * hk' + (192*(k : ZMod m)*(n : ZMod m)^2*(s : ZMod m) + 160*(k : ZMod m)*(n : ZMod m)^2 + 248*(k : ZMod m)*(n : ZMod m)*(s : ZMod m) + 180*(k : ZMod m)*(n : ZMod m) + 80*(k : ZMod m)*(s : ZMod m) + 49*(k : ZMod m) + 384*(n : ZMod m)^2*(s : ZMod m)^2 + 704*(n : ZMod m)^2*(s : ZMod m) + 320*(n : ZMod m)^2 + 496*(n : ZMod m)*(s : ZMod m)^2 + 808*(n : ZMod m)*(s : ZMod m) + 320*(n : ZMod m) + 160*(s : ZMod m)^2 + 228*(s : ZMod m) + 79) * h0
+  rw [gp_cast m k _ hkm]
+  exact FTGPU.ft_unifJ8 n s (by rw [hm]; simp only [FTGPU.mJ8, FTGPU.aJ8, FTGPU.ApJ8, FTGPU.bJ8]; ring)
+
+/-- **Family (J), b = 12n + 10**: a = (2s + 2)b − 3, bk ≡ −a (mod m) (`FTGPU.ft_unifJ10`). -/
+theorem family_unifJ10_core (m : ℕ) [NeZero m] (n s : ℕ) (k : ℤ)
+    (hm : m = (2 * s * (12 * n + 10) + 24 * n + 17) ^ 2 + (12 * n + 10) ^ 2)
+    (hk : (m : ℤ) ∣ (12 * n + 10 : ℕ) * k + ((2 * s * (12 * n + 10) + 24 * n + 17 : ℕ) : ℤ)) : FairFamily (gpGraph m k) := by
+  rw [gpGraph_eq]
+  have hk' : ((((12 * n + 10 : ℕ) : ℤ) * k + (((2 * s * (12 * n + 10) + 24 * n + 17 : ℕ) : ℤ)) : ℤ) : ZMod m) = 0 :=
+    (ZMod.intCast_zmod_eq_zero_iff_dvd _ _).2 hk
+  have h0 : (((2 * s * (12 * n + 10) + 24 * n + 17) ^ 2 + (12 * n + 10) ^ 2 : ℕ) : ZMod m) = 0 := by
+    rw [← hm]; exact ZMod.natCast_self m
+  have hkm : ((k : ℤ) : ZMod m) = (((FTGPU.kJ10 n s : ℕ) : ℤ) : ZMod m) := by
+    simp only [FTGPU.kJ10, FTGPU.KJ10, FTGPU.NJ10, FTGPU.hJ10, FTGPU.LJ10, FTGPU.aJ10, FTGPU.GpJ10, FTGPU.ApJ10]
+    push_cast at hk' h0 ⊢
+    linear_combination (-9216*(n : ZMod m)^3*(s : ZMod m)^3 - 26112*(n : ZMod m)^3*(s : ZMod m)^2 - 26880*(n : ZMod m)^3*(s : ZMod m) - 9600*(n : ZMod m)^3 - 22272*(n : ZMod m)^2*(s : ZMod m)^3 - 59584*(n : ZMod m)^2*(s : ZMod m)^2 - 58304*(n : ZMod m)^2*(s : ZMod m) - 19760*(n : ZMod m)^2 - 17920*(n : ZMod m)*(s : ZMod m)^3 - 45104*(n : ZMod m)*(s : ZMod m)^2 - 41984*(n : ZMod m)*(s : ZMod m) - 13524*(n : ZMod m) - 4800*(s : ZMod m)^3 - 11320*(s : ZMod m)^2 - 10040*(s : ZMod m) - 3073) * hk' + (192*(k : ZMod m)*(n : ZMod m)^2*(s : ZMod m) + 160*(k : ZMod m)*(n : ZMod m)^2 + 304*(k : ZMod m)*(n : ZMod m)*(s : ZMod m) + 228*(k : ZMod m)*(n : ZMod m) + 120*(k : ZMod m)*(s : ZMod m) + 79*(k : ZMod m) + 384*(n : ZMod m)^2*(s : ZMod m)^2 + 704*(n : ZMod m)^2*(s : ZMod m) + 320*(n : ZMod m)^2 + 608*(n : ZMod m)*(s : ZMod m)^2 + 1016*(n : ZMod m)*(s : ZMod m) + 416*(n : ZMod m) + 240*(s : ZMod m)^2 + 362*(s : ZMod m) + 134) * h0
+  rw [gp_cast m k _ hkm]
+  exact FTGPU.ft_unifJ10 n s (by rw [hm]; simp only [FTGPU.mJ10, FTGPU.aJ10, FTGPU.ApJ10, FTGPU.bJ10]; ring)
+
+/-- **Family (J), b = 12n + 14**: a = (2s + 2)b − 3, bk ≡ −a (mod m) (`FTGPU.ft_unifJ14`). -/
+theorem family_unifJ14_core (m : ℕ) [NeZero m] (n s : ℕ) (k : ℤ)
+    (hm : m = (2 * s * (12 * n + 14) + 24 * n + 25) ^ 2 + (12 * n + 14) ^ 2)
+    (hk : (m : ℤ) ∣ (12 * n + 14 : ℕ) * k + ((2 * s * (12 * n + 14) + 24 * n + 25 : ℕ) : ℤ)) : FairFamily (gpGraph m k) := by
+  rw [gpGraph_eq]
+  have hk' : ((((12 * n + 14 : ℕ) : ℤ) * k + (((2 * s * (12 * n + 14) + 24 * n + 25 : ℕ) : ℤ)) : ℤ) : ZMod m) = 0 :=
+    (ZMod.intCast_zmod_eq_zero_iff_dvd _ _).2 hk
+  have h0 : (((2 * s * (12 * n + 14) + 24 * n + 25) ^ 2 + (12 * n + 14) ^ 2 : ℕ) : ZMod m) = 0 := by
+    rw [← hm]; exact ZMod.natCast_self m
+  have hkm : ((k : ℤ) : ZMod m) = (((FTGPU.kJ14 n s : ℕ) : ℤ) : ZMod m) := by
+    simp only [FTGPU.kJ14, FTGPU.KJ14, FTGPU.NJ14, FTGPU.hJ14, FTGPU.LJ14, FTGPU.aJ14, FTGPU.GpJ14, FTGPU.ApJ14]
+    push_cast at hk' h0 ⊢
+    linear_combination (-9216*(n : ZMod m)^3*(s : ZMod m)^3 - 26112*(n : ZMod m)^3*(s : ZMod m)^2 - 26880*(n : ZMod m)^3*(s : ZMod m) - 9600*(n : ZMod m)^3 - 31872*(n : ZMod m)^2*(s : ZMod m)^3 - 86720*(n : ZMod m)^2*(s : ZMod m)^2 - 86176*(n : ZMod m)^2*(s : ZMod m) - 29680*(n : ZMod m)^2 - 36736*(n : ZMod m)*(s : ZMod m)^3 - 95824*(n : ZMod m)*(s : ZMod m)^2 - 91968*(n : ZMod m)*(s : ZMod m) - 30580*(n : ZMod m) - 14112*(s : ZMod m)^3 - 35224*(s : ZMod m)^2 - 32678*(s : ZMod m) - 10497) * hk' + (192*(k : ZMod m)*(n : ZMod m)^2*(s : ZMod m) + 160*(k : ZMod m)*(n : ZMod m)^2 + 440*(k : ZMod m)*(n : ZMod m)*(s : ZMod m) + 340*(k : ZMod m)*(n : ZMod m) + 252*(k : ZMod m)*(s : ZMod m) + 179*(k : ZMod m) + 384*(n : ZMod m)^2*(s : ZMod m)^2 + 704*(n : ZMod m)^2*(s : ZMod m) + 320*(n : ZMod m)^2 + 880*(n : ZMod m)*(s : ZMod m)^2 + 1512*(n : ZMod m)*(s : ZMod m) + 640*(n : ZMod m) + 504*(s : ZMod m)^2 + 808*(s : ZMod m) + 319) * h0
+  rw [gp_cast m k _ hkm]
+  exact FTGPU.ft_unifJ14 n s (by rw [hm]; simp only [FTGPU.mJ14, FTGPU.aJ14, FTGPU.ApJ14, FTGPU.bJ14]; ring)
+
+/-- **Family (J), b = 12n + 16**: a = (2s + 2)b − 3, bk ≡ −a (mod m) (`FTGPU.ft_unifJ16`). -/
+theorem family_unifJ16_core (m : ℕ) [NeZero m] (n s : ℕ) (k : ℤ)
+    (hm : m = (2 * s * (12 * n + 16) + 24 * n + 29) ^ 2 + (12 * n + 16) ^ 2)
+    (hk : (m : ℤ) ∣ (12 * n + 16 : ℕ) * k + ((2 * s * (12 * n + 16) + 24 * n + 29 : ℕ) : ℤ)) : FairFamily (gpGraph m k) := by
+  rw [gpGraph_eq]
+  have hk' : ((((12 * n + 16 : ℕ) : ℤ) * k + (((2 * s * (12 * n + 16) + 24 * n + 29 : ℕ) : ℤ)) : ℤ) : ZMod m) = 0 :=
+    (ZMod.intCast_zmod_eq_zero_iff_dvd _ _).2 hk
+  have h0 : (((2 * s * (12 * n + 16) + 24 * n + 29) ^ 2 + (12 * n + 16) ^ 2 : ℕ) : ZMod m) = 0 := by
+    rw [← hm]; exact ZMod.natCast_self m
+  have hkm : ((k : ℤ) : ZMod m) = (((FTGPU.kJ16 n s : ℕ) : ℤ) : ZMod m) := by
+    simp only [FTGPU.kJ16, FTGPU.KJ16, FTGPU.NJ16, FTGPU.hJ16, FTGPU.LJ16, FTGPU.aJ16, FTGPU.GpJ16, FTGPU.ApJ16]
+    push_cast at hk' h0 ⊢
+    linear_combination (-9216*(n : ZMod m)^3*(s : ZMod m)^3 - 26112*(n : ZMod m)^3*(s : ZMod m)^2 - 26880*(n : ZMod m)^3*(s : ZMod m) - 9600*(n : ZMod m)^3 - 36096*(n : ZMod m)^2*(s : ZMod m)^3 - 98752*(n : ZMod m)^2*(s : ZMod m)^2 - 98624*(n : ZMod m)^2*(s : ZMod m) - 34160*(n : ZMod m)^2 - 47104*(n : ZMod m)*(s : ZMod m)^3 - 124272*(n : ZMod m)*(s : ZMod m)^2 - 120448*(n : ZMod m)*(s : ZMod m) - 40484*(n : ZMod m) - 20480*(s : ZMod m)^3 - 52032*(s : ZMod m)^2 - 48968*(s : ZMod m) - 15975) * hk' + (192*(k : ZMod m)*(n : ZMod m)^2*(s : ZMod m) + 160*(k : ZMod m)*(n : ZMod m)^2 + 496*(k : ZMod m)*(n : ZMod m)*(s : ZMod m) + 388*(k : ZMod m)*(n : ZMod m) + 320*(k : ZMod m)*(s : ZMod m) + 233*(k : ZMod m) + 384*(n : ZMod m)^2*(s : ZMod m)^2 + 704*(n : ZMod m)^2*(s : ZMod m) + 320*(n : ZMod m)^2 + 992*(n : ZMod m)*(s : ZMod m)^2 + 1720*(n : ZMod m)*(s : ZMod m) + 736*(n : ZMod m) + 640*(s : ZMod m)^2 + 1046*(s : ZMod m) + 422) * h0
+  rw [gp_cast m k _ hkm]
+  exact FTGPU.ft_unifJ16 n s (by rw [hm]; simp only [FTGPU.mJ16, FTGPU.aJ16, FTGPU.ApJ16, FTGPU.bJ16]; ring)
+
+/-- **Family (J) in Lean**: for every even b ≥ 8 with 3 ∤ b, every a ≡ 2b − 3 (mod 2b), m = a² + b² and every k
+with bk ≡ −a (mod m), GP(m, k) has Fair Traversal. -/
+theorem family_unifJ_core (m : ℕ) [NeZero m] (a b : ℕ) (k : ℤ) (hbe : b % 2 = 0) (hb3 : b % 3 ≠ 0)
+    (hb8 : 8 ≤ b) (ha : a % (2 * b) = 2 * b - 3) (hm : m = a ^ 2 + b ^ 2) (hk : (m : ℤ) ∣ b * k + a) :
+    FairFamily (gpGraph m k) := by
+  obtain ⟨s, hs⟩ : ∃ s, a = 2 * s * b + (2 * b - 3) := by
+    have h := Nat.div_add_mod a (2 * b)
+    rw [ha] at h
+    exact ⟨a / (2 * b), by rw [show 2 * (a / (2 * b)) * b = 2 * b * (a / (2 * b)) by ring]; omega⟩
+  subst hs
+  rcases (by omega : b % 12 = 8 ∨ b % 12 = 10 ∨ b % 12 = 2 ∨ b % 12 = 4) with h | h | h | h
+  · obtain ⟨n, rfl⟩ : ∃ n, b = 12 * n + 8 := ⟨(b - 8) / 12, by omega⟩
+    exact family_unifJ8_core m n s k (by rw [hm]; congr 2; omega) (by convert hk using 2; push_cast; omega)
+  · obtain ⟨n, rfl⟩ : ∃ n, b = 12 * n + 10 := ⟨(b - 10) / 12, by omega⟩
+    exact family_unifJ10_core m n s k (by rw [hm]; congr 2; omega) (by convert hk using 2; push_cast; omega)
+  · obtain ⟨n, rfl⟩ : ∃ n, b = 12 * n + 14 := ⟨(b - 14) / 12, by omega⟩
+    exact family_unifJ14_core m n s k (by rw [hm]; congr 2; omega) (by convert hk using 2; push_cast; omega)
+  · obtain ⟨n, rfl⟩ : ∃ n, b = 12 * n + 16 := ⟨(b - 16) / 12, by omega⟩
+    exact family_unifJ16_core m n s k (by rw [hm]; congr 2; omega) (by convert hk using 2; push_cast; omega)
+
+/-- **Family (J), both signs**: Fair Traversal for GP(a² + b², k) whenever b ≥ 8 is even, 3 ∤ b,
+a ≡ 2b − 3 (mod 2b) and bk ≡ ±a (mod m). -/
+theorem family_unifJ (m : ℕ) [NeZero m] (a b : ℕ) (k : ℤ) (hbe : b % 2 = 0) (hb3 : b % 3 ≠ 0)
+    (hb8 : 8 ≤ b) (ha : a % (2 * b) = 2 * b - 3) (hm : m = a ^ 2 + b ^ 2)
+    (hk : (m : ℤ) ∣ b * k + a ∨ (m : ℤ) ∣ b * k - a) : FairFamily (gpGraph m k) := by
+  rcases hk with hk | hk
+  · exact family_unifJ_core m a b k hbe hb3 hb8 ha hm hk
+  · have h := family_unifJ_core m a b (-k) hbe hb3 hb8 ha hm (by
+      rw [show (b : ℤ) * -k + a = -(b * k - a) by ring]; exact (dvd_neg).2 hk)
+    rw [gpGraph_eq] at h ⊢
+    rwa [FTGP102.gp_neg m k (-k) (by push_cast; ring)] at h
+
+/-- non-vacuity -/
+example : FairFamily (gpGraph 233 144) := family_unifJ 233 13 8 144 (by norm_num) (by norm_num) (by norm_num)
+  (by norm_num) (by norm_num) (Or.inl (by norm_num))
+example : FairFamily (gpGraph 389 274) := family_unifJ 389 17 10 274 (by norm_num) (by norm_num) (by norm_num)
+  (by norm_num) (by norm_num) (Or.inr (by norm_num))
+example : FairFamily (gpGraph 821 526) := family_unifJ 821 25 14 526 (by norm_num) (by norm_num) (by norm_num)
+  (by norm_num) (by norm_num) (Or.inl (by norm_num))
+example : FairFamily (gpGraph 1097 341) := family_unifJ 1097 29 16 341 (by norm_num) (by norm_num) (by norm_num)
+  (by norm_num) (by norm_num) (Or.inl (by norm_num))
+
+end FTCheck
+
+#print axioms FTCheck.family_unifJ8_core
+#print axioms FTCheck.family_unifJ10_core
+#print axioms FTCheck.family_unifJ14_core
+#print axioms FTCheck.family_unifJ16_core
+#print axioms FTCheck.family_unifJ
+
+/-!
+# Family (K) against the #339 statement (new in v1.18.0)
+
+b even, 3 ∤ b, b ≥ 8, a ≡ 3 (mod 2b), a > 3, m = a² + b², bk ≡ ±a (mod m): GP(m, k) has Fair Traversal
+(`FTGPU.ft_unifK8`, `ft_unifK10`, `ft_unifK14`, `ft_unifK16` for b ≡ 8, 10, 2, 4 (mod 12)). The case a = 3 is not
+covered here: for b ≡ 8 (mod 12) the prescribed (K) ends fail at a = 3 (not a counterexample to Fair
+Traversal: GP(73, 27), a = 3, b = 8, is `family_unifT1` above); for the other residues a = 3 is a paper proof.
+-/
+
+namespace FTCheck
+open SimpleGraph
+
+/-- **Family (K), b = 12n + 8**: a = 2(s + 1)b + 3, bk ≡ −a (mod m) (`FTGPU.ft_unifK8`). -/
+theorem family_unifK8_core (m : ℕ) [NeZero m] (n s : ℕ) (k : ℤ)
+    (hm : m = (2 * (s + 1) * (12 * n + 8) + 3) ^ 2 + (12 * n + 8) ^ 2)
+    (hk : (m : ℤ) ∣ (12 * n + 8 : ℕ) * k + ((2 * (s + 1) * (12 * n + 8) + 3 : ℕ) : ℤ)) : FairFamily (gpGraph m k) := by
+  rw [gpGraph_eq]
+  have hk' : ((((12 * n + 8 : ℕ) : ℤ) * k + (((2 * (s + 1) * (12 * n + 8) + 3 : ℕ) : ℤ)) : ℤ) : ZMod m) = 0 :=
+    (ZMod.intCast_zmod_eq_zero_iff_dvd _ _).2 hk
+  have h0 : (((2 * (s + 1) * (12 * n + 8) + 3) ^ 2 + (12 * n + 8) ^ 2 : ℕ) : ZMod m) = 0 := by
+    rw [← hm]; exact ZMod.natCast_self m
+  have hkm : ((k : ℤ) : ZMod m) = (((FTGPU.kK8 n s : ℕ) : ℤ) : ZMod m) := by
+    simp only [FTGPU.kK8, FTGPU.KK8, FTGPU.NK8, FTGPU.hK8, FTGPU.LK8, FTGPU.aK8, FTGPU.GpK8, FTGPU.ApK8]
+    push_cast at hk' h0 ⊢
+    linear_combination (-768*(n : ZMod m)^3*(s : ZMod m)^2 - 1536*(n : ZMod m)^3*(s : ZMod m) - 960*(n : ZMod m)^3 - 1664*(n : ZMod m)^2*(s : ZMod m)^2 - 3520*(n : ZMod m)^2*(s : ZMod m) - 2272*(n : ZMod m)^2 - 1200*(n : ZMod m)*(s : ZMod m)^2 - 2688*(n : ZMod m)*(s : ZMod m) - 1800*(n : ZMod m) - 288*(s : ZMod m)^2 - 684*(s : ZMod m) - 478) * hk' + (16*(k : ZMod m)*(n : ZMod m)^2 + 24*(k : ZMod m)*(n : ZMod m) + 9*(k : ZMod m) + 32*(n : ZMod m)^2*(s : ZMod m) + 32*(n : ZMod m)^2 + 48*(n : ZMod m)*(s : ZMod m) + 52*(n : ZMod m) + 18*(s : ZMod m) + 21) * h0
+  rw [gp_cast m k _ hkm]
+  exact FTGPU.ft_unifK8 n s (by rw [hm]; simp only [FTGPU.mK8, FTGPU.aK8, FTGPU.ApK8, FTGPU.bK8]; ring)
+
+/-- **Family (K), b = 12n + 10**: a = 2(s + 1)b + 3, bk ≡ −a (mod m) (`FTGPU.ft_unifK10`). -/
+theorem family_unifK10_core (m : ℕ) [NeZero m] (n s : ℕ) (k : ℤ)
+    (hm : m = (2 * (s + 1) * (12 * n + 10) + 3) ^ 2 + (12 * n + 10) ^ 2)
+    (hk : (m : ℤ) ∣ (12 * n + 10 : ℕ) * k + ((2 * (s + 1) * (12 * n + 10) + 3 : ℕ) : ℤ)) : FairFamily (gpGraph m k) := by
+  rw [gpGraph_eq]
+  have hk' : ((((12 * n + 10 : ℕ) : ℤ) * k + (((2 * (s + 1) * (12 * n + 10) + 3 : ℕ) : ℤ)) : ℤ) : ZMod m) = 0 :=
+    (ZMod.intCast_zmod_eq_zero_iff_dvd _ _).2 hk
+  have h0 : (((2 * (s + 1) * (12 * n + 10) + 3) ^ 2 + (12 * n + 10) ^ 2 : ℕ) : ZMod m) = 0 := by
+    rw [← hm]; exact ZMod.natCast_self m
+  have hkm : ((k : ℤ) : ZMod m) = (((FTGPU.kK10 n s : ℕ) : ℤ) : ZMod m) := by
+    simp only [FTGPU.kK10, FTGPU.KK10, FTGPU.NK10, FTGPU.hK10, FTGPU.LK10, FTGPU.aK10, FTGPU.GpK10, FTGPU.ApK10]
+    push_cast at hk' h0 ⊢
+    linear_combination (1536*(n : ZMod m)^3*(s : ZMod m)^2 + 3072*(n : ZMod m)^3*(s : ZMod m) + 1920*(n : ZMod m)^3 + 3776*(n : ZMod m)^2*(s : ZMod m)^2 + 7936*(n : ZMod m)^2*(s : ZMod m) + 5104*(n : ZMod m)^2 + 3088*(n : ZMod m)*(s : ZMod m)^2 + 6800*(n : ZMod m)*(s : ZMod m) + 4508*(n : ZMod m) + 840*(s : ZMod m)^2 + 1932*(s : ZMod m) + 1321) * hk' + (-32*(k : ZMod m)*(n : ZMod m)^2 - 52*(k : ZMod m)*(n : ZMod m) - 21*(k : ZMod m) - 64*(n : ZMod m)^2*(s : ZMod m) - 64*(n : ZMod m)^2 - 104*(n : ZMod m)*(s : ZMod m) - 112*(n : ZMod m) - 42*(s : ZMod m) - 49) * h0
+  rw [gp_cast m k _ hkm]
+  exact FTGPU.ft_unifK10 n s (by rw [hm]; simp only [FTGPU.mK10, FTGPU.aK10, FTGPU.ApK10, FTGPU.bK10]; ring)
+
+/-- **Family (K), b = 12n + 14**: a = 2(s + 1)b + 3, bk ≡ −a (mod m) (`FTGPU.ft_unifK14`). -/
+theorem family_unifK14_core (m : ℕ) [NeZero m] (n s : ℕ) (k : ℤ)
+    (hm : m = (2 * (s + 1) * (12 * n + 14) + 3) ^ 2 + (12 * n + 14) ^ 2)
+    (hk : (m : ℤ) ∣ (12 * n + 14 : ℕ) * k + ((2 * (s + 1) * (12 * n + 14) + 3 : ℕ) : ℤ)) : FairFamily (gpGraph m k) := by
+  rw [gpGraph_eq]
+  have hk' : ((((12 * n + 14 : ℕ) : ℤ) * k + (((2 * (s + 1) * (12 * n + 14) + 3 : ℕ) : ℤ)) : ℤ) : ZMod m) = 0 :=
+    (ZMod.intCast_zmod_eq_zero_iff_dvd _ _).2 hk
+  have h0 : (((2 * (s + 1) * (12 * n + 14) + 3) ^ 2 + (12 * n + 14) ^ 2 : ℕ) : ZMod m) = 0 := by
+    rw [← hm]; exact ZMod.natCast_self m
+  have hkm : ((k : ℤ) : ZMod m) = (((FTGPU.kK14 n s : ℕ) : ℤ) : ZMod m) := by
+    simp only [FTGPU.kK14, FTGPU.KK14, FTGPU.NK14, FTGPU.hK14, FTGPU.LK14, FTGPU.aK14, FTGPU.GpK14, FTGPU.ApK14]
+    push_cast at hk' h0 ⊢
+    linear_combination (-768*(n : ZMod m)^3*(s : ZMod m)^2 - 1536*(n : ZMod m)^3*(s : ZMod m) - 960*(n : ZMod m)^3 - 2816*(n : ZMod m)^2*(s : ZMod m)^2 - 5824*(n : ZMod m)^2*(s : ZMod m) - 3712*(n : ZMod m)^2 - 3440*(n : ZMod m)*(s : ZMod m)^2 - 7360*(n : ZMod m)*(s : ZMod m) - 4792*(n : ZMod m) - 1400*(s : ZMod m)^2 - 3100*(s : ZMod m) - 2066) * hk' + (16*(k : ZMod m)*(n : ZMod m)^2 + 40*(k : ZMod m)*(n : ZMod m) + 25*(k : ZMod m) + 32*(n : ZMod m)^2*(s : ZMod m) + 32*(n : ZMod m)^2 + 80*(n : ZMod m)*(s : ZMod m) + 84*(n : ZMod m) + 50*(s : ZMod m) + 55) * h0
+  rw [gp_cast m k _ hkm]
+  exact FTGPU.ft_unifK14 n s (by rw [hm]; simp only [FTGPU.mK14, FTGPU.aK14, FTGPU.ApK14, FTGPU.bK14]; ring)
+
+/-- **Family (K), b = 12n + 16**: a = 2(s + 1)b + 3, bk ≡ −a (mod m) (`FTGPU.ft_unifK16`). -/
+theorem family_unifK16_core (m : ℕ) [NeZero m] (n s : ℕ) (k : ℤ)
+    (hm : m = (2 * (s + 1) * (12 * n + 16) + 3) ^ 2 + (12 * n + 16) ^ 2)
+    (hk : (m : ℤ) ∣ (12 * n + 16 : ℕ) * k + ((2 * (s + 1) * (12 * n + 16) + 3 : ℕ) : ℤ)) : FairFamily (gpGraph m k) := by
+  rw [gpGraph_eq]
+  have hk' : ((((12 * n + 16 : ℕ) : ℤ) * k + (((2 * (s + 1) * (12 * n + 16) + 3 : ℕ) : ℤ)) : ℤ) : ZMod m) = 0 :=
+    (ZMod.intCast_zmod_eq_zero_iff_dvd _ _).2 hk
+  have h0 : (((2 * (s + 1) * (12 * n + 16) + 3) ^ 2 + (12 * n + 16) ^ 2 : ℕ) : ZMod m) = 0 := by
+    rw [← hm]; exact ZMod.natCast_self m
+  have hkm : ((k : ℤ) : ZMod m) = (((FTGPU.kK16 n s : ℕ) : ℤ) : ZMod m) := by
+    simp only [FTGPU.kK16, FTGPU.KK16, FTGPU.NK16, FTGPU.hK16, FTGPU.LK16, FTGPU.aK16, FTGPU.GpK16, FTGPU.ApK16]
+    push_cast at hk' h0 ⊢
+    linear_combination (1536*(n : ZMod m)^3*(s : ZMod m)^2 + 3072*(n : ZMod m)^3*(s : ZMod m) + 1920*(n : ZMod m)^3 + 6080*(n : ZMod m)^2*(s : ZMod m)^2 + 12544*(n : ZMod m)^2*(s : ZMod m) + 7984*(n : ZMod m)^2 + 8016*(n : ZMod m)*(s : ZMod m)^2 + 17040*(n : ZMod m)*(s : ZMod m) + 11052*(n : ZMod m) + 3520*(s : ZMod m)^2 + 7700*(s : ZMod m) + 5091) * hk' + (-32*(k : ZMod m)*(n : ZMod m)^2 - 84*(k : ZMod m)*(n : ZMod m) - 55*(k : ZMod m) - 64*(n : ZMod m)^2*(s : ZMod m) - 64*(n : ZMod m)^2 - 168*(n : ZMod m)*(s : ZMod m) - 176*(n : ZMod m) - 110*(s : ZMod m) - 121) * h0
+  rw [gp_cast m k _ hkm]
+  exact FTGPU.ft_unifK16 n s (by rw [hm]; simp only [FTGPU.mK16, FTGPU.aK16, FTGPU.ApK16, FTGPU.bK16]; ring)
+
+/-- **Family (K) in Lean**: for every even b ≥ 8 with 3 ∤ b, every a ≡ 3 (mod 2b) with a > 3, m = a² + b² and
+every k with bk ≡ −a (mod m), GP(m, k) has Fair Traversal. -/
+theorem family_unifK_core (m : ℕ) [NeZero m] (a b : ℕ) (k : ℤ) (hbe : b % 2 = 0) (hb3 : b % 3 ≠ 0)
+    (hb8 : 8 ≤ b) (ha : a % (2 * b) = 3) (ha3 : 3 < a) (hm : m = a ^ 2 + b ^ 2) (hk : (m : ℤ) ∣ b * k + a) :
+    FairFamily (gpGraph m k) := by
+  have hq : a / (2 * b) ≠ 0 := by
+    intro h0; have := Nat.div_add_mod a (2 * b); rw [h0, ha] at this; omega
+  obtain ⟨s, hs'⟩ := Nat.exists_eq_add_one_of_ne_zero hq
+  have h := Nat.div_add_mod a (2 * b)
+  rw [ha, hs'] at h
+  obtain rfl : a = 2 * (s + 1) * b + 3 := by rw [← h]; ring
+  rcases (by omega : b % 12 = 8 ∨ b % 12 = 10 ∨ b % 12 = 2 ∨ b % 12 = 4) with h | h | h | h
+  · obtain ⟨n, rfl⟩ : ∃ n, b = 12 * n + 8 := ⟨(b - 8) / 12, by omega⟩
+    exact family_unifK8_core m n s k (by rw [hm] <;> ring) (by convert hk using 2 <;> push_cast <;> ring)
+  · obtain ⟨n, rfl⟩ : ∃ n, b = 12 * n + 10 := ⟨(b - 10) / 12, by omega⟩
+    exact family_unifK10_core m n s k (by rw [hm] <;> ring) (by convert hk using 2 <;> push_cast <;> ring)
+  · obtain ⟨n, rfl⟩ : ∃ n, b = 12 * n + 14 := ⟨(b - 14) / 12, by omega⟩
+    exact family_unifK14_core m n s k (by rw [hm] <;> ring) (by convert hk using 2 <;> push_cast <;> ring)
+  · obtain ⟨n, rfl⟩ : ∃ n, b = 12 * n + 16 := ⟨(b - 16) / 12, by omega⟩
+    exact family_unifK16_core m n s k (by rw [hm] <;> ring) (by convert hk using 2 <;> push_cast <;> ring)
+
+/-- **Family (K), both signs**: Fair Traversal for GP(a² + b², k) whenever b ≥ 8 is even, 3 ∤ b,
+a ≡ 3 (mod 2b), a > 3 and bk ≡ ±a (mod m). -/
+theorem family_unifK (m : ℕ) [NeZero m] (a b : ℕ) (k : ℤ) (hbe : b % 2 = 0) (hb3 : b % 3 ≠ 0)
+    (hb8 : 8 ≤ b) (ha : a % (2 * b) = 3) (ha3 : 3 < a) (hm : m = a ^ 2 + b ^ 2)
+    (hk : (m : ℤ) ∣ b * k + a ∨ (m : ℤ) ∣ b * k - a) : FairFamily (gpGraph m k) := by
+  rcases hk with hk | hk
+  · exact family_unifK_core m a b k hbe hb3 hb8 ha ha3 hm hk
+  · have h := family_unifK_core m a b (-k) hbe hb3 hb8 ha ha3 hm (by
+      rw [show (b : ℤ) * -k + a = -(b * k - a) by ring]; exact (dvd_neg).2 hk)
+    rw [gpGraph_eq] at h ⊢
+    rwa [FTGP102.gp_neg m k (-k) (by push_cast; ring)] at h
+
+/-- non-vacuity -/
+example : FairFamily (gpGraph 1289 479) := family_unifK 1289 35 8 479 (by norm_num) (by norm_num) (by norm_num)
+  (by norm_num) (by norm_num) (by norm_num) (Or.inl (by norm_num))
+example : FairFamily (gpGraph 1949 589) := family_unifK 1949 43 10 589 (by norm_num) (by norm_num) (by norm_num)
+  (by norm_num) (by norm_num) (by norm_num) (Or.inr (by norm_num))
+example : FairFamily (gpGraph 3677 1309) := family_unifK 3677 59 14 1309 (by norm_num) (by norm_num) (by norm_num)
+  (by norm_num) (by norm_num) (by norm_num) (Or.inl (by norm_num))
+example : FairFamily (gpGraph 4745 3258) := family_unifK 4745 67 16 3258 (by norm_num) (by norm_num) (by norm_num)
+  (by norm_num) (by norm_num) (by norm_num) (Or.inl (by norm_num))
+
+end FTCheck
+
+#print axioms FTCheck.family_unifK8_core
+#print axioms FTCheck.family_unifK10_core
+#print axioms FTCheck.family_unifK14_core
+#print axioms FTCheck.family_unifK16_core
+#print axioms FTCheck.family_unifK

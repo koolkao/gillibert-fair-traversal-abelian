@@ -56357,3 +56357,25 @@ code/gp/gen3/checkrules.py 18 401 (b = 18 rules, independent of Lean): 12 classe
 code/gp/gen3/gencheck3.py: its output began with a stray line `written` (printed on import by lean-gen/genb2.py through
 gencheck.py), which had to be deleted by hand before the text went into Check.lean; the import now runs with stdout
 redirected, so the output is Lean text only.
+
+=== part 11 (v1.18.0, 2026-11-29T04:22:09Z, family (K) 04:36:22Z): FTGPUnifJ (new, hand-written generic lemmas), FTGPUnifJ8, FTGPUnifJ10, FTGPUnifJ14, FTGPUnifJ16 (new, generated from block descriptions by code/gp/gen3/unif/leanJK and touched up by hand, symbolic in n and s) and Check.lean built with `lake build` (compile gate, nice 5, one module at a time) on the v1.17.0 build products; peaks by tools/memgate.py measure ===
+FTGPUnifJ exit=0 5.90 GB 15.88s
+FTGPUnifJ8 exit=0 7.75 GB 42.40s
+FTGPUnifJ10 exit=0 7.90 GB 51.90s
+FTGPUnifJ14 exit=0 8.14 GB 85.88s
+FTGPUnifJ16 exit=0 8.36 GB 97.35s
+Check exit=0 7.03 GB 43.76s
+#print axioms FTCheck.family_unifJ8_core, family_unifJ10_core, family_unifJ14_core, family_unifJ16_core, family_unifJ: [propext, Classical.choice, Quot.sound]
+None of FTGPUnifJ, FTGPUnifJ8/J10/J14/J16 uses `decide`.
+A first single-file version of family (J) (all four classes in one module) peaked at 11.9 GB; it was split into FTGPUnifJ (shared lemmas) and one module per class of b mod 12.
+code/gp/gen3/unif/leanJK/specJ.py (the block descriptions against the rule path rebuilt by gen2/ftpath.py, independent of Lean): J8 25, J10 25, J14 20, J16 20 instances (every admissible b <= 60, s <= 4), 0 mismatches, exit 0.
+Family (K), 2026-11-29T04:36:22Z: FTGPUnifK8, FTGPUnifK10, FTGPUnifK14, FTGPUnifK16 (new, each importing FTGPUnifJ; generated from block descriptions by code/gp/gen3/unif/leanJK and touched up by hand, symbolic in n and s; a = 2(s + 1)b + 3 > 3) and Check.lean (with the (J) and (K) blocks) rebuilt with `lake build` (compile gate, nice 5, one module at a time):
+FTGPUnifK8 exit=0 7.90 GB 66.77s
+FTGPUnifK10 exit=0 7.89 GB 47.21s
+FTGPUnifK14 exit=0 8.40 GB 73.12s
+FTGPUnifK16 exit=0 8.13 GB 73.98s
+Check exit=0 7.14 GB 31.85s
+#print axioms FTCheck.family_unifK8_core, family_unifK10_core, family_unifK14_core, family_unifK16_core, family_unifK: [propext, Classical.choice, Quot.sound]
+None of FTGPUnifK8/K10/K14/K16 uses `decide`.
+code/gp/gen3/unif/leanJK/specK.py K<r> <r>, r = 8, 10, 14, 16 (independent of Lean): K8 20, K10 20, K14 16, K16 16 instances (every admissible b <= 60, a > 3, s <= 4 in its numbering), 0 mismatches, exit 0.
+a = 3 of (K) is not in Lean: for b = 8 (mod 12) the prescribed ends fail there; for the other residues the specs match the rule path at a = 3 (s = 0 in a = 2sb + 3 of specK.py; the Lean parameter is a = 2(s + 1)b + 3) for K10, K14, K16, but the generated atoms then have negative coefficients (a separate a = 3 module, mkK.py passing ao = 1 to gen.Sub, would be needed).

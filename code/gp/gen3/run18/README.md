@@ -27,3 +27,5 @@ directory; `merge.py` (and `../checkrules.py`) from `code/gp/gen3`.
   the results (every admissible b ≤ 100, a ≤ 601, 0 failures).
 - `sweepU.sh`, `sweepK.sh`: the domino families (J) (a ≡ 2b − 3) and (K) (a ≡ 3 mod 2b) of Theorem 9.14 (computer check before the proof);
   results `pat/sweepU2_601.txt` (J), `pat/sweepK_601.txt`, `pat/sweepK8_601.txt` (K; b ≡ 8 (mod 12): a = 3 fails, s ≥ 1 only).
+- `found3_b24.txt` (added in v1.18.0): `anneal3` hits for b = 24, 14 of the 16 classes (none for 41, 43); a partial
+  search, not converted to `rules_b24.txt` and not checked by `../checkrules.py`.

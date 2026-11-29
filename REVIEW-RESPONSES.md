@@ -523,3 +523,29 @@ domino families (J), (K), Conjecture 9.14 in the reviewed draft, received a pape
 | G6 | Redundant `(hb : 4 ≤ b)` next to `(hb8 : 8 ≤ b)` in `family_unifE`. | Kept: style; harmless (no Lean file changed after the build). |
 | G7 | Stale memory estimate in the README build instructions. | **Fixed** (as A9). |
 | G8 | Theorem 9.13 and Conjecture 9.14 do not state the domain of a; s undefined in (K); the two "sides" of the interpretation overlap and 3a ≡ −3 has three branches; "(T2) is false for b = 6" can be misread. | **Fixed:** "a ≥ 1 odd in one of the classes (so a ≥ 3)"; (K) a = 2sb + 3; the interpretation lists the classes a ≡ b ± 1, b ± 3 and the (T1), (T2) classes (T2 as one solution of 3a ≡ −3); "the (T2) rule fails for b = 6 (Fair Traversal holds there by Theorem 9.9)". |
+
+## Round 24: Astra 6.2 and Gemini 4 Neon reviews of the v1.18.0 delta (before release)
+
+Astra 6.2 (read only, in the release clone; re-ran all 90 J and 72 K spec comparisons, matched the generated
+parameter and path definitions against the eight Lean files, no Lake build) and Gemini 4 Neon (no tools; checked the
+ranges, the eight examples and the counts by hand): **both READY AFTER FIXES** (`reviews/v1.18.0-astra-6.2.md`,
+`reviews/v1.18.0-gemini-4-neon.md`). Neither found a problem in the Lean statements or proofs (no `sorry`, no new
+axiom, both signs covered, K requires 3 < a). Every fix below is in comments, docs or scripts; no Lean statement changed.
+
+| # | Finding | Response |
+|---|---|---|
+| A1 | "false for b ≡ 8 (mod 12)" in the (K) section of `Check.lean` reads as a counterexample to Fair Traversal (GP(73, 27), a = 3, b = 8, is Lean-checked); the summaries say "a = 3 paper only" without the residue. | **Fixed:** "the prescribed (K) ends fail at a = 3", with GP(73, 27) / `family_unifT1` as the witness that Fair Traversal holds, and "paper proof for b ≢ 8 (mod 12)", in the `Check.lean` comment, `mkcheckK.py`, NOTE (header, status row, (K) bullet, §11), README, CHANGELOG, CITATION, .zenodo, BUILD-LOG. |
+| A2 | `specK.py` exits 0 on a failed path check or a mismatch, and counts the instance. | **Fixed:** both now `sys.exit` with a message (nonzero), as `specJ.py`; an instance is counted only after both checks. Re-run: 20 + 20 + 16 + 16 = 72, exit 0. |
+| A3 | The b ≥ 20 open case omits Proposition 9.4 (a = 1, every even b; e.g. GP(401, 20)). | **Fixed:** "except through Proposition 9.4 (a = 1) and the uniform families for a ≥ 3" in NOTE §9.4, README, CHANGELOG, CITATION, .zenodo. |
+| A4 | The K module headers say s ≤ 4 in the Lean parameter (tested: Lean s = 0..3); J and K headers point to scratchpad paths. | **Fixed** (docstrings of `FTGPUnifJ8/J10/J14/J16.lean`, `FTGPUnifK8/K10/K14/K16.lean`): both ranges stated, paths `code/gp/gen3/unif/leanJK/`. |
+| A5 | K modules label `Ap` as (a − 3)/2 but a = 2 Ap + 5; `subK` mutates `gen.AOFF`, so J8 after K8 in one process differs. | **Fixed:** docstring (a − 5)/2 in the four K modules; `gen.py` emits it from the offset, and the offset is an explicit `Sub(..., ao=)` argument (K passes 5, no global mutation). Regenerated J8 after K8 in one process: identical to a fresh run; K8, K16 differ from the previous output only in that docstring. |
+| A6 | `mkcheck.py`, `mkcheckK.py` emit `import Check` and redeclare theorems already in `Check`. | **Fixed:** no import lines are emitted; a comment says which section of `Check.lean` the output replaces and which four residue imports it needs. The emitted bodies equal the `Check.lean` sections. |
+| A7 | README gives FTGPUnifK14 8.44 GB; the build log has 8.40 GB. | **Fixed.** |
+| G1 | "a = 3 paper only" omits b ≢ 8 (mod 12) (status row, §11, README); the status row omits what Lean checks; README hides the a = 3 case inside the formalised list. | **Fixed** (with A1): residue added everywhere; the status row says Lean checks a path with at least (2m − 1)/3 spokes, the exact count and the rule are the paper's; README lists "Theorem 9.14 (K) at a = 3" as its own item under "Not formalised". |
+| G2 | K14 memory figure (8.44 vs 8.40 GB). | **Fixed** (as A7). |
+| G3 | "s = 0" for (K) means a = 3 in `specK.py` (a = 2sb + 3) but a = 2b + 3 in Lean (a = 2(s + 1)b + 3). | **Fixed:** CHANGELOG, BUILD-LOG and NOTE now say "a = 3 (s = 0 in a = 2sb + 3 of `specK.py`)" and "a = 3 module". |
+| G4 | b ≥ 20 summary should mention Proposition 9.4 and "(K) for a > 3"; CHANGELOG "Lean bullet" should be plural. | **Fixed** (with A3); CHANGELOG: "heading and the (J), (K) Lean bullets". |
+
+Lean files changed (comments and docstrings only, to be rebuilt): `Check.lean` (the (J) and (K) section headings, the
+a = 3 sentence), `FTGPUnifJ8.lean`, `FTGPUnifJ10.lean`, `FTGPUnifJ14.lean`, `FTGPUnifJ16.lean` (header),
+`FTGPUnifK8.lean`, `FTGPUnifK10.lean`, `FTGPUnifK14.lean`, `FTGPUnifK16.lean` (header, `Ap` docstring).
